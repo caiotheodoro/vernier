@@ -17,6 +17,14 @@
       "sha256": "7b6f764e18126e9050ed82b12a355bba23a4897e8c380b300a091903dbf6639b"
     },
     {
+      "path": "docs/observations/waiver-rehearsal/w21-interrupted-run.json",
+      "sha256": "143ee4178822d4af8bf8b5a4dda80561b0d32edc62a5cd7bff469b8745159a4a"
+    },
+    {
+      "path": "docs/observations/waiver-rehearsal/w21-second-rehearsal-interruption-harvest.json",
+      "sha256": "c639f05e7f44c12f43132502cd89fef29cc6a78b5ce3886a4bc3ca7f2c6c63f5"
+    },
+    {
       "path": "docs/observations/waiver-rehearsal/w21-second-interrupted-run.json",
       "sha256": "da38ee7658af34671ea16e3e230735db303d7df84cf485a33ee02c5a7c8a4177"
     },
@@ -34,7 +42,7 @@
     },
     {
       "path": "scripts/postdelete_execution_readiness.py",
-      "sha256": "e0a33c0c2d71876f29b137562dd3a2a81edadf56d416a61b476da5579c1d06fe"
+      "sha256": "d814a4b3de14fcf311fe5477c09f0eecdba6b5fcd685f1fd744fce7a51ac4792"
     },
     {
       "path": "scripts/waiver_rule_decision.py",
@@ -54,11 +62,15 @@
     },
     {
       "path": "scripts/postdelete_readiness_inputs.py",
-      "sha256": "2d247d2e2b46aa10f4618daa46b987a7fcace71d6492747d285f15fa7936ce28"
+      "sha256": "0f9610f54dc543f59d82879cf5b0bc78c02d245fb1f7fd6c06d05d950b8a6e8a"
     },
     {
       "path": "scripts/secret_scan.py",
       "sha256": "80a76e311afb644fa40b0925cf35a463f7f4a0d229eddaa488cd8d1911fa29dc"
+    },
+    {
+      "path": "scripts/w21_interruption_evidence.py",
+      "sha256": "3120b9e86af7d2366d9616dcdf85f9ad5eb0276414c1740d889029dce961316f"
     },
     {
       "path": "scripts/waiver_interruption_evidence.py",
@@ -190,12 +202,14 @@
   "dependency_contract": {
     "discovery": "the script inputs are the transitive closure of repository sibling imports reachable from the entry points; Makefile and the committed full-run evidence are explicit non-script inputs",
     "fixed_point": "`--write` regenerates twice, refuses if an authority input moves during either write, and admits the package only when the second write moves no output byte and the check is clean",
-    "input_count": 27,
+    "input_count": 30,
     "non_script_inputs": [
       "Makefile",
       "docs/observations/waiver-rehearsal/d178-full-run.json",
       "docs/observations/waiver-rehearsal/w20-interrupted-run.json",
       "docs/observations/waiver-rehearsal/w20-interrupted-waiver-followup-rehearse.log",
+      "docs/observations/waiver-rehearsal/w21-interrupted-run.json",
+      "docs/observations/waiver-rehearsal/w21-second-rehearsal-interruption-harvest.json",
       "docs/observations/waiver-rehearsal/w21-second-interrupted-run.json",
       "docs/observations/waiver-rehearsal/w21-second-interrupted-harvest.json",
       "docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out",
@@ -242,6 +256,7 @@
   "execution_commands": {
     "cheap_gates_before_the_long_run": [
       "make check-waiver-interruption-evidence > \"$LOGDIR/gates/check-waiver-interruption-evidence.log\" 2>&1",
+      "make check-w21-waiver-interruption-evidence > \"$LOGDIR/gates/check-w21-waiver-interruption-evidence.log\" 2>&1",
       "make check-ci-runs-status > \"$LOGDIR/gates/check-ci-runs-status.log\" 2>&1",
       "make check-paper-rc-status > \"$LOGDIR/gates/check-paper-rc-status.log\" 2>&1",
       "make check-registered-boundaries > \"$LOGDIR/gates/check-registered-boundaries.log\" 2>&1",
@@ -722,5 +737,18 @@
     "stdout": "docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out",
     "stdout_bytes": 0,
     "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "wave21_interrupted_attempt": {
+    "artifact": "docs/observations/waiver-rehearsal/w21-interrupted-run.json",
+    "artifact_sha256": "143ee4178822d4af8bf8b5a4dda80561b0d32edc62a5cd7bff469b8745159a4a",
+    "classification": "interrupted_before_completion",
+    "completion_reading": "Neither a positive nor a negative completion; no completed record write is evidenced",
+    "contrast": "The first wave-21 post-delete rehearsal is completed negative evidence at an intermediate head; the second wave-21 attempt is interruption evidence only",
+    "evidence_kind": "interruption",
+    "harvest": "docs/observations/waiver-rehearsal/w21-second-rehearsal-interruption-harvest.json",
+    "harvest_bytes": 2735,
+    "harvest_sha256": "c639f05e7f44c12f43132502cd89fef29cc6a78b5ce3886a4bc3ca7f2c6c63f5",
+    "preservation_rule": "Keep this as interruption evidence; never count it as a completed DOES-NOT-HOLD run, a passed rehearsal, or a rehearsal outcome under either owner rule",
+    "retake_consequence": "Harvesting this interruption is a precondition for an honest retake, not a substitute for the retake; the completed first wave-21 negative rehearsal remains separate negative evidence"
   }
 }

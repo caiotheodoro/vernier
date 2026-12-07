@@ -307,7 +307,9 @@ The commits made after it, this one included, have runs the record does not show
 The newest wave in `docs/archive/` is wave 21: its integration report and independent verifier report are about `57f460fb3a80` (`hillclimb/w21-integrated-vernier`).
 Runs on that commit, as GitHub answered once each had finished: 47716097675 completed / failure.
 The wave's record is **closed** (4 of 4 named run(s) observed). Closed says the record is complete, not that a run passed.
-**No integration since:** no merge commit lies between that commit and this one, so these reports are of this line of history, before the commits made after it.
+**The archive predates an integration:** at least one merge commit lies between that commit and this one, and no report
+of the merged tree is archived. When its two reports exist: `make evidence-archive-close WAVE=<n> REPORTS=<dir>`
+(network, read-only), which rewrites this block.
 None of this describes the tree it sits in; `docs/archive/README.md` has the objects and what later evidence says of each report.
 <!-- evidence-archive-status:end -->
 

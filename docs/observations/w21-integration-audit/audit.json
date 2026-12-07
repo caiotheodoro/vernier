@@ -32,6 +32,8 @@
       "docs/observations/waiver-rehearsal/d178-full-run.json",
       "docs/observations/waiver-rehearsal/w20-interrupted-run.json",
       "docs/observations/waiver-rehearsal/w20-interrupted-waiver-followup-rehearse.log",
+      "docs/observations/waiver-rehearsal/w21-interrupted-run.json",
+      "docs/observations/waiver-rehearsal/w21-second-rehearsal-interruption-harvest.json",
       "docs/observations/waiver-rehearsal/w21-second-interrupted-run.json",
       "docs/observations/waiver-rehearsal/w21-second-interrupted-harvest.json",
       "docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out",
@@ -42,6 +44,8 @@
       "scripts/waiver_rule_decision.py"
     ],
     "surface_added_by_this_interruption_repair": [
+      "docs/observations/waiver-rehearsal/w21-interrupted-run.json",
+      "docs/observations/waiver-rehearsal/w21-second-rehearsal-interruption-harvest.json",
       "docs/observations/waiver-rehearsal/w21-second-interrupted-run.json",
       "docs/observations/waiver-rehearsal/w21-second-interrupted-harvest.json",
       "docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out",

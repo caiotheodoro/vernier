@@ -33,6 +33,7 @@ import history_waiver_followup as hwf  # noqa: E402
 import post_delete_cascade as pdc  # noqa: E402
 import postdelete_readiness_inputs as inputs  # noqa: E402
 import secret_scan  # noqa: E402
+import w21_interruption_evidence as w21ie  # noqa: E402
 import waiver_interruption_evidence as wie  # noqa: E402
 import waiver_second_interruption_evidence as wsie  # noqa: E402
 
@@ -65,6 +66,7 @@ SETUP_COMMANDS = [
 
 CHEAP_GATE_COMMANDS = [
     'make check-waiver-interruption-evidence > "$LOGDIR/gates/check-waiver-interruption-evidence.log" 2>&1',
+    'make check-w21-waiver-interruption-evidence > "$LOGDIR/gates/check-w21-waiver-interruption-evidence.log" 2>&1',
     'make check-ci-runs-status > "$LOGDIR/gates/check-ci-runs-status.log" 2>&1',
     'make check-paper-rc-status > "$LOGDIR/gates/check-paper-rc-status.log" 2>&1',
     'make check-registered-boundaries > "$LOGDIR/gates/check-registered-boundaries.log" 2>&1',
@@ -222,6 +224,25 @@ def _interruption_evidence(root: Path) -> dict[str, Any]:
         "preservation_rule": observed["preservation_rule"],
         "retake_consequence": observed["retake_consequence"],
         "contrast": "The wave-19 record under docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json is completed negative evidence; the wave-20 terminated make output is interruption evidence only",
+    }
+
+
+def _w21_interruption_evidence(root: Path) -> dict[str, Any]:
+    """The adversarial lane's independently harvested classification of the same second wave-21 attempt."""
+    observed = json.loads((root / inputs.W21_INTERRUPTED_RUN).read_text())
+    harvest_bytes = (root / inputs.W21_INTERRUPTED_HARVEST).read_bytes()
+    return {
+        "artifact": str(inputs.W21_INTERRUPTED_RUN),
+        "artifact_sha256": _sha256_file(root, inputs.W21_INTERRUPTED_RUN),
+        "harvest": str(inputs.W21_INTERRUPTED_HARVEST),
+        "harvest_sha256": sha256_bytes(harvest_bytes),
+        "harvest_bytes": len(harvest_bytes),
+        "classification": observed["classification"],
+        "evidence_kind": observed["reading"]["evidence_kind"],
+        "completion_reading": "Neither a positive nor a negative completion; no completed record write is evidenced",
+        "preservation_rule": observed["preservation_rule"],
+        "retake_consequence": observed["retake_consequence"],
+        "contrast": "The first wave-21 post-delete rehearsal is completed negative evidence at an intermediate head; the second wave-21 attempt is interruption evidence only",
     }
 
 
@@ -438,6 +459,7 @@ def record(root: Path) -> dict[str, Any]:
         "authority_inputs": _authority_rows(root),
         "dependency_contract": _dependency_contract(root),
         "prior_interrupted_attempt": _interruption_evidence(root),
+        "wave21_interrupted_attempt": _w21_interruption_evidence(root),
         "second_prior_interrupted_attempt": _second_interruption_evidence(root),
         "close_order_retake_contract": _retake_contract(),
         "close_order_excerpt": _phase_excerpt(),
@@ -514,6 +536,15 @@ def render_md(record: dict[str, Any]) -> str:
         interrupted["contrast"] + ".",
         "",
         interrupted["retake_consequence"] + ".",
+        "",
+    ]
+    w21 = record["wave21_interrupted_attempt"]
+    lines += [
+        "## Independent wave-21 interruption classification, preserved as interruption",
+        "",
+        f"The adversarial lane's harvest is committed at `{w21['harvest']}` ({w21['harvest_bytes']} bytes, sha256 `{w21['harvest_sha256']}`). `{w21['artifact']}` independently classifies the same attempt as `{w21['classification']}` / `{w21['evidence_kind']}`. {w21['completion_reading']}.",
+        "",
+        w21["contrast"] + ".",
         "",
     ]
     second = record["second_prior_interrupted_attempt"]
@@ -718,6 +749,7 @@ def check(root: Path) -> list[str]:
     surface = inputs.dependency_surface_problems(authority_input_paths(root))
     problems = ["dependency surface: " + problem for problem in surface]
     problems.extend("wave-20 interruption evidence: " + problem for problem in wie.check(root))
+    problems.extend("wave-21 interruption evidence: " + problem for problem in w21ie.check(root))
     problems.extend("second wave-21 interruption evidence: " + problem for problem in wsie.check(root))
     problems.extend(authority_pin_drift(root))
     for path, expected in ((JSON_PATH, render_json(rec)), (MD_PATH, render_md(rec))):

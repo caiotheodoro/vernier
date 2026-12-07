@@ -120,7 +120,7 @@ def input_problems(found: dict[str, Any]) -> list[str]:
     for row in found.get("hosted_runs") or []:
         if row.get("conclusion") != "failure" or row.get("validate") != "failure":
             problems.append(f"run {row.get('id')} is not carried as a validate failure")
-    final = next((row for row in found.get("hosted_runs") or [] if row.get("id") == 47716097675), {})
+    final: dict[str, Any] = next((row for row in found.get("hosted_runs") or [] if row.get("id") == 47716097675), {})
     if (final.get("summary") or {}) != {"failed": 12, "passed": 3983, "skipped": 9, "errors": 6}:
         problems.append("the final validate census is not the verifier's 12/3983/9/6 census")
     if {row.get("id") for row in found.get("blocking_findings") or []} != {"B1", "B2", "B3"}:
@@ -315,7 +315,7 @@ def build(root: Path) -> dict[str, Any]:
     problems = input_problems(found)
     if problems:
         raise AuditError("; ".join(problems))
-    record = {
+    record: dict[str, Any] = {
         "schema": SCHEMA,
         "generated_by": "python3 scripts/w21_integration_audit.py --write",
         "decides": "nothing. This is procedural audit evidence; it decides no owner, waiver, held-run, publication or close question",
@@ -336,7 +336,7 @@ def build(root: Path) -> dict[str, Any]:
         "mirror_and_object_provenance_debt": mirror_and_scope(root),
         "frozen_inputs": frozen_surface(root, found),
     }
-    open_items = []
+    open_items: list[str] = []
     if record["red_ledger_semantics"]["red_evidence_owed"]:
         open_items.append("B3:wave21-red-runs-not-faithfully-carried")
     open_items.extend([
