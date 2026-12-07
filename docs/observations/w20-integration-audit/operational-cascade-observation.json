@@ -1,0 +1,34 @@
+{
+  "capture_boundary": "the commands were run before the lane commit that first carried this file; the lane's source edits did not alter the evidence those commands read",
+  "captured_at": "2026-12-07T06:13:26Z",
+  "captured_on_base_commit": "186e405d145f3f3b142ad2335094414f607b0d23",
+  "checks": {
+    "owner_dossier_currency": {
+      "exit_code": 0,
+      "output_sha256": "be36a759b467dad76a68c76ee0087964fe02a6e8b5bd464d2bf204e5ea87e850",
+      "passes": true,
+      "refusal_mentions_rehearsal_or_retake": false
+    },
+    "postdelete_rehearsal_currency": {
+      "exit_code": 1,
+      "output_sha256": "03f61e915fd7423582a26774bcd0192b8f3c901fce3f9cb9dbe0d372d5f5fb78",
+      "passes": false,
+      "refusal_mentions_rehearsal_or_retake": true
+    },
+    "runbook_rehearsal_currency": {
+      "exit_code": 1,
+      "output_sha256": "c5b2cae48e7c63d1041e9597b6aaa3612720ce8e2d30cc672cd700a60c8476cc",
+      "passes": false,
+      "refusal_mentions_rehearsal_or_retake": true
+    },
+    "strict_red_ledger": {
+      "exit_code": 1,
+      "output_sha256": "3f00eac9993a6584a8751a2e31666392a71f22d1ddee5221b5a6cac3127bdf32",
+      "passes": false,
+      "refusal_mentions_rehearsal_or_retake": true
+    }
+  },
+  "operational_cascade_still_open": true,
+  "schema": "vernier.w20-operational-cascade-observation/1",
+  "what": "One pinned observation of the wave-20 audit's operational-cascade checks in the pre-removal integration tree. It is evidence cited by the historical audit, not a live reading of whichever clone or post-removal rehearsal tree later validates this repository."
+}
