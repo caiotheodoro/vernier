@@ -1736,6 +1736,7 @@ under `success` are not listed anywhere on this page.
 | 2026-12-06T20:56:16Z | `5a7c28883b28` | 379 of 379 | 347 | 65 | 282 | none | 0 | 282 |
 | 2026-12-07T01:00:00Z | `e55c8396b0af` | 388 of 388 | 358 | 65 | 293 | none | 11 | 282 |
 | 2026-12-07T01:01:24Z | `18bff9194fd7` | 388 of 388 | 358 | 65 | 293 | none | 0 | 293 |
+| 2026-12-07T01:04:11Z | `451b270679a9` | 388 of 388 | 358 | 65 | 293 | none | 0 | 293 |
 
 ### Earlier attempts the observation of 2026-12-04T02:00:33Z asked for
 
@@ -1785,6 +1786,10 @@ No finished run on this history was listed as `success` under a second or later 
 
 No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
 
+### Earlier attempts the observation of 2026-12-07T01:04:11Z asked for
+
+No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
+
 ### Observations that read the latest attempt alone, and what a later one found
 
 An observation is never rewritten. One that asks for earlier attempts also writes, for each observation
@@ -1805,6 +1810,7 @@ GitHub's listing, and whether it was red and run again can no longer be asked by
 | 2026-12-03T07:30:09Z | 2026-12-06T20:56:16Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T07:30:09Z | 2026-12-07T01:00:00Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T07:30:09Z | 2026-12-07T01:01:24Z | 207 | 207 | 0 | every run it read on its history is listed now |
+| 2026-12-03T07:30:09Z | 2026-12-07T01:04:11Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-04T10:32:54Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T11:41:08Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T12:39:05Z | 217 | 217 | 0 | every run it read on its history is listed now |
@@ -1815,6 +1821,7 @@ GitHub's listing, and whether it was red and run again can no longer be asked by
 | 2026-12-03T13:29:45Z | 2026-12-06T20:56:16Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-07T01:00:00Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-07T01:01:24Z | 217 | 217 | 0 | every run it read on its history is listed now |
+| 2026-12-03T13:29:45Z | 2026-12-07T01:04:11Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-04T10:32:54Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T11:41:08Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T12:39:05Z | 218 | 218 | 0 | every run it read on its history is listed now |
@@ -1825,6 +1832,7 @@ GitHub's listing, and whether it was red and run again can no longer be asked by
 | 2026-12-03T14:13:56Z | 2026-12-06T20:56:16Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-07T01:00:00Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-07T01:01:24Z | 218 | 218 | 0 | every run it read on its history is listed now |
+| 2026-12-03T14:13:56Z | 2026-12-07T01:04:11Z | 218 | 218 | 0 | every run it read on its history is listed now |
 
 No run is recorded as having ended without `success` before one of these observations while the ledger it wrote did not hold it.
 
@@ -2091,4 +2099,10 @@ No run is recorded as having ended without `success` before one of these observa
 
 1 commit(s) lie between the commit the observation of 2026-12-07T01:00:00Z was taken at and
 `18bff9194fd7`. None of their runs could be in the ledger those commits carried. GitHub listed
+0 run(s) on them:
+
+### What the observation of 2026-12-07T01:04:11Z found after `18bff9194fd7`
+
+1 commit(s) lie between the commit the observation of 2026-12-07T01:01:24Z was taken at and
+`451b270679a9`. None of their runs could be in the ledger those commits carried. GitHub listed
 0 run(s) on them:
