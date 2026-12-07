@@ -130,6 +130,25 @@ def test_the_first_wave21_negative_run_is_composed_without_replacing_the_pending
     assert live["rehearsed_commit"] != row["rehearsed_commit"], "the negative observation is beside the live record, never a substitute for the pending retake"
 
 
+def test_the_wave22_negative_retake_is_composed_with_its_prevalidation_failures_visible(record: dict[str, Any]) -> None:
+    row = next(r for r in record["runs"] if r["id"] == "not-held-run-6af3dc8")
+    assert row["source"] == wodp.W22_FAILED
+    assert row["rehearsed_commit"] == "6af3dc85abfbafb5399564a43f117cf9eebb8489"
+    assert row["said_then"] == "does not hold"
+    assert row["baseline"] == {"failed": [], "source": "carried by the run's own baseline step"}
+    assert row["readings"] == {"d149-equality": "does not hold", "d211-conditional-baseline": "does not hold"}
+    assert row["the_two_rules"] == "agree"
+    assert row["failed_steps_before_validate"] == ["apply-removal after the deletion", "post-delete cascade"]
+    assert "typecheck" in row["not_named_and_failed"]
+    assert "tests/test_dinov2_reextraction.py" in row["not_named_and_failed"]
+    assert "tests/test_w20_integration_audit.py" in row["not_named_and_failed"]
+    assert record["implementation_check"]["the wave-22 completed not-held retake"]["rule_problems_before_the_removal"] == []
+    rendered = (_REPO / wodp.RENDERING).read_text()
+    assert "Failed before the validation step: apply-removal after the deletion, post-delete cascade." in rendered
+    live = next(r for r in record["runs"] if r["source"] == wodp.LIVE_RECORD)
+    assert live["rehearsed_commit"] != row["rehearsed_commit"], "the negative retake is beside the live record, never a substitute for a later lawful rehearsal"
+
+
 def test_no_run_without_a_baseline_is_decidable_under_d211(record: dict[str, Any]) -> None:
     for r in record["runs"]:
         if r["baseline"]["failed"] is None:

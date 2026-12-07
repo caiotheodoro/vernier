@@ -1,12 +1,12 @@
 {
   "counts": {
-    "full_rehearsals": 17,
+    "full_rehearsals": 18,
     "full_runs_holding_under_d149": 7,
     "full_runs_holding_under_d211": 6,
     "narrowed_probes": 1,
-    "runs_carrying_a_baseline": 6,
+    "runs_carrying_a_baseline": 7,
     "runs_not_decidable_under_d211": 6,
-    "runs_on_file": 18,
+    "runs_on_file": 19,
     "runs_where_the_two_rules_differ": 4,
     "runs_with_a_probe_inferred_baseline": 6
   },
@@ -48,6 +48,11 @@
       "file": "docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.json",
       "origin": "byte for byte the uncommitted record after the completed first wave-21 integration rehearsal that did not hold; preserved beside the live committed record so negative evidence cannot vanish into a pending retake",
       "sha256": "20c50c9642ef4451a575bb2d680ffeae5c72e0b47663ee65f0dc757114de7f0b"
+    },
+    {
+      "file": "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.json",
+      "origin": "byte for byte the uncommitted record after the completed wave-22 post-delete rehearsal retake that did not hold; preserved with its rendered page and detailed validation log so the newest negative evidence cannot vanish or be read as success",
+      "sha256": "54c773d3b78ab07c8899e368216ef6d3b6a38ac57e0889675cb49c1ce8c44be9"
     },
     {
       "file": "docs/observations/waiver-rehearsal/w12-committed-record-6124d48.json",
@@ -107,6 +112,11 @@
     },
     "the wave-19 integration's completed not-held run": {
       "file": "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json",
+      "rule_problems_before_the_removal": [],
+      "rule_problems_on_the_tree_the_removal_leaves": []
+    },
+    "the wave-22 completed not-held retake": {
+      "file": "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.json",
       "rule_problems_before_the_removal": [],
       "rule_problems_on_the_tree_the_removal_leaves": []
     }
@@ -180,6 +190,8 @@
         "failed": null,
         "source": null
       },
+      "failed_steps": null,
+      "failed_steps_before_validate": null,
       "fourth_failed": "no",
       "id": "committed-record-8cb3747",
       "narrowed": "no",
@@ -224,6 +236,8 @@
         "failed": null,
         "source": null
       },
+      "failed_steps": null,
+      "failed_steps_before_validate": null,
       "fourth_failed": "no",
       "id": "committed-record-dce33dc",
       "narrowed": "no",
@@ -270,6 +284,8 @@
         ],
         "source": "inferred from d149-first-four-af09baa: a probe of the commit taken later, in another scratch clone, on the four files only"
       },
+      "failed_steps": null,
+      "failed_steps_before_validate": null,
       "fourth_failed": "yes",
       "id": "committed-record-af09baa",
       "narrowed": "no",
@@ -315,6 +331,8 @@
         "failed": null,
         "source": null
       },
+      "failed_steps": null,
+      "failed_steps_before_validate": null,
       "fourth_failed": "yes",
       "id": "committed-record-15c0b50",
       "narrowed": "no",
@@ -360,6 +378,8 @@
         "failed": null,
         "source": null
       },
+      "failed_steps": null,
+      "failed_steps_before_validate": null,
       "fourth_failed": "yes",
       "id": "committed-record-dbeb797",
       "narrowed": "no",
@@ -405,6 +425,8 @@
         "failed": null,
         "source": null
       },
+      "failed_steps": null,
+      "failed_steps_before_validate": null,
       "fourth_failed": "yes",
       "id": "committed-record-722025f",
       "narrowed": "no",
@@ -450,6 +472,8 @@
         "failed": null,
         "source": null
       },
+      "failed_steps": null,
+      "failed_steps_before_validate": null,
       "fourth_failed": "yes",
       "id": "committed-record-995a911",
       "narrowed": "no",
@@ -497,6 +521,8 @@
         ],
         "source": "inferred from w11-rehearsed-824d2fb: a probe of the commit taken later, in another scratch clone, on the four files only"
       },
+      "failed_steps": null,
+      "failed_steps_before_validate": null,
       "fourth_failed": "yes",
       "id": "committed-record-824d2fb",
       "narrowed": "no",
@@ -544,6 +570,8 @@
         ],
         "source": "inferred from w10-full-run-2a376e0: a probe of the commit taken later, in another scratch clone, on the four files only"
       },
+      "failed_steps": null,
+      "failed_steps_before_validate": null,
       "fourth_failed": "yes",
       "id": "full-run-2a376e0",
       "narrowed": "no",
@@ -596,6 +624,8 @@
         ],
         "source": "inferred from w12-rehearsed-6124d48: a probe of the commit taken later, in another scratch clone, on the four files only"
       },
+      "failed_steps": null,
+      "failed_steps_before_validate": null,
       "fourth_failed": "yes",
       "id": "committed-record-6124d48",
       "narrowed": "no",
@@ -641,6 +671,8 @@
         "failed": [],
         "source": "inferred from w13-rehearsed-34be031: a probe of the commit taken later, in another scratch clone, on the four files only"
       },
+      "failed_steps": null,
+      "failed_steps_before_validate": null,
       "fourth_failed": "no",
       "id": "not-held-run-34be031",
       "narrowed": "no",
@@ -692,6 +724,8 @@
         "failed": [],
         "source": "inferred from w13-rehearsed-8169b5e: a probe of the commit taken later, in another scratch clone, on the four files only"
       },
+      "failed_steps": null,
+      "failed_steps_before_validate": null,
       "fourth_failed": "no",
       "id": "not-held-run-8169b5e",
       "narrowed": "no",
@@ -736,6 +770,8 @@
         "failed": [],
         "source": "carried by the run's own baseline step"
       },
+      "failed_steps": [],
+      "failed_steps_before_validate": [],
       "fourth_failed": "no",
       "id": "committed-record-b98baf3",
       "narrowed": "no",
@@ -780,6 +816,10 @@
         "failed": [],
         "source": "carried by the run's own baseline step"
       },
+      "failed_steps": [
+        "make -k validate on the committed tree the removal leaves"
+      ],
+      "failed_steps_before_validate": [],
       "fourth_failed": "no",
       "id": "not-held-run-94ca359",
       "narrowed": "no",
@@ -827,6 +867,10 @@
         "failed": [],
         "source": "carried by the run's own baseline step"
       },
+      "failed_steps": [
+        "make -k validate on the committed tree the removal leaves"
+      ],
+      "failed_steps_before_validate": [],
       "fourth_failed": "no",
       "id": "not-held-run-9ab0a65",
       "narrowed": "no",
@@ -884,6 +928,10 @@
         "failed": [],
         "source": "carried by the run's own baseline step"
       },
+      "failed_steps": [
+        "make -k validate on the committed tree the removal leaves"
+      ],
+      "failed_steps_before_validate": [],
       "fourth_failed": "no",
       "id": "not-held-run-6469fa7",
       "narrowed": "no",
@@ -939,6 +987,68 @@
         "failed": [],
         "source": "carried by the run's own baseline step"
       },
+      "failed_steps": [
+        "apply-removal after the deletion",
+        "post-delete cascade",
+        "make -k validate on the committed tree the removal leaves"
+      ],
+      "failed_steps_before_validate": [
+        "apply-removal after the deletion",
+        "post-delete cascade"
+      ],
+      "fourth_failed": "no",
+      "id": "not-held-run-6af3dc8",
+      "narrowed": "no",
+      "not_named_and_failed": [
+        "tests/test_dinov2_reextraction.py",
+        "tests/test_w20_integration_audit.py",
+        "typecheck"
+      ],
+      "pytest": [
+        "6 failed, 3980 passed, 25 skipped"
+      ],
+      "readings": {
+        "d149-equality": "does not hold",
+        "d211-conditional-baseline": "does not hold"
+      },
+      "rehearsed_commit": "6af3dc85abfbafb5399564a43f117cf9eebb8489",
+      "said_then": "does not hold",
+      "source": "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.json",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "no",
+          "test_files_failed_equal_the_named": "no"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "no",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "no"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test",
+        "typecheck"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_dinov2_reextraction.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py",
+        "tests/test_w20_integration_audit.py"
+      ],
+      "the_two_rules": "agree",
+      "what": "the wave-22 post-delete rehearsal retake; it completed and did not hold, with post-delete shape failures before validation as well as validation failures, so its record was not committed and is kept byte for byte here"
+    },
+    {
+      "baseline": {
+        "failed": [],
+        "source": "carried by the run's own baseline step"
+      },
+      "failed_steps": [],
+      "failed_steps_before_validate": [],
       "fourth_failed": "no",
       "id": "committed-record-c498f33",
       "narrowed": "no",
@@ -983,6 +1093,8 @@
         "failed": [],
         "source": "carried by the run's own baseline step"
       },
+      "failed_steps": null,
+      "failed_steps_before_validate": null,
       "fourth_failed": "no",
       "id": "narrowed-probe-25ca148",
       "narrowed": "yes",

@@ -8,7 +8,7 @@ The audit is procedural. It decides no owner question, closes no wave and moves 
 - Independent close-chain status in the verifier excerpt: exit 2, 7 records not of the checkout, next `post-delete-rehearsal`.
 - Red evidence owed by the committed run record/ledger: no.
 - Close overclaim found by the handoff control: no (yes means red evidence is owed and an explicit close/green claim on the control list is present).
-- Current handoff staleness posture visible in the run-record block / archive block: no / no.
+- Current handoff staleness posture visible in the run-record block / archive block: no / yes.
 
 | Run | Head | In run record | In red ledger | Faithfully carried |
 |---:|---|---|---|---|
