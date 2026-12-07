@@ -12,13 +12,13 @@ Rule in this checkout: **equality-with-baseline**. Named gates: `check-hf-publis
 
 ## What is on file
 
-- Runs on file: 12.
+- Runs on file: 13.
 - Committed records of the equality rule: 8, of which 8 were said to hold when committed and 6 fail exactly the names typed today (the others predate a name, and their readings in the table are with today's names, not what a rule said then).
 - Full runs whose counterfactual was observed to its end: 1.
 - Full runs that hold under floor and counterfactual: **0**.
-- Runs on which both rules can be decided and compared: 3 (one of them the narrowed probe). Runs on which they differ: **0**.
+- Runs on which both rules can be decided and compared: 4 (one of them the narrowed probe). Runs on which they differ: **0**.
 - The full run took 2815 seconds from start to end, on a shared machine.
-- Survivorship: a rehearsal's record is committed as the record only when it holds, so the committed records are not a sample of rehearsals: the ones that did not hold are in docs/DECISIONS.md as prose (D149, D170), in the two run files here, and in the preserved wave-19 record docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json; the wave-19 record is read here as an observation and is classified in docs/POSTDELETE-NEGATIVE-EVIDENCE.md.
+- Survivorship: a rehearsal's record is committed as the record only when it holds, so the committed records are not a sample of rehearsals: the ones that did not hold are in docs/DECISIONS.md as prose (D149, D170), in the two run files here, and in the preserved wave-19 and first wave-21 records docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json and docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.json; both preserved records are read here as observations and are classified in docs/POSTDELETE-NEGATIVE-EVIDENCE.md.
 
 ## Every run, under both rules
 
@@ -38,6 +38,7 @@ Each reading is `holds`, `does not hold` or `not decidable` (a statement of the 
 | `narrowed-probe-2a376e0` | `2a376e0` | holds | none | holds | holds | agree |
 | `full-run-2a376e0` | `2a376e0` | does not hold | `check-ci-runs-status`, `tests/test_ci_runs_status.py` | does not hold | does not hold | agree |
 | `not-held-run-9ab0a65` | `9ab0a65` | does not hold | `tests/test_ci_held_owner_packet.py`, `tests/test_integration_report_wording.py`, `tests/test_postdelete_execution_readiness.py`, `tests/test_validation_log_hosted_artifact.py`, `tests/test_w17_red_run_ledgering_rehearsal.py`, `typecheck` | does not hold | does not hold | agree |
+| `not-held-run-6469fa7` | `6469fa7` | does not hold | `tests/test_close_verifier_adversarial_audit.py`, `tests/test_heldrun_rehearsal_execution_readiness.py`, `tests/test_owner_publication_cascade.py`, `tests/test_validation_log_hosted_artifact.py`, `tests/test_w20_integration_audit.py` | does not hold | does not hold | agree |
 
 - `committed-record-8cb3747`: a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json. Source: docs/observations/waiver-rehearsal/followup-record-history.json (record commit f5004ad). pytest: 5 failed, 1484 passed, 8 skipped.
   Named today and not failing there: `tests/test_hf_dry_run.py`.
@@ -53,6 +54,8 @@ Each reading is `holds`, `does not hold` or `not decidable` (a statement of the 
 - `narrowed-probe-2a376e0`: a narrowed run: two gates and four test files only. Not a rehearsal; it says nothing of the rest of `make validate`. Source: docs/observations/waiver-rehearsal/d178-full-run.json (narrowed_probe_before_it). pytest: 9 failed, 99 passed, 2 skipped.
 - `full-run-2a376e0`: the one full rehearsal under the floor-and-counterfactual rule that ran to its end. Source: docs/observations/waiver-rehearsal/d178-full-run.json (removal_rehearsal). pytest: 10 failed, 2432 passed, 24 skipped.
 - `not-held-run-9ab0a65`: the wave-19 integration's completed full rehearsal under D211's equality-with-baseline rule; it did not hold, so its record was left uncommitted and is preserved byte for byte here. Source: docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json. pytest: 17 failed, 3854 passed, 25 skipped.
+  Named today and not failing there: `tests/test_hf_dry_run.py`.
+- `not-held-run-6469fa7`: the first wave-21 integration's completed full rehearsal under D211's equality-with-baseline rule; it did not hold, so its record was left uncommitted and is preserved byte for byte here. Source: docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.json. pytest: 12 failed, 3972 passed, 26 skipped.
   Named today and not failing there: `tests/test_hf_dry_run.py`.
 
 ## Why the full run did not hold
@@ -187,6 +190,7 @@ What is done with the result, decided before the run:
 | `docs/observations/waiver-rehearsal/followup-record-history.json` | `61d35edab64f8f5dbfbc21c378076ede70a1d5f5d89d397f44d4430f9a7b2ec0` | `d375e06c43ca1be9368a3ec40080ba4d45de05d8` | written by this script from git history or from scratch worktrees |
 | `docs/observations/waiver-rehearsal/cause-reproduction.json` | `0680b3a0bc43a1dbe62aa8cd40019b6002fabab41b012d1b845659eecdf72b68` | `d72f37e64eb1386a81b0bd15e803559a3f5d8c5a` | written by this script from git history or from scratch worktrees |
 | `docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json` | `4ff4f812890bf6d2c7184114240ea78b7f9341be3a3acd0efe03530995bad04d` | `601c963f5e4a2110c60d49d3accc7fee0cb926af` | the wave-19 integrator checkout's exact uncommitted record after a rehearsal that did not hold |
+| `docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.json` | `20c50c9642ef4451a575bb2d680ffeae5c72e0b47663ee65f0dc757114de7f0b` | `f0801dce346851cc7e0cdb0c5cc4fb1bfef4bbc0` | the exact uncommitted record after the completed first wave-21 integration rehearsal that did not hold |
 
 ## What this does not show
 

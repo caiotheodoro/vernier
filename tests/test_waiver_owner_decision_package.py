@@ -115,6 +115,21 @@ def test_the_two_rules_differ_on_real_runs(record: dict[str, Any]) -> None:
     assert w13["readings"]["d149-equality"] == "does not hold"
 
 
+def test_the_first_wave21_negative_run_is_composed_without_replacing_the_pending_retake(record: dict[str, Any]) -> None:
+    row = next(r for r in record["runs"] if r["id"] == "not-held-run-6469fa7")
+    assert row["source"] == wodp.W21_FAILED
+    assert row["rehearsed_commit"] == "6469fa7840d6bdb78c087f94a07c99e7e6a60634"
+    assert row["said_then"] == "does not hold"
+    assert row["baseline"] == {"failed": [], "source": "carried by the run's own baseline step"}
+    assert row["readings"] == {"d149-equality": "does not hold", "d211-conditional-baseline": "does not hold"}
+    assert row["the_two_rules"] == "agree"
+    assert "tests/test_owner_publication_cascade.py" in row["not_named_and_failed"]
+    assert "tests/test_close_verifier_adversarial_audit.py" in row["not_named_and_failed"]
+    assert record["implementation_check"]["the first wave-21 integration's completed not-held run"]["rule_problems_before_the_removal"] == []
+    live = next(r for r in record["runs"] if r["source"] == wodp.LIVE_RECORD)
+    assert live["rehearsed_commit"] != row["rehearsed_commit"], "the negative observation is beside the live record, never a substitute for the pending retake"
+
+
 def test_no_run_without_a_baseline_is_decidable_under_d211(record: dict[str, Any]) -> None:
     for r in record["runs"]:
         if r["baseline"]["failed"] is None:

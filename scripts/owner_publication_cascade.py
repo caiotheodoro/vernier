@@ -28,7 +28,7 @@ The order, each artifact depending only on rows before it:
 1. hf-plan-continuity          reads the committed publish plans and the availability snapshot
 2. waiver-owner-d149-d211      reads the decision log and the rehearsal evidence
 3. dinov2-owner-decision       reads the decision log and the committed run observations
-4. postdelete-negative-evidence reads the harvested DOES-NOT-HOLD record
+4. postdelete-negative-evidence reads the harvested DOES-NOT-HOLD records
 5. postdelete-execution-readiness reads the waiver owner package's outputs (row 2)
 6. owner-decision-dossier      reads rows 1 and 2 and the snapshot/plan bytes directly
 
@@ -154,7 +154,7 @@ POSTDELETE_NEGATIVE_EVIDENCE = CascadeArtifact(
         "scripts/history_waiver_followup.py",
     ),
     (),
-    "the negative evidence reads the harvested DOES-NOT-HOLD record byte for byte; a changed observation or rendering moves it",
+    "the negative evidence reads the harvested DOES-NOT-HOLD records byte for byte; a changed observation or rendering moves it",
 )
 
 POSTDELETE_EXECUTION_READINESS = CascadeArtifact(

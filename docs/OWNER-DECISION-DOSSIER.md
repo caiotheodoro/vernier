@@ -29,7 +29,7 @@ Current facts:
 - **committed_rehearsal_reading_under_d149**: does not hold
 - **committed_rehearsal_reading_under_d211**: holds
 - **decided**: no
-- **full_rehearsals_on_file**: 16
+- **full_rehearsals_on_file**: 17
 - **question**: which rule reads the waiver rehearsal: D149's typed equality of four, or D211's conditional baseline, the rule the checkout carries since the fourteenth integration changed it without the owner
 - **rule_authority**: the owner's since D157; changed on the integration's authority in D211, openly reversible, not adjudicated
 - **rule_in_checkout**: equality-with-baseline
@@ -485,8 +485,8 @@ Reversal:
 
 | file | SHA-256 | bytes | role |
 |---|---|---:|---|
-| `docs/WAIVER-OWNER-D149-D211.json` | `e04d099806c017217fe93d15030cca369014a9fde7785292768df83ee2bd4c63` | 46276 | the waiver-rule owner package |
-| `docs/WAIVER-OWNER-D149-D211.md` | `d12d5c737f3fe1f1d08094227992533526b0b01f6d33a4352159261eb825c215` | 21380 | the rendering of the waiver-rule owner package |
+| `docs/WAIVER-OWNER-D149-D211.json` | `a3fb4e1dc52b5a4580b85f39741990d99d6526df60a33cd8380748f8f44a4826` | 49091 | the waiver-rule owner package |
+| `docs/WAIVER-OWNER-D149-D211.md` | `c31c3d5246bf00cc55cc2006e0d8692999151fad267ddbb7077cfc13d2857dfa` | 22239 | the rendering of the waiver-rule owner package |
 | `docs/HISTORY-WAIVER-FOLLOWUP.json` | `2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484` | 9682 | the committed post-delete waiver rehearsal record |
 | `docs/observations/held-run-owner-packet/packet.json` | `78a4e459eb62b5f4f155ad085857b05e95a13156e21a8f115788f31e29ed1b4e` | 24677 | the held-run owner packet |
 | `docs/observations/held-run-owner-packet/artifact-receipt.json` | `6e8d8fa6d1f5399f4c37bdb976067aa7b2441f63a09709b62ac0d2dc9690e0d1` | 1618 | the dated artifact receipt binding held bytes to GitHub |
