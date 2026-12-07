@@ -1,4 +1,4 @@
-"""The wave-19 post-delete DOES-NOT-HOLD record is preserved, classified and not greenwashed."""
+"""The completed wave-19 and first wave-21 post-delete negative records are preserved, classified and not greenwashed."""
 
 from __future__ import annotations
 
@@ -122,6 +122,56 @@ def test_the_evidence_files_are_byte_identical_to_the_harvested_sources_recorded
         assert len(data) == evidence["bytes"]
 
 
+def test_the_wave21_record_is_exactly_the_completed_negative_intermediate_rehearsal(artifact: dict[str, Any]) -> None:
+    w21 = artifact["wave21_negative"]
+    harvested = json.loads((_REPO / pne.W21_RECORD_JSON).read_text())
+    rehearsal = harvested["removal_rehearsal"]
+    assert rehearsal["validate_ran"] is True
+    assert rehearsal["all_ok"] is False
+    assert w21["negative_record"]["head_commit"] == rehearsal["head_commit"] == "6469fa7840d6bdb78c087f94a07c99e7e6a60634"
+    assert w21["negative_record"]["head_commit"] != pne.WAVE21_INTEGRATED_HEAD
+    assert w21["negative_record"]["completion"] == "completed negative rehearsal"
+    assert "not a measurement of that final head" in w21["negative_record"]["scope"]
+    assert [s["step"] for s in rehearsal["steps"] if not s["ok"]] == [hwf.VALIDATE_STEP]
+    assert {e["path"] for e in w21["evidence_files"]} == {str(pne.W21_RECORD_JSON), str(pne.W21_RECORD_MD)}
+
+
+def test_the_wave21_composition_failure_is_classified_without_becoming_a_final_head_verdict(artifact: dict[str, Any]) -> None:
+    w21 = artifact["wave21_negative"]
+    shape = w21["validation_shape"]
+    assert shape["unexpected_targets"] == []
+    assert shape["unexpected_test_files"] == [
+        "tests/test_close_verifier_adversarial_audit.py",
+        "tests/test_heldrun_rehearsal_execution_readiness.py",
+        "tests/test_owner_publication_cascade.py",
+        "tests/test_validation_log_hosted_artifact.py",
+        "tests/test_w20_integration_audit.py",
+    ]
+    assert shape["tracked_files_written"] == ["docs/POSTDELETE-EXECUTION-READINESS.json"]
+    rows = {row["item"]: row for row in w21["failure_classification"]}
+    assert all(row["classification"] != "not classified by this artifact" for row in rows.values())
+    for expected in shape["test_files_expected_by_the_record"]:
+        assert rows[expected]["classification"] == "expected post-delete snapshot casualty"
+    for unexpected in shape["unexpected_test_files"]:
+        assert rows[unexpected]["classification"].startswith("unexpected")
+        assert rows[unexpected]["wave21_integrated_head"].startswith("superseded before the final wave-21 head")
+    assert any("outer wrapper output was not harvested" in limit for limit in w21["limits"])
+
+
+def test_completed_negative_evidence_is_distinct_from_the_pending_retake_and_interruption_evidence(artifact: dict[str, Any]) -> None:
+    boundary = artifact["retake_boundary"]
+    assert [row["wave"] for row in artifact["completed_negative_records"]] == ["wave-19", "wave-21-first-rehearsal"]
+    assert "neither preserved negative record is that retake" in boundary["pending_retake_reading"]
+    assert "never substituted" in boundary["negative_not_pending"]
+    assert "neither positive nor negative completion evidence" in boundary["interruption_distinction"]
+    assert "never reserves or denotes an entry on the integration line" in boundary["scratch_entry_distinction"]
+    assert artifact["wave21_negative"]["negative_record"]["scratch_decision_entries"] == ["D292"]
+    rendered = (_REPO / pne.OUT_MD).read_text()
+    assert "Pending-retake boundary" in rendered
+    assert "interrupted attempt" in rendered and "completed negative evidence" in rendered
+    assert artifact["decides"].startswith("nothing")
+
+
 def test_the_negative_run_is_visible_in_the_owner_rule_package() -> None:
     record = json.loads((_REPO / wodp.RECORD).read_text())
     row = next(r for r in record["runs"] if r["id"] == "not-held-run-9ab0a65")
@@ -143,5 +193,12 @@ def test_the_negative_run_is_visible_in_the_older_rule_comparison_without_changi
     assert row["floor-and-counterfactual"]["reading"] == "does not hold"
     assert row["the_two_rules"] == "agree"
     assert wrd.W19_NEGATIVE in {e["path"] for e in record["evidence_files"]}
-    assert "preserved wave-19 record" in record["summary"]["survivorship"]
+    w21 = next(r for r in record["runs"] if r["id"] == "not-held-run-6469fa7")
+    assert w21["source"] == wrd.W21_NEGATIVE
+    assert w21["said_then"] == "does not hold"
+    assert w21["equality"]["reading"] == "does not hold"
+    assert w21["floor-and-counterfactual"]["reading"] == "does not hold"
+    assert w21["the_two_rules"] == "agree"
+    assert wrd.W21_NEGATIVE in {e["path"] for e in record["evidence_files"]}
+    assert "preserved wave-19 and first wave-21 records" in record["summary"]["survivorship"]
     assert record["summary"]["full_runs_that_hold_under_floor_and_counterfactual"] == 0

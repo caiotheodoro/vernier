@@ -1,7 +1,7 @@
 {
-  "schema": "vernier.postdelete_negative_evidence/1",
+  "schema": "vernier.postdelete_negative_evidence/2",
   "generated_by": "python3 scripts/postdelete_negative_evidence.py --write",
-  "decides": "nothing. This artifact preserves and classifies negative evidence; it does not retake the rehearsal, adopt a rule, or claim a close",
+  "decides": "nothing. This artifact preserves and classifies negative evidence; it does not retake the rehearsal, adopt a rule, classify an interrupted attempt as completed, or claim a close",
   "evidence_files": [
     {
       "path": "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json",
@@ -20,6 +20,18 @@
       "sha256": "46eadbabdb8baa0c65dd0637ad2ad46cc330b727a1a902e77babf44d9c6872b5",
       "bytes": 135,
       "origin": "the exact outer wrapper output preserved as /tmp/w19-waiver-rehearse.log"
+    },
+    {
+      "path": "docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.json",
+      "sha256": "20c50c9642ef4451a575bb2d680ffeae5c72e0b47663ee65f0dc757114de7f0b",
+      "bytes": 10046,
+      "origin": "the exact uncommitted docs/HISTORY-WAIVER-FOLLOWUP.json after the completed first wave-21 integration rehearsal that did not hold"
+    },
+    {
+      "path": "docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.md",
+      "sha256": "a7652c762ffaa714c4fb058dbcaa228a9937f2d284d1946f126841726a227dca",
+      "bytes": 11370,
+      "origin": "the exact rendered followup page after the completed first wave-21 integration rehearsal that did not hold"
     }
   ],
   "negative_record": {
@@ -30,6 +42,10 @@
     "all_ok": false,
     "wrapper_says_does_not_hold": true,
     "worktree_clean_in_originating_checkout": false,
+    "completion": "completed negative rehearsal",
+    "scratch_decision_entries": [
+      "D272"
+    ],
     "scope": "a rehearsal of 9ab0a654f9ec62493af2a41f70f9ff9ef8c6ccf0, which is an ancestor of but not the final wave-19 integrated head 7f300c3aa5ced6d8d917c6a1b2703bdc34909585; it is not a measurement of that final head",
     "commits_between_rehearsal_and_wave19_integrated_head": [
       "f42603616360d00359ead159d8e3e296fb3b1960",
@@ -178,5 +194,201 @@
     "the originating integrator worktree was dirty; the rehearsal harness says the scratch tree is the committed HEAD, so this is a provenance limitation rather than evidence that dirty files entered the scratch tree",
     "two unexpected test files had targeted repairs in commits after the rehearsed commit, so this record overstates the final wave-19 head if read without its scope",
     "the record is negative evidence about the wave-19 composition at the rehearsed commit, not proof that the removal mechanics failed and not a final-head post-delete verdict"
-  ]
+  ],
+  "wave21_negative": {
+    "wave": "wave-21-first-rehearsal",
+    "evidence_files": [
+      {
+        "path": "docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.json",
+        "sha256": "20c50c9642ef4451a575bb2d680ffeae5c72e0b47663ee65f0dc757114de7f0b",
+        "bytes": 10046,
+        "origin": "the exact uncommitted docs/HISTORY-WAIVER-FOLLOWUP.json after the completed first wave-21 integration rehearsal that did not hold"
+      },
+      {
+        "path": "docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.md",
+        "sha256": "a7652c762ffaa714c4fb058dbcaa228a9937f2d284d1946f126841726a227dca",
+        "bytes": 11370,
+        "origin": "the exact rendered followup page after the completed first wave-21 integration rehearsal that did not hold"
+      }
+    ],
+    "negative_record": {
+      "head_commit": "6469fa7840d6bdb78c087f94a07c99e7e6a60634",
+      "observed_at": "2026-12-06T21:49:49Z",
+      "python": "3.11.18",
+      "validate_ran": true,
+      "all_ok": false,
+      "worktree_clean_in_originating_checkout": true,
+      "completion": "completed negative rehearsal",
+      "scratch_decision_entries": [
+        "D292"
+      ],
+      "wrapper_log": "The outer wrapper output was not harvested; completion is read from the record's validate_ran, all_ok and step outcomes, not inferred as a success",
+      "scope": "a rehearsal of 6469fa7840d6bdb78c087f94a07c99e7e6a60634, which is an ancestor of but not the final wave-21 integrated head 57f460fb3a802855eb807810be62fdbbe6125ee1; it is not a measurement of that final head",
+      "commits_between_rehearsal_and_wave21_integrated_head": [
+        "0a6ed7a755f889be9369bad4b2752862d93d1443",
+        "21d6d4d36b665af50f6d052aa09b15de19e06efe",
+        "46806f32d7a9d1c6236915648f47456060c31678",
+        "ce0c860618fa5fa89d120a9b281bc60cc0b70854",
+        "140593a0b6ec86bad1da37d39dca745453ccdb6c",
+        "57f460fb3a802855eb807810be62fdbbe6125ee1"
+      ]
+    },
+    "mechanics": {
+      "steps_before_validate": 14,
+      "steps_before_validate_ok": 14,
+      "all_steps_before_validate_ok": true,
+      "failed_steps": [
+        "make -k validate on the committed tree the removal leaves"
+      ],
+      "reading": "the removal mechanics, cascade, commit and expected snapshot-freshness probe were as expected; the red step is the full validation step"
+    },
+    "validation_shape": {
+      "exit": 2,
+      "pytest_summary": [
+        "12 failed, 3972 passed, 26 skipped"
+      ],
+      "targets_expected_by_d211": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "unexpected_targets": [],
+      "missing_expected_targets": [],
+      "test_files_expected_by_the_record": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_close_verifier_adversarial_audit.py",
+        "tests/test_heldrun_rehearsal_execution_readiness.py",
+        "tests/test_hf_publish.py",
+        "tests/test_owner_publication_cascade.py",
+        "tests/test_snapshot_freshness.py",
+        "tests/test_validation_log_hosted_artifact.py",
+        "tests/test_w20_integration_audit.py"
+      ],
+      "unexpected_test_files": [
+        "tests/test_close_verifier_adversarial_audit.py",
+        "tests/test_heldrun_rehearsal_execution_readiness.py",
+        "tests/test_owner_publication_cascade.py",
+        "tests/test_validation_log_hosted_artifact.py",
+        "tests/test_w20_integration_audit.py"
+      ],
+      "missing_expected_test_files": [],
+      "baseline_test_files_failed": [],
+      "conditional_hf_dry_run": {
+        "failed_before_removal": false,
+        "failed_after_removal": false,
+        "reading": "passed both sides of the removal in this run, exactly as D211's conditional rule requires when the baseline is clean"
+      },
+      "tracked_files_written": [
+        "docs/POSTDELETE-EXECUTION-READINESS.json"
+      ],
+      "validate_log_sha256_in_record": "ef359416374659e411de725fb2985465207556e45341b6452371ea1113edf9a9"
+    },
+    "failure_classification": [
+      {
+        "item": "check-hf-publish",
+        "classification": "expected post-delete snapshot casualty",
+        "wave21_integrated_head": "expected before the close snapshots are retaken",
+        "basis": "D211: the removal appends a decision entry, moving the Space statistics hashed by the publish plan"
+      },
+      {
+        "item": "check-release-metadata",
+        "classification": "expected post-delete snapshot casualty",
+        "wave21_integrated_head": "expected before the close snapshots are retaken",
+        "basis": "D211: the removal appends a decision entry, moving the Space statistics hashed by release metadata"
+      },
+      {
+        "item": "test",
+        "classification": "expected target, but with unexpected test-file failures inside it",
+        "wave21_integrated_head": "the target is expected whenever the snapshot casualties exist; its extra files are classified below",
+        "basis": "the D211 rule expects `test` because the snapshot files fail; equality of the target list fails only when another target also fails"
+      },
+      {
+        "item": "tests/test_check_release_metadata.py",
+        "classification": "expected post-delete snapshot casualty",
+        "wave21_integrated_head": "expected before the close snapshots are retaken",
+        "basis": "D211 required snapshot test file"
+      },
+      {
+        "item": "tests/test_close_verifier_adversarial_audit.py",
+        "classification": "unexpected generated adversarial-audit currency defect",
+        "wave21_integrated_head": "superseded before the final wave-21 head; not evidence about that head without a retake",
+        "basis": "the exact final-head verifier checks reproduced the adversarial audit as current after cascade repairs"
+      },
+      {
+        "item": "tests/test_heldrun_rehearsal_execution_readiness.py",
+        "classification": "unexpected generated held-run readiness currency defect",
+        "wave21_integrated_head": "superseded before the final wave-21 head; not evidence about that head without a retake",
+        "basis": "this test file is absent from the exact final-head hosted failure list after the readiness evidence was retaken"
+      },
+      {
+        "item": "tests/test_hf_publish.py",
+        "classification": "expected post-delete snapshot casualty",
+        "wave21_integrated_head": "expected before the close snapshots are retaken",
+        "basis": "D211 required snapshot test file"
+      },
+      {
+        "item": "tests/test_owner_publication_cascade.py",
+        "classification": "unexpected owner/publication cascade composition defect",
+        "wave21_integrated_head": "superseded before the final wave-21 head; not evidence about that head without a retake",
+        "basis": "the exact final-head verifier checks reproduced the owner/publication cascade as current"
+      },
+      {
+        "item": "tests/test_snapshot_freshness.py",
+        "classification": "expected post-delete snapshot casualty",
+        "wave21_integrated_head": "expected before the close snapshots are retaken",
+        "basis": "D211 required snapshot test file"
+      },
+      {
+        "item": "tests/test_validation_log_hosted_artifact.py",
+        "classification": "unexpected accreted hosted-artifact census expectation",
+        "wave21_integrated_head": "superseded before the final wave-21 head; not evidence about that head without a retake",
+        "basis": "this test file is absent from the exact final-head hosted failure list after the artifact wiring repair"
+      },
+      {
+        "item": "tests/test_w20_integration_audit.py",
+        "classification": "unexpected generated wave-20 audit currency defect",
+        "wave21_integrated_head": "superseded before the final wave-21 head; not evidence about that head without a retake",
+        "basis": "the exact final-head verifier checks reproduced the wave-20 integration audit as current"
+      }
+    ],
+    "limits": [
+      "the detailed validation log bytes were not harvested with the record; only its SHA-256 is in the record, so no line-level log verification is possible from the committed evidence",
+      "the outer wrapper output was not harvested beside this record, so this artifact does not quote a wrapper verdict line; the negative completion is carried by the record itself",
+      "the pytest summary in the record names no errors, but the preserved evidence cannot independently rule out ERROR lines because the full log is absent",
+      "the unexpected failure classes had static or hosted repairs before the final wave-21 head, so this record overstates that head if read without its scope",
+      "the record is negative evidence about the wave-21 composition at the rehearsed intermediate commit, not proof that the removal mechanics failed and not a final-head post-delete verdict"
+    ]
+  },
+  "completed_negative_records": [
+    {
+      "wave": "wave-19",
+      "head_commit": "9ab0a654f9ec62493af2a41f70f9ff9ef8c6ccf0",
+      "completion": "completed negative rehearsal",
+      "analysis_location": "the top-level wave-19 fields retained from schema 1"
+    },
+    {
+      "wave": "wave-21-first-rehearsal",
+      "head_commit": "6469fa7840d6bdb78c087f94a07c99e7e6a60634",
+      "completion": "completed negative rehearsal",
+      "analysis_location": "wave21_negative"
+    }
+  ],
+  "retake_boundary": {
+    "evidence_kind": "completed negative evidence",
+    "pending_retake_reading": "pending means the close order still owes a post-delete rehearsal of the final integration content; neither preserved negative record is that retake and neither excuses it",
+    "negative_not_pending": "a completed negative record is evidence about the commit it rehearsed; it is not the live committed followup record and is never substituted for it",
+    "interruption_distinction": "an interrupted attempt, including the second wave-21 attempt described by the wave-21 verifier, is neither positive nor negative completion evidence until separately harvested as interruption evidence",
+    "scratch_entry_distinction": "a decision-entry number inside a preserved scratch rehearsal belongs to that discarded scratch clone; it never reserves or denotes an entry on the integration line, even when the same number is later used there",
+    "composition_reading": "the wave-19 and first wave-21 records are composed side by side because both completed and both did not hold; their different scopes and missing evidence remain explicit"
+  }
 }

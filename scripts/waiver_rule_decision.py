@@ -75,8 +75,10 @@ TERMINATED_RUN = f"{EVIDENCE_DIR}/d171-terminated-run.json"
 RECORD_HISTORY = f"{EVIDENCE_DIR}/followup-record-history.json"
 CAUSE = f"{EVIDENCE_DIR}/cause-reproduction.json"
 W19_NEGATIVE = f"{EVIDENCE_DIR}/w19-failed-HISTORY-WAIVER-FOLLOWUP.json"
-W19_NEGATIVE_ANALYSIS = "docs/POSTDELETE-NEGATIVE-EVIDENCE.md"
-EVIDENCE = (TERMINATED_RUN, FULL_RUN, RECORD_HISTORY, CAUSE, W19_NEGATIVE)
+W21_NEGATIVE = f"{EVIDENCE_DIR}/w21-failed-HISTORY-WAIVER-FOLLOWUP.json"
+NEGATIVE_ANALYSIS = "docs/POSTDELETE-NEGATIVE-EVIDENCE.md"
+W19_NEGATIVE_ANALYSIS = NEGATIVE_ANALYSIS
+EVIDENCE = (TERMINATED_RUN, FULL_RUN, RECORD_HISTORY, CAUSE, W19_NEGATIVE, W21_NEGATIVE)
 
 # The unmerged branch the two run files are taken from, byte for byte, and the commits they name.
 # In those two files "D171", "D172", "D178" and "D179" are that branch's entries (readable at the
@@ -312,20 +314,21 @@ def cases(root: Path) -> list[dict[str, Any]]:
         "seconds_start_to_end": _seconds(full["started_utc"], full["ended_utc"]),
         **_case_from_step(step),
     })  # fmt: skip
-    w19 = _load(root, W19_NEGATIVE)
-    w19_step = _validate_step(w19["removal_rehearsal"])
-    if w19_step is None:
-        raise PackageError(f"{W19_NEGATIVE} holds no validate step")
-    out.append({
-        "id": f"not-held-run-{w19['removal_rehearsal']['head_commit'][:7]}",
-        "kind": OBSERVED,
-        "what": "the wave-19 integration's completed full rehearsal under D211's equality-with-baseline rule; it did not hold, so its record was left uncommitted and is preserved byte for byte here",
-        "source": W19_NEGATIVE,
-        "rehearsed_commit": w19["removal_rehearsal"]["head_commit"],
-        "decided_then_by": "D211's equality-with-baseline rule",
-        "said_then": HOLDS if w19_step["ok"] else REFUSES,
-        **_case_from_step(w19_step),
-    })  # fmt: skip
+    for rel, wave in ((W19_NEGATIVE, "wave-19"), (W21_NEGATIVE, "first wave-21")):
+        negative = _load(root, rel)
+        negative_step = _validate_step(negative["removal_rehearsal"])
+        if negative_step is None:
+            raise PackageError(f"{rel} holds no validate step")
+        out.append({
+            "id": f"not-held-run-{negative['removal_rehearsal']['head_commit'][:7]}",
+            "kind": OBSERVED,
+            "what": f"the {wave} integration's completed full rehearsal under D211's equality-with-baseline rule; it did not hold, so its record was left uncommitted and is preserved byte for byte here",
+            "source": rel,
+            "rehearsed_commit": negative["removal_rehearsal"]["head_commit"],
+            "decided_then_by": "D211's equality-with-baseline rule",
+            "said_then": HOLDS if negative_step["ok"] else REFUSES,
+            **_case_from_step(negative_step),
+        })  # fmt: skip
     return out
 
 
@@ -663,6 +666,8 @@ def build(root: Path) -> dict[str, Any]:
                     if rel in IMPORTED
                     else "the wave-19 integrator checkout's exact uncommitted record after a rehearsal that did not hold"
                     if rel == W19_NEGATIVE
+                    else "the exact uncommitted record after the completed first wave-21 integration rehearsal that did not hold"
+                    if rel == W21_NEGATIVE
                     else "written by this script from git history or from scratch worktrees"
                 ),
             }
@@ -685,8 +690,8 @@ def build(root: Path) -> dict[str, Any]:
             "full_run_seconds_start_to_end": full["seconds_start_to_end"],
             "survivorship": (
                 "a rehearsal's record is committed as the record only when it holds, so the committed records are not a sample of rehearsals: "
-                "the ones that did not hold are in docs/DECISIONS.md as prose (D149, D170), in the two run files here, and in the preserved wave-19 record "
-                f"{W19_NEGATIVE}; the wave-19 record is read here as an observation and is classified in {W19_NEGATIVE_ANALYSIS}"
+                "the ones that did not hold are in docs/DECISIONS.md as prose (D149, D170), in the two run files here, and in the preserved wave-19 and first wave-21 records "
+                f"{W19_NEGATIVE} and {W21_NEGATIVE}; both preserved records are read here as observations and are classified in {NEGATIVE_ANALYSIS}"
             ),
         },
         "causal_chain": chain,

@@ -535,12 +535,12 @@ heldrun-rehearsal-readiness:  ## Offline: rewrite docs/HELD-RUN-REHEARSAL-EXECUT
 check-heldrun-rehearsal-readiness:  ## Offline, writes nothing: the package is current; runs no rehearsal.
 	python3 scripts/heldrun_rehearsal_execution_readiness.py --check
 
-# The completed wave-19 post-delete rehearsal that did not hold. These targets only write or
-# check the preserved-evidence analysis; neither starts or reruns a rehearsal.
-postdelete-negative-evidence:  ## Offline: rewrite docs/POSTDELETE-NEGATIVE-EVIDENCE.{json,md} from the harvested failed record and wrapper log.
+# The completed wave-19 and first wave-21 post-delete rehearsals that did not hold. These
+# targets only write or check the preserved-evidence analysis; neither starts or reruns a rehearsal.
+postdelete-negative-evidence:  ## Offline: rewrite docs/POSTDELETE-NEGATIVE-EVIDENCE.{json,md} from the harvested failed records and wrapper evidence.
 	python3 scripts/postdelete_negative_evidence.py --write
 
-check-postdelete-negative-evidence:  ## Offline, writes nothing: the failed record is visibly carried, classified and current; runs no rehearsal.
+check-postdelete-negative-evidence:  ## Offline, writes nothing: both failed records are visibly carried, classified, byte-pinned and distinct from the pending retake; runs no rehearsal.
 	python3 scripts/postdelete_negative_evidence.py --check
 
 # Every record a waiver change or a decision entry makes stale, the order to retake them in, and
