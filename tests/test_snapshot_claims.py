@@ -251,6 +251,9 @@ def test_no_document_is_both_held_and_exempt() -> None:
     retake_negative = "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.md"
     assert retake_negative in sc.named_in() and retake_negative in sc.NOT_HELD and retake_negative not in sc.CLAIM_DOCS
     assert "negative evidence" in sc.NOT_HELD[retake_negative]
+    wave23_negative = "docs/observations/waiver-rehearsal/postdelete-failed-172c7976e291-20261207T080746Z.md"
+    assert wave23_negative in sc.named_in() and wave23_negative in sc.NOT_HELD and wave23_negative not in sc.CLAIM_DOCS
+    assert "negative evidence" in sc.NOT_HELD[wave23_negative]
 
 
 def test_the_archive_index_is_classified_as_an_index_not_as_an_archived_object() -> None:
