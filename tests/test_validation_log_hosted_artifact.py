@@ -191,20 +191,30 @@ def test_a_later_run_observation_must_agree_on_stable_fields(tmp_path: Path) -> 
     assert any("artifact digest" in f for f in ea.hosted_validation_log_fields_errors(entry, data, observations))
 
 
-def test_this_repository_holds_the_real_wave_sixteen_hosted_validation_log_artifacts_red_not_rewritten() -> None:
+def test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_rewritten() -> None:
     manifest = ea.load_manifest(_REPO)
     entries = [e for e in manifest["objects"] if e.get("kind") == ea.HOSTED_VALIDATION_LOG]
     by_run = {str((e.get("run") or {}).get("id")): e for e in entries}
-    # The three wave-sixteen artifacts the test was written against, plus the wave-eighteen
-    # push-one run 47645210443 archived red under D265/D267 and the wave-twenty final run
-    # 47685294283 archived red under D284: the archive grows by accretion and no entry is rewritten.
-    assert sorted(by_run) == ["47569991540", "47571117296", "47571313754", "47645210443", "47685294283"]
+    # The three wave-sixteen artifacts the test was written against, plus later red-run
+    # artifacts accreted under D265/D267, D284 and D292: the archive grows by accretion and
+    # no entry is rewritten. The wave-twenty-one artifacts remain red evidence, not validation.
+    assert sorted(by_run) == [
+        "47569991540",
+        "47571117296",
+        "47571313754",
+        "47645210443",
+        "47685294283",
+        "47710021766",
+        "47716097675",
+    ]
     expected_heads = {
         "47569991540": "724980b4f708adb4871bfb40861de0d93c1d53af",
         "47571117296": "a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
         "47571313754": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
         "47645210443": "aabe389e4964d91ab38764eb3cf306085f792b4f",
         "47685294283": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
+        "47710021766": "6469fa7840d6bdb78c087f94a07c99e7e6a60634",
+        "47716097675": "57f460fb3a802855eb807810be62fdbbe6125ee1",
     }
     for run_id, head in expected_heads.items():
         entry = by_run[run_id]
@@ -214,7 +224,7 @@ def test_this_repository_holds_the_real_wave_sixteen_hosted_validation_log_artif
         assert entry["validation_log"]["provenance"]["rc"] == "2"
         assert entry["artifact"]["digest"] == "sha256:" + entry["sha256"]
     findings, held = ea.hosted_validation_log_errors(_REPO, manifest)
-    assert findings == [] and len(held) == 5
+    assert findings == [] and len(held) == 7
     index = (_REPO / ea.INDEX).read_text()
     assert "| 47571313754 | `e2aeade1dd32` |" in index and "| 2 | failure |" in index
 
