@@ -465,14 +465,17 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
         left = sorted(ref for ref, tip in hwc._refs(work).items() if any(sha in hwc._objects(work, tip) for sha in waivers))
         step("branch deleted on the scratch remote, scratch clone fetched with --prune", "no ref of the clone reaches a waived blob", left, not left)
 
+        cascade_before = pdc.output_hashes(work)
         late = _sh(work, sys.executable, cleanup, "apply-removal", env=env)
+        cascade_after = pdc.output_hashes(work)
         changed = sorted(line[3:] for line in hwc._git(work, "status", "--porcelain").splitlines())
-        expected = sorted(str(p) for p in [*tracked, hwc.PATCH_PATH, *pdc.WRITES])
+        removal_files = sorted(str(p) for p in [*tracked, hwc.PATCH_PATH])
+        shape = pdc.post_removal_file_shape(changed, removal_files, cascade_before, cascade_after)
         step(
             "apply-removal after the deletion",
-            "exit 0; exactly the seven removal files plus the cascaded owner-dossier files change",
-            {"exit": late.returncode, "changed": changed},
-            late.returncode == 0 and changed == expected,
+            "exit 0; every removal-edit file changes, no unrelated file changes, and a cascade output is moved exactly when its bytes differ",
+            {"exit": late.returncode, "changed": changed, "shape": shape, "said": (late.stdout + late.stderr).strip()[-300:]},
+            late.returncode == 0 and shape["ok"],
         )
         decisions = (work / hwc.DECISIONS_DOC).read_text()
         entry = re.findall(r"^## (D\d{3}) — The history waiver is removed", decisions, re.M)
@@ -501,12 +504,20 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
         check = _sh(work, sys.executable, cleanup, "verify", "--check", env=env)
         step("history_waiver_cleanup.py verify --check", "exit 0: the report is the record of the removal", {"exit": check.returncode}, check.returncode == 0)
         cascade = _sh(work, sys.executable, str(work / "scripts" / "post_delete_cascade.py"), "--check", env=env)
-        cascade_files = sorted(set(changed) & set(pdc.WRITES))
         step(
             "post-delete cascade",
-            "the removal retook every file the cascade model declares, and each cascaded artifact's own checker passes on the tree left",
-            {"exit": cascade.returncode, "files": cascade_files, "declared": list(pdc.WRITES), "said": (cascade.stdout + cascade.stderr).strip()[-300:]},
-            cascade.returncode == 0 and cascade_files == sorted(pdc.WRITES),
+            "the removal regenerated every artifact the cascade model declares; every declared output exists and is current, whether its bytes moved or were byte-identical",
+            {
+                "exit": cascade.returncode,
+                "apply_removal_exit": late.returncode,
+                "files": shape["cascade_moved"],
+                "byte_identical": shape["cascade_byte_identical"],
+                "declared": shape["cascade_declared"],
+                "missing_outputs": shape["cascade_missing_outputs"],
+                "status_mismatch": sorted(shape["cascade_moved_not_in_status"] + shape["cascade_unmoved_in_status"]),
+                "said": (cascade.stdout + cascade.stderr).strip()[-300:],
+            },
+            late.returncode == 0 and cascade.returncode == 0 and shape["cascade_ok"],
         )
         again = _sh(work, sys.executable, cleanup, "apply-removal", env=env)
         unchanged = sorted(line[3:] for line in hwc._git(work, "status", "--porcelain").splitlines()) == changed

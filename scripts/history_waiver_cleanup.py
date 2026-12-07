@@ -679,9 +679,11 @@ def apply_removal(root: Path, waivers: Waivers, remote: str | None, *, dry_run: 
         )
         return 2
     moved = [path for row in cascade["artifacts"] for path in row["changed"]]
+    byte_identical = [path for row in cascade["artifacts"] for path in row.get("byte_identical", [])]
     print(
-        f"history-waiver-cleanup: waiver removed; {post['decision']} appended; post-delete cascade retook "
-        f"{len(moved)} file(s). Next: steps 5 and 6 of {REPORT_MD}."
+        f"history-waiver-cleanup: waiver removed; {post['decision']} appended; post-delete cascade regenerated "
+        f"{len(pdc.WRITES)} declared output(s): {len(moved)} moved, {len(byte_identical)} byte-identical. "
+        f"Next: steps 5 and 6 of {REPORT_MD}."
     )
     return 0
 

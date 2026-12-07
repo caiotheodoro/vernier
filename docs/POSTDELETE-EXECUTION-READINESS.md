@@ -279,6 +279,7 @@ Inside the scratch removal itself, the post-delete cascade model declares:
     }
   ],
   "not_a_rule_change": "the D211 reading of the post-removal validation failures is unchanged",
+  "output_shape_rule": "every declared output is regenerated and checked current; a regenerated output whose bytes do not differ is byte-identical evidence, not a missing moved file, while a byte-moved output absent from the moved-file list is a shape failure",
   "rule": "retake in this order after the removal observation is written and before validating the tree the removal leaves"
 }
 ```

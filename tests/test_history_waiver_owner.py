@@ -24,6 +24,7 @@ sys.path.insert(0, str(_REPO / "scripts"))
 import history_waiver_cleanup as hwc  # noqa: E402
 import history_waiver_followup as hwf  # noqa: E402
 import history_waiver_owner as hwo  # noqa: E402
+import postdelete_readiness_inputs as readiness_inputs  # noqa: E402
 import secret_scan  # noqa: E402
 
 from tests.test_history_waiver_cleanup import _blob_id, _commit, _git, _waiver, copy_scripts, repo  # noqa: E402, F401
@@ -239,6 +240,10 @@ def test_the_runbook_pasted_as_printed_runs_to_the_end_and_back_and_leaves_the_r
     record = hwo.rehearse_runbook(ready)
     assert [s for s in record["steps"] if not s["ok"]] == []
     assert record["all_ok"] and len(record["steps"]) == 12
+    step4 = next(s for s in record["steps"] if s["step"] == "step 4 as printed")
+    shape = step4["observed"]["shape"]
+    assert str(readiness_inputs.MD_PATH) in shape["cascade_byte_identical"], shape
+    assert str(readiness_inputs.JSON_PATH) in shape["cascade_moved"], shape
     assert record["refs_reaching_the_blob_on_the_scratch_remote"] == ["side"] and record["worktree_clean"]
     # Neither the repository it ran from nor that repository's remote was touched.
     assert _git(ready, "for-each-ref") == refs_before and _git(ready, "status", "--porcelain") == ""
