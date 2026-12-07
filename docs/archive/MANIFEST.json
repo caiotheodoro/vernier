@@ -1248,6 +1248,36 @@
       "title": "run 47685294283"
     },
     {
+      "backs": [
+        "docs/archive/objects/0dcd6c50b487d2ca52f7460af1dee370f2947f8486cee3dad8896ed491ad3e8f.md",
+        "docs/archive/objects/59f8ab186397c933d0eede026c245a63244788ec3722969b9eb839d83bb50df2.md"
+      ],
+      "bytes": 11647,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/92a22eca3d69ce23329d2273ef507b4fc68070d37a2550393401a773040151cc.json",
+      "sha256": "92a22eca3d69ce23329d2273ef507b4fc68070d37a2550393401a773040151cc",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47710021766",
+        "retrieved_utc": "2026-12-07T00:51:49Z"
+      },
+      "title": "run 47710021766"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/0dcd6c50b487d2ca52f7460af1dee370f2947f8486cee3dad8896ed491ad3e8f.md",
+        "docs/archive/objects/59f8ab186397c933d0eede026c245a63244788ec3722969b9eb839d83bb50df2.md"
+      ],
+      "bytes": 12970,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/d56d60cc598cef595903d77c39ff61096abe0318abdee8706bc6a174b3b988f9.json",
+      "sha256": "d56d60cc598cef595903d77c39ff61096abe0318abdee8706bc6a174b3b988f9",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47716097675",
+        "retrieved_utc": "2026-12-07T00:51:52Z"
+      },
+      "title": "run 47716097675"
+    },
+    {
       "archived": {
         "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
         "utc": "2026-12-04T02:00:55Z"
@@ -2941,6 +2971,108 @@
       }
     },
     {
+      "artifact": {
+        "created_at": "2026-12-06T22:56:33Z",
+        "digest": "sha256:41f9a34a681320ec6659819e84276ae60769ee3f811918c63e62628bbdc6b95b",
+        "expired": false,
+        "expires_at": "2027-03-06T22:25:39Z",
+        "id": 16014471170,
+        "name": "validation-log-6469fa7840d6bdb78c087f94a07c99e7e6a60634",
+        "size_in_bytes": 9199
+      },
+      "bytes": 9199,
+      "kind": "hosted-validation-log-artifact",
+      "object": "docs/archive/objects/41f9a34a681320ec6659819e84276ae60769ee3f811918c63e62628bbdc6b95b.zip",
+      "run": {
+        "conclusion": "failure",
+        "head_branch": "hillclimb/w21-integrated-vernier",
+        "head_sha": "6469fa7840d6bdb78c087f94a07c99e7e6a60634",
+        "id": 47710021766,
+        "status": "completed",
+        "validate_job": {
+          "conclusion": "failure",
+          "name": "validate",
+          "step": "make validate (self-attributing validation log)",
+          "step_conclusion": "failure"
+        }
+      },
+      "sha256": "41f9a34a681320ec6659819e84276ae60769ee3f811918c63e62628bbdc6b95b",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16014471170",
+        "retrieved_utc": "2026-12-07T00:52:01Z",
+        "zip_api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16014471170/zip"
+      },
+      "title": "validation log artifact of run 47710021766",
+      "validation_log": {
+        "bytes": 48189,
+        "lines": 667,
+        "member": "validate.log",
+        "provenance": {
+          "command": "make validate",
+          "cwd": "/home/runner/work/vernier/vernier",
+          "end": "2026-12-06T22:56:31Z",
+          "head": "6469fa7840d6bdb78c087f94a07c99e7e6a60634",
+          "python": "Python 3.11.18",
+          "python_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+          "rc": "2",
+          "start": "2026-12-06T22:27:58Z",
+          "worktree": "clean"
+        },
+        "sha256": "7ab5c6453ae70726248a46fa2e325e3740d429ef7d95558f757cb1868931231f"
+      }
+    },
+    {
+      "artifact": {
+        "created_at": "2026-12-06T23:56:43Z",
+        "digest": "sha256:23258519e71f1f2734bbc2d759a9473933d5876a6d031878f487aea10cbf7898",
+        "expired": false,
+        "expires_at": "2027-03-06T23:25:11Z",
+        "id": 16016641222,
+        "name": "validation-log-57f460fb3a802855eb807810be62fdbbe6125ee1",
+        "size_in_bytes": 14010
+      },
+      "bytes": 14010,
+      "kind": "hosted-validation-log-artifact",
+      "object": "docs/archive/objects/23258519e71f1f2734bbc2d759a9473933d5876a6d031878f487aea10cbf7898.zip",
+      "run": {
+        "conclusion": "failure",
+        "head_branch": "hillclimb/w21-integrated-vernier",
+        "head_sha": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+        "id": 47716097675,
+        "status": "completed",
+        "validate_job": {
+          "conclusion": "failure",
+          "name": "validate",
+          "step": "make validate (self-attributing validation log)",
+          "step_conclusion": "failure"
+        }
+      },
+      "sha256": "23258519e71f1f2734bbc2d759a9473933d5876a6d031878f487aea10cbf7898",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16016641222",
+        "retrieved_utc": "2026-12-07T00:52:04Z",
+        "zip_api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16016641222/zip"
+      },
+      "title": "validation log artifact of run 47716097675",
+      "validation_log": {
+        "bytes": 73108,
+        "lines": 1067,
+        "member": "validate.log",
+        "provenance": {
+          "command": "make validate",
+          "cwd": "/home/runner/work/vernier/vernier",
+          "end": "2026-12-06T23:56:40Z",
+          "head": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+          "python": "Python 3.11.18",
+          "python_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+          "rc": "2",
+          "start": "2026-12-06T23:27:22Z",
+          "worktree": "clean"
+        },
+        "sha256": "80622971a22291484281347f850ff33c0302bf20f1ad1ff5718cb4b1e644e22f"
+      }
+    },
+    {
       "archived": {
         "at_commit": "45ef6382da7def03af760911559ff8065cd5222b",
         "utc": "2026-12-03T03:41:46Z"
@@ -3401,6 +3533,48 @@
       },
       "title": "wave 20 integration report",
       "wave": 20
+    },
+    {
+      "archived": {
+        "at_commit": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+        "utc": "2026-12-07T00:51:47Z"
+      },
+      "bytes": 29299,
+      "describes": {
+        "branch": "hillclimb/w21-integrated-vernier",
+        "commit": "57f460fb3a802855eb807810be62fdbbe6125ee1"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/0dcd6c50b487d2ca52f7460af1dee370f2947f8486cee3dad8896ed491ad3e8f.md",
+      "role": "independent-verifier-report",
+      "sha256": "0dcd6c50b487d2ca52f7460af1dee370f2947f8486cee3dad8896ed491ad3e8f",
+      "source": {
+        "file_name": "vernier-verifier.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 21 independent verifier report",
+      "wave": 21
+    },
+    {
+      "archived": {
+        "at_commit": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+        "utc": "2026-12-07T00:51:46Z"
+      },
+      "bytes": 11612,
+      "describes": {
+        "branch": "hillclimb/w21-integrated-vernier",
+        "commit": "57f460fb3a802855eb807810be62fdbbe6125ee1"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/59f8ab186397c933d0eede026c245a63244788ec3722969b9eb839d83bb50df2.md",
+      "role": "integration-report",
+      "sha256": "59f8ab186397c933d0eede026c245a63244788ec3722969b9eb839d83bb50df2",
+      "source": {
+        "file_name": "vernier-integration.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 21 integration report",
+      "wave": 21
     },
     {
       "archived": {
