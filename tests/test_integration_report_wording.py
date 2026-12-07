@@ -129,6 +129,7 @@ def test_completed_alone_is_not_green(ledger: dict[str, Any]) -> None:
 def test_positive_vague_branch_verdicts_are_refused(ledger: dict[str, Any]) -> None:
     examples = [
         "The branch is soundly preserved.",
+        wording.WAVE22_SOUND_PROCEDURAL_CLAIM,
         "This is a validation-green head.",
         "The integration is close-ready.",
         "The integration had clean validation.",
@@ -177,6 +178,21 @@ def test_a_ledgered_red_attempt_cannot_be_called_unfinished() -> None:
 def test_job_evidence_cannot_be_promoted_to_a_run_outcome(ledger: dict[str, Any]) -> None:
     text = "The space job failed in the snapshot step, so the run is already red."
     assert any("promoted to a run outcome" in p for p in wording.wording_problems(text, ledger))
+
+
+def test_the_wave22_strict_tail_count_is_recomputed_at_the_reports_own_head() -> None:
+    head = "186e405d145f3f3b142ad2335094414f607b0d23"
+    template = (
+        f"- Final integration head: `{head}`\n\n"
+        "- `python3 scripts/ci_red_history.py --check --strict` exits 1. The strict ledger horizon is still "
+        "the wave-21 observation at `451b270679a9`; {count} commits after it are more than run-record changes.\n"
+    )
+    wrong = template.format(count=20)
+    problems = wording.strict_tail_count_problems(wrong, _REPO)
+    assert any("21 commit(s)" in problem and "not 20" in problem for problem in problems)
+    assert wording.strict_tail_count_problems(template.format(count=21), _REPO) == []
+    unpinned = wrong.replace(f"- Final integration head: `{head}`\n\n", "")
+    assert wording.strict_tail_count_problems(unpinned, _REPO) == []
 
 
 def test_the_self_test_passes_on_the_committed_artifact(ledger: dict[str, Any]) -> None:

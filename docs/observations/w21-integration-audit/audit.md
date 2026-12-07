@@ -13,6 +13,7 @@ The pinned verifier input is `docs/observations/w21-integration-audit/w21-verifi
 - Wave-21 negative evidence composed into owner/close dependencies: yes. It remains negative evidence, never success evidence.
 - Red ledger: runs not faithfully carried: []. A completed red hosted run is immutable evidence debt until the mutable run record, append-only red ledger and content-addressed evidence archive all carry it. A later repair cannot make the red run green.
 - Close order: pure dependency violations: 0; execution complete: no.
+- Checkpoint rejection: committed provenance input `docs/observations/w21-integration-audit/rejected-checkpoint-evidence.json` records the rejected lane as a non-ancestor with 27 files and no completed close-execution evidence; local object-database probe used: no. This is deliberately independent of whether a clone happens to carry the rejected object.
 - Static fixed point current: yes; exact integration-head hosted validate remains `failure`. A dependency-aware byte fixed point is necessary procedural hygiene, but it is not test validation, hosted validation, rehearsal completion or close evidence.
 
 ## Open items

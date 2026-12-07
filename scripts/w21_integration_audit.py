@@ -52,6 +52,8 @@ EXPECTED_RUNS = {
 EXPECTED_SOURCE_SHA256 = "0dcd6c50b487d2ca52f7460af1dee370f2947f8486cee3dad8896ed491ad3e8f"
 EXPECTED_REPORT_SHA256 = "59f8ab186397c933d0eede026c245a63244788ec3722969b9eb839d83bb50df2"
 REJECTED_HEAD = "6b783a0b54144f104cde7d16c80542fe8ea6b65a"
+REJECTED_EVIDENCE = "docs/observations/w21-integration-audit/rejected-checkpoint-evidence.json"
+REJECTED_EVIDENCE_SCHEMA = "vernier.w21-rejected-checkpoint-evidence/1"
 W21_NEGATIVE_JSON = "docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.json"
 W21_NEGATIVE_MD = "docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.md"
 FROZEN_PATHS = (
@@ -258,23 +260,68 @@ def close_feasibility(root: Path) -> dict[str, Any]:
     }
 
 
+def rejected_checkpoint_evidence(root: Path, found: dict[str, Any]) -> dict[str, Any]:
+    """The declared provenance input for a lane object a clone may or may not contain.
+
+    Wave-22 verifier B2 was a fixed-point defect: the audit used to probe incidental object-database
+    contents, so a normal full clone (which fetches the rejected branch) and the deliberately
+    incomplete shared mirror produced different bytes. The object-capable observations are therefore
+    committed once as provenance evidence. This function validates their internal consistency and
+    their agreement with the pinned verifier input; it deliberately never probes the rejected object.
+    """
+    evidence = _load_json(root, REJECTED_EVIDENCE)
+    lane = evidence.get("rejected_checkpoint") or {}
+    files = lane.get("files")
+    problems: list[str] = []
+    if evidence.get("schema") != REJECTED_EVIDENCE_SCHEMA:
+        problems.append("schema mismatch")
+    if evidence.get("base_commit") != found["base_commit"] or evidence.get("integration_head") != found["integration_head"]:
+        problems.append("base/head mismatch")
+    if lane.get("head") != found["rejected_checkpoint"]["head"] or lane.get("lane") != found["rejected_checkpoint"]["lane"]:
+        problems.append("rejected lane/head mismatch")
+    if not isinstance(files, list) or not all(isinstance(path, str) for path in files):
+        problems.append("files is not a list of paths")
+        files = []
+    if lane.get("file_count") != len(files):
+        problems.append("file_count does not count files")
+    expected_contains = any(path.startswith("docs/observations/waiver-rehearsal/w21-second") for path in files)
+    if lane.get("contains_completed_close_execution_evidence") is not expected_contains:
+        problems.append("completed-close-evidence flag does not follow from files")
+    if lane.get("is_ancestor_of_integration_head") is not False:
+        problems.append("the pinned evidence does not record the rejected head as a non-ancestor of the integration head")
+    if not isinstance(lane.get("commit_count_after_base"), int) or lane.get("commit_count_after_base", 0) <= 0:
+        problems.append("commit_count_after_base is not positive")
+    if not isinstance(lane.get("commits"), list) or len(lane.get("commits") or []) != lane.get("commit_count_after_base"):
+        problems.append("commits does not have commit_count_after_base rows")
+    if problems:
+        raise AuditError(f"{REJECTED_EVIDENCE}: " + "; ".join(problems))
+    return evidence
+
+
 def checkpoint_rejection(root: Path, found: dict[str, Any]) -> dict[str, Any]:
-    rejected = found["rejected_checkpoint"]["head"]
-    object_present = _git_ok(root, "cat-file", "-e", f"{rejected}^{{commit}}")
-    is_ancestor = _git_ok(root, "merge-base", "--is-ancestor", rejected, "HEAD") if object_present else None
+    evidence = rejected_checkpoint_evidence(root, found)
+    lane = evidence["rejected_checkpoint"]
+    rejected = lane["head"]
     integration_is_ancestor = _git_ok(root, "merge-base", "--is-ancestor", found["integration_head"], "HEAD")
-    files = _git(root, "diff", "--name-only", found["base_commit"], rejected).splitlines() if object_present else []
-    ancestry_supports = (is_ancestor is False) if object_present else None
+    rejection_supported = bool(
+        lane["is_ancestor_of_integration_head"] is False
+        and lane["contains_completed_close_execution_evidence"] is False
+        and integration_is_ancestor
+    )
     return {
         "rejected_head": rejected,
-        "rejected_head_object_present_in_this_clone": object_present,
-        "rejected_head_is_ancestor": is_ancestor,
-        "rejected_head_ancestry_recomputed": object_present,
+        "rejected_lane": lane["lane"],
+        "evidence_input": REJECTED_EVIDENCE,
+        "evidence_input_sha256": _sha256_bytes((root / REJECTED_EVIDENCE).read_bytes()),
+        "local_object_database_probe_used": False,
+        "rejected_head_is_ancestor": lane["is_ancestor_of_integration_head"],
+        "rejected_head_ancestry_recomputed_in_this_clone": False,
         "integration_head_is_ancestor_of_this_audit_branch": integration_is_ancestor,
-        "rejected_lane_file_count": len(files) if object_present else None,
-        "contains_completed_close_execution_evidence": any(path.startswith("docs/observations/waiver-rehearsal/w21-second") for path in files) if object_present else None,
-        "rejection_supported": bool((ancestry_supports is not False) and integration_is_ancestor),
-        "challenge": "Rejection is credible only because the lane was a partial duplicate and carried no missing heavyweight close execution; rejection of the lane is not rejection of the obligation to repair hosted redness. When the rejected object is absent from a clone, ancestry is not recomputed and the pinned verifier input is the provenance boundary.",
+        "rejected_lane_commit_count": lane["commit_count_after_base"],
+        "rejected_lane_file_count": lane["file_count"],
+        "contains_completed_close_execution_evidence": lane["contains_completed_close_execution_evidence"],
+        "rejection_supported": rejection_supported,
+        "challenge": "Rejection is credible within the committed provenance evidence because the lane was a partial duplicate, is recorded as a non-ancestor of the integration head, and carried no missing heavyweight close execution; rejection of the lane is not rejection of the obligation to repair hosted redness. A byte-pinned audit must not probe whether the rejected object happens to be present in this clone: object-database contents are provenance, not a reproducible input. The committed evidence input is the declared boundary.",
     }
 
 
@@ -385,6 +432,7 @@ def render_md(record: dict[str, Any]) -> str:
     red = record["red_ledger_semantics"]
     close = record["close_order_feasibility"]
     static = record["static_fixedpoint_vs_substantive_green"]
+    rejection = record["checkpoint_rejection"]
     lines = [
         "# Wave-21 integration hostile audit",
         "",
@@ -401,6 +449,7 @@ def render_md(record: dict[str, Any]) -> str:
         f"- Wave-21 negative evidence composed into owner/close dependencies: {_yesno(negative['composed'])}. It remains negative evidence, never success evidence.",
         f"- Red ledger: runs not faithfully carried: {red['runs_not_faithfully_carried']}. {red['semantics']}",
         f"- Close order: pure dependency violations: {len(close['pure_order_violations'])}; execution complete: {_yesno(close['execution_complete'])}.",
+        f"- Checkpoint rejection: committed provenance input `{rejection['evidence_input']}` records the rejected lane as a non-ancestor with {rejection['rejected_lane_file_count']} files and no completed close-execution evidence; local object-database probe used: {_yesno(rejection['local_object_database_probe_used'])}. This is deliberately independent of whether a clone happens to carry the rejected object.",
         f"- Static fixed point current: {_yesno(static['static_fixed_point_current'])}; exact integration-head hosted validate remains `{static['exact_integration_head_hosted_validate']}`. {static['distinction']}",
         "",
         "## Open items",
