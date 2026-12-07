@@ -1,0 +1,69 @@
+{
+  "canonical_followup_files_at_harvest": {
+    "json": {
+      "bytes": 9682,
+      "exists": true,
+      "is_file": true,
+      "mtime_ns": 1796604467063371220,
+      "path": "/home/ubuntu/repos/w22-shared-work/vernier-adversarial-w21-verifier-integration-audit/docs/HISTORY-WAIVER-FOLLOWUP.json",
+      "sha256": "2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484"
+    },
+    "markdown": {
+      "bytes": 11086,
+      "exists": true,
+      "is_file": true,
+      "mtime_ns": 1796604467063371220,
+      "path": "/home/ubuntu/repos/w22-shared-work/vernier-adversarial-w21-verifier-integration-audit/docs/HISTORY-WAIVER-FOLLOWUP.md",
+      "sha256": "e4f07de4df9b4a7bb4e43de65c20b1283a20504f454db566fa1c028094dde64e"
+    }
+  },
+  "collection_limits": [
+    "this harvest cannot reconstruct CPU or process state before it was taken",
+    "it preserves path-level evidence of incompletion; it does not infer where pytest stopped",
+    "a clean scratch worktree is consistent with interruption because the harness rewrites the canonical record only after the rehearsal returns"
+  ],
+  "generated_by": "python3 scripts/w21_interruption_evidence.py --harvest",
+  "harvested_at": "2026-12-07T00:56:20.886620Z",
+  "integration_head_the_attempt_rehearsed": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+  "keep_log": {
+    "exists": false,
+    "path": "/tmp/w21-waiver-preflight3.log"
+  },
+  "processes_matching_exact_attempt_paths": [],
+  "schema": "vernier.w21_interrupted_rehearsal_harvest/1",
+  "scratch": {
+    "exists": true,
+    "followup_files": {
+      "json": {
+        "bytes": 9682,
+        "exists": true,
+        "is_file": true,
+        "mtime_ns": 1796599141712519450,
+        "path": "/tmp/vernier-waiver-removal-n2n17uwb/work/docs/HISTORY-WAIVER-FOLLOWUP.json",
+        "sha256": "2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484"
+      },
+      "markdown": {
+        "bytes": 11086,
+        "exists": true,
+        "is_file": true,
+        "mtime_ns": 1796599141712519450,
+        "path": "/tmp/vernier-waiver-removal-n2n17uwb/work/docs/HISTORY-WAIVER-FOLLOWUP.md",
+        "sha256": "e4f07de4df9b4a7bb4e43de65c20b1283a20504f454db566fa1c028094dde64e"
+      }
+    },
+    "head_commit": "5c663d2d892dadb09c98e167d2f66e6454dbb8de",
+    "head_subject": "secret-scan: remove the history waiver; its branch is deleted",
+    "path": "/tmp/vernier-waiver-removal-n2n17uwb",
+    "status_exit": 0,
+    "status_porcelain": "",
+    "work_exists": true
+  },
+  "stdout": {
+    "bytes": 0,
+    "exists": true,
+    "is_file": true,
+    "mtime_ns": 1796599133405585172,
+    "path": "/tmp/w21-followup-rehearsal-second.out",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

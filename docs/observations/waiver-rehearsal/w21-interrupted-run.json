@@ -1,0 +1,44 @@
+{
+  "attempt": {
+    "integration_head": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+    "scratch_head_commit": "5c663d2d892dadb09c98e167d2f66e6454dbb8de",
+    "scratch_head_subject": "secret-scan: remove the history waiver; its branch is deleted"
+  },
+  "classification": "interrupted_before_completion",
+  "generated_by": "python3 scripts/w21_interruption_evidence.py --write",
+  "harvest_file": {
+    "harvested_at": "2026-12-07T00:56:20.886620Z",
+    "path": "docs/observations/waiver-rehearsal/w21-second-rehearsal-interruption-harvest.json",
+    "sha256": "c639f05e7f44c12f43132502cd89fef29cc6a78b5ce3886a4bc3ca7f2c6c63f5"
+  },
+  "observations": {
+    "keep_log_absent": true,
+    "no_live_process_matching_exact_attempt_paths_when_harvested": true,
+    "scratch_followup_record_not_rewritten": true,
+    "scratch_head_is_the_post_removal_commit": true,
+    "scratch_worktree_clean_when_harvested": true,
+    "stdout_exists_and_is_empty": true,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "preservation_rule": "Keep this as interruption evidence; never count it as a completed DOES-NOT-HOLD run, a passed rehearsal, or a rehearsal outcome under either owner rule",
+  "reading": {
+    "completed_record_written": false,
+    "count_as_a_run_under_d149_or_d211": false,
+    "evidence_kind": "interruption",
+    "negative_completion": false,
+    "positive_completion": false
+  },
+  "retake_consequence": "Harvesting this interruption is a precondition for an honest retake, not a substitute for the retake; the completed first wave-21 negative rehearsal remains separate negative evidence",
+  "schema": "vernier.w21_interrupted_rehearsal_evidence/1",
+  "what_it_does_not_show": [
+    "where inside the post-removal validation the process stopped",
+    "whether the rehearsal would have held or not held",
+    "a finished positive or negative post-delete rehearsal"
+  ],
+  "what_the_harvest_shows": [
+    "the wrapper stdout existed and was empty",
+    "the keep-log path the preflight printed was absent",
+    "the scratch clone was left at the post-removal commit with no followup-record rewrite",
+    "no live process naming this exact attempt's paths was present when the harvest was taken"
+  ]
+}

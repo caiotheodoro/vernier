@@ -1,0 +1,164 @@
+{
+  "checkpoint_rejection": {
+    "challenge": "Rejection is credible only because the lane was a partial duplicate and carried no missing heavyweight close execution; rejection of the lane is not rejection of the obligation to repair hosted redness. When the rejected object is absent from a clone, ancestry is not recomputed and the pinned verifier input is the provenance boundary.",
+    "contains_completed_close_execution_evidence": null,
+    "integration_head_is_ancestor_of_this_audit_branch": true,
+    "rejected_head": "6b783a0b54144f104cde7d16c80542fe8ea6b65a",
+    "rejected_head_ancestry_recomputed": false,
+    "rejected_head_is_ancestor": null,
+    "rejected_head_object_present_in_this_clone": false,
+    "rejected_lane_file_count": null,
+    "rejection_supported": true
+  },
+  "close_order_feasibility": {
+    "challenge": "The close order is feasible as a dependency model only. Before the fixture repair it could not become green solely by executing that order, because the scratch cascade itself was under-specified; after the repair the heavyweight execution is still owed. Ledger-dependent audit outputs must be in the ledger's narrow record-only tail class or a byte-current audit is made impossible by its own commit.",
+    "execution_complete": false,
+    "ledger_dependent_audit_outputs_record_only_admitted": true,
+    "order_model_feasible": true,
+    "pure_order_violations": []
+  },
+  "decides": "nothing. This is procedural audit evidence; it decides no owner, waiver, held-run, publication or close question",
+  "fixture_defect_diagnosis": {
+    "challenge": "The verifier correctly reproduced the missing operator entry point, but copying that one file alone is not the fixture contract: the readiness package also byte-pins non-script evidence inputs. The smallest correct fixture repair copies the declared surface, not a hand-named file.",
+    "contract_surface_the_entrypoint_only_diagnosis_omitted": [
+      "docs/observations/waiver-rehearsal/d178-full-run.json",
+      "docs/observations/waiver-rehearsal/w20-interrupted-run.json",
+      "docs/observations/waiver-rehearsal/w20-interrupted-waiver-followup-rehearse.log"
+    ],
+    "entrypoint_is_declared": true,
+    "fixture_correction_present": true,
+    "non_script_inputs": [
+      "Makefile",
+      "docs/observations/waiver-rehearsal/d178-full-run.json",
+      "docs/observations/waiver-rehearsal/w20-interrupted-run.json",
+      "docs/observations/waiver-rehearsal/w20-interrupted-waiver-followup-rehearse.log",
+      "docs/observations/waiver-rehearsal/w21-second-interrupted-run.json",
+      "docs/observations/waiver-rehearsal/w21-second-interrupted-harvest.json",
+      "docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out",
+      "docs/observations/waiver-rehearsal/w21-second-interrupted-preflight.out"
+    ],
+    "script_entrypoints": [
+      "scripts/postdelete_execution_readiness.py",
+      "scripts/waiver_rule_decision.py"
+    ],
+    "surface_added_by_this_interruption_repair": [
+      "docs/observations/waiver-rehearsal/w21-second-interrupted-run.json",
+      "docs/observations/waiver-rehearsal/w21-second-interrupted-harvest.json",
+      "docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out",
+      "docs/observations/waiver-rehearsal/w21-second-interrupted-preflight.out"
+    ],
+    "test_helper_uses_declared_non_script_inputs": true,
+    "test_helper_uses_declared_script_entrypoints": true,
+    "verifier_named_missing_entry_point": "scripts/waiver_rule_decision.py"
+  },
+  "frozen_inputs": {
+    "changed_since_base": [],
+    "frozen_inputs_unchanged": true,
+    "paths": [
+      "docs/PRE-REGISTRATION.md",
+      "docs/PREREG-V2.md",
+      "docs/PREREG-V2.md.sha256",
+      "docs/RUBRIC.md",
+      "data/membership",
+      "data/labels"
+    ]
+  },
+  "generated_by": "python3 scripts/w21_integration_audit.py --write",
+  "input": {
+    "base_commit": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
+    "integration_head": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+    "path": "docs/observations/w21-integration-audit/w21-verifier-input.json",
+    "sha256": "3751378dfd50b030fb43a98507b36340a5760076f52b7bec54663f3cbc91036e",
+    "verdict": "needs-fix"
+  },
+  "interrupted_rehearsal_handling": {
+    "artifact": "docs/observations/waiver-rehearsal/w21-interrupted-run.json",
+    "challenge": "The integration report's 'still running' sentence was time-bound, but the later absence of process, keep-log and record rewrite is interruption evidence only. It cannot be silently dropped or counted as negative completion.",
+    "classification": "interrupted_before_completion",
+    "generator_problems": [],
+    "harvest": "docs/observations/waiver-rehearsal/w21-second-rehearsal-interruption-harvest.json",
+    "harvested_at": "2026-12-07T00:56:20.886620Z",
+    "interruption_harvested": true,
+    "keep_log_absent": true,
+    "reading": {
+      "completed_record_written": false,
+      "count_as_a_run_under_d149_or_d211": false,
+      "evidence_kind": "interruption",
+      "negative_completion": false,
+      "positive_completion": false
+    },
+    "scratch_head": "5c663d2d892dadb09c98e167d2f66e6454dbb8de",
+    "stdout_empty": true
+  },
+  "mirror_and_object_provenance_debt": {
+    "mirror_debt_transparently_carried": true,
+    "mirror_synchronized_by_this_audit": false,
+    "scope_limit": "The shared bare mirror and verifier-clone object provenance are transparent debt. This audit neither mutates mirrors nor claims physical object replication; exact content hashes remain the identity boundary.",
+    "verifier_clone_object_independence_repaired_by_this_audit": false
+  },
+  "open_items": [
+    "B1:exact-wave21-head-hosted-red-cannot-be-made-green-retroactively",
+    "B3:full-post-delete-rehearsal-after-fixture-repair-not-yet-completed",
+    "N2:shared-bare-mirror-intentionally-incomplete",
+    "N5:verifier-clone-objects-shared-not-physically-independent",
+    "R1:outside-integration-report-failure-taxonomy-and-first-run-attribution-correction-owed"
+  ],
+  "positive_correction_evidence": {
+    "close_order_model_has_no_pure_dependency_circle": true,
+    "fixture_contract_copied_from_declared_surface": true,
+    "frozen_inputs_unchanged": true,
+    "ledger_dependent_audit_outputs_can_be_fixed_points": true,
+    "second_attempt_harvested_as_interruption": true,
+    "wave21_negative_evidence_composed_without_success_reading": true,
+    "wave21_red_runs_faithfully_carried": true
+  },
+  "red_ledger_semantics": {
+    "red_evidence_owed": false,
+    "runs": [
+      {
+        "conclusion": "failure",
+        "faithfully_carried": true,
+        "head": "6469fa7840d6bdb78c087f94a07c99e7e6a60634",
+        "in_evidence_archive": true,
+        "in_red_ledger": true,
+        "in_run_record": true,
+        "run_id": 47710021766
+      },
+      {
+        "conclusion": "failure",
+        "faithfully_carried": true,
+        "head": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+        "in_evidence_archive": true,
+        "in_red_ledger": true,
+        "in_run_record": true,
+        "run_id": 47716097675
+      }
+    ],
+    "runs_not_faithfully_carried": [],
+    "semantics": "A completed red hosted run is immutable evidence debt until the mutable run record, append-only red ledger and content-addressed evidence archive all carry it. A later repair cannot make the red run green."
+  },
+  "schema": "vernier.w21-integration-audit/1",
+  "static_fixedpoint_vs_substantive_green": {
+    "distinction": "A dependency-aware byte fixed point is necessary procedural hygiene, but it is not test validation, hosted validation, rehearsal completion or close evidence.",
+    "exact_integration_head_hosted_validate": "failure",
+    "owner_publication_cascade_problems": [],
+    "post_delete_cascade_problems": [],
+    "static_fixed_point_current": true,
+    "substantive_green": false
+  },
+  "verifier_omissions_or_incomplete_diagnoses": [
+    "The entry-point-only fixture diagnosis omitted the readiness package's byte-pinned non-script evidence inputs; the fixture must copy the declared dependency contract.",
+    "The verifier correctly separated static cascades from substantive green validation, but the integration report's final-failure taxonomy still required correction; this repository audit cannot edit that outside report.",
+    "The verifier did not compose the wave-21 negative evidence itself; composition is deliberately implemented here as procedural dependency repair, not as a verdict on the owner rule."
+  ],
+  "wave21_negative_evidence_composition": {
+    "challenge": "Preserving bytes in git is not composition. Before an owner decision the completed negative record must be visible to the same procedural consumers as the wave-19 record, while remaining negative rather than success evidence.",
+    "composed": true,
+    "json_in_close_chain": true,
+    "json_in_owner_package": true,
+    "markdown_classified_in_snapshot_claims": true,
+    "negative_json": "docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.json",
+    "negative_markdown": "docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.md",
+    "owner_package_and_close_chain_evidence_equal": true
+  }
+}
