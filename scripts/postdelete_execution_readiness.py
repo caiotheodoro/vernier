@@ -34,6 +34,7 @@ import post_delete_cascade as pdc  # noqa: E402
 import postdelete_readiness_inputs as inputs  # noqa: E402
 import secret_scan  # noqa: E402
 import waiver_interruption_evidence as wie  # noqa: E402
+import waiver_second_interruption_evidence as wsie  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
 JSON_PATH = inputs.JSON_PATH
@@ -135,6 +136,7 @@ REFUSAL_CONTROLS = [
     "do not require check-hf-publish or check-release-metadata to pass before the rehearsal: the D211 expectation is exactly that those snapshot gates fail on the scratch post-removal tree",
     "do not execute either heavyweight rehearsal in a worker-only lane merely because this package exists; the scope gate is the integration checkout at final integration content",
     "do not count the preserved wave-20 terminated make output as a rehearsal outcome: it is interruption evidence only and neither excuses nor negatively completes the retake",
+    "do not count the preserved second wave-21 attempt as a rehearsal outcome: it is interruption evidence only and neither excuses nor negatively completes the retake",
 ]
 
 ROLLBACK_CONTROLS = [
@@ -142,6 +144,7 @@ ROLLBACK_CONTROLS = [
     "a nonzero wrapper exit is evidence, not a green result: preserve the rewritten JSON under docs/observations/waiver-rehearsal/ before restoring the two tracked followup files to HEAD",
     "an interruption before the record is rewritten has no record to preserve; keep the external logs, restore any partial tracked write, and return to content rather than guessing",
     "the committed wave-20 interruption bytes are the canonical example of that rule: they are preserved byte-for-byte and are never folded into the run ledger as a completed negative rehearsal",
+    "the committed second wave-21 interruption bytes — the harvest and copies — are another canonical example of that rule: they are preserved byte-for-byte and are never folded into the run ledger as a completed negative rehearsal",
     "git restore is permitted only for the two uncommitted followup artifacts in the failure branch; never use reset, rebase or a pushed-history rewrite as rollback",
     "a failure observation committed under docs/observations/waiver-rehearsal/ is content and sends the close back to the content phase; it is never folded into the committed rehearsal record as a pass",
 ]
@@ -151,7 +154,7 @@ NON_CLAIMS = [
     "the narrowed probe is not a rehearsal and says nothing about gates or test files it did not run",
     "the resource figures are a scheduling budget derived from committed historical evidence, not a measurement of the future run",
     "a successful rehearsal does not close the integration, validate the pushed candidate, ledger red hosted runs, decide the waiver owner question or decide any scientific question",
-    "this package does not execute the heavyweight rehearsals itself and does not convert the interrupted wave-20 attempt into either negative or positive completion evidence",
+    "this package does not execute the heavyweight rehearsals itself and does not convert the interrupted wave-20 attempt or the second wave-21 interrupted attempt into negative or positive completion evidence",
 ]
 
 
@@ -219,6 +222,34 @@ def _interruption_evidence(root: Path) -> dict[str, Any]:
         "preservation_rule": observed["preservation_rule"],
         "retake_consequence": observed["retake_consequence"],
         "contrast": "The wave-19 record under docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json is completed negative evidence; the wave-20 terminated make output is interruption evidence only",
+    }
+
+
+def _second_interruption_evidence(root: Path) -> dict[str, Any]:
+    """The preserved second wave-21 attempt, read through its own generated evidence object."""
+    observed = json.loads((root / inputs.W21_SECOND_INTERRUPTED_RUN).read_text())
+    harvest_bytes = (root / inputs.W21_SECOND_INTERRUPTED_HARVEST).read_bytes()
+    stdout_bytes = (root / inputs.W21_SECOND_INTERRUPTED_STDOUT).read_bytes()
+    preflight_bytes = (root / inputs.W21_SECOND_INTERRUPTED_PREFLIGHT).read_bytes()
+    return {
+        "artifact": str(inputs.W21_SECOND_INTERRUPTED_RUN),
+        "artifact_sha256": _sha256_file(root, inputs.W21_SECOND_INTERRUPTED_RUN),
+        "harvest": str(inputs.W21_SECOND_INTERRUPTED_HARVEST),
+        "harvest_sha256": sha256_bytes(harvest_bytes),
+        "harvest_bytes": len(harvest_bytes),
+        "stdout": str(inputs.W21_SECOND_INTERRUPTED_STDOUT),
+        "stdout_sha256": sha256_bytes(stdout_bytes),
+        "stdout_bytes": len(stdout_bytes),
+        "preflight": str(inputs.W21_SECOND_INTERRUPTED_PREFLIGHT),
+        "preflight_sha256": sha256_bytes(preflight_bytes),
+        "preflight_bytes": len(preflight_bytes),
+        "harvested_at_utc": observed["harvested_at_utc"],
+        "classification": observed["classification"],
+        "evidence_kind": observed["reading"]["evidence_kind"],
+        "completion_reading": "Neither a positive nor a negative completion; no completed record write is evidenced",
+        "preservation_rule": observed["preservation_rule"],
+        "retake_consequence": observed["retake_consequence"],
+        "contrast": "The first wave-21 post-delete rehearsal is completed negative evidence at an intermediate head; the second wave-21 attempt at the final head is interruption evidence only",
     }
 
 
@@ -407,6 +438,7 @@ def record(root: Path) -> dict[str, Any]:
         "authority_inputs": _authority_rows(root),
         "dependency_contract": _dependency_contract(root),
         "prior_interrupted_attempt": _interruption_evidence(root),
+        "second_prior_interrupted_attempt": _second_interruption_evidence(root),
         "close_order_retake_contract": _retake_contract(),
         "close_order_excerpt": _phase_excerpt(),
         "execution_commands": {
@@ -482,6 +514,19 @@ def render_md(record: dict[str, Any]) -> str:
         interrupted["contrast"] + ".",
         "",
         interrupted["retake_consequence"] + ".",
+        "",
+    ]
+    second = record["second_prior_interrupted_attempt"]
+    lines += [
+        "## Second wave-21 interrupted attempt, preserved as interruption",
+        "",
+        f"The second wave-21 harvest is committed at `{second['harvest']}` ({second['harvest_bytes']} bytes, sha256 `{second['harvest_sha256']}`), with the empty stdout copy at `{second['stdout']}` ({second['stdout_bytes']} bytes, sha256 `{second['stdout_sha256']}`). `{second['artifact']}` classifies the attempt as `{second['classification']}` / `{second['evidence_kind']}`. {second['completion_reading']}.",
+        "",
+        second["preservation_rule"] + ".",
+        "",
+        second["contrast"] + ".",
+        "",
+        second["retake_consequence"] + ".",
         "",
         "## Close-order retake contract",
         "",
@@ -673,6 +718,7 @@ def check(root: Path) -> list[str]:
     surface = inputs.dependency_surface_problems(authority_input_paths(root))
     problems = ["dependency surface: " + problem for problem in surface]
     problems.extend("wave-20 interruption evidence: " + problem for problem in wie.check(root))
+    problems.extend("second wave-21 interruption evidence: " + problem for problem in wsie.check(root))
     problems.extend(authority_pin_drift(root))
     for path, expected in ((JSON_PATH, render_json(rec)), (MD_PATH, render_md(rec))):
         if not (root / path).exists():

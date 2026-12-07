@@ -23,6 +23,7 @@ import history_waiver_followup as hwf  # noqa: E402
 import postdelete_execution_readiness as mod  # noqa: E402
 import postdelete_readiness_inputs as inputs  # noqa: E402
 import waiver_interruption_evidence as wie  # noqa: E402
+import waiver_second_interruption_evidence as wsie  # noqa: E402
 
 
 def test_committed_generated_files_are_current() -> None:
@@ -313,18 +314,76 @@ def test_wave20_interruption_evidence_is_byte_exact_and_not_a_completion() -> No
     assert b"DOES NOT HOLD" not in data
 
 
+def test_wave21_second_interruption_evidence_is_byte_exact_and_not_a_completion() -> None:
+    harvest = json.loads((_REPO / wsie.HARVEST_PATH).read_text())
+    artifact = json.loads((_REPO / wsie.OUT_PATH).read_text())
+    stdout = (_REPO / wsie.STDOUT_COPY).read_bytes()
+    preflight = (_REPO / wsie.PREFLIGHT_COPY).read_bytes()
+    assert wsie.check(_REPO) == []
+    assert artifact["evidence_files"]["stdout_copy"]["sha256"] == hashlib.sha256(stdout).hexdigest()
+    assert artifact["evidence_files"]["preflight_copy"]["sha256"] == hashlib.sha256(preflight).hexdigest()
+    assert stdout == b""
+    assert len(preflight) == harvest["external_paths"]["preflight"]["bytes"]
+    assert harvest["external_paths"]["keep_log"]["exists"] is False
+    assert harvest["processes"]["matching_rows"] == []
+    assert all(row["proc_exists"] is False for row in harvest["processes"]["reported_pids"])
+    assert harvest["scratch"]["work"]["git_head"] == wsie.POST_REMOVAL_COMMIT
+    assert harvest["scratch"]["work"]["git_head_parent"] == wsie.FINAL_INTEGRATION_HEAD
+    assert harvest["scratch"]["work"]["worktree_clean"] is True
+    assert all(row["worktree_matches_head"] is True for row in harvest["integration_tree"]["followup_records"].values())
+    assert artifact["classification"] == "interrupted_before_completion"
+    assert all(artifact["parse"]["conditions"].values())
+    assert artifact["reading"] == {
+        "completed_record_written": False,
+        "count_as_a_run_under_d149_or_d211": False,
+        "evidence_kind": "interruption",
+        "negative_completion": False,
+        "positive_completion": False,
+    }
+
+
+def test_second_interruption_classification_is_exactly_conditioned(tmp_path: Path) -> None:
+    for rel in (wsie.HARVEST_PATH, wsie.STDOUT_COPY, wsie.PREFLIGHT_COPY):
+        target = tmp_path / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(_REPO / rel, target)
+    harvest_path = tmp_path / wsie.HARVEST_PATH
+    harvest = json.loads(harvest_path.read_text())
+    harvest["external_paths"]["keep_log"]["exists"] = True
+    harvest_path.write_text(json.dumps(harvest, indent=2, sort_keys=True) + "\n")
+    mutated = wsie.build(tmp_path)
+    assert mutated["classification"] == "unclassified_preserved_bytes"
+    assert mutated["parse"]["conditions"]["keep_log_was_absent"] is False
+    assert mutated["reading"]["positive_completion"] is False
+    assert mutated["reading"]["negative_completion"] is False
+
+
+def test_second_interruption_harvest_refuses_to_overwrite_preserved_evidence(tmp_path: Path) -> None:
+    target = tmp_path / wsie.HARVEST_PATH
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text("already preserved\n")
+    with pytest.raises(wsie.HarvestError, match="refusing to overwrite an existing harvest"):
+        wsie.harvest(tmp_path)
+    assert target.read_text() == "already preserved\n"
+    assert not (tmp_path / wsie.STDOUT_COPY).exists()
+    assert not (tmp_path / wsie.PREFLIGHT_COPY).exists()
+
+
 def test_interruption_evidence_generation_invokes_no_rehearsal_or_subprocess(monkeypatch: pytest.MonkeyPatch) -> None:
     def forbidden(*args: Any, **kwargs: Any) -> subprocess.CompletedProcess[str]:
         raise AssertionError(f"interruption evidence construction invoked a subprocess: {args!r} {kwargs!r}")
 
     monkeypatch.setattr(subprocess, "run", forbidden)
     artifact = wie.build(_REPO)
+    second = wsie.build(_REPO)
     assert artifact["classification"] == "interrupted_before_completion"
+    assert second["classification"] == "interrupted_before_completion"
     makefile = (_REPO / "Makefile").read_text()
     section = makefile[makefile.index("waiver-interruption-evidence:"):makefile.index("# The integration execution package")]
     assert "rehearse-removal" not in section
     assert "--validate" not in section
     assert "make waiver-followup-rehearse" not in section
+    assert "--harvest" not in section
 
 
 def test_the_package_binds_the_interruption_as_interruption_not_negative_completion() -> None:
@@ -342,6 +401,24 @@ def test_the_package_binds_the_interruption_as_interruption_not_negative_complet
     assert any("worker-only lane" in item for item in record["refusal_controls"])
     cheap = record["execution_commands"]["cheap_gates_before_the_long_run"]
     assert cheap[0] == 'make check-waiver-interruption-evidence > "$LOGDIR/gates/check-waiver-interruption-evidence.log" 2>&1'
+
+
+def test_the_package_binds_the_second_interruption_as_interruption_not_negative_completion() -> None:
+    record = mod.record(_REPO)
+    second = record["second_prior_interrupted_attempt"]
+    artifact = json.loads((_REPO / wsie.OUT_PATH).read_text())
+    assert second["artifact"] == str(wsie.OUT_PATH)
+    assert second["artifact_sha256"] == hashlib.sha256((_REPO / wsie.OUT_PATH).read_bytes()).hexdigest()
+    assert second["harvest"] == str(wsie.HARVEST_PATH)
+    assert second["stdout_bytes"] == 0
+    assert second["stdout_sha256"] == hashlib.sha256(b"").hexdigest()
+    assert second["classification"] == "interrupted_before_completion"
+    assert second["evidence_kind"] == "interruption"
+    assert "Neither a positive nor a negative completion" in second["completion_reading"]
+    assert "never count this attempt as a completed DOES-NOT-HOLD run" in second["preservation_rule"]
+    assert artifact["reading"]["negative_completion"] is False
+    assert any("second wave-21 attempt" in item and "interruption evidence only" in item for item in record["refusal_controls"])
+    assert any("second wave-21 interruption bytes" in item for item in record["rollback_controls"])
 
 
 def test_close_order_retake_contract_has_exact_commit_boundaries() -> None:
@@ -382,9 +459,13 @@ def test_interruption_inputs_join_the_dependency_closed_surface() -> None:
     surface = set(mod.authority_input_paths(_REPO))
     assert inputs.W20_INTERRUPTED_RUN in surface
     assert inputs.W20_INTERRUPTED_LOG in surface
+    assert set(inputs.W21_SECOND_INTERRUPTED_INPUTS) <= surface
     assert Path("scripts/waiver_interruption_evidence.py") in surface
+    assert Path("scripts/waiver_second_interruption_evidence.py") in surface
     record = mod.record(_REPO)
     paths = {row["path"] for row in record["authority_inputs"]}
     assert str(inputs.W20_INTERRUPTED_RUN) in paths
     assert str(inputs.W20_INTERRUPTED_LOG) in paths
+    assert all(str(path) in paths for path in inputs.W21_SECOND_INTERRUPTED_INPUTS)
     assert "scripts/waiver_interruption_evidence.py" in paths
+    assert "scripts/waiver_second_interruption_evidence.py" in paths
