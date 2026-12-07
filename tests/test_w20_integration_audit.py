@@ -9,6 +9,7 @@ validation.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -51,6 +52,7 @@ def test_the_committed_packet_is_current_and_says_what_it_is_not(report: dict[st
     assert "decides no owner question, closes no wave" in page
     assert "not validation-green evidence" in page
     assert "originating worker lane observed or ledgered no hosted run" in page
+    assert "not a live reading of this validating clone" in page
 
 
 def test_b3s_two_composition_omissions_are_repaired_in_the_tree(report: dict[str, Any]) -> None:
@@ -75,6 +77,75 @@ def test_the_boundary_digest_and_corpus_debt_is_derived_not_asserted(report: dic
     assert "B2:registered-boundary-downstream-evidence-stale" not in report["open_items"]
 
 
+def test_the_operational_cascade_is_a_pinned_observation_not_a_clone_local_reread(report: dict[str, Any]) -> None:
+    found = audit.load_cascade_input(_REPO)
+    assert audit.cascade_input_problems(found) == []
+    assert found["captured_on_base_commit"] == audit.EXPECTED_CASCADE_OBSERVATION_BASE
+    assert found["operational_cascade_still_open"] is True
+    assert report["operational_cascade"]["input"]["file"] == audit.CASCADE_INPUT
+    assert report["operational_cascade"]["checks"] == found["checks"]
+    assert "not a live reading" in report["operational_cascade"]["what"]
+
+
+def test_build_does_not_rerun_the_operational_cascade_in_the_validating_tree(monkeypatch: pytest.MonkeyPatch) -> None:
+    def forbidden(root: Path) -> dict[str, Any]:
+        raise AssertionError(f"the byte-pinned audit re-read live cascade state in {root}")
+
+    monkeypatch.setattr(audit, "live_cascade_checks", forbidden)
+    rebuilt = audit.build(_REPO)
+    assert rebuilt["operational_cascade"]["input"]["file"] == audit.CASCADE_INPUT
+
+
+def test_the_owner_question_shape_classifier_admits_exactly_the_two_evidence_states() -> None:
+    pre = {
+        "waiver-branch-deletion": "open: the remote observation still names the branch and post_delete is empty",
+        "waiver-rule": "open: the package prints NOT DECIDED",
+        "held-run": "NOT DECIDED",
+    }
+    post = {**pre, "waiver-branch-deletion": "recorded: post_delete is present"}
+    assert audit.owner_question_shape(pre) == "pre-delete"
+    assert audit.owner_question_shape(post) == "post-delete-recorded"
+    assert audit.owner_question_shape({}) == "invalid"
+    assert audit.owner_question_shape({**post, "waiver-rule": "decided"}) == "invalid"
+
+
+def test_the_owner_boundary_surface_is_byte_identical_for_pre_and_postremoval_shapes(monkeypatch: pytest.MonkeyPatch) -> None:
+    pre_states = {
+        "waiver-branch-deletion": "open: the remote observation still names the branch and post_delete is empty",
+        "waiver-rule": "open: the package prints NOT DECIDED",
+        "held-run": "NOT DECIDED",
+    }
+
+    def surface_for(states: dict[str, str]) -> dict[str, Any]:
+        def fake_load(root: Path, rel: str) -> dict[str, Any]:
+            if rel == "docs/OWNER-DECISION-DOSSIER.json":
+                return {"decided": "no", "questions": {key: {"state": value} for key, value in states.items()}}
+            if rel == "docs/observations/held-run-owner-packet/packet.json":
+                return {"decision": {"status": "NOT DECIDED"}}
+            if rel == "docs/observations/held-run-owner-packet/history-rehearsal.json":
+                return {"decision": "NOT DECIDED"}
+            raise AssertionError(rel)
+
+        monkeypatch.setattr(audit, "_load_json", fake_load)
+        return audit.owner_boundaries(_REPO)
+
+    pre = surface_for(pre_states)
+    post = surface_for({**pre_states, "waiver-branch-deletion": "recorded: post_delete is present"})
+    assert pre == post
+    assert pre["held_boundaries_intact"] is True
+
+
+def test_the_postremoval_negative_record_is_pinned_as_immutable_input(report: dict[str, Any]) -> None:
+    repair = report["postremoval_provenance_repair"]
+    digest = hashlib.sha256((_REPO / audit.POSTREMOVAL_NEGATIVE_JSON).read_bytes()).hexdigest()
+    assert digest == audit.EXPECTED_POSTREMOVAL_NEGATIVE_JSON_SHA256
+    assert repair["negative_record_sha256"] == digest
+    assert repair["negative_record_is_input_not_rewritten"] is True
+    assert repair["negative_evidence_companions"] == [audit.POSTREMOVAL_NEGATIVE_MD, audit.POSTREMOVAL_NEGATIVE_LOG]
+    assert (_REPO / audit.POSTREMOVAL_NEGATIVE_MD).is_file()
+    assert (_REPO / audit.POSTREMOVAL_NEGATIVE_LOG).is_file()
+
+
 def test_the_red_tail_is_carried_and_the_operational_cascade_is_not_greenwashed(report: dict[str, Any]) -> None:
     red = report["red_tail_evidence"]
     assert red["runs_not_faithfully_carried"] == []
@@ -86,8 +157,8 @@ def test_the_red_tail_is_carried_and_the_operational_cascade_is_not_greenwashed(
         "owner_dossier_currency",
         "strict_red_ledger",
     }
-    # The operational cascade is time-bound integration state, not a permanent truth: if any
-    # currency check fails the audit must carry B4, and if all pass it must not.
+    # Inside the pinned observation the still-open boolean must be derived, not typed. Live
+    # time-bound currency belongs to the close-order machinery, not to this historical packet.
     assert cascade["operational_cascade_still_open"] is any(not row["passes"] for row in cascade["checks"].values())
     assert ("B4:red-tail-and-operational-cascade-incomplete" in report["open_items"]) is cascade["operational_cascade_still_open"]
 
@@ -141,6 +212,9 @@ def test_snapshot_mirror_owner_and_frozen_boundaries_are_machine_checked(report:
     assert owners["held_packet_decision_status"] == "NOT DECIDED"
     assert owners["held_rehearsal_decision"] == "NOT DECIDED"
     assert owners["held_boundaries_intact"] is True
+    assert owners["owner_question_shape_is_admissible"] is True
+    assert owners["admissible_owner_question_shapes"] == ["pre-delete", "post-delete-recorded"]
+    assert "owner_question_shape" not in owners
     assert report["frozen_inputs"]["frozen_inputs_unchanged"] is True
 
 
@@ -164,6 +238,21 @@ def test_the_input_pin_attacks_are_detected() -> None:
         found = json.loads(json.dumps(original))
         attack(found)
         assert audit.input_problems(found), attack
+
+
+def test_the_cascade_input_pin_attacks_are_detected() -> None:
+    original = audit.load_cascade_input(_REPO)
+    attacks: tuple[Callable[[dict[str, Any]], None], ...] = (
+        lambda found: found.__setitem__("captured_on_base_commit", "0" * 40),
+        lambda found: found.__setitem__("operational_cascade_still_open", False),
+        lambda found: found["checks"]["postdelete_rehearsal_currency"].__setitem__("exit_code", 0),
+        lambda found: found["checks"]["strict_red_ledger"].__setitem__("output_sha256", "0" * 64),
+        lambda found: found.__setitem__("what", "a live reading"),
+    )
+    for attack in attacks:
+        found = json.loads(json.dumps(original))
+        attack(found)
+        assert audit.cascade_input_problems(found), attack
 
 
 def test_open_items_are_exactly_the_machine_derived_residual_debt(report: dict[str, Any]) -> None:

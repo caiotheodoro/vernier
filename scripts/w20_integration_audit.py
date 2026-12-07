@@ -3,16 +3,23 @@
 The wave-20 independent verifier report is authoritative for this packet. The report itself
 lives outside the repository, so `w20-verifier-input.json` pins its path, byte count, SHA-256,
 head, hosted runs and failure classification. This generator does not trust that input as a
-substitute for the tree: every section that can be checked cheaply is recomputed from committed
-artifacts or git objects. Expensive hosted observation, mutation-fuzz, adoption-package,
-post-delete rehearsal and full-validation work is explicitly outside this lightweight audit.
+substitute for the tree: static sections that can be checked cheaply are recomputed from committed
+artifacts or git objects, while the two surfaces whose meaning legitimately differs inside a
+post-removal rehearsal tree are either pinned evidence or reduced to their invariant boundary.
+Expensive hosted observation, mutation-fuzz, adoption-package, post-delete rehearsal and
+full-validation work is explicitly outside this lightweight audit.
 
     python3 scripts/w20_integration_audit.py --write   # rewrite the packet twice; require a fixed point
     python3 scripts/w20_integration_audit.py --check   # the committed packet is current
+    python3 scripts/w20_integration_audit.py --write-cascade-input
+                                                       # one-time evidence capture; refuses to overwrite it
 
 What this is not. It ledgers no red run, archives no wave-20 report, retakes no snapshot or
 rehearsal, decides no owner question, and closes no wave. A positive row here means only that
-one narrow procedural claim is supported by the bytes this checkout carries.
+one narrow procedural claim is supported by the bytes this checkout carries. The operational
+cascade row is a pinned pre-removal observation, not a live reread: the post-delete rehearsal
+showed that the scratch post-removal tree legitimately changes that answer, and a byte-pinned
+historical audit cannot silently depend on which tree shape validates it.
 """
 
 from __future__ import annotations
@@ -23,6 +30,7 @@ import json
 import re
 import subprocess
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -36,12 +44,42 @@ import snapshot_claims  # noqa: E402
 import waiver_owner_decision_package as wodp  # noqa: E402
 
 INPUT = "docs/observations/w20-integration-audit/w20-verifier-input.json"
+CASCADE_INPUT = "docs/observations/w20-integration-audit/operational-cascade-observation.json"
 OUT_JSON = "docs/observations/w20-integration-audit/audit.json"
 OUT_MD = "docs/observations/w20-integration-audit/audit.md"
 OUTPUTS = (OUT_JSON, OUT_MD)
 SCHEMA = "vernier.w20-integration-audit/1"
 INPUT_SCHEMA = "vernier.w20-integration-audit-input/1"
+CASCADE_INPUT_SCHEMA = "vernier.w20-operational-cascade-observation/1"
 EXPECTED_HEAD = "8104946be5b91b0400ca157ff956a7d3e8ae935b"
+EXPECTED_CASCADE_OBSERVATION_BASE = "186e405d145f3f3b142ad2335094414f607b0d23"
+EXPECTED_CASCADE_INPUT_SHA256 = "93f5248a9f527d326d1f95b92a8135e39e4c51486c5e3d664683cbedae7ee013"
+EXPECTED_CASCADE_ROWS = {
+    "owner_dossier_currency": {
+        "exit_code": 0,
+        "passes": True,
+        "refusal_mentions_rehearsal_or_retake": False,
+        "output_sha256": "be36a759b467dad76a68c76ee0087964fe02a6e8b5bd464d2bf204e5ea87e850",
+    },
+    "postdelete_rehearsal_currency": {
+        "exit_code": 1,
+        "passes": False,
+        "refusal_mentions_rehearsal_or_retake": True,
+        "output_sha256": "03f61e915fd7423582a26774bcd0192b8f3c901fce3f9cb9dbe0d372d5f5fb78",
+    },
+    "runbook_rehearsal_currency": {
+        "exit_code": 1,
+        "passes": False,
+        "refusal_mentions_rehearsal_or_retake": True,
+        "output_sha256": "c5b2cae48e7c63d1041e9597b6aaa3612720ce8e2d30cc672cd700a60c8476cc",
+    },
+    "strict_red_ledger": {
+        "exit_code": 1,
+        "passes": False,
+        "refusal_mentions_rehearsal_or_retake": True,
+        "output_sha256": "3f00eac9993a6584a8751a2e31666392a71f22d1ddee5221b5a6cac3127bdf32",
+    },
+}
 EXPECTED_BASE = "7f300c3aa5ced6d8d917c6a1b2703bdc34909585"
 EXPECTED_PARENT = "530cf1b012dfdaa341448eb2190ae341dbf70af3"
 EXPECTED_RUNS = {
@@ -58,6 +96,10 @@ SNAPSHOT_FILES = {
 }
 NEGATIVE_EVIDENCE_JSON = "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json"
 NEGATIVE_EVIDENCE_MD = "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.md"
+POSTREMOVAL_NEGATIVE_JSON = "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.json"
+POSTREMOVAL_NEGATIVE_MD = "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.md"
+POSTREMOVAL_NEGATIVE_LOG = "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.validate.log"
+EXPECTED_POSTREMOVAL_NEGATIVE_JSON_SHA256 = "54c773d3b78ab07c8899e368216ef6d3b6a38ac57e0889675cb49c1ce8c44be9"
 BOUNDARY_ARTIFACTS = (
     "docs/REGISTERED-BOUNDARY-FUZZ.json",
     "docs/boundary/BOUNDARY-ADOPTION-DECISION.json",
@@ -349,33 +391,44 @@ def decision_and_mirror_surface(root: Path) -> dict[str, Any]:
     }
 
 
+def owner_question_shape(states: dict[str, str]) -> str:
+    """Classify the owner-dossier shape without leaking clone/tree provenance into the audit bytes.
+
+    Both shapes are admissible evidence states: the ordinary integration tree has every owner
+    question open, while the rehearsal's hypothetical post-removal tree records the branch
+    deletion as an operational act. Which of those trees is validating must not change a
+    byte-pinned historical audit; the boundary being machine-checked is that the shape is one
+    of those two and that the owner/held questions themselves remain undecided.
+    """
+    open_states = {key: value for key, value in states.items() if "NOT DECIDED" in value or value.startswith("open")}
+    deletion_recorded = states.get("waiver-branch-deletion", "").startswith("recorded: post_delete is present")
+    if len(open_states) == len(states) and bool(states):
+        return "pre-delete"
+    if deletion_recorded and len(open_states) == len(states) - 1 and "waiver-branch-deletion" not in open_states:
+        return "post-delete-recorded"
+    return "invalid"
+
+
 def owner_boundaries(root: Path) -> dict[str, Any]:
     dossier = _load_json(root, "docs/OWNER-DECISION-DOSSIER.json")
     packet = _load_json(root, "docs/observations/held-run-owner-packet/packet.json")
     rehearsal = _load_json(root, "docs/observations/held-run-owner-packet/history-rehearsal.json")
     questions = dossier.get("questions") or {}
     states = {key: str((value.get("current_facts") or {}).get("decision_status") or value.get("state")) for key, value in questions.items()}
-    open_states = {key: value for key, value in states.items() if "NOT DECIDED" in value or value.startswith("open")}
-    deletion_state = states.get("waiver-branch-deletion", "")
-    deletion_recorded = deletion_state.startswith("recorded: post_delete is present")
-    pre_delete_shape = len(open_states) == len(states) and bool(states)
-    post_delete_shape = deletion_recorded and len(open_states) == len(states) - 1 and "waiver-branch-deletion" not in open_states
+    shape = owner_question_shape(states)
     return {
         "owner_dossier_decided": dossier.get("decided"),
-        "question_states": states,
-        "questions_open_or_not_decided": sorted(open_states),
-        "all_questions_open_or_not_decided": pre_delete_shape,
-        "waiver_branch_deletion_recorded_postdelete": deletion_recorded,
-        "owner_question_shape": "pre-delete" if pre_delete_shape else ("post-delete-recorded" if post_delete_shape else "invalid"),
+        "admissible_owner_question_shapes": ["pre-delete", "post-delete-recorded"],
+        "owner_question_shape_is_admissible": shape != "invalid",
         "held_packet_decision_status": (packet.get("decision") or {}).get("status"),
         "held_rehearsal_decision": rehearsal.get("decision"),
         "held_boundaries_intact": bool(
             dossier.get("decided") == "no"
-            and (pre_delete_shape or post_delete_shape)
+            and shape != "invalid"
             and (packet.get("decision") or {}).get("status") == "NOT DECIDED"
             and rehearsal.get("decision") == "NOT DECIDED"
         ),
-        "what": "The audit verifies boundaries; it does not evaluate which owner answer would be right. In the hypothetical post-removal tree the branch-deletion question is a recorded operational act, while the waiver-rule and held-run questions must remain undecided.",
+        "what": "The audit verifies boundaries; it does not evaluate which owner answer would be right. In the hypothetical post-removal tree the branch-deletion question is a recorded operational act, while the waiver-rule and held-run questions must remain undecided. The current shape is deliberately not copied into the byte-pinned packet.",
     }
 
 
@@ -393,29 +446,111 @@ def frozen_input_surface(root: Path, found: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def cascade_checks(root: Path) -> dict[str, Any]:
-    """Focused offline currency checks whose refusal is the verifier's operational cascade."""
-    commands = {
-        "postdelete_rehearsal_currency": ["scripts/history_waiver_followup.py", "check"],
-        "runbook_rehearsal_currency": ["scripts/history_waiver_owner.py", "check"],
-        "owner_dossier_currency": ["scripts/owner_decision_dossier.py", "--check"],
-        "strict_red_ledger": ["scripts/ci_red_history.py", "--check", "--strict"],
-    }
+CASCADE_COMMANDS = {
+    "postdelete_rehearsal_currency": ["scripts/history_waiver_followup.py", "check"],
+    "runbook_rehearsal_currency": ["scripts/history_waiver_owner.py", "check"],
+    "owner_dossier_currency": ["scripts/owner_decision_dossier.py", "--check"],
+    "strict_red_ledger": ["scripts/ci_red_history.py", "--check", "--strict"],
+}
+
+
+def live_cascade_checks(root: Path) -> dict[str, Any]:
+    """Run the focused offline currency checks. Used to take the pinned observation, not by `build`."""
     rows = {}
-    for key, command in commands.items():
+    for key, command in CASCADE_COMMANDS.items():
         done = subprocess.run([sys.executable, *command], cwd=root, capture_output=True, text=True, check=False)
         output = (done.stdout + "\n" + done.stderr).strip()
         rows[key] = {
             "exit_code": done.returncode,
             "passes": done.returncode == 0,
-            # Categories only, not the full volatile message: adding the next decision entry must not
-            # make this audit impossible to fix-point, while the pass/fail state remains exact.
+            # Categories only, not the full volatile message: the byte-pinned audit carries the
+            # exact state while staying independent of message wording that merely dates a refusal.
             "refusal_mentions_rehearsal_or_retake": bool(re.search(r"rehears|retake|ledger|not what the evidence gives", output, re.IGNORECASE)),
+            "output_sha256": hashlib.sha256(output.encode()).hexdigest(),
         }
+    return rows
+
+
+def capture_cascade_observation(root: Path) -> dict[str, Any]:
+    """Take the immutable pre-removal cascade observation the historical audit is allowed to cite."""
+    rows = live_cascade_checks(root)
     return {
+        "schema": CASCADE_INPUT_SCHEMA,
+        "what": "One pinned observation of the wave-20 audit's operational-cascade checks in the pre-removal integration tree. It is evidence cited by the historical audit, not a live reading of whichever clone or post-removal rehearsal tree later validates this repository.",
+        "captured_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "captured_on_base_commit": _git(root, "rev-parse", "HEAD"),
+        "capture_boundary": "the commands were run before the lane commit that first carried this file; the lane's source edits did not alter the evidence those commands read",
         "checks": rows,
         "operational_cascade_still_open": any(not row["passes"] for row in rows.values()),
-        "what": "These are lightweight currency checks only. Passing them would not perform the heavyweight rehearsals they demand; failing them here corroborates the cascade half of the verifier's classification.",
+    }
+
+
+def load_cascade_input(root: Path) -> dict[str, Any]:
+    if not (root / CASCADE_INPUT).is_file():
+        raise AuditError(f"{CASCADE_INPUT} is missing")
+    if _sha256_file(root, CASCADE_INPUT) != EXPECTED_CASCADE_INPUT_SHA256:
+        raise AuditError(f"{CASCADE_INPUT} is pinned observation evidence and no longer has its expected SHA-256")
+    found = _load_json(root, CASCADE_INPUT)
+    if found.get("schema") != CASCADE_INPUT_SCHEMA:
+        raise AuditError(f"{CASCADE_INPUT}: schema is not {CASCADE_INPUT_SCHEMA}")
+    return found
+
+
+def cascade_input_problems(found: dict[str, Any]) -> list[str]:
+    problems: list[str] = []
+    if found.get("captured_on_base_commit") != EXPECTED_CASCADE_OBSERVATION_BASE:
+        problems.append("the cascade observation does not name the wave-22 integrated base it was taken on")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", str(found.get("captured_at") or "")):
+        problems.append("the cascade observation has no UTC capture timestamp")
+    rows = found.get("checks")
+    if not isinstance(rows, dict) or set(rows) != set(CASCADE_COMMANDS):
+        problems.append("the cascade observation does not carry exactly the four named checks")
+        rows = {}
+    for key in CASCADE_COMMANDS:
+        row = rows.get(key) if isinstance(rows, dict) else None
+        if not isinstance(row, dict):
+            problems.append(f"the cascade observation row for {key} is not an object")
+            continue
+        passes = row.get("passes")
+        if not isinstance(row.get("exit_code"), int) or not isinstance(passes, bool) or passes != (row.get("exit_code") == 0):
+            problems.append(f"the cascade observation row for {key} does not carry an exact exit/pass pair")
+        if not isinstance(row.get("refusal_mentions_rehearsal_or_retake"), bool):
+            problems.append(f"the cascade observation row for {key} does not carry the refusal category as a boolean")
+        if not re.fullmatch(r"[0-9a-f]{64}", str(row.get("output_sha256") or "")):
+            problems.append(f"the cascade observation row for {key} does not pin its output digest")
+        expected_row = EXPECTED_CASCADE_ROWS[key]
+        if {field: row.get(field) for field in expected_row} != expected_row:
+            problems.append(f"the cascade observation row for {key} is not the pinned pre-removal observation")
+    if found.get("operational_cascade_still_open") is not any(isinstance(row, dict) and not row.get("passes") for row in (rows or {}).values()):
+        problems.append("the cascade observation's still-open boolean is not derived from its rows")
+    if "not a live reading" not in str(found.get("what") or ""):
+        problems.append("the cascade observation does not say that it is not a live reading")
+    return problems
+
+
+def cascade_checks(root: Path) -> dict[str, Any]:
+    """The pinned pre-removal cascade observation cited by this historical audit.
+
+    This function deliberately does not rerun the four currency checks. In the scratch tree a
+    post-delete rehearsal validates, `history_waiver_followup.py check` can legitimately change
+    answer because the removal patch makes the old rehearsal record historical. A byte-pinned
+    audit of wave 20 cannot depend on that later tree shape; conflating the two was the
+    post-removal provenance defect this separation repairs.
+    """
+    found = load_cascade_input(root)
+    problems = cascade_input_problems(found)
+    if problems:
+        raise AuditError(f"{CASCADE_INPUT}: " + "; ".join(problems))
+    rows = found["checks"]
+    return {
+        "input": {
+            "file": CASCADE_INPUT,
+            "captured_at": found["captured_at"],
+            "captured_on_base_commit": found["captured_on_base_commit"],
+        },
+        "checks": rows,
+        "operational_cascade_still_open": found["operational_cascade_still_open"],
+        "what": "A pinned observation of lightweight currency checks in the pre-removal integration tree. Passing them would not have performed the heavyweight rehearsals they demand; failing them there corroborates the cascade half of the verifier's classification. This is not a live reading of the validating clone.",
     }
 
 
@@ -438,6 +573,9 @@ def build(root: Path) -> dict[str, Any]:
     problems = input_problems(found)
     if problems:
         raise AuditError("; ".join(problems))
+    negative_sha256 = _sha256_file(root, POSTREMOVAL_NEGATIVE_JSON)
+    if negative_sha256 != EXPECTED_POSTREMOVAL_NEGATIVE_JSON_SHA256:
+        raise AuditError(f"{POSTREMOVAL_NEGATIVE_JSON} is immutable negative evidence and no longer has its pinned SHA-256")
     red = red_tail_evidence(root, found)
     composition = composition_surface(root)
     boundary = boundary_surface(root)
@@ -460,7 +598,7 @@ def build(root: Path) -> dict[str, Any]:
         open_items.append("N2:wave20-decision-date-defects-still-present")
     return {
         "schema": SCHEMA,
-        "what": "Hostile procedural audit of the wave-20 integration verifier at the pinned needs-fix report. It separates corroborated substantive defects from cascade currency and records which smallest corrections this lane made; it is not a close verdict.",
+        "what": "Hostile procedural audit of the wave-20 integration verifier at the pinned needs-fix report. It separates corroborated substantive defects from the pinned pre-removal cascade-currency observation and records which smallest corrections the audit lane made; it is not a close verdict, and its cascade row is not a live reading of the validating clone.",
         "input": {
             "file": INPUT,
             "source_sha256": found["source"]["sha256"],
@@ -480,7 +618,7 @@ def build(root: Path) -> dict[str, Any]:
                 + ("the boundary downstream retake is complete" if not boundary["retake_incomplete"] else "boundary downstream debt remains machine-visible")
                 + ", the negative-evidence composition is " + ("repaired" if composition["b3_composition_repaired"] else "still incomplete")
                 + ", wave-20 red-run carriage is " + ("incomplete" if red["red_evidence_owed"] else "complete")
-                + ", and the operational cascade is " + ("still open" if cascade["operational_cascade_still_open"] else "currently closed")
+                + ", and the pinned pre-removal operational-cascade observation is " + ("still open" if cascade["operational_cascade_still_open"] else "closed")
             ),
         },
         "negative_evidence_composition": composition,
@@ -495,6 +633,14 @@ def build(root: Path) -> dict[str, Any]:
         "frozen_inputs": frozen,
         "draft_report_boundary": report,
         "open_items": open_items,
+        "postremoval_provenance_repair": {
+            "negative_record": POSTREMOVAL_NEGATIVE_JSON,
+            "negative_record_sha256": negative_sha256,
+            "negative_evidence_companions": [POSTREMOVAL_NEGATIVE_MD, POSTREMOVAL_NEGATIVE_LOG],
+            "negative_record_is_input_not_rewritten": True,
+            "repair": "the operational-cascade row is pinned to an explicit pre-removal observation instead of being rerun in whichever tree validates the repository",
+            "why": "the post-delete rehearsal's own validation showed that the scratch post-removal tree legitimately changes the followup currency answer; a byte-pinned historical audit cannot be byte-current if it silently re-reads that different evidence state",
+        },
         "corrections_implemented_in_this_lane": [
             "the wave-19 negative postdelete evidence is now in the close-chain waiver-owner evidence dependency tuple in the same position as the owner package's own evidence list",
             "the generated markdown half of that negative evidence is explicitly classified in the snapshot-claims control as dated negative evidence rather than a current snapshot observation",
@@ -530,6 +676,7 @@ def render_md(report: dict[str, Any]) -> str:
     owners = report["owner_and_held_boundaries"]
     frozen = report["frozen_inputs"]
     cascade = report["operational_cascade"]
+    repair = report["postremoval_provenance_repair"]
     lines = [
         "# Wave-20 integration hostile audit",
         "",
@@ -548,7 +695,8 @@ def render_md(report: dict[str, Any]) -> str:
         f"- Negative evidence composed into close-chain owner dependencies: {_yesno(composition['owner_package_and_close_chain_evidence_equal'])}; generated markdown classified: {_yesno(composition['markdown_classified_in_snapshot_claims'])}.",
         f"- Registered-boundary downstream retake incomplete: {_yesno(boundary['retake_incomplete'])}; stale digest artifacts: {len(boundary['artifacts_with_stale_gate_digest'])}; postdelete mutant rows in the committed fuzz report: {boundary['postdelete_negative_evidence_mutant_rows_in_committed_fuzz_report']}.",
         f"- Wave-20 red evidence still owed: {_yesno(red['red_evidence_owed'])}; runs not faithfully carried: {', '.join(str(x) for x in red['runs_not_faithfully_carried']) or 'none'}.",
-        f"- Operational cascade still open: {_yesno(cascade['operational_cascade_still_open'])}; check exit codes: " + ", ".join(f"{key}={row['exit_code']}" for key, row in cascade["checks"].items()) + ".",
+        f"- Pinned pre-removal operational-cascade observation still open: {_yesno(cascade['operational_cascade_still_open'])}; check exit codes: " + ", ".join(f"{key}={row['exit_code']}" for key, row in cascade["checks"].items()) + f". Captured at `{cascade['input']['captured_at']}` on base `{cascade['input']['captured_on_base_commit']}`; not a live reading of this validating clone.",
+        f"- Post-removal negative record preserved as immutable input: `{repair['negative_record']}` at SHA-256 `{repair['negative_record_sha256']}`; the provenance repair pins cascade evidence rather than rewriting that negative record.",
         f"- Existing evidence-archive check findings: {archive['existing_archive_check_finding_count']}; wave-20 archive objects: {archive['wave20_object_count']} (`{archive['wave20_closure_state']}`).",
     ]
     if waiver.get("waiver"):
@@ -564,7 +712,7 @@ def render_md(report: dict[str, Any]) -> str:
         f"- Owner/held boundaries intact: {_yesno(owners['held_boundaries_intact'])}; dossier decided: `{owners['owner_dossier_decided']}`; held rehearsal decision: `{owners['held_rehearsal_decision']}`.",
         f"- Frozen inputs unchanged over the audited integration range: {_yesno(frozen['frozen_inputs_unchanged'])}.",
         "",
-        "## Open items derived from this tree",
+        "## Open items derived from the pinned evidence and this tree's static artifacts",
         "",
         *[f"- `{item}`" for item in report["open_items"]],
         "",
@@ -610,16 +758,33 @@ def check(root: Path) -> list[str]:
     return errors
 
 
+def write_cascade_input(root: Path) -> None:
+    path = root / CASCADE_INPUT
+    if path.exists():
+        raise AuditError(f"{CASCADE_INPUT} already exists; a pinned observation is not rewritten in place")
+    observed = capture_cascade_observation(root)
+    problems = cascade_input_problems(observed)
+    if problems:
+        raise AuditError("the cascade observation just taken is not in its contract: " + "; ".join(problems))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(observed, indent=2, sort_keys=True) + "\n")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=_ROOT)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--write-cascade-input", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
-    if args.write == args.check:
-        parser.error("exactly one of --write or --check is required")
+    if sum((args.write, args.write_cascade_input, args.check)) != 1:
+        parser.error("exactly one of --write, --write-cascade-input or --check is required")
     root = args.root.resolve()
     try:
+        if args.write_cascade_input:
+            write_cascade_input(root)
+            print(f"w20-integration-audit: wrote pinned observation {CASCADE_INPUT}")
+            return 0
         if args.write:
             write_fixed_point(root)
             print(f"w20-integration-audit: wrote {OUT_JSON} and {OUT_MD}; the second rewrite moved no byte")

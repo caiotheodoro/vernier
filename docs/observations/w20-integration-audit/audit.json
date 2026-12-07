@@ -31,7 +31,7 @@
     "what": "Existing-archive correctness is distinct from the wave-20 closure state. Before the wave-20 archive lane, correctness without wave-20 objects corroborated archive debt; after it, correctness with a closed wave-20 record corroborates the repair. Neither is a validation verdict."
   },
   "failure_classification": {
-    "challenge_result": "supported in direction: the pinned wave-20 report was red; in this tree the boundary downstream retake is complete, the negative-evidence composition is repaired, wave-20 red-run carriage is complete, and the operational cascade is still open",
+    "challenge_result": "supported in direction: the pinned wave-20 report was red; in this tree the boundary downstream retake is complete, the negative-evidence composition is repaired, wave-20 red-run carriage is complete, and the pinned pre-removal operational-cascade observation is still open",
     "test_files": [
       "test_boundary_adoption_package.py",
       "test_boundary_survivor_prototypes.py",
@@ -102,55 +102,59 @@
     "checks": {
       "owner_dossier_currency": {
         "exit_code": 0,
+        "output_sha256": "be36a759b467dad76a68c76ee0087964fe02a6e8b5bd464d2bf204e5ea87e850",
         "passes": true,
         "refusal_mentions_rehearsal_or_retake": false
       },
       "postdelete_rehearsal_currency": {
         "exit_code": 1,
+        "output_sha256": "03f61e915fd7423582a26774bcd0192b8f3c901fce3f9cb9dbe0d372d5f5fb78",
         "passes": false,
         "refusal_mentions_rehearsal_or_retake": true
       },
       "runbook_rehearsal_currency": {
         "exit_code": 1,
+        "output_sha256": "c5b2cae48e7c63d1041e9597b6aaa3612720ce8e2d30cc672cd700a60c8476cc",
         "passes": false,
         "refusal_mentions_rehearsal_or_retake": true
       },
       "strict_red_ledger": {
         "exit_code": 1,
+        "output_sha256": "3f00eac9993a6584a8751a2e31666392a71f22d1ddee5221b5a6cac3127bdf32",
         "passes": false,
         "refusal_mentions_rehearsal_or_retake": true
       }
     },
+    "input": {
+      "captured_at": "2026-12-07T06:13:26Z",
+      "captured_on_base_commit": "186e405d145f3f3b142ad2335094414f607b0d23",
+      "file": "docs/observations/w20-integration-audit/operational-cascade-observation.json"
+    },
     "operational_cascade_still_open": true,
-    "what": "These are lightweight currency checks only. Passing them would not perform the heavyweight rehearsals they demand; failing them here corroborates the cascade half of the verifier's classification."
+    "what": "A pinned observation of lightweight currency checks in the pre-removal integration tree. Passing them would not have performed the heavyweight rehearsals they demand; failing them there corroborates the cascade half of the verifier's classification. This is not a live reading of the validating clone."
   },
   "owner_and_held_boundaries": {
-    "all_questions_open_or_not_decided": true,
+    "admissible_owner_question_shapes": [
+      "pre-delete",
+      "post-delete-recorded"
+    ],
     "held_boundaries_intact": true,
     "held_packet_decision_status": "NOT DECIDED",
     "held_rehearsal_decision": "NOT DECIDED",
     "owner_dossier_decided": "no",
-    "owner_question_shape": "pre-delete",
-    "question_states": {
-      "held-run": "NOT DECIDED",
-      "hub-upload": "open: the plan is a dry run and uploaded is no",
-      "human-paper-read": "open: no person attestation is in the ledger",
-      "private-comparison": "open: no real comparison or receipt exists in this clone",
-      "publication-state": "open as an owner decision: the evidence records mismatches and no correcting act",
-      "waiver-branch-deletion": "open: the remote observation still names the branch and post_delete is empty",
-      "waiver-rule": "open: the package prints NOT DECIDED"
-    },
-    "questions_open_or_not_decided": [
-      "held-run",
-      "hub-upload",
-      "human-paper-read",
-      "private-comparison",
-      "publication-state",
-      "waiver-branch-deletion",
-      "waiver-rule"
+    "owner_question_shape_is_admissible": true,
+    "what": "The audit verifies boundaries; it does not evaluate which owner answer would be right. In the hypothetical post-removal tree the branch-deletion question is a recorded operational act, while the waiver-rule and held-run questions must remain undecided. The current shape is deliberately not copied into the byte-pinned packet."
+  },
+  "postremoval_provenance_repair": {
+    "negative_evidence_companions": [
+      "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.md",
+      "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.validate.log"
     ],
-    "waiver_branch_deletion_recorded_postdelete": false,
-    "what": "The audit verifies boundaries; it does not evaluate which owner answer would be right. In the hypothetical post-removal tree the branch-deletion question is a recorded operational act, while the waiver-rule and held-run questions must remain undecided."
+    "negative_record": "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.json",
+    "negative_record_is_input_not_rewritten": true,
+    "negative_record_sha256": "54c773d3b78ab07c8899e368216ef6d3b6a38ac57e0889675cb49c1ce8c44be9",
+    "repair": "the operational-cascade row is pinned to an explicit pre-removal observation instead of being rerun in whichever tree validates the repository",
+    "why": "the post-delete rehearsal's own validation showed that the scratch post-removal tree legitimately changes the followup currency answer; a byte-pinned historical audit cannot be byte-current if it silently re-reads that different evidence state"
   },
   "red_tail_evidence": {
     "red_evidence_owed": false,
@@ -248,5 +252,5 @@
     "structural_fixed_point_supported": true,
     "what": "This is a byte/composition fixed point of one historical commit. It is not validation-green evidence, not a claim about later lane heads, and not proof that a post-push `--branch` invocation should pass after the remote moved."
   },
-  "what": "Hostile procedural audit of the wave-20 integration verifier at the pinned needs-fix report. It separates corroborated substantive defects from cascade currency and records which smallest corrections this lane made; it is not a close verdict."
+  "what": "Hostile procedural audit of the wave-20 integration verifier at the pinned needs-fix report. It separates corroborated substantive defects from the pinned pre-removal cascade-currency observation and records which smallest corrections the audit lane made; it is not a close verdict, and its cascade row is not a live reading of the validating clone."
 }
