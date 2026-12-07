@@ -527,6 +527,11 @@ def test_only_the_identifier_explicitly_called_a_hypothetical_run_is_not_an_evid
     assert ea._run_ids("Run 99999999999 completed failure.") == ["99999999999"]
 
 
+def test_an_identifier_explicitly_called_an_artifact_is_not_a_run_reference() -> None:
+    text = "Run 46000000001 is evidence; artifact `16025959894` is its validation-log zip, and artifact 16025959895 is named too."
+    assert ea._run_ids(text) == ["46000000001"]
+
+
 # --- closing a wave: the derived record, the handoff block, and one command -------------------
 
 
@@ -710,7 +715,8 @@ def test_the_narrowed_run_id_pattern_reads_every_archived_report_run_reference_e
     for report in reports:
         text = (_REPO / report["object"]).read_text()
         hypothetical = set(ea._HYPOTHETICAL_RUN_ID.findall(text))
-        assert ea._run_ids(text) == sorted(set(former.findall(text)) - hypothetical), report["title"]
+        artifacts = set(ea._ARTIFACT_ID.findall(text))
+        assert ea._run_ids(text) == sorted(set(former.findall(text)) - hypothetical - artifacts), report["title"]
 
 
 def test_the_sixth_wave_s_reports_are_held_and_the_integration_report_s_status_is_answered_from_objects() -> None:

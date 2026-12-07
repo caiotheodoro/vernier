@@ -270,6 +270,10 @@ _RUN_ID = re.compile(r"(?<![\da-f.])\d{11}(?![\da-f.])")
 # exact phrase is narrow on purpose: only the identifier in `hypothetical run <id>` is
 # excluded, never the other run ids in the same report or paragraph.
 _HYPOTHETICAL_RUN_ID = re.compile(r"\bhypothetical\s+run\s+(?<![\da-f.])(\d{11})(?![\da-f.])", re.IGNORECASE)
+# GitHub artifact ids and workflow-run ids are both eleven-digit decimal identifiers, but they
+# are different namespaces. A report that explicitly calls one an artifact is not claiming that
+# number as hosted-run evidence, and asking the runs API for it can only produce a spurious 404.
+_ARTIFACT_ID = re.compile(r"\bartifact\s+`?(?<![\da-f.])(\d{11})(?![\da-f.])`?", re.IGNORECASE)
 # Words by which a report says a run it names had not ended when the report was written.
 _UNFINISHED = re.compile(
     r"in[ _-]progress|not (?:yet )?(?:finished|concluded|completed)|unfinished|still running|queued|no conclusion|unobserved|read to completion",
@@ -398,7 +402,8 @@ def _store(root: Path, data: bytes, suffix: str) -> str:
 
 def _run_ids(text: str) -> list[str]:
     hypothetical = set(_HYPOTHETICAL_RUN_ID.findall(text))
-    return sorted(set(_RUN_ID.findall(text)) - hypothetical)
+    artifacts = set(_ARTIFACT_ID.findall(text))
+    return sorted(set(_RUN_ID.findall(text)) - hypothetical - artifacts)
 
 
 def _ci_runs(root: Path) -> dict[str, dict[str, Any]]:
