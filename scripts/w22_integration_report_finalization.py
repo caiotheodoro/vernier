@@ -20,7 +20,6 @@ import argparse
 import hashlib
 import json
 import re
-import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -30,6 +29,7 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import integration_report_wording as wording  # noqa: E402
+import strict_red_recount as recount  # noqa: E402
 
 OBS_DIR = Path("docs/observations/integration-report-finalization")
 DRAFT_SOURCE = OBS_DIR / "w22-draft-source.md"
@@ -68,13 +68,6 @@ REQUIRED_VERIFIER_PHRASES = (
     "79 passed, 1 failed",
     "clone-object-database dependent",
 )
-
-
-def _git(root: Path, *args: str) -> str:
-    result = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, check=False)
-    if result.returncode != 0:
-        raise RuntimeError(f"git {' '.join(args)} failed: {result.stderr.strip()}")
-    return result.stdout
 
 
 def _parse_timestamp(value: str) -> datetime:
@@ -159,40 +152,18 @@ def strict_ledger_problems(root: Path) -> list[str]:
 
 def compute_strict_red_count(root: Path) -> dict[str, Any]:
     """Recount the exact wave-22 final-head range; never transcribe the count."""
-    horizon = _git(root, "rev-parse", STRICT_HORIZON).strip()
-    head = _git(root, "rev-parse", WAVE22_HEAD).strip()
-    if horizon != STRICT_HORIZON:
-        raise RuntimeError(f"{STRICT_HORIZON} resolves to {horizon}")
-    if head != WAVE22_HEAD:
-        raise RuntimeError(f"{WAVE22_HEAD} resolves to {head}")
-    ancestry = subprocess.run(
-        ["git", "-C", str(root), "merge-base", "--is-ancestor", STRICT_HORIZON, WAVE22_HEAD],
-        capture_output=True,
-        text=True,
-        check=False,
+    evidence = recount.compute_range_count(
+        root,
+        STRICT_HORIZON,
+        WAVE22_HEAD,
+        meaning="procedural strict-red recount at the pinned wave-22 final evidence head; not validation green, ledger completion, or a close claim",
     )
-    if ancestry.returncode != 0:
-        raise RuntimeError(f"{STRICT_HORIZON} is not an ancestor of {WAVE22_HEAD}: {ancestry.stderr.strip()}")
-    revision_range = f"{STRICT_HORIZON}..{WAVE22_HEAD}"
-    commits = tuple(_git(root, "rev-list", "--reverse", revision_range).splitlines())
-    merge_count_text = _git(root, "rev-list", "--count", "--merges", revision_range).strip()
     horizon_observation = strict_ledger_horizon_observation(root)
     horizon_observation_bytes = json.dumps(horizon_observation, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    evidence: dict[str, Any] = {
-        "schema": "vernier.w22_strict_red_count.v1",
-        "strict_ledger_horizon_commit": STRICT_HORIZON,
-        "strict_ledger_horizon_evidence": {
-            "observed_at": horizon_observation.get("observed_at"),
-            "taken_at_commit": horizon_observation.get("taken_at_commit"),
-            "observation_sha256": hashlib.sha256(horizon_observation_bytes).hexdigest(),
-        },
-        "wave22_final_head": WAVE22_HEAD,
-        "revision_range": revision_range,
-        "commit_count": len(commits),
-        "merge_commit_count": int(merge_count_text),
-        "commits_after_horizon": list(commits),
-        "count_method": f"len(commits_after_horizon), where commits_after_horizon is git rev-list --reverse {revision_range}; merge count uses --merges on the same range",
-        "meaning": "procedural strict-red recount at the pinned wave-22 final evidence head; not validation green, ledger completion, or a close claim",
+    evidence["strict_ledger_horizon_evidence"] = {
+        "observed_at": horizon_observation.get("observed_at"),
+        "taken_at_commit": horizon_observation.get("taken_at_commit"),
+        "observation_sha256": hashlib.sha256(horizon_observation_bytes).hexdigest(),
     }
     problems = strict_count_problems(evidence)
     if problems:
@@ -201,14 +172,7 @@ def compute_strict_red_count(root: Path) -> dict[str, Any]:
 
 
 def strict_count_problems(evidence: dict[str, Any]) -> list[str]:
-    problems: list[str] = []
-    commits = evidence.get("commits_after_horizon")
-    if evidence.get("schema") != "vernier.w22_strict_red_count.v1":
-        problems.append(f"schema is {evidence.get('schema')!r}")
-    if evidence.get("strict_ledger_horizon_commit") != STRICT_HORIZON:
-        problems.append("the horizon is not the pinned strict-ledger observation commit")
-    if evidence.get("wave22_final_head") != WAVE22_HEAD:
-        problems.append("the recounted head is not the pinned wave-22 final evidence head")
+    problems = recount.range_count_problems(evidence, STRICT_HORIZON, WAVE22_HEAD)
     horizon_evidence = evidence.get("strict_ledger_horizon_evidence")
     if not isinstance(horizon_evidence, dict):
         problems.append("strict_ledger_horizon_evidence is not an object")
@@ -220,20 +184,6 @@ def strict_count_problems(evidence: dict[str, Any]) -> list[str]:
         digest = horizon_evidence.get("observation_sha256")
         if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
             problems.append("strict_ledger_horizon_evidence lacks a sha256 digest")
-    if not isinstance(commits, list) or not commits or not all(isinstance(commit, str) and re.fullmatch(r"[0-9a-f]{40}", commit) for commit in commits):
-        problems.append("commits_after_horizon is not a non-empty list of full commit hashes")
-        commits = []
-    if isinstance(commits, list):
-        if len(set(commits)) != len(commits):
-            problems.append("the recount range contains duplicate commit hashes")
-        if commits[-1] != WAVE22_HEAD:
-            problems.append("the recount range does not end at the pinned wave-22 final head")
-        if STRICT_HORIZON in commits:
-            problems.append("the horizon commit is incorrectly inside the after-horizon range")
-        if evidence.get("commit_count") != len(commits):
-            problems.append(f"commit_count is {evidence.get('commit_count')!r}, not len(commits)={len(commits)}")
-    if not isinstance(evidence.get("merge_commit_count"), int) or int(evidence.get("merge_commit_count", -1)) < 0:
-        problems.append("merge_commit_count is not a non-negative integer")
     return sorted(set(problems))
 
 
@@ -319,7 +269,7 @@ def render_final_report(root: Path) -> tuple[str, str]:
         "",
         corrected_bullet,
         "",
-        "This is a historical correction about the pinned final evidence head. If a later lawful close-order phase retakes the ledger horizon, that later state needs its own exact-head recount; this artifact neither predicts nor blocks it.",
+        "This is a historical correction about the pinned final evidence head. If a later lawful close-order phase retakes the ledger horizon, that later state needs its own exact-head recount. The reusable machinery for that recount is `scripts/strict_red_recount.py`, which requires the full horizon and full exact report head rather than reading the worktree's current HEAD; this artifact neither predicts nor blocks that later recount.",
         "",
         "## Adjacent report defect explicitly not repaired here",
         "",

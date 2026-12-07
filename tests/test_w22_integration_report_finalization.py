@@ -12,6 +12,7 @@ _REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO / "scripts"))
 
 import integration_report_wording as wording  # noqa: E402
+import strict_red_recount as recount  # noqa: E402
 import w22_integration_report_finalization as finalization  # noqa: E402
 
 PYTHON = sys.executable
@@ -38,13 +39,28 @@ def test_the_strict_red_recount_is_machine_computed_at_the_final_head() -> None:
     evidence = finalization.compute_strict_red_count(_REPO)
     assert finalization.strict_count_problems(evidence) == []
     assert evidence["strict_ledger_horizon_commit"] == "451b270679a963d6c0100c4b0c9f553d322c51a0"
-    assert evidence["wave22_final_head"] == "186e405d145f3f3b142ad2335094414f607b0d23"
+    assert evidence["final_head"] == "186e405d145f3f3b142ad2335094414f607b0d23"
     assert evidence["commit_count"] == 21
     assert evidence["commit_count"] == len(evidence["commits_after_horizon"])
     assert evidence["merge_commit_count"] == 7
-    assert evidence["commits_after_horizon"][-1] == evidence["wave22_final_head"]
+    assert evidence["commits_after_horizon"][-1] == evidence["final_head"]
     committed = json.loads((_REPO / finalization.COUNT_ARTIFACT).read_text(encoding="utf-8"))
     assert committed == evidence
+
+
+def test_the_recount_machinery_retakes_whatever_exact_head_a_report_describes() -> None:
+    """The pre-reconciliation head really is 20; the final head really is 21."""
+    horizon = "451b270679a963d6c0100c4b0c9f553d322c51a0"
+    pre_final = "2498d9168fbeb6f62b19c9a062ada78e884168fa"
+    final_head = "186e405d145f3f3b142ad2335094414f607b0d23"
+    pre_final_evidence = recount.compute_range_count(_REPO, horizon, pre_final, meaning="test exact-head recount")
+    final_evidence = recount.compute_range_count(_REPO, horizon, final_head, meaning="test exact-head recount")
+    zero_evidence = recount.compute_range_count(_REPO, horizon, horizon, meaning="test empty exact-head recount")
+    assert pre_final_evidence["commit_count"] == 20
+    assert final_evidence["commit_count"] == 21
+    assert zero_evidence["commit_count"] == 0
+    assert zero_evidence["commits_after_horizon"] == []
+    assert final_evidence["commits_after_horizon"][-2:] == [pre_final, final_head]
 
 
 def test_the_final_report_corrects_20_to_21_without_close_or_green_claims() -> None:
@@ -52,6 +68,8 @@ def test_the_final_report_corrects_20_to_21_without_close_or_green_claims() -> N
     assert "machine-final strict-red-count correction" in rendered
     assert "21 commits after it are more than run-record changes" in rendered
     assert "The number in this paragraph is rendered from that artifact computation, not transcribed." in rendered
+    assert "scripts/strict_red_recount.py" in rendered
+    assert "rather than reading the worktree's current HEAD" in rendered
     assert "pre-final-commit count not retaken after the reconciliation commit" in rendered
     assert "79 passed, 1 failed" in rendered
     assert "no machine-final endorsement of the draft's 80-test batch claim" in rendered

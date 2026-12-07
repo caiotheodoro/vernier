@@ -24,15 +24,15 @@
     "186e405d145f3f3b142ad2335094414f607b0d23"
   ],
   "count_method": "len(commits_after_horizon), where commits_after_horizon is git rev-list --reverse 451b270679a963d6c0100c4b0c9f553d322c51a0..186e405d145f3f3b142ad2335094414f607b0d23; merge count uses --merges on the same range",
+  "final_head": "186e405d145f3f3b142ad2335094414f607b0d23",
   "meaning": "procedural strict-red recount at the pinned wave-22 final evidence head; not validation green, ledger completion, or a close claim",
   "merge_commit_count": 7,
   "revision_range": "451b270679a963d6c0100c4b0c9f553d322c51a0..186e405d145f3f3b142ad2335094414f607b0d23",
-  "schema": "vernier.w22_strict_red_count.v1",
+  "schema": "vernier.strict_red_range_count.v1",
   "strict_ledger_horizon_commit": "451b270679a963d6c0100c4b0c9f553d322c51a0",
   "strict_ledger_horizon_evidence": {
     "observation_sha256": "aa046100102270f85092c124840afa775ecaca9fbbba3f8220e915e55766db1e",
     "observed_at": "2026-12-07T01:04:11Z",
     "taken_at_commit": "451b270679a963d6c0100c4b0c9f553d322c51a0"
-  },
-  "wave22_final_head": "186e405d145f3f3b142ad2335094414f607b0d23"
+  }
 }

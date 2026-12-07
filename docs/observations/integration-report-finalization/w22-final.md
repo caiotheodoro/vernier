@@ -22,13 +22,13 @@ The authoritative verifier input corrects it:
 
 > 2. The strict-red paragraph says 20 commits follow the ledger horizon (`vernier-integration.md:141`). At the final head the strict checker and `git rev-list` both count **21**. This appears to be a pre-final-commit count not retaken after the reconciliation commit. It is minor compared with B2 but should be corrected.
 
-This control independently recomputed the range `451b270679a963d6c0100c4b0c9f553d322c51a0..186e405d145f3f3b142ad2335094414f607b0d23` with git. The machine-readable artifact `docs/observations/integration-report-finalization/w22-strict-red-count.json` has sha256 `b825aa7255ac08924d9f8b89360ad9bdc66455cf14ecb389664c58908cd5b391` and lists every commit hash in that range. Its count is the length of that list: 21 commits, of which 7 are merge commits. The number in this paragraph is rendered from that artifact computation, not transcribed.
+This control independently recomputed the range `451b270679a963d6c0100c4b0c9f553d322c51a0..186e405d145f3f3b142ad2335094414f607b0d23` with git. The machine-readable artifact `docs/observations/integration-report-finalization/w22-strict-red-count.json` has sha256 `f5161d20ca8868ef71b8a80945a624c180a3a6ad2fc54cfd7452167ed29b50da` and lists every commit hash in that range. Its count is the length of that list: 21 commits, of which 7 are merge commits. The number in this paragraph is rendered from that artifact computation, not transcribed.
 
 For the wave-22 final evidence head and the ledger state described by the draft, the corrected bullet is:
 
 - `python3 scripts/ci_red_history.py --check --strict` exits 1. The strict ledger horizon is still the wave-21 observation at `451b270679a9`; 21 commits after it are more than run-record changes, and the run record does not yet name `hillclimb/w22-integrated-vernier`. This is expected close-order debt, not a reason to rewrite history.
 
-This is a historical correction about the pinned final evidence head. If a later lawful close-order phase retakes the ledger horizon, that later state needs its own exact-head recount; this artifact neither predicts nor blocks it.
+This is a historical correction about the pinned final evidence head. If a later lawful close-order phase retakes the ledger horizon, that later state needs its own exact-head recount. The reusable machinery for that recount is `scripts/strict_red_recount.py`, which requires the full horizon and full exact report head rather than reading the worktree's current HEAD; this artifact neither predicts nor blocks that later recount.
 
 ## Adjacent report defect explicitly not repaired here
 
