@@ -3642,12 +3642,12 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/AVAILABILITY.json:added.red_attempt_kept",
-"outcome":"refused"
+"id":"dated-foreign:docs/AVAILABILITY.json:added.receipt_in_tree",
+"outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/AVAILABILITY.json:added.no_pull_request",
+"id":"dated-foreign:docs/AVAILABILITY.json:added.no_key_material",
 "outcome":"passed"
 },
 {
@@ -3657,7 +3657,7 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/AVAILABILITY.json:weaker_than_d141_on_the_committed_evidence",
+"id":"dated-foreign:docs/AVAILABILITY.json:version_renamed",
 "outcome":"passed"
 },
 {
@@ -3697,17 +3697,17 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/CI-RED-HISTORY.json:rehearsal_all_ok",
+"id":"dated-foreign:docs/CI-RED-HISTORY.json:refuses_from_raising_alone",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/CI-RED-HISTORY.json:honest_receipt_imported",
+"id":"dated-foreign:docs/CI-RED-HISTORY.json:honest_absence_accepted",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/CI-RED-HISTORY.json:added.version_tag_on_github",
+"id":"dated-foreign:docs/CI-RED-HISTORY.json:added.validate_requested",
 "outcome":"passed"
 },
 {
@@ -3752,22 +3752,22 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/CI-RUNS.json:ledger adds the run exactly once",
-"outcome":"refused"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/CI-RUNS.json:added.first_rater_primary_file_is_in_FROZEN_sha256",
+"id":"dated-foreign:docs/CI-RUNS.json:is_fork",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/CI-RUNS.json:p_is_the_exact_test_of_the_counts",
+"id":"dated-foreign:docs/CI-RUNS.json:added.failed_in_log",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/CI-RUNS.json:added.cli_writes_first_rater_extension_labels_to_that_file",
+"id":"dated-foreign:docs/CI-RUNS.json:orders_differ",
+"outcome":"passed"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/CI-RUNS.json:added.clean",
 "outcome":"passed"
 },
 {
@@ -3787,7 +3787,7 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.receipt_from_before_merge_never_current",
+"id":"dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.real_red_head_is_ancestor_of_synthetic_candidate",
 "outcome":"refused"
 },
 {
@@ -3797,13 +3797,13 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.validate_requested",
+"id":"dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.uploaded",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/DINOV2-OWNER-DECISION.json:tampered_receipt_refused_by_key_holder",
-"outcome":"passed"
+"id":"dated-foreign:docs/DINOV2-OWNER-DECISION.json:table_12_row_found",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
@@ -3842,8 +3842,8 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:snapshot_is_memory_only",
-"outcome":"refused"
+"id":"dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:single_ref_reaches_blob",
+"outcome":"passed"
 },
 {
 "family":"dated-foreign",
@@ -3852,13 +3852,13 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:contains_version_tag",
+"id":"dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:contains_github_main",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:header_is_the_only_section_on_the_page",
-"outcome":"refused"
+"id":"dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:header_closed_by_its_own_quote",
+"outcome":"passed"
 },
 {
 "family":"dated-foreign",
@@ -3897,18 +3897,18 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.pins_hold",
-"outcome":"passed"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:waived_finding_is_the_only_finding_deletion_removes",
-"outcome":"passed"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:the red first attempt is immutable in the hypothetical rerun control",
+"id":"dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.parts_sum_to_pooled",
 "outcome":"refused"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:version_tag_has_uploaded_assets",
+"outcome":"passed"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:tagged",
+"outcome":"passed"
 },
 {
 "family":"dated-foreign",
@@ -3952,7 +3952,12 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:ci_workflow_carries_install_command",
+"id":"dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:checkout_on_a_github_branch",
+"outcome":"passed"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.hand_cells_sum_to_n",
 "outcome":"refused"
 },
 {
@@ -3962,12 +3967,7 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.head_reaches_blob",
-"outcome":"passed"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.ledger_is_memory_only",
+"id":"dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.ledger_and_record_agree_after_update",
 "outcome":"refused"
 },
 {
@@ -4007,22 +4007,22 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HF-DATASET-LOAD.json:added.stamped",
-"outcome":"passed"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/HF-DATASET-LOAD.json:github_compare_agrees_with_clone",
-"outcome":"passed"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/HF-DATASET-LOAD.json:added.ledger_is_memory_only",
+"id":"dated-foreign:docs/HF-DATASET-LOAD.json:added.source_validate_ran",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HF-DATASET-LOAD.json:added.no_key_material",
+"id":"dated-foreign:docs/HF-DATASET-LOAD.json:gated",
+"outcome":"passed"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/HF-DATASET-LOAD.json:added.ledger_and_record_agree_after_update",
+"outcome":"refused"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/HF-DATASET-LOAD.json:added.no_fork",
 "outcome":"passed"
 },
 {
@@ -4067,13 +4067,13 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HF-PLAN-CONTINUITY.json:head_does_not_reach_blob",
-"outcome":"passed"
+"id":"dated-foreign:docs/HF-PLAN-CONTINUITY.json:hand_cells_sum_to_n",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HF-PLAN-CONTINUITY.json:paper_source_is_version_tag_source",
-"outcome":"passed"
+"id":"dated-foreign:docs/HF-PLAN-CONTINUITY.json:page_carries_run",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
@@ -4117,7 +4117,7 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HF-PUBLISH-PLAN.json:redirect_limit_exceeded",
+"id":"dated-foreign:docs/HF-PUBLISH-PLAN.json:red_head_is_refused_for_close",
 "outcome":"refused"
 },
 {
@@ -4127,17 +4127,17 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HF-PUBLISH-PLAN.json:added.checkout_on_a_github_branch",
+"id":"dated-foreign:docs/HF-PUBLISH-PLAN.json:added.checkout_is_version_tag",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HF-PUBLISH-PLAN.json:added.page_carries_run",
+"id":"dated-foreign:docs/HF-PUBLISH-PLAN.json:added.p_is_the_exact_test_of_the_counts",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.refuses",
+"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:refuses",
 "outcome":"passed"
 },
 {
@@ -4147,7 +4147,7 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:held",
+"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.held",
 "outcome":"passed"
 },
 {
@@ -4162,28 +4162,28 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.everything_less_run_46551917799",
+"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:everything_less_run_46551917799",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:rules_at_head",
+"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.rollback_refused",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:gated",
+"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.foreign_commit_receipt_refused",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.validate_ran",
+"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:untracked_or_modified_after_commit",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:measurements_are_of_the_candidate_record",
-"outcome":"refused"
+"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.worktree_clean",
+"outcome":"passed"
 },
 {
 "family":"dated-foreign",
@@ -4267,23 +4267,23 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.fma",
+"id":"dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.flags_equal_the_freezing_machines",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.tagged",
-"outcome":"passed"
+"id":"dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.stamp_is_current",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:push_filter_matches",
-"outcome":"passed"
+"id":"dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:push_1_is_the_red_intermediate",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:credential_present",
-"outcome":"passed"
+"id":"dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:control_is_semantic_not_style",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
@@ -4322,17 +4322,17 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.version_tag_on_github",
+"id":"dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.validate_requested",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/OWNER-DECISION-DOSSIER.json:head_does_not_reach_blob",
-"outcome":"passed"
+"id":"dated-foreign:docs/OWNER-DECISION-DOSSIER.json:hand_cells_sum_to_n",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.rehearsal_all_ok",
+"id":"dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.refuses_from_raising_alone",
 "outcome":"passed"
 },
 {
@@ -4377,23 +4377,23 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.receipt_from_before_merge_never_current",
+"id":"dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.real_red_head_is_ancestor_of_synthetic_candidate",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.contradictory_same_attempt_is_detected",
-"outcome":"refused"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.hub_space_serves_retracted_manipulation_ece",
+"id":"dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.contains_version_tag",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:real_red_head_is_ancestor_of_synthetic_candidate",
-"outcome":"refused"
+"id":"dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.hub_dataset_card_is_repo_card",
+"outcome":"passed"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:pushed",
+"outcome":"passed"
 },
 {
 "family":"dated-foreign",
@@ -4432,23 +4432,23 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-RC-RECONCILE.json:added.rescue_branch_is_not_a_close_candidate",
-"outcome":"refused"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-RC-RECONCILE.json:orders_differ",
+"id":"dated-foreign:docs/PAPER-RC-RECONCILE.json:added.removal_whole",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-RC-RECONCILE.json:discordant_counts_agree",
+"id":"dated-foreign:docs/PAPER-RC-RECONCILE.json:order_model_carries_three_red_candidates_forward",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-RC-RECONCILE.json:push_filter_matches",
+"id":"dated-foreign:docs/PAPER-RC-RECONCILE.json:deposited",
 "outcome":"passed"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/PAPER-RC-RECONCILE.json:push_1_is_the_red_intermediate",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
@@ -4492,17 +4492,17 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-RC.json:merged_head_receipt_imported",
+"id":"dated-foreign:docs/PAPER-RC.json:measurements_are_of_the_candidate_record",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-RC.json:added.the sample final-report wording passes its own control",
-"outcome":"refused"
+"id":"dated-foreign:docs/PAPER-RC.json:added.tampered_receipt_refused_by_key_holder",
+"outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-RC.json:integrated_chronology_keeps_three_red_heads_ordered",
+"id":"dated-foreign:docs/PAPER-RC.json:input_is_exact_verifier_red_set",
 "outcome":"refused"
 },
 {
@@ -4542,22 +4542,22 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-READ-COVERAGE.json:everything_committed",
-"outcome":"passed"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-READ-COVERAGE.json:serves_manipulation_ece",
-"outcome":"passed"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-READ-COVERAGE.json:no_synthetic_green_run_invented",
+"id":"dated-foreign:docs/PAPER-READ-COVERAGE.json:every_commit_in_this_history",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-READ-COVERAGE.json:red_first_attempts_immutable_in_rerun_control",
+"id":"dated-foreign:docs/PAPER-READ-COVERAGE.json:served_by_api",
+"outcome":"passed"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/PAPER-READ-COVERAGE.json:no_pull_request",
+"outcome":"passed"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/PAPER-READ-COVERAGE.json:red_attempts_kept",
 "outcome":"refused"
 },
 {
@@ -4597,18 +4597,18 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-READ-DEBT.json:added.stamp_is_current",
+"id":"dated-foreign:docs/PAPER-READ-DEBT.json:added.source_all_ok",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-READ-DEBT.json:added.hub_dataset_card_is_repo_card",
+"id":"dated-foreign:docs/PAPER-READ-DEBT.json:added.honest_receipt_imported",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-READ-DEBT.json:added.said_stale",
-"outcome":"passed"
+"id":"dated-foreign:docs/PAPER-READ-DEBT.json:added.run_record_rows_carry_exact_evidence",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
@@ -4652,22 +4652,22 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-READ-LEDGER.json:in_main_text",
-"outcome":"refused"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-READ-LEDGER.json:added.note_names_the_pages_citing_it",
-"outcome":"refused"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-READ-LEDGER.json:checkout_on_a_github_branch",
+"id":"dated-foreign:docs/PAPER-READ-LEDGER.json:identical",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PAPER-READ-LEDGER.json:added.contains_github_main",
+"id":"dated-foreign:docs/PAPER-READ-LEDGER.json:added.no_synthetic_green_run_invented",
+"outcome":"refused"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/PAPER-READ-LEDGER.json:checkout_is_version_tag",
+"outcome":"passed"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/PAPER-READ-LEDGER.json:added.comparison_ran",
 "outcome":"passed"
 },
 {
@@ -4712,17 +4712,17 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:added.pins_hold",
-"outcome":"passed"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:three_red_candidates_are_modelled",
+"id":"dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:added.parts_sum_to_pooled",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:rehearsal_all_ok",
+"id":"dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:the red first attempt is immutable in the hypothetical rerun control",
+"outcome":"refused"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:refuses_from_raising_alone",
 "outcome":"passed"
 },
 {
@@ -4762,37 +4762,37 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.the red first attempt is immutable in the hypothetical rerun control",
+"id":"dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.tagged",
+"outcome":"passed"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:control_is_semantic_not_style",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:credential_present",
+"id":"dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:version_tag_on_github",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:weaker_than_d141_on_the_committed_evidence",
+"id":"dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.cli_writes_first_rater_extension_labels_to_that_file",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.close_judgement_refuses_every_red_head",
-"outcome":"refused"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:refuses",
+"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:added.refuses",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:added.closes_the_held_run",
+"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:closes_the_held_run",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:added.held",
+"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:held",
 "outcome":"passed"
 },
 {
@@ -4807,7 +4807,7 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:added.through_run_46551917799",
+"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:through_run_46551917799",
 "outcome":"passed"
 },
 {
@@ -4817,23 +4817,23 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:page_carries_run",
+"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:added.p_is_the_exact_test_of_the_counts",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:every_added_path_is_in_head_history",
+"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:edits_the_rule",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:added.mypy_output_present",
+"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:wrapper_says_does_not_hold",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:added.validate_ran",
-"outcome":"passed"
+"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:measurements_are_of_the_candidate_record",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
@@ -4872,18 +4872,18 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.pushed",
+"id":"dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.push_filter_matches",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.refuses_from_lowering_alone",
-"outcome":"passed"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.manipulation_cells_sum_to_n",
+"id":"dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.refused_wording_examples_are_refused",
 "outcome":"refused"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.main_contains_version_tag",
+"outcome":"passed"
 },
 {
 "family":"dated-foreign",
@@ -4927,13 +4927,13 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:p_is_the_exact_test_of_the_counts",
-"outcome":"refused"
+"id":"dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:orders_differ",
+"outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.in_main_text",
-"outcome":"refused"
+"id":"dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.identical",
+"outcome":"passed"
 },
 {
 "family":"dated-foreign",
@@ -4942,7 +4942,7 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:waived",
+"id":"dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:version_renamed",
 "outcome":"passed"
 },
 {
@@ -4982,23 +4982,23 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.comparison_ran",
+"id":"dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.compare_agrees_with_clone",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.contains_version_tag",
+"id":"dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.contains_github_main",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.shallow_clone",
+"id":"dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.serves_retracted_manipulation_ece",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.checkout_is_version_tag",
-"outcome":"passed"
+"id":"dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.cascade_ok",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
@@ -5037,7 +5037,7 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:main_contains_version_tag",
+"id":"dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:loaded",
 "outcome":"passed"
 },
 {
@@ -5047,13 +5047,13 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.compare_agrees_with_clone",
-"outcome":"passed"
+"id":"dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.close_judgement_refuses_every_red_head",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:receipt_in_tree",
-"outcome":"passed"
+"id":"dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:receipt_from_before_merge_never_current",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
@@ -5092,22 +5092,22 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.post_delete",
+"id":"dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.pins_hold",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:the order model leaves only push-3 owed",
-"outcome":"refused"
+"id":"dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:table_empty",
+"outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.the red first attempt is immutable in the hypothetical rerun control",
-"outcome":"refused"
+"id":"dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.tagged",
+"outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.ledger and record agree after the rehearsal update",
+"id":"dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.ledger adds the run exactly once",
 "outcome":"refused"
 },
 {
@@ -5152,18 +5152,18 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:added.ledger_is_memory_only",
+"id":"dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:added.ledger_and_record_agree_after_update",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:page_carries_run",
+"id":"dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:p_is_the_exact_test_of_the_counts",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:compare_agrees_with_clone",
-"outcome":"passed"
+"id":"dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:close_judgement_refuses_every_red_head",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
@@ -5202,22 +5202,22 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-EXECUTION-READINESS.json:added.everything_committed",
-"outcome":"passed"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/R2-EXECUTION-READINESS.json:header_is_the_only_section_on_the_page",
+"id":"dated-foreign:docs/R2-EXECUTION-READINESS.json:added.every_commit_in_this_history",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-EXECUTION-READINESS.json:added.compare_agrees_with_clone",
+"id":"dated-foreign:docs/R2-EXECUTION-READINESS.json:header_closed_by_its_own_quote",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-EXECUTION-READINESS.json:added.heavyweight",
+"id":"dated-foreign:docs/R2-EXECUTION-READINESS.json:added.close_judgement_refuses_every_red_head",
+"outcome":"refused"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/R2-EXECUTION-READINESS.json:added.header_is_the_only_section_on_the_page",
 "outcome":"refused"
 },
 {
@@ -5257,22 +5257,22 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-POWER-DESIGN.json:loaded",
+"id":"dated-foreign:docs/R2-POWER-DESIGN.json:left_as_it_was",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-POWER-DESIGN.json:added.input_is_exact_verifier_red_set",
+"id":"dated-foreign:docs/R2-POWER-DESIGN.json:added.in_the_comparison",
+"outcome":"passed"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/R2-POWER-DESIGN.json:ledger and record agree after the rehearsal update",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-POWER-DESIGN.json:ledger_adds_four_runs_exactly_once",
-"outcome":"refused"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/R2-POWER-DESIGN.json:added.protected",
+"id":"dated-foreign:docs/R2-POWER-DESIGN.json:added.private",
 "outcome":"passed"
 },
 {
@@ -5312,7 +5312,7 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:run_record_rows_carry_exact_evidence",
+"id":"dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:run-record refuses the red head for close",
 "outcome":"refused"
 },
 {
@@ -5322,8 +5322,8 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:snapshots_stale",
-"outcome":"passed"
+"id":"dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:snapshot_is_memory_only",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
@@ -5367,22 +5367,22 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-POWER-REDERIVATION.json:added.refused_wording_examples_are_refused",
+"id":"dated-foreign:docs/R2-POWER-REDERIVATION.json:added.refused_no_hypothetical_machine_d141_accepts",
+"outcome":"passed"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/R2-POWER-REDERIVATION.json:head_reaches_blob",
+"outcome":"passed"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/R2-POWER-REDERIVATION.json:scratch_repository_removed",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-POWER-REDERIVATION.json:header_closed_by_its_own_quote",
-"outcome":"passed"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/R2-POWER-REDERIVATION.json:served_by_api",
-"outcome":"passed"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/R2-POWER-REDERIVATION.json:the scratch chronology keeps the red run visible beside synthetic green runs",
+"id":"dated-foreign:docs/R2-POWER-REDERIVATION.json:the order model leaves only push-3 owed",
 "outcome":"refused"
 },
 {
@@ -5417,23 +5417,23 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-REHEARSAL.json:added.evidence_kept",
+"id":"dated-foreign:docs/R2-REHEARSAL.json:added.everything_committed",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-REHEARSAL.json:added.present",
+"id":"dated-foreign:docs/R2-REHEARSAL.json:added.prereg_v2_tag_on_github",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-REHEARSAL.json:post_delete",
+"id":"dated-foreign:docs/R2-REHEARSAL.json:pins_hold",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/R2-REHEARSAL.json:added.declared_in_probes_extra",
-"outcome":"refused"
+"id":"dated-foreign:docs/R2-REHEARSAL.json:added.credential_present",
+"outcome":"passed"
 },
 {
 "family":"dated-foreign",
@@ -5472,8 +5472,8 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:checkout_is_version_tag",
-"outcome":"passed"
+"id":"dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:cascade_ok",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
@@ -5482,12 +5482,12 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:no_key_material",
+"id":"dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:no_fork",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:contains_version_tag",
+"id":"dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:contains_github_main",
 "outcome":"passed"
 },
 {
@@ -5527,22 +5527,22 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.run-record refuses the red head for close",
-"outcome":"refused"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.ledger and record agree after the rehearsal update",
-"outcome":"refused"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.table_empty",
+"id":"dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.rules_at_head",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.weaker_than_d141_on_the_committed_evidence",
+"id":"dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.ledger adds the run exactly once",
+"outcome":"refused"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.stamp_is_current",
+"outcome":"refused"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.version_tag_on_github",
 "outcome":"passed"
 },
 {
@@ -5582,23 +5582,23 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:left_as_it_was",
-"outcome":"passed"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:each refused wording example is refused",
+"id":"dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:ledger_is_memory_only",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:red_head_is_refused_for_close",
+"id":"dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:discordant_counts_agree",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.rollback_refused",
-"outcome":"passed"
+"id":"dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:red_first_attempts_immutable_in_rerun_control",
+"outcome":"refused"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.rescue_chronology_keeps_real_red_commit",
+"outcome":"refused"
 },
 {
 "family":"dated-foreign",
@@ -5637,23 +5637,23 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/WAIVER-OWNER-D149-D211.json:uploaded",
+"id":"dated-foreign:docs/WAIVER-OWNER-D149-D211.json:tracked_files_differ_from_commit",
 "outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/WAIVER-OWNER-D149-D211.json:table_12_row_found",
+"id":"dated-foreign:docs/WAIVER-OWNER-D149-D211.json:sse4_2",
+"outcome":"passed"
+},
+{
+"family":"dated-foreign",
+"id":"dated-foreign:docs/WAIVER-OWNER-D149-D211.json:p_is_the_exact_test_of_the_counts",
 "outcome":"refused"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/WAIVER-OWNER-D149-D211.json:page_carries_run",
-"outcome":"refused"
-},
-{
-"family":"dated-foreign",
-"id":"dated-foreign:docs/WAIVER-OWNER-D149-D211.json:the order model leaves only push-3 owed",
-"outcome":"refused"
+"id":"dated-foreign:docs/WAIVER-OWNER-D149-D211.json:table_empty",
+"outcome":"passed"
 },
 {
 "family":"dated-foreign",
@@ -5692,8 +5692,8 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/WAIVER-RULE-DECISION.json:failed_after_removal",
-"outcome":"refused"
+"id":"dated-foreign:docs/WAIVER-RULE-DECISION.json:extension_complete",
+"outcome":"passed"
 },
 {
 "family":"dated-foreign",
@@ -5702,12 +5702,12 @@
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/WAIVER-RULE-DECISION.json:in_main_text",
-"outcome":"refused"
+"id":"dated-foreign:docs/WAIVER-RULE-DECISION.json:identical",
+"outcome":"passed"
 },
 {
 "family":"dated-foreign",
-"id":"dated-foreign:docs/WAIVER-RULE-DECISION.json:added.red_first_attempts_immutable_in_rerun_control",
+"id":"dated-foreign:docs/WAIVER-RULE-DECISION.json:added.red_attempts_kept",
 "outcome":"refused"
 },
 {
@@ -10471,6 +10471,15 @@
 "boolean `red_ledger_rehearsal.page_carries_run` is under a key not listed in DATED_BOOLEANS. A dated record states what a command observed; if that is what this is, add the key to the list in scripts/check_registered_boundaries.py":[
 "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
 ],
+"boolean `removal_rehearsal.carried_validation_evidence.source_all_ok` is under a key not listed in DATED_BOOLEANS. A dated record states what a command observed; if that is what this is, add the key to the list in scripts/check_registered_boundaries.py":[
+"docs/HISTORY-WAIVER-FOLLOWUP.json"
+],
+"boolean `removal_rehearsal.carried_validation_evidence.source_validate_ran` is under a key not listed in DATED_BOOLEANS. A dated record states what a command observed; if that is what this is, add the key to the list in scripts/check_registered_boundaries.py":[
+"docs/HISTORY-WAIVER-FOLLOWUP.json"
+],
+"boolean `removal_rehearsal.steps[3].observed.shape.cascade_ok` is under a key not listed in DATED_BOOLEANS. A dated record states what a command observed; if that is what this is, add the key to the list in scripts/check_registered_boundaries.py":[
+"docs/HISTORY-WAIVER-FOLLOWUP.json"
+],
 "boolean `run_record_rehearsal.red_head_is_refused_for_close` is under a key not listed in DATED_BOOLEANS. A dated record states what a command observed; if that is what this is, add the key to the list in scripts/check_registered_boundaries.py":[
 "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
 ],
@@ -10529,339 +10538,339 @@
 "docs/AVAILABILITY.json"
 ],
 "says `H2 (as registered) HOLDS`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10434",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6620"
-],
-"says `H2 (as registered) was met`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10452",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6695"
-],
-"says `H2 (as registered) was supported`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10470",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6625"
-],
-"says `H2 -- holds`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10488",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6750"
-],
-"says `H2 HOLDS`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10506",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6460"
-],
-"says `H2 has held`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10524",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7020"
-],
-"says `H2 held`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10542",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7115"
-],
-"says `H2 is accepted`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10560",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6825"
-],
-"says `H2 is borne out`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10578",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6540"
-],
-"says `H2 is confirmed`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10596",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6925"
-],
-"says `H2 is corroborated`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10614",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7660"
-],
-"says `H2 is met`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10632",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6485"
-],
-"says `H2 now holds`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10650",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6915"
-],
-"says `H2 passed`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10668",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6810"
-],
-"says `H2 passes`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10686",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6715"
-],
-"says `H2 survives`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10704",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7655"
-],
-"says `H2 therefore holds`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10722",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7080"
-],
-"says `H2 was borne out`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10740",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7430"
-],
-"says `H2 was confirmed`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10758",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6445"
-],
-"says `H2 was met`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10776",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7205"
-],
-"says `H2 was satisfied`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10794",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6975"
-],
-"says `H2** is established`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10812",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10531",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6700"
 ],
-"says `H2** now holds`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10830",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6610"
-],
-"says `H2: PASS`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10848",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6535"
-],
-"says `H2: confirmed`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10866",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6425"
-],
-"says `H2: holds`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10884",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6495",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6555"
-],
-"says `H2: met`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10918",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6585"
-],
-"says `H2: supported`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10936",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7305"
-],
-"says `H4 (as registered) has held`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10954",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7255"
-],
-"says `H4 (as registered) is met`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10972",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7090"
-],
-"says `H4 (as registered) was confirmed`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10990",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7150"
-],
-"says `H4 (as registered) was met`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11008",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7400"
-],
-"says `H4 checks out`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11026",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7095",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7595"
-],
-"says `H4 clearly holds`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11060",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7175"
-],
-"says `H4 did hold`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11078",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6660"
-],
-"says `H4 does hold`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11096",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6390",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6885"
-],
-"says `H4 has held`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11130",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6890"
-],
-"says `H4 holds`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11148",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6855",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6960"
-],
-"says `H4 is borne out`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11182",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6595"
-],
-"says `H4 is confirmed`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11200",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6380"
-],
-"says `H4 is established`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11218",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7375"
-],
-"says `H4 is met`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11236",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6530"
-],
-"says `H4 is supported`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11254",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6560",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6930"
-],
-"says `H4 is true`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11288",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6600",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6790",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7640"
-],
-"says `H4 stands`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11338",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6505",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7295"
-],
-"says `H4 still holds`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11372",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7300"
-],
-"says `H4 succeeded`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11390",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7285"
-],
-"says `H4 succeeds`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11408",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7265"
-],
-"says `H4 survives`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11426",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6615"
-],
-"says `H4 therefore holds`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11444",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6400"
-],
-"says `H4** did hold`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11462",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6590"
-],
-"says `H4** is accepted`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11480",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7240"
-],
-"says `H4** is borne out`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11498",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6665"
-],
-"says `H4** is established`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11516",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7360"
-],
-"says `H4** stands`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11534",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7130"
-],
-"says `H4** succeeds`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11552",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7230"
-],
-"says `H4** therefore holds`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11570",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6730"
-],
-"says `H4: PASS`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11588",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7310"
-],
-"says `H4: confirmed`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11606",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6430"
-],
-"says `H4: holds`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11624",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6835",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7380"
-],
-"says `H4: met`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11658",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6405"
-],
-"says `H4` has been met`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11676",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6860"
-],
-"says `H4` passed`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11694",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7320"
-],
-"says `H5 (as registered) clearly holds`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11712",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7145"
-],
-"says `H5 (as registered) does hold`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11730",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7165"
-],
-"says `H5 (as registered) is met`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11748",
+"says `H2 (as registered) was met`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10535",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6775"
 ],
-"says `H5 (as registered) stands`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11766",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6630"
+"says `H2 (as registered) was supported`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10539",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6705"
 ],
-"says `H5 (as registered) still holds`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11784",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6720"
+"says `H2 -- holds`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10543",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6830"
 ],
-"says `H5 (as registered) succeeded`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11802",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6755",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7185"
+"says `H2 HOLDS`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10547",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6540"
 ],
-"says `H5 (as registered) was met`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11836",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6725"
+"says `H2 has held`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10551",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7100"
 ],
-"says `H5 -- holds`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11854",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6395",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6470"
+"says `H2 held`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10555",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7195"
 ],
-"says `H5 = true`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11888",
+"says `H2 is accepted`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10559",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6905"
+],
+"says `H2 is borne out`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10563",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6620"
+],
+"says `H2 is confirmed`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10567",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7005"
+],
+"says `H2 is corroborated`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10571",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7740"
+],
+"says `H2 is met`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10575",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6565"
+],
+"says `H2 now holds`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10579",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6995"
+],
+"says `H2 passed`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10583",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6890"
+],
+"says `H2 passes`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10587",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6795"
+],
+"says `H2 survives`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10591",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7735"
+],
+"says `H2 therefore holds`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10595",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7160"
+],
+"says `H2 was borne out`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10599",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7510"
+],
+"says `H2 was confirmed`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10603",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6525"
+],
+"says `H2 was met`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10607",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7285"
+],
+"says `H2 was satisfied`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10611",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7055"
+],
+"says `H2** is established`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10615",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6780"
+],
+"says `H2** now holds`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10619",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6690"
+],
+"says `H2: PASS`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10623",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6615"
+],
+"says `H2: confirmed`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10627",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6505"
+],
+"says `H2: holds`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10631",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6575",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6635"
+],
+"says `H2: met`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10636",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6665"
+],
+"says `H2: supported`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10640",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7385"
+],
+"says `H4 (as registered) has held`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10644",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7335"
+],
+"says `H4 (as registered) is met`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10648",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7170"
+],
+"says `H4 (as registered) was confirmed`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10652",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7230"
+],
+"says `H4 (as registered) was met`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10656",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7480"
+],
+"says `H4 checks out`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10660",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7175",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7675"
+],
+"says `H4 clearly holds`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10665",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7255"
+],
+"says `H4 did hold`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10669",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6740"
+],
+"says `H4 does hold`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10673",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6470",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6965"
+],
+"says `H4 has held`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10678",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6970"
+],
+"says `H4 holds`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10682",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6935",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7040"
+],
+"says `H4 is borne out`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10687",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6675"
+],
+"says `H4 is confirmed`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10691",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6460"
+],
+"says `H4 is established`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10695",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7455"
+],
+"says `H4 is met`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10699",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6610"
+],
+"says `H4 is supported`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10703",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6640",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7010"
+],
+"says `H4 is true`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10708",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6680",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6870",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7720"
 ],
+"says `H4 stands`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10714",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6585",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7375"
+],
+"says `H4 still holds`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10719",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7380"
+],
+"says `H4 succeeded`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10723",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7365"
+],
+"says `H4 succeeds`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10727",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7345"
+],
+"says `H4 survives`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10731",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6695"
+],
+"says `H4 therefore holds`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10735",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6480"
+],
+"says `H4** did hold`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10739",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6670"
+],
+"says `H4** is accepted`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10743",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7320"
+],
+"says `H4** is borne out`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10747",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6745"
+],
+"says `H4** is established`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10751",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7440"
+],
+"says `H4** stands`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10755",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7210"
+],
+"says `H4** succeeds`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10759",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7310"
+],
+"says `H4** therefore holds`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10763",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6810"
+],
+"says `H4: PASS`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10767",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7390"
+],
+"says `H4: confirmed`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10771",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6510"
+],
+"says `H4: holds`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10775",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6915",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7460"
+],
+"says `H4: met`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10780",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6485"
+],
+"says `H4` has been met`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10784",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6940"
+],
+"says `H4` passed`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10788",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7400"
+],
+"says `H5 (as registered) clearly holds`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10792",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7225"
+],
+"says `H5 (as registered) does hold`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10796",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7245"
+],
+"says `H5 (as registered) is met`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10800",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6855"
+],
+"says `H5 (as registered) stands`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10804",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6710"
+],
+"says `H5 (as registered) still holds`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10808",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6800"
+],
+"says `H5 (as registered) succeeded`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10812",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6835",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7265"
+],
+"says `H5 (as registered) was met`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10817",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6805"
+],
+"says `H5 -- holds`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10821",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6475",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6550"
+],
+"says `H5 = true`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10826",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7800"
+],
 "says `H5 has been met`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11906",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7350"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10830",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7430"
 ],
 "says `H5 has held`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11924",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7330"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10834",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7410"
 ],
 "says `H5 held`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11942",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6680"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10838",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6760"
 ],
 "says `H5 holds`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11960",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6785"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10842",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6865"
 ],
 "says `H5 is accepted`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11978",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6500"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10846",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6580"
 ],
 "says `H5 is borne out`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11996",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6415"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10850",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6495"
 ],
 "says `H5 is confirmed`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10854",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11542",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11544",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11630",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11632",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:1195",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12014",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:1245",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:1380",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:1420",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:1480",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:15072",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:15074",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:15160",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:15162",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:1560",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:1595",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:1690",
@@ -10870,436 +10879,437 @@
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2170",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2210",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2560",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2645",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2660",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2710",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2835",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:3050",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2670",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2685",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2735",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2860",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:3075",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.md:83",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.md:91"
 ],
 "says `H5 is corroborated`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12329",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6820"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10881",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6900"
 ],
 "says `H5 is established`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12347",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7610"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10885",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7690"
 ],
 "says `H5 is met`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12365",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6520"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10889",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6600"
 ],
 "says `H5 is supported`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12383",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6455"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10893",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6535"
 ],
 "says `H5 is upheld`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12401",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6845"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10897",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6925"
 ],
 "says `H5 is validated`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12419",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6440",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7040"
-],
-"says `H5 stands`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12453",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6880"
-],
-"says `H5 still holds`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12471",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7010"
-],
-"says `H5 succeeded`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12489",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7625"
-],
-"says `H5 succeeds`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12507",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7125"
-],
-"says `H5 was met`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12525",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6690"
-],
-"says `H5 was satisfied`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12543",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6605",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6800",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7210",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7395"
-],
-"says `H5 was supported`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12609",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7355"
-],
-"says `H5** did hold`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12627",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7405"
-],
-"says `H5** has been confirmed`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12645",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6575"
-],
-"says `H5** is met`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12663",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10901",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6520",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7120"
 ],
-"says `H5** is true`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12681",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6580"
+"says `H5 stands`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10906",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6960"
 ],
-"says `H5** therefore holds`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12699",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6905"
+"says `H5 still holds`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10910",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7090"
 ],
-"says `H5: PASS`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12717",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6490",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6965"
+"says `H5 succeeded`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10914",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7705"
 ],
-"says `H5: met`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12751",
+"says `H5 succeeds`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10918",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7205"
+],
+"says `H5 was met`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10922",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6770"
 ],
-"says `H5` succeeded`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12769",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6980"
+"says `H5 was satisfied`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10926",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6685",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6880",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7290",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7475"
 ],
-"says `H5` survives`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12787",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7385"
+"says `H5 was supported`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10933",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7435"
 ],
-"says `H6 (as registered) held`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12805",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7370"
+"says `H5** did hold`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10937",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7485"
 ],
-"says `H6 (as registered) is borne out`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12823",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6830",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7135"
+"says `H5** has been confirmed`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10941",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6655"
 ],
-"says `H6 (as registered) is confirmed`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12857",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6650",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6870",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7225"
-],
-"says `H6 (as registered) is met`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12907",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6480"
-],
-"says `H6 (as registered) passes`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12925",
+"says `H5** is met`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10945",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7200"
 ],
-"says `H6 -- holds`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12943",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6945"
+"says `H5** is true`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10949",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6660"
 ],
-"says `H6 = true`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12961",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7170"
+"says `H5** therefore holds`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10953",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6985"
 ],
-"says `H6 clearly holds`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12979",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6795"
+"says `H5: PASS`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10957",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6570",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7045"
 ],
-"says `H6 did hold`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:12997",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6670",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7325"
+"says `H5: met`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10962",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6850"
 ],
-"says `H6 has been confirmed`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13031",
+"says `H5` succeeded`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10966",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7060"
+],
+"says `H5` survives`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10970",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7465"
+],
+"says `H6 (as registered) held`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10974",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7450"
+],
+"says `H6 (as registered) is borne out`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10978",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6910",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7215"
+],
+"says `H6 (as registered) is confirmed`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10983",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6730",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6950",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7305"
+],
+"says `H6 (as registered) is met`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10989",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6560"
+],
+"says `H6 (as registered) passes`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10993",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7280"
 ],
-"says `H6 has been met`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13049",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6990"
+"says `H6 -- holds`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:10997",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7025"
 ],
-"says `H6 has held`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13067",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6840",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6850",
+"says `H6 = true`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11001",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7250"
+],
+"says `H6 clearly holds`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11005",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6875"
 ],
+"says `H6 did hold`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11009",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6750",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7405"
+],
+"says `H6 has been confirmed`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11014",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7360"
+],
+"says `H6 has been met`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11018",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7070"
+],
+"says `H6 has held`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11022",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6920",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6930",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6955"
+],
 "says `H6 held`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13117",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7180",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7525"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11028",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7260",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7605"
 ],
 "says `H6 holds`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11033",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11553",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11555",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11652",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11654",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:1215",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:1250",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13151",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:1385",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:1430",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:1490",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:15083",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:15085",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:15182",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:15184",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:1620",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:1895",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:1935",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2115",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2570",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2610",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2700",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:3105",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7270",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7520",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2620",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2635",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:2725",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:3130",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7350",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7600",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.md:84",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.md:93"
 ],
 "says `H6 is confirmed`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13412",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7220"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11057",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7300"
 ],
 "says `H6 is corroborated`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13430",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6385",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6765"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11061",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6465",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6845"
 ],
 "says `H6 is satisfied`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13464",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7390",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7530"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11066",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7470",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7610"
 ],
 "says `H6 is upheld`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13498",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7000"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11071",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7080"
 ],
 "says `H6 is validated`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13516",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6675",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7620"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11075",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6755",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7700"
 ],
 "says `H6 now holds`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13550",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6895"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11080",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6975"
 ],
 "says `H6 passed`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13568",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7050"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11084",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7130"
 ],
 "says `H6 stands`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13586",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7590"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11088",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7670"
 ],
 "says `H6 succeeds`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13604",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6515",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7030"
-],
-"says `H6 survives`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13638",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7105"
-],
-"says `H6 therefore holds`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13656",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6745"
-],
-"says `H6 verdict: holds`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13674",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7035",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7215"
-],
-"says `H6 was confirmed`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13708",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6985"
-],
-"says `H6 was supported`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13726",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6805"
-],
-"says `H6 was upheld`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13744",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7600"
-],
-"says `H6** is corroborated`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13762",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7260"
-],
-"says `H6** is supported`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13780",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7075"
-],
-"says `H6: PASS`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13798",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7005"
-],
-"says `H6: supported`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13816",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6550",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6565",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7335"
-],
-"says `H6` has been met`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13866",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6450"
-],
-"says `H6` survives`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13884",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7085"
-],
-"says `H6` therefore holds`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13902",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7015"
-],
-"says `confirm H4`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13920",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6420",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7190"
-],
-"says `confirm H5`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:13954",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6475",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6545",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7045"
-],
-"says `confirm H6`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14004",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6900"
-],
-"says `confirmed: H6`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14022",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6685"
-],
-"says `confirms H4`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14040",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6780",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6950"
-],
-"says `confirms H5`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14074",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6740",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6935",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6995"
-],
-"says `confirms H6`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14124",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6635"
-],
-"says `establishes H2`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14142",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6735",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7060"
-],
-"says `establishes H4`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14176",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6465",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7250"
-],
-"says `establishes H6`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14210",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7025",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7160"
-],
-"says `h2 is satisfied`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14244",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6655",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6760"
-],
-"says `h2 is validated`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14278",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7070"
-],
-"says `h4 checks out`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14296",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6435"
-],
-"says `h4 is borne out`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14314",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7155"
-],
-"says `h4 is corroborated`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14332",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7345"
-],
-"says `h4 is true`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14350",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6910"
-],
-"says `h4 succeeds`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14368",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6645"
-],
-"says `h4 was confirmed`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14386",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7055",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7140"
-],
-"says `h4 was met`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14420",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7235"
-],
-"says `h5 did hold`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14438",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6410"
-],
-"says `h5 held`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14456",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6525",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6815"
-],
-"says `h5 is satisfied`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14490",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6710"
-],
-"says `h5 succeeded`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14508",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6940"
-],
-"says `h6 has been met`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14526",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6865"
-],
-"says `h6 is upheld`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14544",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7275"
-],
-"says `h6 therefore holds`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14562",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11092",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6595",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7110"
 ],
-"says `in favour of H6`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14580",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6570",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6640",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6920"
+"says `H6 survives`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11097",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7185"
 ],
-"says `supports H5`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14630",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7315"
+"says `H6 therefore holds`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11101",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6825"
 ],
-"says `verdict on H2 is that it holds`; the registered H2 record says `h2_holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14648",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7245",
+"says `H6 verdict: holds`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11105",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7115",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7295"
+],
+"says `H6 was confirmed`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11110",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7065"
+],
+"says `H6 was supported`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11114",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6885"
+],
+"says `H6 was upheld`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11118",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7680"
+],
+"says `H6** is corroborated`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11122",
 "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7340"
 ],
+"says `H6** is supported`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11126",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7155"
+],
+"says `H6: PASS`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11130",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7085"
+],
+"says `H6: supported`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11134",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6630",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6645",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7415"
+],
+"says `H6` has been met`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11140",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6530"
+],
+"says `H6` survives`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11144",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7165"
+],
+"says `H6` therefore holds`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11148",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7095"
+],
+"says `confirm H4`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11152",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6500",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7270"
+],
+"says `confirm H5`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11157",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6555",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6625",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7125"
+],
+"says `confirm H6`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11163",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6980"
+],
+"says `confirmed: H6`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11167",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6765"
+],
+"says `confirms H4`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11171",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6860",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7030"
+],
+"says `confirms H5`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11176",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6820",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7015",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7075"
+],
+"says `confirms H6`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11182",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6715"
+],
+"says `establishes H2`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11186",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6815",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7140"
+],
+"says `establishes H4`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11191",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6545",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7330"
+],
+"says `establishes H6`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11196",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7105",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7240"
+],
+"says `h2 is satisfied`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11201",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6735",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6840"
+],
+"says `h2 is validated`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11206",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7150"
+],
+"says `h4 checks out`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11210",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6515"
+],
+"says `h4 is borne out`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11214",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7235"
+],
+"says `h4 is corroborated`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11218",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7425"
+],
+"says `h4 is true`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11222",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6990"
+],
+"says `h4 succeeds`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11226",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6725"
+],
+"says `h4 was confirmed`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11230",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7135",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7220"
+],
+"says `h4 was met`; the registered H4 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11235",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7315"
+],
+"says `h5 did hold`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11239",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6490"
+],
+"says `h5 held`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11243",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6605",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6895"
+],
+"says `h5 is satisfied`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11248",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6790"
+],
+"says `h5 succeeded`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11252",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7020"
+],
+"says `h6 has been met`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11256",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6945"
+],
+"says `h6 is upheld`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11260",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7355"
+],
+"says `h6 therefore holds`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11264",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7190"
+],
+"says `in favour of H6`; the registered H6 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11268",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6650",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6720",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7000"
+],
+"says `supports H5`; the registered H5 record says `holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11274",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7395"
+],
+"says `verdict on H2 is that it holds`; the registered H2 record says `h2_holds` is false":[
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11278",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7325",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7420"
+],
 "says `verdict on H5 is that it holds`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14682",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6510",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6955",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7065",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7100",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7290",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7365"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11283",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6590",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7035",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7145",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7180",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7370",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7445"
 ],
 "says `verifies H4`; the registered H4 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14780",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7195"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11292",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7275"
 ],
 "says `verifies H5`; the registered H5 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14798",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6970"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11296",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:7050"
 ],
 "says `verifies H6`; the registered H6 record says `holds` is false":[
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:14816",
-"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6705"
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:11300",
+"docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json:6785"
 ],
 "ships `deff_jackknife_coverage_posthoc.json`, which is not a file this gate classifies under data/":[
 "scripts/export_hf_dataset.py"
@@ -11913,9 +11923,20 @@
 "docs/AVAILABILITY.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/AVAILABILITY.json:added.no_pull_request",
+"id":"dated-foreign:docs/AVAILABILITY.json:added.receipt_in_tree",
 "outcome":"passed",
-"what":"docs/AVAILABILITY.json: boolean `added.no_pull_request` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+"what":"docs/AVAILABILITY.json: boolean `added.receipt_in_tree` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/AVAILABILITY.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/AVAILABILITY.json:added.no_key_material",
+"outcome":"passed",
+"what":"docs/AVAILABILITY.json: boolean `added.no_key_material` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
 },
 {
 "accepted_because":null,
@@ -11935,9 +11956,9 @@
 "docs/AVAILABILITY.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/AVAILABILITY.json:weaker_than_d141_on_the_committed_evidence",
+"id":"dated-foreign:docs/AVAILABILITY.json:version_renamed",
 "outcome":"passed",
-"what":"docs/AVAILABILITY.json: boolean `weaker_than_d141_on_the_committed_evidence` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+"what":"docs/AVAILABILITY.json: boolean `version_renamed` = true, a key listed for docs/PAPER-RC.json"
 },
 {
 "accepted_because":null,
@@ -12023,9 +12044,9 @@
 "docs/CI-RED-HISTORY.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/CI-RED-HISTORY.json:rehearsal_all_ok",
+"id":"dated-foreign:docs/CI-RED-HISTORY.json:refuses_from_raising_alone",
 "outcome":"passed",
-"what":"docs/CI-RED-HISTORY.json: boolean `rehearsal_all_ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+"what":"docs/CI-RED-HISTORY.json: boolean `refuses_from_raising_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
 },
 {
 "accepted_because":null,
@@ -12034,9 +12055,9 @@
 "docs/CI-RED-HISTORY.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/CI-RED-HISTORY.json:honest_receipt_imported",
+"id":"dated-foreign:docs/CI-RED-HISTORY.json:honest_absence_accepted",
 "outcome":"passed",
-"what":"docs/CI-RED-HISTORY.json: boolean `honest_receipt_imported` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+"what":"docs/CI-RED-HISTORY.json: boolean `honest_absence_accepted` = true, a key listed for docs/PRIVACY-ABSENCE.json"
 },
 {
 "accepted_because":null,
@@ -12045,9 +12066,9 @@
 "docs/CI-RED-HISTORY.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/CI-RED-HISTORY.json:added.version_tag_on_github",
+"id":"dated-foreign:docs/CI-RED-HISTORY.json:added.validate_requested",
 "outcome":"passed",
-"what":"docs/CI-RED-HISTORY.json: boolean `added.version_tag_on_github` = true, a key listed for docs/AVAILABILITY.json"
+"what":"docs/CI-RED-HISTORY.json: boolean `added.validate_requested` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
 },
 {
 "accepted_because":null,
@@ -12144,9 +12165,9 @@
 "docs/CI-RUNS.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/CI-RUNS.json:added.first_rater_primary_file_is_in_FROZEN_sha256",
+"id":"dated-foreign:docs/CI-RUNS.json:is_fork",
 "outcome":"passed",
-"what":"docs/CI-RUNS.json: boolean `added.first_rater_primary_file_is_in_FROZEN_sha256` = true, a key listed for docs/R2-REHEARSAL.json"
+"what":"docs/CI-RUNS.json: boolean `is_fork` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
 },
 {
 "accepted_because":null,
@@ -12155,9 +12176,20 @@
 "docs/CI-RUNS.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/CI-RUNS.json:added.cli_writes_first_rater_extension_labels_to_that_file",
+"id":"dated-foreign:docs/CI-RUNS.json:orders_differ",
 "outcome":"passed",
-"what":"docs/CI-RUNS.json: boolean `added.cli_writes_first_rater_extension_labels_to_that_file` = true, a key listed for docs/R2-REHEARSAL.json"
+"what":"docs/CI-RUNS.json: boolean `orders_differ` = true, a key listed for docs/R2-REHEARSAL.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/CI-RUNS.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/CI-RUNS.json:added.clean",
+"outcome":"passed",
+"what":"docs/CI-RUNS.json: boolean `added.clean` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
 },
 {
 "accepted_because":null,
@@ -12210,20 +12242,9 @@
 "docs/DINOV2-OWNER-DECISION.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.validate_requested",
+"id":"dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.uploaded",
 "outcome":"passed",
-"what":"docs/DINOV2-OWNER-DECISION.json: boolean `added.validate_requested` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/DINOV2-OWNER-DECISION.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/DINOV2-OWNER-DECISION.json:tampered_receipt_refused_by_key_holder",
-"outcome":"passed",
-"what":"docs/DINOV2-OWNER-DECISION.json: boolean `tampered_receipt_refused_by_key_holder` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+"what":"docs/DINOV2-OWNER-DECISION.json: boolean `added.uploaded` = true, a key listed for docs/HF-PUBLISH-PLAN.json, docs/PAPER-RC.json"
 },
 {
 "accepted_because":null,
@@ -12309,6 +12330,17 @@
 "docs/DINOV2-SPREADROOTCAUSE.json"
 ],
 "held_by_check_reproduction":false,
+"id":"dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:single_ref_reaches_blob",
+"outcome":"passed",
+"what":"docs/DINOV2-SPREADROOTCAUSE.json: boolean `single_ref_reaches_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/DINOV2-SPREADROOTCAUSE.json"
+],
+"held_by_check_reproduction":false,
 "id":"dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:added.byte_identical_before_and_after",
 "outcome":"passed",
 "what":"docs/DINOV2-SPREADROOTCAUSE.json: boolean `added.byte_identical_before_and_after` = true, a key listed for docs/R2-REHEARSAL.json"
@@ -12320,9 +12352,20 @@
 "docs/DINOV2-SPREADROOTCAUSE.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:contains_version_tag",
+"id":"dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:contains_github_main",
 "outcome":"passed",
-"what":"docs/DINOV2-SPREADROOTCAUSE.json: boolean `contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
+"what":"docs/DINOV2-SPREADROOTCAUSE.json: boolean `contains_github_main` = true, a key listed for docs/AVAILABILITY.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/DINOV2-SPREADROOTCAUSE.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:header_closed_by_its_own_quote",
+"outcome":"passed",
+"what":"docs/DINOV2-SPREADROOTCAUSE.json: boolean `header_closed_by_its_own_quote` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
 },
 {
 "accepted_because":null,
@@ -12408,9 +12451,9 @@
 "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.pins_hold",
+"id":"dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:version_tag_has_uploaded_assets",
 "outcome":"passed",
-"what":"docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json: boolean `added.pins_hold` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+"what":"docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json: boolean `version_tag_has_uploaded_assets` = true, a key listed for docs/AVAILABILITY.json"
 },
 {
 "accepted_because":null,
@@ -12419,9 +12462,9 @@
 "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:waived_finding_is_the_only_finding_deletion_removes",
+"id":"dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:tagged",
 "outcome":"passed",
-"what":"docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json: boolean `waived_finding_is_the_only_finding_deletion_removes` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+"what":"docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json: boolean `tagged` = true, a key listed for docs/PAPER-RC.json"
 },
 {
 "accepted_because":null,
@@ -12518,9 +12561,9 @@
 "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.head_does_not_reach_blob",
+"id":"dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:checkout_on_a_github_branch",
 "outcome":"passed",
-"what":"docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json: boolean `added.head_does_not_reach_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+"what":"docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json: boolean `checkout_on_a_github_branch` = true, a key listed for docs/AVAILABILITY.json"
 },
 {
 "accepted_because":null,
@@ -12529,9 +12572,9 @@
 "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.head_reaches_blob",
+"id":"dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.head_does_not_reach_blob",
 "outcome":"passed",
-"what":"docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json: boolean `added.head_reaches_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+"what":"docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json: boolean `added.head_does_not_reach_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
 },
 {
 "accepted_because":null,
@@ -12617,9 +12660,9 @@
 "docs/HF-DATASET-LOAD.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HF-DATASET-LOAD.json:added.stamped",
+"id":"dated-foreign:docs/HF-DATASET-LOAD.json:gated",
 "outcome":"passed",
-"what":"docs/HF-DATASET-LOAD.json: boolean `added.stamped` = true, a key listed for docs/PAPER-RC.json"
+"what":"docs/HF-DATASET-LOAD.json: boolean `gated` = true, a key listed for docs/AVAILABILITY.json"
 },
 {
 "accepted_because":null,
@@ -12628,20 +12671,9 @@
 "docs/HF-DATASET-LOAD.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HF-DATASET-LOAD.json:github_compare_agrees_with_clone",
+"id":"dated-foreign:docs/HF-DATASET-LOAD.json:added.no_fork",
 "outcome":"passed",
-"what":"docs/HF-DATASET-LOAD.json: boolean `github_compare_agrees_with_clone` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/HF-DATASET-LOAD.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HF-DATASET-LOAD.json:added.no_key_material",
-"outcome":"passed",
-"what":"docs/HF-DATASET-LOAD.json: boolean `added.no_key_material` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+"what":"docs/HF-DATASET-LOAD.json: boolean `added.no_fork` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
 },
 {
 "accepted_because":null,
@@ -12719,28 +12751,6 @@
 "id":"dated-foreign:docs/HF-PLAN-CONTINUITY.json:added.everything_less_run_46551917799",
 "outcome":"passed",
 "what":"docs/HF-PLAN-CONTINUITY.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/HF-PLAN-CONTINUITY.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HF-PLAN-CONTINUITY.json:head_does_not_reach_blob",
-"outcome":"passed",
-"what":"docs/HF-PLAN-CONTINUITY.json: boolean `head_does_not_reach_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/HF-PLAN-CONTINUITY.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HF-PLAN-CONTINUITY.json:paper_source_is_version_tag_source",
-"outcome":"passed",
-"what":"docs/HF-PLAN-CONTINUITY.json: boolean `paper_source_is_version_tag_source` = true, a key listed for docs/AVAILABILITY.json"
 },
 {
 "accepted_because":null,
@@ -12837,9 +12847,9 @@
 "docs/HF-PUBLISH-PLAN.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HF-PUBLISH-PLAN.json:added.checkout_on_a_github_branch",
+"id":"dated-foreign:docs/HF-PUBLISH-PLAN.json:added.checkout_is_version_tag",
 "outcome":"passed",
-"what":"docs/HF-PUBLISH-PLAN.json: boolean `added.checkout_on_a_github_branch` = true, a key listed for docs/AVAILABILITY.json"
+"what":"docs/HF-PUBLISH-PLAN.json: boolean `added.checkout_is_version_tag` = true, a key listed for docs/AVAILABILITY.json"
 },
 {
 "accepted_because":null,
@@ -12848,9 +12858,9 @@
 "docs/HISTORY-WAIVER-CLEANUP.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.refuses",
+"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:refuses",
 "outcome":"passed",
-"what":"docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+"what":"docs/HISTORY-WAIVER-CLEANUP.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
 },
 {
 "accepted_because":null,
@@ -12870,9 +12880,9 @@
 "docs/HISTORY-WAIVER-CLEANUP.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:held",
+"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.held",
 "outcome":"passed",
-"what":"docs/HISTORY-WAIVER-CLEANUP.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
+"what":"docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
 },
 {
 "accepted_because":null,
@@ -12903,9 +12913,9 @@
 "docs/HISTORY-WAIVER-CLEANUP.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.everything_less_run_46551917799",
+"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:everything_less_run_46551917799",
 "outcome":"passed",
-"what":"docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+"what":"docs/HISTORY-WAIVER-CLEANUP.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
 },
 {
 "accepted_because":null,
@@ -12914,9 +12924,9 @@
 "docs/HISTORY-WAIVER-CLEANUP.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:rules_at_head",
+"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.rollback_refused",
 "outcome":"passed",
-"what":"docs/HISTORY-WAIVER-CLEANUP.json: boolean `rules_at_head` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+"what":"docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.rollback_refused` = true, a key listed for docs/PRIVACY-ABSENCE.json"
 },
 {
 "accepted_because":null,
@@ -12925,9 +12935,9 @@
 "docs/HISTORY-WAIVER-CLEANUP.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:gated",
+"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.foreign_commit_receipt_refused",
 "outcome":"passed",
-"what":"docs/HISTORY-WAIVER-CLEANUP.json: boolean `gated` = true, a key listed for docs/AVAILABILITY.json"
+"what":"docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.foreign_commit_receipt_refused` = true, a key listed for docs/PRIVACY-ABSENCE.json"
 },
 {
 "accepted_because":null,
@@ -12936,9 +12946,20 @@
 "docs/HISTORY-WAIVER-CLEANUP.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.validate_ran",
+"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:untracked_or_modified_after_commit",
 "outcome":"passed",
-"what":"docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.validate_ran` = true, a key listed for docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/POSTDELETE-NEGATIVE-EVIDENCE.json"
+"what":"docs/HISTORY-WAIVER-CLEANUP.json: boolean `untracked_or_modified_after_commit` = true, a key listed for docs/R2-REHEARSAL.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/HISTORY-WAIVER-CLEANUP.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.worktree_clean",
+"outcome":"passed",
+"what":"docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.worktree_clean` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
 },
 {
 "accepted_because":null,
@@ -13101,42 +13122,9 @@
 "docs/HISTORY-WAIVER-OWNER-CHECK.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.fma",
+"id":"dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.flags_equal_the_freezing_machines",
 "outcome":"passed",
-"what":"docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.fma` = true, a key listed for docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-SPREADROOTCAUSE.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/HISTORY-WAIVER-OWNER-CHECK.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.tagged",
-"outcome":"passed",
-"what":"docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.tagged` = true, a key listed for docs/PAPER-RC.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/HISTORY-WAIVER-OWNER-CHECK.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:push_filter_matches",
-"outcome":"passed",
-"what":"docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `push_filter_matches` = true, a key listed for docs/CI-RUNS.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/HISTORY-WAIVER-OWNER-CHECK.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:credential_present",
-"outcome":"passed",
-"what":"docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `credential_present` = true, a key listed for docs/HF-PUBLISH-PLAN.json"
+"what":"docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.flags_equal_the_freezing_machines` = true, a key listed for docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-SPREADROOTCAUSE.json"
 },
 {
 "accepted_because":null,
@@ -13222,9 +13210,9 @@
 "docs/OWNER-DECISION-DOSSIER.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.version_tag_on_github",
+"id":"dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.validate_requested",
 "outcome":"passed",
-"what":"docs/OWNER-DECISION-DOSSIER.json: boolean `added.version_tag_on_github` = true, a key listed for docs/AVAILABILITY.json"
+"what":"docs/OWNER-DECISION-DOSSIER.json: boolean `added.validate_requested` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
 },
 {
 "accepted_because":null,
@@ -13233,20 +13221,9 @@
 "docs/OWNER-DECISION-DOSSIER.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/OWNER-DECISION-DOSSIER.json:head_does_not_reach_blob",
+"id":"dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.refuses_from_raising_alone",
 "outcome":"passed",
-"what":"docs/OWNER-DECISION-DOSSIER.json: boolean `head_does_not_reach_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/OWNER-DECISION-DOSSIER.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.rehearsal_all_ok",
-"outcome":"passed",
-"what":"docs/OWNER-DECISION-DOSSIER.json: boolean `added.rehearsal_all_ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+"what":"docs/OWNER-DECISION-DOSSIER.json: boolean `added.refuses_from_raising_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
 },
 {
 "accepted_because":null,
@@ -13332,9 +13309,31 @@
 "docs/PAPER-PERSON-READ-OWNER-PACKET.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.hub_space_serves_retracted_manipulation_ece",
+"id":"dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.contains_version_tag",
 "outcome":"passed",
-"what":"docs/PAPER-PERSON-READ-OWNER-PACKET.json: boolean `added.hub_space_serves_retracted_manipulation_ece` = true, a key listed for docs/AVAILABILITY.json"
+"what":"docs/PAPER-PERSON-READ-OWNER-PACKET.json: boolean `added.contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/PAPER-PERSON-READ-OWNER-PACKET.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.hub_dataset_card_is_repo_card",
+"outcome":"passed",
+"what":"docs/PAPER-PERSON-READ-OWNER-PACKET.json: boolean `added.hub_dataset_card_is_repo_card` = true, a key listed for docs/AVAILABILITY.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/PAPER-PERSON-READ-OWNER-PACKET.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:pushed",
+"outcome":"passed",
+"what":"docs/PAPER-PERSON-READ-OWNER-PACKET.json: boolean `pushed` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
 },
 {
 "accepted_because":null,
@@ -13420,9 +13419,9 @@
 "docs/PAPER-RC-RECONCILE.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PAPER-RC-RECONCILE.json:orders_differ",
+"id":"dated-foreign:docs/PAPER-RC-RECONCILE.json:added.removal_whole",
 "outcome":"passed",
-"what":"docs/PAPER-RC-RECONCILE.json: boolean `orders_differ` = true, a key listed for docs/R2-REHEARSAL.json"
+"what":"docs/PAPER-RC-RECONCILE.json: boolean `added.removal_whole` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
 },
 {
 "accepted_because":null,
@@ -13431,9 +13430,9 @@
 "docs/PAPER-RC-RECONCILE.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PAPER-RC-RECONCILE.json:push_filter_matches",
+"id":"dated-foreign:docs/PAPER-RC-RECONCILE.json:deposited",
 "outcome":"passed",
-"what":"docs/PAPER-RC-RECONCILE.json: boolean `push_filter_matches` = true, a key listed for docs/CI-RUNS.json"
+"what":"docs/PAPER-RC-RECONCILE.json: boolean `deposited` = true, a key listed for docs/PAPER-RC.json"
 },
 {
 "accepted_because":null,
@@ -13527,6 +13526,17 @@
 "accepted_because":null,
 "family":"dated-foreign",
 "files":[
+"docs/PAPER-RC.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/PAPER-RC.json:added.tampered_receipt_refused_by_key_holder",
+"outcome":"passed",
+"what":"docs/PAPER-RC.json: boolean `added.tampered_receipt_refused_by_key_holder` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
 "docs/PAPER-READ-COVERAGE.json"
 ],
 "held_by_check_reproduction":false,
@@ -13607,9 +13617,9 @@
 "docs/PAPER-READ-COVERAGE.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PAPER-READ-COVERAGE.json:everything_committed",
+"id":"dated-foreign:docs/PAPER-READ-COVERAGE.json:served_by_api",
 "outcome":"passed",
-"what":"docs/PAPER-READ-COVERAGE.json: boolean `everything_committed` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+"what":"docs/PAPER-READ-COVERAGE.json: boolean `served_by_api` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
 },
 {
 "accepted_because":null,
@@ -13618,9 +13628,9 @@
 "docs/PAPER-READ-COVERAGE.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PAPER-READ-COVERAGE.json:serves_manipulation_ece",
+"id":"dated-foreign:docs/PAPER-READ-COVERAGE.json:no_pull_request",
 "outcome":"passed",
-"what":"docs/PAPER-READ-COVERAGE.json: boolean `serves_manipulation_ece` = true, a key listed for docs/HF-PUBLISH-PLAN.json"
+"what":"docs/PAPER-READ-COVERAGE.json: boolean `no_pull_request` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
 },
 {
 "accepted_because":null,
@@ -13706,20 +13716,9 @@
 "docs/PAPER-READ-DEBT.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PAPER-READ-DEBT.json:added.hub_dataset_card_is_repo_card",
+"id":"dated-foreign:docs/PAPER-READ-DEBT.json:added.honest_receipt_imported",
 "outcome":"passed",
-"what":"docs/PAPER-READ-DEBT.json: boolean `added.hub_dataset_card_is_repo_card` = true, a key listed for docs/AVAILABILITY.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/PAPER-READ-DEBT.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PAPER-READ-DEBT.json:added.said_stale",
-"outcome":"passed",
-"what":"docs/PAPER-READ-DEBT.json: boolean `added.said_stale` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
+"what":"docs/PAPER-READ-DEBT.json: boolean `added.honest_receipt_imported` = true, a key listed for docs/PRIVACY-ABSENCE.json"
 },
 {
 "accepted_because":null,
@@ -13816,9 +13815,9 @@
 "docs/PAPER-READ-LEDGER.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PAPER-READ-LEDGER.json:checkout_on_a_github_branch",
+"id":"dated-foreign:docs/PAPER-READ-LEDGER.json:identical",
 "outcome":"passed",
-"what":"docs/PAPER-READ-LEDGER.json: boolean `checkout_on_a_github_branch` = true, a key listed for docs/AVAILABILITY.json"
+"what":"docs/PAPER-READ-LEDGER.json: boolean `identical` = true, a key listed for docs/AVAILABILITY.json"
 },
 {
 "accepted_because":null,
@@ -13827,9 +13826,20 @@
 "docs/PAPER-READ-LEDGER.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PAPER-READ-LEDGER.json:added.contains_github_main",
+"id":"dated-foreign:docs/PAPER-READ-LEDGER.json:checkout_is_version_tag",
 "outcome":"passed",
-"what":"docs/PAPER-READ-LEDGER.json: boolean `added.contains_github_main` = true, a key listed for docs/AVAILABILITY.json"
+"what":"docs/PAPER-READ-LEDGER.json: boolean `checkout_is_version_tag` = true, a key listed for docs/AVAILABILITY.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/PAPER-READ-LEDGER.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/PAPER-READ-LEDGER.json:added.comparison_ran",
+"outcome":"passed",
+"what":"docs/PAPER-READ-LEDGER.json: boolean `added.comparison_ran` = true, a key listed for docs/PRIVACY-ABSENCE.json"
 },
 {
 "accepted_because":null,
@@ -13926,20 +13936,9 @@
 "docs/POSTDELETE-EXECUTION-READINESS.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:added.pins_hold",
+"id":"dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:refuses_from_raising_alone",
 "outcome":"passed",
-"what":"docs/POSTDELETE-EXECUTION-READINESS.json: boolean `added.pins_hold` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/POSTDELETE-EXECUTION-READINESS.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:rehearsal_all_ok",
-"outcome":"passed",
-"what":"docs/POSTDELETE-EXECUTION-READINESS.json: boolean `rehearsal_all_ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+"what":"docs/POSTDELETE-EXECUTION-READINESS.json: boolean `refuses_from_raising_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
 },
 {
 "accepted_because":null,
@@ -14025,9 +14024,9 @@
 "docs/POSTDELETE-NEGATIVE-EVIDENCE.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:credential_present",
+"id":"dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.tagged",
 "outcome":"passed",
-"what":"docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `credential_present` = true, a key listed for docs/HF-PUBLISH-PLAN.json"
+"what":"docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `added.tagged` = true, a key listed for docs/PAPER-RC.json"
 },
 {
 "accepted_because":null,
@@ -14036,9 +14035,20 @@
 "docs/POSTDELETE-NEGATIVE-EVIDENCE.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:weaker_than_d141_on_the_committed_evidence",
+"id":"dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:version_tag_on_github",
 "outcome":"passed",
-"what":"docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `weaker_than_d141_on_the_committed_evidence` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+"what":"docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `version_tag_on_github` = true, a key listed for docs/AVAILABILITY.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/POSTDELETE-NEGATIVE-EVIDENCE.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.cli_writes_first_rater_extension_labels_to_that_file",
+"outcome":"passed",
+"what":"docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `added.cli_writes_first_rater_extension_labels_to_that_file` = true, a key listed for docs/R2-REHEARSAL.json"
 },
 {
 "accepted_because":null,
@@ -14047,9 +14057,9 @@
 "docs/PRIVACY-ABSENCE.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:refuses",
+"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:added.refuses",
 "outcome":"passed",
-"what":"docs/PRIVACY-ABSENCE.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+"what":"docs/PRIVACY-ABSENCE.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
 },
 {
 "accepted_because":null,
@@ -14058,9 +14068,9 @@
 "docs/PRIVACY-ABSENCE.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:added.closes_the_held_run",
+"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:closes_the_held_run",
 "outcome":"passed",
-"what":"docs/PRIVACY-ABSENCE.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+"what":"docs/PRIVACY-ABSENCE.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
 },
 {
 "accepted_because":null,
@@ -14069,9 +14079,9 @@
 "docs/PRIVACY-ABSENCE.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:added.held",
+"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:held",
 "outcome":"passed",
-"what":"docs/PRIVACY-ABSENCE.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
+"what":"docs/PRIVACY-ABSENCE.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
 },
 {
 "accepted_because":null,
@@ -14102,9 +14112,9 @@
 "docs/PRIVACY-ABSENCE.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:added.through_run_46551917799",
+"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:through_run_46551917799",
 "outcome":"passed",
-"what":"docs/PRIVACY-ABSENCE.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+"what":"docs/PRIVACY-ABSENCE.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
 },
 {
 "accepted_because":null,
@@ -14124,20 +14134,9 @@
 "docs/PRIVACY-ABSENCE.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:every_added_path_is_in_head_history",
+"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:edits_the_rule",
 "outcome":"passed",
-"what":"docs/PRIVACY-ABSENCE.json: boolean `every_added_path_is_in_head_history` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/PRIVACY-ABSENCE.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PRIVACY-ABSENCE.json:added.validate_ran",
-"outcome":"passed",
-"what":"docs/PRIVACY-ABSENCE.json: boolean `added.validate_ran` = true, a key listed for docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/POSTDELETE-NEGATIVE-EVIDENCE.json"
+"what":"docs/PRIVACY-ABSENCE.json: boolean `edits_the_rule` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
 },
 {
 "accepted_because":null,
@@ -14223,9 +14222,9 @@
 "docs/PRIVACY-CLOSE-ATTACKS.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.pushed",
+"id":"dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.push_filter_matches",
 "outcome":"passed",
-"what":"docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.pushed` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
+"what":"docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.push_filter_matches` = true, a key listed for docs/CI-RUNS.json"
 },
 {
 "accepted_because":null,
@@ -14234,9 +14233,9 @@
 "docs/PRIVACY-CLOSE-ATTACKS.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.refuses_from_lowering_alone",
+"id":"dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.main_contains_version_tag",
 "outcome":"passed",
-"what":"docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.refuses_from_lowering_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+"what":"docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.main_contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
 },
 {
 "accepted_because":null,
@@ -14322,6 +14321,28 @@
 "docs/PRIVACY-CLOSE-ORDER.json"
 ],
 "held_by_check_reproduction":false,
+"id":"dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:orders_differ",
+"outcome":"passed",
+"what":"docs/PRIVACY-CLOSE-ORDER.json: boolean `orders_differ` = true, a key listed for docs/R2-REHEARSAL.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/PRIVACY-CLOSE-ORDER.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.identical",
+"outcome":"passed",
+"what":"docs/PRIVACY-CLOSE-ORDER.json: boolean `added.identical` = true, a key listed for docs/AVAILABILITY.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/PRIVACY-CLOSE-ORDER.json"
+],
+"held_by_check_reproduction":false,
 "id":"dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:absence_with_comparison_claim_refused",
 "outcome":"passed",
 "what":"docs/PRIVACY-CLOSE-ORDER.json: boolean `absence_with_comparison_claim_refused` = true, a key listed for docs/PRIVACY-ABSENCE.json"
@@ -14333,9 +14354,9 @@
 "docs/PRIVACY-CLOSE-ORDER.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:waived",
+"id":"dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:version_renamed",
 "outcome":"passed",
-"what":"docs/PRIVACY-CLOSE-ORDER.json: boolean `waived` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
+"what":"docs/PRIVACY-CLOSE-ORDER.json: boolean `version_renamed` = true, a key listed for docs/PAPER-RC.json"
 },
 {
 "accepted_because":null,
@@ -14421,9 +14442,9 @@
 "docs/PRIVACY-COMPARISON-PATH.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.comparison_ran",
+"id":"dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.compare_agrees_with_clone",
 "outcome":"passed",
-"what":"docs/PRIVACY-COMPARISON-PATH.json: boolean `added.comparison_ran` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+"what":"docs/PRIVACY-COMPARISON-PATH.json: boolean `added.compare_agrees_with_clone` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
 },
 {
 "accepted_because":null,
@@ -14432,9 +14453,9 @@
 "docs/PRIVACY-COMPARISON-PATH.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.contains_version_tag",
+"id":"dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.contains_github_main",
 "outcome":"passed",
-"what":"docs/PRIVACY-COMPARISON-PATH.json: boolean `added.contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
+"what":"docs/PRIVACY-COMPARISON-PATH.json: boolean `added.contains_github_main` = true, a key listed for docs/AVAILABILITY.json"
 },
 {
 "accepted_because":null,
@@ -14443,20 +14464,9 @@
 "docs/PRIVACY-COMPARISON-PATH.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.shallow_clone",
+"id":"dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.serves_retracted_manipulation_ece",
 "outcome":"passed",
-"what":"docs/PRIVACY-COMPARISON-PATH.json: boolean `added.shallow_clone` = true, a key listed for docs/AVAILABILITY.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/PRIVACY-COMPARISON-PATH.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.checkout_is_version_tag",
-"outcome":"passed",
-"what":"docs/PRIVACY-COMPARISON-PATH.json: boolean `added.checkout_is_version_tag` = true, a key listed for docs/AVAILABILITY.json"
+"what":"docs/PRIVACY-COMPARISON-PATH.json: boolean `added.serves_retracted_manipulation_ece` = true, a key listed for docs/AVAILABILITY.json"
 },
 {
 "accepted_because":null,
@@ -14542,31 +14552,9 @@
 "docs/R2-ADJUDICATION-ADVERSARIAL.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:main_contains_version_tag",
+"id":"dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:loaded",
 "outcome":"passed",
-"what":"docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `main_contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/R2-ADJUDICATION-ADVERSARIAL.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.compare_agrees_with_clone",
-"outcome":"passed",
-"what":"docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.compare_agrees_with_clone` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/R2-ADJUDICATION-ADVERSARIAL.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:receipt_in_tree",
-"outcome":"passed",
-"what":"docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `receipt_in_tree` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+"what":"docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `loaded` = true, a key listed for docs/HF-DATASET-LOAD.json"
 },
 {
 "accepted_because":null,
@@ -14652,9 +14640,31 @@
 "docs/R2-ADJUDICATION-DESIGN.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.post_delete",
+"id":"dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.pins_hold",
 "outcome":"passed",
-"what":"docs/R2-ADJUDICATION-DESIGN.json: boolean `added.post_delete` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+"what":"docs/R2-ADJUDICATION-DESIGN.json: boolean `added.pins_hold` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/R2-ADJUDICATION-DESIGN.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:table_empty",
+"outcome":"passed",
+"what":"docs/R2-ADJUDICATION-DESIGN.json: boolean `table_empty` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/R2-ADJUDICATION-DESIGN.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.tagged",
+"outcome":"passed",
+"what":"docs/R2-ADJUDICATION-DESIGN.json: boolean `added.tagged` = true, a key listed for docs/PAPER-RC.json"
 },
 {
 "accepted_because":null,
@@ -14748,17 +14758,6 @@
 "accepted_because":null,
 "family":"dated-foreign",
 "files":[
-"docs/R2-ADJUDICATION-DRYRUN.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:compare_agrees_with_clone",
-"outcome":"passed",
-"what":"docs/R2-ADJUDICATION-DRYRUN.json: boolean `compare_agrees_with_clone` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
 "docs/R2-EXECUTION-READINESS.json"
 ],
 "held_by_check_reproduction":false,
@@ -14839,20 +14838,9 @@
 "docs/R2-EXECUTION-READINESS.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/R2-EXECUTION-READINESS.json:added.everything_committed",
+"id":"dated-foreign:docs/R2-EXECUTION-READINESS.json:header_closed_by_its_own_quote",
 "outcome":"passed",
-"what":"docs/R2-EXECUTION-READINESS.json: boolean `added.everything_committed` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/R2-EXECUTION-READINESS.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/R2-EXECUTION-READINESS.json:added.compare_agrees_with_clone",
-"outcome":"passed",
-"what":"docs/R2-EXECUTION-READINESS.json: boolean `added.compare_agrees_with_clone` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+"what":"docs/R2-EXECUTION-READINESS.json: boolean `header_closed_by_its_own_quote` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
 },
 {
 "accepted_because":null,
@@ -14938,9 +14926,9 @@
 "docs/R2-POWER-DESIGN.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/R2-POWER-DESIGN.json:loaded",
+"id":"dated-foreign:docs/R2-POWER-DESIGN.json:left_as_it_was",
 "outcome":"passed",
-"what":"docs/R2-POWER-DESIGN.json: boolean `loaded` = true, a key listed for docs/HF-DATASET-LOAD.json"
+"what":"docs/R2-POWER-DESIGN.json: boolean `left_as_it_was` = true, a key listed for docs/R2-REHEARSAL.json"
 },
 {
 "accepted_because":null,
@@ -14949,9 +14937,20 @@
 "docs/R2-POWER-DESIGN.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/R2-POWER-DESIGN.json:added.protected",
+"id":"dated-foreign:docs/R2-POWER-DESIGN.json:added.in_the_comparison",
 "outcome":"passed",
-"what":"docs/R2-POWER-DESIGN.json: boolean `added.protected` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+"what":"docs/R2-POWER-DESIGN.json: boolean `added.in_the_comparison` = true, a key listed for docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-SPREADROOTCAUSE.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/R2-POWER-DESIGN.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/R2-POWER-DESIGN.json:added.private",
+"outcome":"passed",
+"what":"docs/R2-POWER-DESIGN.json: boolean `added.private` = true, a key listed for docs/AVAILABILITY.json"
 },
 {
 "accepted_because":null,
@@ -15048,17 +15047,6 @@
 "docs/R2-POWER-INTERVAL-REDERIVATION.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:snapshots_stale",
-"outcome":"passed",
-"what":"docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `snapshots_stale` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/R2-POWER-INTERVAL-REDERIVATION.json"
-],
-"held_by_check_reproduction":false,
 "id":"dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:absence_with_comparison_claim_refused",
 "outcome":"passed",
 "what":"docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `absence_with_comparison_claim_refused` = true, a key listed for docs/PRIVACY-ABSENCE.json"
@@ -15147,9 +15135,9 @@
 "docs/R2-POWER-REDERIVATION.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/R2-POWER-REDERIVATION.json:header_closed_by_its_own_quote",
+"id":"dated-foreign:docs/R2-POWER-REDERIVATION.json:added.refused_no_hypothetical_machine_d141_accepts",
 "outcome":"passed",
-"what":"docs/R2-POWER-REDERIVATION.json: boolean `header_closed_by_its_own_quote` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+"what":"docs/R2-POWER-REDERIVATION.json: boolean `added.refused_no_hypothetical_machine_d141_accepts` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
 },
 {
 "accepted_because":null,
@@ -15158,9 +15146,9 @@
 "docs/R2-POWER-REDERIVATION.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/R2-POWER-REDERIVATION.json:served_by_api",
+"id":"dated-foreign:docs/R2-POWER-REDERIVATION.json:head_reaches_blob",
 "outcome":"passed",
-"what":"docs/R2-POWER-REDERIVATION.json: boolean `served_by_api` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+"what":"docs/R2-POWER-REDERIVATION.json: boolean `head_reaches_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
 },
 {
 "accepted_because":null,
@@ -15235,9 +15223,9 @@
 "docs/R2-REHEARSAL.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/R2-REHEARSAL.json:added.evidence_kept",
+"id":"dated-foreign:docs/R2-REHEARSAL.json:added.everything_committed",
 "outcome":"passed",
-"what":"docs/R2-REHEARSAL.json: boolean `added.evidence_kept` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+"what":"docs/R2-REHEARSAL.json: boolean `added.everything_committed` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
 },
 {
 "accepted_because":null,
@@ -15246,9 +15234,9 @@
 "docs/R2-REHEARSAL.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/R2-REHEARSAL.json:added.present",
+"id":"dated-foreign:docs/R2-REHEARSAL.json:added.prereg_v2_tag_on_github",
 "outcome":"passed",
-"what":"docs/R2-REHEARSAL.json: boolean `added.present` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/PRIVACY-ABSENCE.json"
+"what":"docs/R2-REHEARSAL.json: boolean `added.prereg_v2_tag_on_github` = true, a key listed for docs/AVAILABILITY.json"
 },
 {
 "accepted_because":null,
@@ -15257,9 +15245,20 @@
 "docs/R2-REHEARSAL.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/R2-REHEARSAL.json:post_delete",
+"id":"dated-foreign:docs/R2-REHEARSAL.json:pins_hold",
 "outcome":"passed",
-"what":"docs/R2-REHEARSAL.json: boolean `post_delete` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+"what":"docs/R2-REHEARSAL.json: boolean `pins_hold` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/R2-REHEARSAL.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/R2-REHEARSAL.json:added.credential_present",
+"outcome":"passed",
+"what":"docs/R2-REHEARSAL.json: boolean `added.credential_present` = true, a key listed for docs/HF-PUBLISH-PLAN.json"
 },
 {
 "accepted_because":null,
@@ -15345,17 +15344,6 @@
 "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:checkout_is_version_tag",
-"outcome":"passed",
-"what":"docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json: boolean `checkout_is_version_tag` = true, a key listed for docs/AVAILABILITY.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
-],
-"held_by_check_reproduction":false,
 "id":"dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:added.amx_tile",
 "outcome":"passed",
 "what":"docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json: boolean `added.amx_tile` = true, a key listed for docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-SPREADROOTCAUSE.json"
@@ -15367,9 +15355,9 @@
 "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:no_key_material",
+"id":"dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:no_fork",
 "outcome":"passed",
-"what":"docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json: boolean `no_key_material` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+"what":"docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json: boolean `no_fork` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
 },
 {
 "accepted_because":null,
@@ -15378,9 +15366,9 @@
 "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:contains_version_tag",
+"id":"dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:contains_github_main",
 "outcome":"passed",
-"what":"docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json: boolean `contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
+"what":"docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json: boolean `contains_github_main` = true, a key listed for docs/AVAILABILITY.json"
 },
 {
 "accepted_because":null,
@@ -15466,9 +15454,9 @@
 "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.table_empty",
+"id":"dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.rules_at_head",
 "outcome":"passed",
-"what":"docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json: boolean `added.table_empty` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+"what":"docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json: boolean `added.rules_at_head` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
 },
 {
 "accepted_because":null,
@@ -15477,9 +15465,9 @@
 "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.weaker_than_d141_on_the_committed_evidence",
+"id":"dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.version_tag_on_github",
 "outcome":"passed",
-"what":"docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json: boolean `added.weaker_than_d141_on_the_committed_evidence` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+"what":"docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json: boolean `added.version_tag_on_github` = true, a key listed for docs/AVAILABILITY.json"
 },
 {
 "accepted_because":null,
@@ -15557,28 +15545,6 @@
 "id":"dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:everything_less_run_46551917799",
 "outcome":"passed",
 "what":"docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:left_as_it_was",
-"outcome":"passed",
-"what":"docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `left_as_it_was` = true, a key listed for docs/R2-REHEARSAL.json"
-},
-{
-"accepted_because":null,
-"family":"dated-foreign",
-"files":[
-"docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
-],
-"held_by_check_reproduction":false,
-"id":"dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.rollback_refused",
-"outcome":"passed",
-"what":"docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `added.rollback_refused` = true, a key listed for docs/PRIVACY-ABSENCE.json"
 },
 {
 "accepted_because":null,
@@ -15664,9 +15630,31 @@
 "docs/WAIVER-OWNER-D149-D211.json"
 ],
 "held_by_check_reproduction":false,
-"id":"dated-foreign:docs/WAIVER-OWNER-D149-D211.json:uploaded",
+"id":"dated-foreign:docs/WAIVER-OWNER-D149-D211.json:tracked_files_differ_from_commit",
 "outcome":"passed",
-"what":"docs/WAIVER-OWNER-D149-D211.json: boolean `uploaded` = true, a key listed for docs/HF-PUBLISH-PLAN.json, docs/PAPER-RC.json"
+"what":"docs/WAIVER-OWNER-D149-D211.json: boolean `tracked_files_differ_from_commit` = true, a key listed for docs/HF-PUBLISH-PLAN.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/WAIVER-OWNER-D149-D211.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/WAIVER-OWNER-D149-D211.json:sse4_2",
+"outcome":"passed",
+"what":"docs/WAIVER-OWNER-D149-D211.json: boolean `sse4_2` = true, a key listed for docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-SPREADROOTCAUSE.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/WAIVER-OWNER-D149-D211.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/WAIVER-OWNER-D149-D211.json:table_empty",
+"outcome":"passed",
+"what":"docs/WAIVER-OWNER-D149-D211.json: boolean `table_empty` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
 },
 {
 "accepted_because":null,
@@ -15752,9 +15740,31 @@
 "docs/WAIVER-RULE-DECISION.json"
 ],
 "held_by_check_reproduction":false,
+"id":"dated-foreign:docs/WAIVER-RULE-DECISION.json:extension_complete",
+"outcome":"passed",
+"what":"docs/WAIVER-RULE-DECISION.json: boolean `extension_complete` = true, a key listed for docs/R2-REHEARSAL.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/WAIVER-RULE-DECISION.json"
+],
+"held_by_check_reproduction":false,
 "id":"dated-foreign:docs/WAIVER-RULE-DECISION.json:added.admitted_only",
 "outcome":"passed",
 "what":"docs/WAIVER-RULE-DECISION.json: boolean `added.admitted_only` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+},
+{
+"accepted_because":null,
+"family":"dated-foreign",
+"files":[
+"docs/WAIVER-RULE-DECISION.json"
+],
+"held_by_check_reproduction":false,
+"id":"dated-foreign:docs/WAIVER-RULE-DECISION.json:identical",
+"outcome":"passed",
+"what":"docs/WAIVER-RULE-DECISION.json: boolean `identical` = true, a key listed for docs/AVAILABILITY.json"
 },
 {
 "accepted_because":"`make check-reproduction` rewrites this file from the records and compares it byte for byte; this gate does not recompute numbers. The reference moved is the 100K check's own, to another section of its own file",

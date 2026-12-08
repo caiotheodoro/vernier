@@ -3627,12 +3627,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.red_attempt_kept",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.receipt_in_tree",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.no_pull_request",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.no_key_material",
       "outcome": "passed"
     },
     {
@@ -3642,7 +3642,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:weaker_than_d141_on_the_committed_evidence",
+      "id": "dated-foreign:docs/AVAILABILITY.json:version_renamed",
       "outcome": "passed"
     },
     {
@@ -3682,17 +3682,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RED-HISTORY.json:rehearsal_all_ok",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:refuses_from_raising_alone",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RED-HISTORY.json:honest_receipt_imported",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:honest_absence_accepted",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RED-HISTORY.json:added.version_tag_on_github",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:added.validate_requested",
       "outcome": "passed"
     },
     {
@@ -3737,22 +3737,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:ledger adds the run exactly once",
+      "id": "dated-foreign:docs/CI-RUNS.json:is_fork",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.first_rater_primary_file_is_in_FROZEN_sha256",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.failed_in_log",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:p_is_the_exact_test_of_the_counts",
+      "id": "dated-foreign:docs/CI-RUNS.json:orders_differ",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.cli_writes_first_rater_extension_labels_to_that_file",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.clean",
       "outcome": "passed"
     },
     {
@@ -3772,7 +3772,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.receipt_from_before_merge_never_current",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.real_red_head_is_ancestor_of_synthetic_candidate",
       "outcome": "passed"
     },
     {
@@ -3782,12 +3782,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.validate_requested",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.uploaded",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:tampered_receipt_refused_by_key_holder",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:table_12_row_found",
       "outcome": "passed"
     },
     {
@@ -3827,7 +3827,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:snapshot_is_memory_only",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:single_ref_reaches_blob",
       "outcome": "passed"
     },
     {
@@ -3837,12 +3837,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:contains_version_tag",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:contains_github_main",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:header_is_the_only_section_on_the_page",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:header_closed_by_its_own_quote",
       "outcome": "passed"
     },
     {
@@ -3882,17 +3882,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.pins_hold",
+      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.parts_sum_to_pooled",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:waived_finding_is_the_only_finding_deletion_removes",
+      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:version_tag_has_uploaded_assets",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:the red first attempt is immutable in the hypothetical rerun control",
+      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:tagged",
       "outcome": "passed"
     },
     {
@@ -3937,7 +3937,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:ci_workflow_carries_install_command",
+      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:checkout_on_a_github_branch",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.hand_cells_sum_to_n",
       "outcome": "passed"
     },
     {
@@ -3947,12 +3952,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.head_reaches_blob",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.ledger_is_memory_only",
+      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.ledger_and_record_agree_after_update",
       "outcome": "passed"
     },
     {
@@ -3992,22 +3992,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.stamped",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.source_validate_ran",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:github_compare_agrees_with_clone",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:gated",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.ledger_is_memory_only",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.ledger_and_record_agree_after_update",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.no_key_material",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.no_fork",
       "outcome": "passed"
     },
     {
@@ -4052,12 +4052,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:head_does_not_reach_blob",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:hand_cells_sum_to_n",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:paper_source_is_version_tag_source",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:page_carries_run",
       "outcome": "passed"
     },
     {
@@ -4102,7 +4102,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:redirect_limit_exceeded",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:red_head_is_refused_for_close",
       "outcome": "passed"
     },
     {
@@ -4112,17 +4112,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.checkout_on_a_github_branch",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.checkout_is_version_tag",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.page_carries_run",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.p_is_the_exact_test_of_the_counts",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.refuses",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:refuses",
       "outcome": "passed"
     },
     {
@@ -4132,7 +4132,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:held",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.held",
       "outcome": "passed"
     },
     {
@@ -4147,27 +4147,27 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.everything_less_run_46551917799",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:everything_less_run_46551917799",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:rules_at_head",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.rollback_refused",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:gated",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.foreign_commit_receipt_refused",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.validate_ran",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:untracked_or_modified_after_commit",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:measurements_are_of_the_candidate_record",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.worktree_clean",
       "outcome": "passed"
     },
     {
@@ -4252,22 +4252,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.fma",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.flags_equal_the_freezing_machines",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.tagged",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.stamp_is_current",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:push_filter_matches",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:push_1_is_the_red_intermediate",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:credential_present",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:control_is_semantic_not_style",
       "outcome": "passed"
     },
     {
@@ -4307,17 +4307,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.version_tag_on_github",
+      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.validate_requested",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:head_does_not_reach_blob",
+      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:hand_cells_sum_to_n",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.rehearsal_all_ok",
+      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.refuses_from_raising_alone",
       "outcome": "passed"
     },
     {
@@ -4362,22 +4362,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.receipt_from_before_merge_never_current",
+      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.real_red_head_is_ancestor_of_synthetic_candidate",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.contradictory_same_attempt_is_detected",
+      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.contains_version_tag",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.hub_space_serves_retracted_manipulation_ece",
+      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.hub_dataset_card_is_repo_card",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:real_red_head_is_ancestor_of_synthetic_candidate",
+      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:pushed",
       "outcome": "passed"
     },
     {
@@ -4417,22 +4417,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:added.rescue_branch_is_not_a_close_candidate",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:added.removal_whole",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:orders_differ",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:order_model_carries_three_red_candidates_forward",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:discordant_counts_agree",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:deposited",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:push_filter_matches",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:push_1_is_the_red_intermediate",
       "outcome": "passed"
     },
     {
@@ -4477,17 +4477,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:merged_head_receipt_imported",
+      "id": "dated-foreign:docs/PAPER-RC.json:measurements_are_of_the_candidate_record",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:added.the sample final-report wording passes its own control",
+      "id": "dated-foreign:docs/PAPER-RC.json:added.tampered_receipt_refused_by_key_holder",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:integrated_chronology_keeps_three_red_heads_ordered",
+      "id": "dated-foreign:docs/PAPER-RC.json:input_is_exact_verifier_red_set",
       "outcome": "passed"
     },
     {
@@ -4527,22 +4527,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:everything_committed",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:every_commit_in_this_history",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:serves_manipulation_ece",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:served_by_api",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:no_synthetic_green_run_invented",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:no_pull_request",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:red_first_attempts_immutable_in_rerun_control",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:red_attempts_kept",
       "outcome": "passed"
     },
     {
@@ -4582,17 +4582,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.stamp_is_current",
+      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.source_all_ok",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.hub_dataset_card_is_repo_card",
+      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.honest_receipt_imported",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.said_stale",
+      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.run_record_rows_carry_exact_evidence",
       "outcome": "passed"
     },
     {
@@ -4637,22 +4637,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:in_main_text",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:identical",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.note_names_the_pages_citing_it",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.no_synthetic_green_run_invented",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:checkout_on_a_github_branch",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:checkout_is_version_tag",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.contains_github_main",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.comparison_ran",
       "outcome": "passed"
     },
     {
@@ -4697,17 +4697,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:added.pins_hold",
+      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:added.parts_sum_to_pooled",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:three_red_candidates_are_modelled",
+      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:the red first attempt is immutable in the hypothetical rerun control",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:rehearsal_all_ok",
+      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:refuses_from_raising_alone",
       "outcome": "passed"
     },
     {
@@ -4747,37 +4747,37 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.the red first attempt is immutable in the hypothetical rerun control",
+      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.tagged",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:credential_present",
+      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:control_is_semantic_not_style",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:weaker_than_d141_on_the_committed_evidence",
+      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:version_tag_on_github",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.close_judgement_refuses_every_red_head",
+      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.cli_writes_first_rater_extension_labels_to_that_file",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:refuses",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.refuses",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.closes_the_held_run",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:closes_the_held_run",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.held",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:held",
       "outcome": "passed"
     },
     {
@@ -4792,7 +4792,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.through_run_46551917799",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:through_run_46551917799",
       "outcome": "passed"
     },
     {
@@ -4802,22 +4802,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:page_carries_run",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.p_is_the_exact_test_of_the_counts",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:every_added_path_is_in_head_history",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:edits_the_rule",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.mypy_output_present",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:wrapper_says_does_not_hold",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.validate_ran",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:measurements_are_of_the_candidate_record",
       "outcome": "passed"
     },
     {
@@ -4857,17 +4857,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.pushed",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.push_filter_matches",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.refuses_from_lowering_alone",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.refused_wording_examples_are_refused",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.manipulation_cells_sum_to_n",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.main_contains_version_tag",
       "outcome": "passed"
     },
     {
@@ -4912,12 +4912,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:p_is_the_exact_test_of_the_counts",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:orders_differ",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.in_main_text",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.identical",
       "outcome": "passed"
     },
     {
@@ -4927,7 +4927,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:waived",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:version_renamed",
       "outcome": "passed"
     },
     {
@@ -4967,22 +4967,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.comparison_ran",
+      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.compare_agrees_with_clone",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.contains_version_tag",
+      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.contains_github_main",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.shallow_clone",
+      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.serves_retracted_manipulation_ece",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.checkout_is_version_tag",
+      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.cascade_ok",
       "outcome": "passed"
     },
     {
@@ -5022,7 +5022,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:main_contains_version_tag",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:loaded",
       "outcome": "passed"
     },
     {
@@ -5032,12 +5032,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.compare_agrees_with_clone",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.close_judgement_refuses_every_red_head",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:receipt_in_tree",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:receipt_from_before_merge_never_current",
       "outcome": "passed"
     },
     {
@@ -5077,22 +5077,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.post_delete",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.pins_hold",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:the order model leaves only push-3 owed",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:table_empty",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.the red first attempt is immutable in the hypothetical rerun control",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.tagged",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.ledger and record agree after the rehearsal update",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.ledger adds the run exactly once",
       "outcome": "passed"
     },
     {
@@ -5137,17 +5137,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:added.ledger_is_memory_only",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:added.ledger_and_record_agree_after_update",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:page_carries_run",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:p_is_the_exact_test_of_the_counts",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:compare_agrees_with_clone",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:close_judgement_refuses_every_red_head",
       "outcome": "passed"
     },
     {
@@ -5187,22 +5187,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.everything_committed",
+      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.every_commit_in_this_history",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:header_is_the_only_section_on_the_page",
+      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:header_closed_by_its_own_quote",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.compare_agrees_with_clone",
+      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.close_judgement_refuses_every_red_head",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.heavyweight",
+      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.header_is_the_only_section_on_the_page",
       "outcome": "passed"
     },
     {
@@ -5242,22 +5242,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:loaded",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:left_as_it_was",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.input_is_exact_verifier_red_set",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.in_the_comparison",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:ledger_adds_four_runs_exactly_once",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:ledger and record agree after the rehearsal update",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.protected",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.private",
       "outcome": "passed"
     },
     {
@@ -5297,7 +5297,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:run_record_rows_carry_exact_evidence",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:run-record refuses the red head for close",
       "outcome": "passed"
     },
     {
@@ -5307,7 +5307,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:snapshots_stale",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:snapshot_is_memory_only",
       "outcome": "passed"
     },
     {
@@ -5352,22 +5352,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:added.refused_wording_examples_are_refused",
+      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:added.refused_no_hypothetical_machine_d141_accepts",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:header_closed_by_its_own_quote",
+      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:head_reaches_blob",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:served_by_api",
+      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:scratch_repository_removed",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:the scratch chronology keeps the red run visible beside synthetic green runs",
+      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:the order model leaves only push-3 owed",
       "outcome": "passed"
     },
     {
@@ -5402,22 +5402,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.evidence_kept",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.everything_committed",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.present",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.prereg_v2_tag_on_github",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:post_delete",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:pins_hold",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.declared_in_probes_extra",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.credential_present",
       "outcome": "passed"
     },
     {
@@ -5457,7 +5457,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:checkout_is_version_tag",
+      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:cascade_ok",
       "outcome": "passed"
     },
     {
@@ -5467,12 +5467,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:no_key_material",
+      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:no_fork",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:contains_version_tag",
+      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:contains_github_main",
       "outcome": "passed"
     },
     {
@@ -5512,22 +5512,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.run-record refuses the red head for close",
+      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.rules_at_head",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.ledger and record agree after the rehearsal update",
+      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.ledger adds the run exactly once",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.table_empty",
+      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.stamp_is_current",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.weaker_than_d141_on_the_committed_evidence",
+      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.version_tag_on_github",
       "outcome": "passed"
     },
     {
@@ -5567,22 +5567,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:left_as_it_was",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:ledger_is_memory_only",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:each refused wording example is refused",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:discordant_counts_agree",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:red_head_is_refused_for_close",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:red_first_attempts_immutable_in_rerun_control",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.rollback_refused",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.rescue_chronology_keeps_real_red_commit",
       "outcome": "passed"
     },
     {
@@ -5622,22 +5622,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:uploaded",
+      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:tracked_files_differ_from_commit",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:table_12_row_found",
+      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:sse4_2",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:page_carries_run",
+      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:p_is_the_exact_test_of_the_counts",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:the order model leaves only push-3 owed",
+      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:table_empty",
       "outcome": "passed"
     },
     {
@@ -5677,7 +5677,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:failed_after_removal",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:extension_complete",
       "outcome": "passed"
     },
     {
@@ -5687,12 +5687,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:in_main_text",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:identical",
       "outcome": "passed"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:added.red_first_attempts_immutable_in_rerun_control",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:added.red_attempts_kept",
       "outcome": "passed"
     },
     {
@@ -12729,9 +12729,9 @@
         "docs/AVAILABILITY.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.red_attempt_kept",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.receipt_in_tree",
       "outcome": "passed",
-      "what": "docs/AVAILABILITY.json: boolean `added.red_attempt_kept` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/AVAILABILITY.json: boolean `added.receipt_in_tree` = true, a key listed for docs/PRIVACY-ABSENCE.json"
     },
     {
       "accepted_because": null,
@@ -12740,9 +12740,9 @@
         "docs/AVAILABILITY.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.no_pull_request",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.no_key_material",
       "outcome": "passed",
-      "what": "docs/AVAILABILITY.json: boolean `added.no_pull_request` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+      "what": "docs/AVAILABILITY.json: boolean `added.no_key_material` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
     },
     {
       "accepted_because": null,
@@ -12762,9 +12762,9 @@
         "docs/AVAILABILITY.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/AVAILABILITY.json:weaker_than_d141_on_the_committed_evidence",
+      "id": "dated-foreign:docs/AVAILABILITY.json:version_renamed",
       "outcome": "passed",
-      "what": "docs/AVAILABILITY.json: boolean `weaker_than_d141_on_the_committed_evidence` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/AVAILABILITY.json: boolean `version_renamed` = true, a key listed for docs/PAPER-RC.json"
     },
     {
       "accepted_because": null,
@@ -12850,9 +12850,9 @@
         "docs/CI-RED-HISTORY.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RED-HISTORY.json:rehearsal_all_ok",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:refuses_from_raising_alone",
       "outcome": "passed",
-      "what": "docs/CI-RED-HISTORY.json: boolean `rehearsal_all_ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+      "what": "docs/CI-RED-HISTORY.json: boolean `refuses_from_raising_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
     },
     {
       "accepted_because": null,
@@ -12861,9 +12861,9 @@
         "docs/CI-RED-HISTORY.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RED-HISTORY.json:honest_receipt_imported",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:honest_absence_accepted",
       "outcome": "passed",
-      "what": "docs/CI-RED-HISTORY.json: boolean `honest_receipt_imported` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+      "what": "docs/CI-RED-HISTORY.json: boolean `honest_absence_accepted` = true, a key listed for docs/PRIVACY-ABSENCE.json"
     },
     {
       "accepted_because": null,
@@ -12872,9 +12872,9 @@
         "docs/CI-RED-HISTORY.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RED-HISTORY.json:added.version_tag_on_github",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:added.validate_requested",
       "outcome": "passed",
-      "what": "docs/CI-RED-HISTORY.json: boolean `added.version_tag_on_github` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/CI-RED-HISTORY.json: boolean `added.validate_requested` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
       "accepted_because": null,
@@ -12971,9 +12971,9 @@
         "docs/CI-RUNS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RUNS.json:ledger adds the run exactly once",
+      "id": "dated-foreign:docs/CI-RUNS.json:is_fork",
       "outcome": "passed",
-      "what": "docs/CI-RUNS.json: boolean `ledger adds the run exactly once` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/CI-RUNS.json: boolean `is_fork` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
       "accepted_because": null,
@@ -12982,9 +12982,9 @@
         "docs/CI-RUNS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RUNS.json:added.first_rater_primary_file_is_in_FROZEN_sha256",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.failed_in_log",
       "outcome": "passed",
-      "what": "docs/CI-RUNS.json: boolean `added.first_rater_primary_file_is_in_FROZEN_sha256` = true, a key listed for docs/R2-REHEARSAL.json"
+      "what": "docs/CI-RUNS.json: boolean `added.failed_in_log` = true, a key listed for docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json"
     },
     {
       "accepted_because": null,
@@ -12993,9 +12993,9 @@
         "docs/CI-RUNS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RUNS.json:p_is_the_exact_test_of_the_counts",
+      "id": "dated-foreign:docs/CI-RUNS.json:orders_differ",
       "outcome": "passed",
-      "what": "docs/CI-RUNS.json: boolean `p_is_the_exact_test_of_the_counts` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
+      "what": "docs/CI-RUNS.json: boolean `orders_differ` = true, a key listed for docs/R2-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -13004,9 +13004,9 @@
         "docs/CI-RUNS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RUNS.json:added.cli_writes_first_rater_extension_labels_to_that_file",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.clean",
       "outcome": "passed",
-      "what": "docs/CI-RUNS.json: boolean `added.cli_writes_first_rater_extension_labels_to_that_file` = true, a key listed for docs/R2-REHEARSAL.json"
+      "what": "docs/CI-RUNS.json: boolean `added.clean` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
     },
     {
       "accepted_because": null,
@@ -13048,9 +13048,9 @@
         "docs/DINOV2-OWNER-DECISION.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.receipt_from_before_merge_never_current",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.real_red_head_is_ancestor_of_synthetic_candidate",
       "outcome": "passed",
-      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `added.receipt_from_before_merge_never_current` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `added.real_red_head_is_ancestor_of_synthetic_candidate` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -13070,9 +13070,9 @@
         "docs/DINOV2-OWNER-DECISION.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.validate_requested",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.uploaded",
       "outcome": "passed",
-      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `added.validate_requested` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `added.uploaded` = true, a key listed for docs/HF-PUBLISH-PLAN.json, docs/PAPER-RC.json"
     },
     {
       "accepted_because": null,
@@ -13081,9 +13081,9 @@
         "docs/DINOV2-OWNER-DECISION.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:tampered_receipt_refused_by_key_holder",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:table_12_row_found",
       "outcome": "passed",
-      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `tampered_receipt_refused_by_key_holder` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `table_12_row_found` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
     },
     {
       "accepted_because": null,
@@ -13169,9 +13169,9 @@
         "docs/DINOV2-SPREADROOTCAUSE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:snapshot_is_memory_only",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:single_ref_reaches_blob",
       "outcome": "passed",
-      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `snapshot_is_memory_only` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json, docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `single_ref_reaches_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
     },
     {
       "accepted_because": null,
@@ -13191,9 +13191,9 @@
         "docs/DINOV2-SPREADROOTCAUSE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:contains_version_tag",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:contains_github_main",
       "outcome": "passed",
-      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `contains_github_main` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -13202,9 +13202,9 @@
         "docs/DINOV2-SPREADROOTCAUSE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:header_is_the_only_section_on_the_page",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:header_closed_by_its_own_quote",
       "outcome": "passed",
-      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `header_is_the_only_section_on_the_page` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `header_closed_by_its_own_quote` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
     },
     {
       "accepted_because": null,
@@ -13290,9 +13290,9 @@
         "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.pins_hold",
+      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.parts_sum_to_pooled",
       "outcome": "passed",
-      "what": "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json: boolean `added.pins_hold` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+      "what": "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json: boolean `added.parts_sum_to_pooled` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
     },
     {
       "accepted_because": null,
@@ -13301,9 +13301,9 @@
         "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:waived_finding_is_the_only_finding_deletion_removes",
+      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:version_tag_has_uploaded_assets",
       "outcome": "passed",
-      "what": "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json: boolean `waived_finding_is_the_only_finding_deletion_removes` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+      "what": "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json: boolean `version_tag_has_uploaded_assets` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -13312,9 +13312,9 @@
         "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:the red first attempt is immutable in the hypothetical rerun control",
+      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:tagged",
       "outcome": "passed",
-      "what": "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json: boolean `the red first attempt is immutable in the hypothetical rerun control` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json: boolean `tagged` = true, a key listed for docs/PAPER-RC.json"
     },
     {
       "accepted_because": null,
@@ -13411,9 +13411,20 @@
         "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:ci_workflow_carries_install_command",
+      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:checkout_on_a_github_branch",
       "outcome": "passed",
-      "what": "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json: boolean `ci_workflow_carries_install_command` = true, a key listed for docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json"
+      "what": "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json: boolean `checkout_on_a_github_branch` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.hand_cells_sum_to_n",
+      "outcome": "passed",
+      "what": "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json: boolean `added.hand_cells_sum_to_n` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
     },
     {
       "accepted_because": null,
@@ -13433,20 +13444,9 @@
         "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.head_reaches_blob",
+      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.ledger_and_record_agree_after_update",
       "outcome": "passed",
-      "what": "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json: boolean `added.head_reaches_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.ledger_is_memory_only",
-      "outcome": "passed",
-      "what": "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json: boolean `added.ledger_is_memory_only` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json: boolean `added.ledger_and_record_agree_after_update` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -13532,9 +13532,9 @@
         "docs/HF-DATASET-LOAD.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.stamped",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.source_validate_ran",
       "outcome": "passed",
-      "what": "docs/HF-DATASET-LOAD.json: boolean `added.stamped` = true, a key listed for docs/PAPER-RC.json"
+      "what": "docs/HF-DATASET-LOAD.json: boolean `added.source_validate_ran` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
       "accepted_because": null,
@@ -13543,9 +13543,9 @@
         "docs/HF-DATASET-LOAD.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:github_compare_agrees_with_clone",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:gated",
       "outcome": "passed",
-      "what": "docs/HF-DATASET-LOAD.json: boolean `github_compare_agrees_with_clone` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+      "what": "docs/HF-DATASET-LOAD.json: boolean `gated` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -13554,9 +13554,9 @@
         "docs/HF-DATASET-LOAD.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.ledger_is_memory_only",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.ledger_and_record_agree_after_update",
       "outcome": "passed",
-      "what": "docs/HF-DATASET-LOAD.json: boolean `added.ledger_is_memory_only` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/HF-DATASET-LOAD.json: boolean `added.ledger_and_record_agree_after_update` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -13565,9 +13565,9 @@
         "docs/HF-DATASET-LOAD.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.no_key_material",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.no_fork",
       "outcome": "passed",
-      "what": "docs/HF-DATASET-LOAD.json: boolean `added.no_key_material` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+      "what": "docs/HF-DATASET-LOAD.json: boolean `added.no_fork` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
       "accepted_because": null,
@@ -13664,9 +13664,9 @@
         "docs/HF-PLAN-CONTINUITY.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:head_does_not_reach_blob",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:hand_cells_sum_to_n",
       "outcome": "passed",
-      "what": "docs/HF-PLAN-CONTINUITY.json: boolean `head_does_not_reach_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+      "what": "docs/HF-PLAN-CONTINUITY.json: boolean `hand_cells_sum_to_n` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
     },
     {
       "accepted_because": null,
@@ -13675,9 +13675,9 @@
         "docs/HF-PLAN-CONTINUITY.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:paper_source_is_version_tag_source",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:page_carries_run",
       "outcome": "passed",
-      "what": "docs/HF-PLAN-CONTINUITY.json: boolean `paper_source_is_version_tag_source` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/HF-PLAN-CONTINUITY.json: boolean `page_carries_run` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -13774,9 +13774,9 @@
         "docs/HF-PUBLISH-PLAN.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:redirect_limit_exceeded",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:red_head_is_refused_for_close",
       "outcome": "passed",
-      "what": "docs/HF-PUBLISH-PLAN.json: boolean `redirect_limit_exceeded` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/HF-PUBLISH-PLAN.json: boolean `red_head_is_refused_for_close` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json, docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -13796,9 +13796,9 @@
         "docs/HF-PUBLISH-PLAN.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.checkout_on_a_github_branch",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.checkout_is_version_tag",
       "outcome": "passed",
-      "what": "docs/HF-PUBLISH-PLAN.json: boolean `added.checkout_on_a_github_branch` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/HF-PUBLISH-PLAN.json: boolean `added.checkout_is_version_tag` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -13807,9 +13807,9 @@
         "docs/HF-PUBLISH-PLAN.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.page_carries_run",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.p_is_the_exact_test_of_the_counts",
       "outcome": "passed",
-      "what": "docs/HF-PUBLISH-PLAN.json: boolean `added.page_carries_run` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/HF-PUBLISH-PLAN.json: boolean `added.p_is_the_exact_test_of_the_counts` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
     },
     {
       "accepted_because": null,
@@ -13818,9 +13818,9 @@
         "docs/HISTORY-WAIVER-CLEANUP.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.refuses",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:refuses",
       "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
     },
     {
       "accepted_because": null,
@@ -13840,9 +13840,9 @@
         "docs/HISTORY-WAIVER-CLEANUP.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:held",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.held",
       "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -13873,9 +13873,9 @@
         "docs/HISTORY-WAIVER-CLEANUP.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.everything_less_run_46551917799",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:everything_less_run_46551917799",
       "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
     },
     {
       "accepted_because": null,
@@ -13884,9 +13884,9 @@
         "docs/HISTORY-WAIVER-CLEANUP.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:rules_at_head",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.rollback_refused",
       "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `rules_at_head` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.rollback_refused` = true, a key listed for docs/PRIVACY-ABSENCE.json"
     },
     {
       "accepted_because": null,
@@ -13895,9 +13895,9 @@
         "docs/HISTORY-WAIVER-CLEANUP.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:gated",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.foreign_commit_receipt_refused",
       "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `gated` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.foreign_commit_receipt_refused` = true, a key listed for docs/PRIVACY-ABSENCE.json"
     },
     {
       "accepted_because": null,
@@ -13906,9 +13906,9 @@
         "docs/HISTORY-WAIVER-CLEANUP.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.validate_ran",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:untracked_or_modified_after_commit",
       "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.validate_ran` = true, a key listed for docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/POSTDELETE-NEGATIVE-EVIDENCE.json"
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `untracked_or_modified_after_commit` = true, a key listed for docs/R2-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -13917,9 +13917,9 @@
         "docs/HISTORY-WAIVER-CLEANUP.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:measurements_are_of_the_candidate_record",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.worktree_clean",
       "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `measurements_are_of_the_candidate_record` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.worktree_clean` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
     },
     {
       "accepted_because": null,
@@ -14104,9 +14104,9 @@
         "docs/HISTORY-WAIVER-OWNER-CHECK.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.fma",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.flags_equal_the_freezing_machines",
       "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.fma` = true, a key listed for docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-SPREADROOTCAUSE.json"
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.flags_equal_the_freezing_machines` = true, a key listed for docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-SPREADROOTCAUSE.json"
     },
     {
       "accepted_because": null,
@@ -14115,9 +14115,9 @@
         "docs/HISTORY-WAIVER-OWNER-CHECK.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.tagged",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.stamp_is_current",
       "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.tagged` = true, a key listed for docs/PAPER-RC.json"
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.stamp_is_current` = true, a key listed for docs/PRIVACY-CLOSE-ATTACKS.json"
     },
     {
       "accepted_because": null,
@@ -14126,9 +14126,9 @@
         "docs/HISTORY-WAIVER-OWNER-CHECK.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:push_filter_matches",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:push_1_is_the_red_intermediate",
       "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `push_filter_matches` = true, a key listed for docs/CI-RUNS.json"
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `push_1_is_the_red_intermediate` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -14137,9 +14137,9 @@
         "docs/HISTORY-WAIVER-OWNER-CHECK.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:credential_present",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:control_is_semantic_not_style",
       "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `credential_present` = true, a key listed for docs/HF-PUBLISH-PLAN.json"
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `control_is_semantic_not_style` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json, docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -14225,9 +14225,9 @@
         "docs/OWNER-DECISION-DOSSIER.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.version_tag_on_github",
+      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.validate_requested",
       "outcome": "passed",
-      "what": "docs/OWNER-DECISION-DOSSIER.json: boolean `added.version_tag_on_github` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/OWNER-DECISION-DOSSIER.json: boolean `added.validate_requested` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
       "accepted_because": null,
@@ -14236,9 +14236,9 @@
         "docs/OWNER-DECISION-DOSSIER.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:head_does_not_reach_blob",
+      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:hand_cells_sum_to_n",
       "outcome": "passed",
-      "what": "docs/OWNER-DECISION-DOSSIER.json: boolean `head_does_not_reach_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+      "what": "docs/OWNER-DECISION-DOSSIER.json: boolean `hand_cells_sum_to_n` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
     },
     {
       "accepted_because": null,
@@ -14247,9 +14247,9 @@
         "docs/OWNER-DECISION-DOSSIER.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.rehearsal_all_ok",
+      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.refuses_from_raising_alone",
       "outcome": "passed",
-      "what": "docs/OWNER-DECISION-DOSSIER.json: boolean `added.rehearsal_all_ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+      "what": "docs/OWNER-DECISION-DOSSIER.json: boolean `added.refuses_from_raising_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
     },
     {
       "accepted_because": null,
@@ -14346,9 +14346,9 @@
         "docs/PAPER-PERSON-READ-OWNER-PACKET.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.receipt_from_before_merge_never_current",
+      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.real_red_head_is_ancestor_of_synthetic_candidate",
       "outcome": "passed",
-      "what": "docs/PAPER-PERSON-READ-OWNER-PACKET.json: boolean `added.receipt_from_before_merge_never_current` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+      "what": "docs/PAPER-PERSON-READ-OWNER-PACKET.json: boolean `added.real_red_head_is_ancestor_of_synthetic_candidate` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -14357,9 +14357,9 @@
         "docs/PAPER-PERSON-READ-OWNER-PACKET.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.contradictory_same_attempt_is_detected",
+      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.contains_version_tag",
       "outcome": "passed",
-      "what": "docs/PAPER-PERSON-READ-OWNER-PACKET.json: boolean `added.contradictory_same_attempt_is_detected` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json, docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/PAPER-PERSON-READ-OWNER-PACKET.json: boolean `added.contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -14368,9 +14368,9 @@
         "docs/PAPER-PERSON-READ-OWNER-PACKET.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.hub_space_serves_retracted_manipulation_ece",
+      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.hub_dataset_card_is_repo_card",
       "outcome": "passed",
-      "what": "docs/PAPER-PERSON-READ-OWNER-PACKET.json: boolean `added.hub_space_serves_retracted_manipulation_ece` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/PAPER-PERSON-READ-OWNER-PACKET.json: boolean `added.hub_dataset_card_is_repo_card` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -14379,9 +14379,9 @@
         "docs/PAPER-PERSON-READ-OWNER-PACKET.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:real_red_head_is_ancestor_of_synthetic_candidate",
+      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:pushed",
       "outcome": "passed",
-      "what": "docs/PAPER-PERSON-READ-OWNER-PACKET.json: boolean `real_red_head_is_ancestor_of_synthetic_candidate` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/PAPER-PERSON-READ-OWNER-PACKET.json: boolean `pushed` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
     },
     {
       "accepted_because": null,
@@ -14467,9 +14467,9 @@
         "docs/PAPER-RC-RECONCILE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:added.rescue_branch_is_not_a_close_candidate",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:added.removal_whole",
       "outcome": "passed",
-      "what": "docs/PAPER-RC-RECONCILE.json: boolean `added.rescue_branch_is_not_a_close_candidate` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/PAPER-RC-RECONCILE.json: boolean `added.removal_whole` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
     },
     {
       "accepted_because": null,
@@ -14478,9 +14478,9 @@
         "docs/PAPER-RC-RECONCILE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:orders_differ",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:order_model_carries_three_red_candidates_forward",
       "outcome": "passed",
-      "what": "docs/PAPER-RC-RECONCILE.json: boolean `orders_differ` = true, a key listed for docs/R2-REHEARSAL.json"
+      "what": "docs/PAPER-RC-RECONCILE.json: boolean `order_model_carries_three_red_candidates_forward` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -14489,9 +14489,9 @@
         "docs/PAPER-RC-RECONCILE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:discordant_counts_agree",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:deposited",
       "outcome": "passed",
-      "what": "docs/PAPER-RC-RECONCILE.json: boolean `discordant_counts_agree` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
+      "what": "docs/PAPER-RC-RECONCILE.json: boolean `deposited` = true, a key listed for docs/PAPER-RC.json"
     },
     {
       "accepted_because": null,
@@ -14500,9 +14500,9 @@
         "docs/PAPER-RC-RECONCILE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:push_filter_matches",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:push_1_is_the_red_intermediate",
       "outcome": "passed",
-      "what": "docs/PAPER-RC-RECONCILE.json: boolean `push_filter_matches` = true, a key listed for docs/CI-RUNS.json"
+      "what": "docs/PAPER-RC-RECONCILE.json: boolean `push_1_is_the_red_intermediate` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -14599,9 +14599,9 @@
         "docs/PAPER-RC.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC.json:merged_head_receipt_imported",
+      "id": "dated-foreign:docs/PAPER-RC.json:measurements_are_of_the_candidate_record",
       "outcome": "passed",
-      "what": "docs/PAPER-RC.json: boolean `merged_head_receipt_imported` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+      "what": "docs/PAPER-RC.json: boolean `measurements_are_of_the_candidate_record` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
     },
     {
       "accepted_because": null,
@@ -14610,9 +14610,9 @@
         "docs/PAPER-RC.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC.json:added.the sample final-report wording passes its own control",
+      "id": "dated-foreign:docs/PAPER-RC.json:added.tampered_receipt_refused_by_key_holder",
       "outcome": "passed",
-      "what": "docs/PAPER-RC.json: boolean `added.the sample final-report wording passes its own control` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/PAPER-RC.json: boolean `added.tampered_receipt_refused_by_key_holder` = true, a key listed for docs/PRIVACY-ABSENCE.json"
     },
     {
       "accepted_because": null,
@@ -14621,9 +14621,9 @@
         "docs/PAPER-RC.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC.json:integrated_chronology_keeps_three_red_heads_ordered",
+      "id": "dated-foreign:docs/PAPER-RC.json:input_is_exact_verifier_red_set",
       "outcome": "passed",
-      "what": "docs/PAPER-RC.json: boolean `integrated_chronology_keeps_three_red_heads_ordered` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/PAPER-RC.json: boolean `input_is_exact_verifier_red_set` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -14709,9 +14709,9 @@
         "docs/PAPER-READ-COVERAGE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:everything_committed",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:every_commit_in_this_history",
       "outcome": "passed",
-      "what": "docs/PAPER-READ-COVERAGE.json: boolean `everything_committed` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/PAPER-READ-COVERAGE.json: boolean `every_commit_in_this_history` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -14720,9 +14720,9 @@
         "docs/PAPER-READ-COVERAGE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:serves_manipulation_ece",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:served_by_api",
       "outcome": "passed",
-      "what": "docs/PAPER-READ-COVERAGE.json: boolean `serves_manipulation_ece` = true, a key listed for docs/HF-PUBLISH-PLAN.json"
+      "what": "docs/PAPER-READ-COVERAGE.json: boolean `served_by_api` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
       "accepted_because": null,
@@ -14731,9 +14731,9 @@
         "docs/PAPER-READ-COVERAGE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:no_synthetic_green_run_invented",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:no_pull_request",
       "outcome": "passed",
-      "what": "docs/PAPER-READ-COVERAGE.json: boolean `no_synthetic_green_run_invented` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/PAPER-READ-COVERAGE.json: boolean `no_pull_request` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
       "accepted_because": null,
@@ -14742,9 +14742,9 @@
         "docs/PAPER-READ-COVERAGE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:red_first_attempts_immutable_in_rerun_control",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:red_attempts_kept",
       "outcome": "passed",
-      "what": "docs/PAPER-READ-COVERAGE.json: boolean `red_first_attempts_immutable_in_rerun_control` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/PAPER-READ-COVERAGE.json: boolean `red_attempts_kept` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -14830,9 +14830,9 @@
         "docs/PAPER-READ-DEBT.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.stamp_is_current",
+      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.source_all_ok",
       "outcome": "passed",
-      "what": "docs/PAPER-READ-DEBT.json: boolean `added.stamp_is_current` = true, a key listed for docs/PRIVACY-CLOSE-ATTACKS.json"
+      "what": "docs/PAPER-READ-DEBT.json: boolean `added.source_all_ok` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
       "accepted_because": null,
@@ -14841,9 +14841,9 @@
         "docs/PAPER-READ-DEBT.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.hub_dataset_card_is_repo_card",
+      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.honest_receipt_imported",
       "outcome": "passed",
-      "what": "docs/PAPER-READ-DEBT.json: boolean `added.hub_dataset_card_is_repo_card` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/PAPER-READ-DEBT.json: boolean `added.honest_receipt_imported` = true, a key listed for docs/PRIVACY-ABSENCE.json"
     },
     {
       "accepted_because": null,
@@ -14852,9 +14852,9 @@
         "docs/PAPER-READ-DEBT.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.said_stale",
+      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.run_record_rows_carry_exact_evidence",
       "outcome": "passed",
-      "what": "docs/PAPER-READ-DEBT.json: boolean `added.said_stale` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      "what": "docs/PAPER-READ-DEBT.json: boolean `added.run_record_rows_carry_exact_evidence` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -14951,9 +14951,9 @@
         "docs/PAPER-READ-LEDGER.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:in_main_text",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:identical",
       "outcome": "passed",
-      "what": "docs/PAPER-READ-LEDGER.json: boolean `in_main_text` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
+      "what": "docs/PAPER-READ-LEDGER.json: boolean `identical` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -14962,9 +14962,9 @@
         "docs/PAPER-READ-LEDGER.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.note_names_the_pages_citing_it",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.no_synthetic_green_run_invented",
       "outcome": "passed",
-      "what": "docs/PAPER-READ-LEDGER.json: boolean `added.note_names_the_pages_citing_it` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
+      "what": "docs/PAPER-READ-LEDGER.json: boolean `added.no_synthetic_green_run_invented` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -14973,9 +14973,9 @@
         "docs/PAPER-READ-LEDGER.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:checkout_on_a_github_branch",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:checkout_is_version_tag",
       "outcome": "passed",
-      "what": "docs/PAPER-READ-LEDGER.json: boolean `checkout_on_a_github_branch` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/PAPER-READ-LEDGER.json: boolean `checkout_is_version_tag` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -14984,9 +14984,9 @@
         "docs/PAPER-READ-LEDGER.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.contains_github_main",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.comparison_ran",
       "outcome": "passed",
-      "what": "docs/PAPER-READ-LEDGER.json: boolean `added.contains_github_main` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/PAPER-READ-LEDGER.json: boolean `added.comparison_ran` = true, a key listed for docs/PRIVACY-ABSENCE.json"
     },
     {
       "accepted_because": null,
@@ -15083,9 +15083,9 @@
         "docs/POSTDELETE-EXECUTION-READINESS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:added.pins_hold",
+      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:added.parts_sum_to_pooled",
       "outcome": "passed",
-      "what": "docs/POSTDELETE-EXECUTION-READINESS.json: boolean `added.pins_hold` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+      "what": "docs/POSTDELETE-EXECUTION-READINESS.json: boolean `added.parts_sum_to_pooled` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
     },
     {
       "accepted_because": null,
@@ -15094,9 +15094,9 @@
         "docs/POSTDELETE-EXECUTION-READINESS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:three_red_candidates_are_modelled",
+      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:the red first attempt is immutable in the hypothetical rerun control",
       "outcome": "passed",
-      "what": "docs/POSTDELETE-EXECUTION-READINESS.json: boolean `three_red_candidates_are_modelled` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/POSTDELETE-EXECUTION-READINESS.json: boolean `the red first attempt is immutable in the hypothetical rerun control` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -15105,9 +15105,9 @@
         "docs/POSTDELETE-EXECUTION-READINESS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:rehearsal_all_ok",
+      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:refuses_from_raising_alone",
       "outcome": "passed",
-      "what": "docs/POSTDELETE-EXECUTION-READINESS.json: boolean `rehearsal_all_ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+      "what": "docs/POSTDELETE-EXECUTION-READINESS.json: boolean `refuses_from_raising_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
     },
     {
       "accepted_because": null,
@@ -15193,9 +15193,9 @@
         "docs/POSTDELETE-NEGATIVE-EVIDENCE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.the red first attempt is immutable in the hypothetical rerun control",
+      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.tagged",
       "outcome": "passed",
-      "what": "docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `added.the red first attempt is immutable in the hypothetical rerun control` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `added.tagged` = true, a key listed for docs/PAPER-RC.json"
     },
     {
       "accepted_because": null,
@@ -15204,9 +15204,9 @@
         "docs/POSTDELETE-NEGATIVE-EVIDENCE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:credential_present",
+      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:control_is_semantic_not_style",
       "outcome": "passed",
-      "what": "docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `credential_present` = true, a key listed for docs/HF-PUBLISH-PLAN.json"
+      "what": "docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `control_is_semantic_not_style` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json, docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -15215,9 +15215,9 @@
         "docs/POSTDELETE-NEGATIVE-EVIDENCE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:weaker_than_d141_on_the_committed_evidence",
+      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:version_tag_on_github",
       "outcome": "passed",
-      "what": "docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `weaker_than_d141_on_the_committed_evidence` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `version_tag_on_github` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -15226,9 +15226,9 @@
         "docs/POSTDELETE-NEGATIVE-EVIDENCE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.close_judgement_refuses_every_red_head",
+      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.cli_writes_first_rater_extension_labels_to_that_file",
       "outcome": "passed",
-      "what": "docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `added.close_judgement_refuses_every_red_head` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `added.cli_writes_first_rater_extension_labels_to_that_file` = true, a key listed for docs/R2-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -15237,9 +15237,9 @@
         "docs/PRIVACY-ABSENCE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:refuses",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.refuses",
       "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
     },
     {
       "accepted_because": null,
@@ -15248,9 +15248,9 @@
         "docs/PRIVACY-ABSENCE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.closes_the_held_run",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:closes_the_held_run",
       "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
     },
     {
       "accepted_because": null,
@@ -15259,9 +15259,9 @@
         "docs/PRIVACY-ABSENCE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.held",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:held",
       "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -15292,9 +15292,9 @@
         "docs/PRIVACY-ABSENCE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.through_run_46551917799",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:through_run_46551917799",
       "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
     },
     {
       "accepted_because": null,
@@ -15314,9 +15314,9 @@
         "docs/PRIVACY-ABSENCE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:page_carries_run",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.p_is_the_exact_test_of_the_counts",
       "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `page_carries_run` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.p_is_the_exact_test_of_the_counts` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
     },
     {
       "accepted_because": null,
@@ -15325,9 +15325,9 @@
         "docs/PRIVACY-ABSENCE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:every_added_path_is_in_head_history",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:edits_the_rule",
       "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `every_added_path_is_in_head_history` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `edits_the_rule` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
     },
     {
       "accepted_because": null,
@@ -15336,9 +15336,9 @@
         "docs/PRIVACY-ABSENCE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.mypy_output_present",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:wrapper_says_does_not_hold",
       "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.mypy_output_present` = true, a key listed for docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json"
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `wrapper_says_does_not_hold` = true, a key listed for docs/POSTDELETE-NEGATIVE-EVIDENCE.json"
     },
     {
       "accepted_because": null,
@@ -15347,9 +15347,9 @@
         "docs/PRIVACY-ABSENCE.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.validate_ran",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:measurements_are_of_the_candidate_record",
       "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.validate_ran` = true, a key listed for docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/POSTDELETE-NEGATIVE-EVIDENCE.json"
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `measurements_are_of_the_candidate_record` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
     },
     {
       "accepted_because": null,
@@ -15435,9 +15435,9 @@
         "docs/PRIVACY-CLOSE-ATTACKS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.pushed",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.push_filter_matches",
       "outcome": "passed",
-      "what": "docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.pushed` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      "what": "docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.push_filter_matches` = true, a key listed for docs/CI-RUNS.json"
     },
     {
       "accepted_because": null,
@@ -15446,9 +15446,9 @@
         "docs/PRIVACY-CLOSE-ATTACKS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.refuses_from_lowering_alone",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.refused_wording_examples_are_refused",
       "outcome": "passed",
-      "what": "docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.refuses_from_lowering_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.refused_wording_examples_are_refused` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -15457,9 +15457,9 @@
         "docs/PRIVACY-CLOSE-ATTACKS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.manipulation_cells_sum_to_n",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.main_contains_version_tag",
       "outcome": "passed",
-      "what": "docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.manipulation_cells_sum_to_n` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
+      "what": "docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.main_contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -15556,9 +15556,9 @@
         "docs/PRIVACY-CLOSE-ORDER.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:p_is_the_exact_test_of_the_counts",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:orders_differ",
       "outcome": "passed",
-      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `p_is_the_exact_test_of_the_counts` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `orders_differ` = true, a key listed for docs/R2-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -15567,9 +15567,9 @@
         "docs/PRIVACY-CLOSE-ORDER.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.in_main_text",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.identical",
       "outcome": "passed",
-      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `added.in_main_text` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `added.identical` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -15589,9 +15589,9 @@
         "docs/PRIVACY-CLOSE-ORDER.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:waived",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:version_renamed",
       "outcome": "passed",
-      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `waived` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `version_renamed` = true, a key listed for docs/PAPER-RC.json"
     },
     {
       "accepted_because": null,
@@ -15677,9 +15677,9 @@
         "docs/PRIVACY-COMPARISON-PATH.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.comparison_ran",
+      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.compare_agrees_with_clone",
       "outcome": "passed",
-      "what": "docs/PRIVACY-COMPARISON-PATH.json: boolean `added.comparison_ran` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+      "what": "docs/PRIVACY-COMPARISON-PATH.json: boolean `added.compare_agrees_with_clone` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
       "accepted_because": null,
@@ -15688,9 +15688,9 @@
         "docs/PRIVACY-COMPARISON-PATH.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.contains_version_tag",
+      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.contains_github_main",
       "outcome": "passed",
-      "what": "docs/PRIVACY-COMPARISON-PATH.json: boolean `added.contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/PRIVACY-COMPARISON-PATH.json: boolean `added.contains_github_main` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -15699,9 +15699,9 @@
         "docs/PRIVACY-COMPARISON-PATH.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.shallow_clone",
+      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.serves_retracted_manipulation_ece",
       "outcome": "passed",
-      "what": "docs/PRIVACY-COMPARISON-PATH.json: boolean `added.shallow_clone` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/PRIVACY-COMPARISON-PATH.json: boolean `added.serves_retracted_manipulation_ece` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -15710,9 +15710,9 @@
         "docs/PRIVACY-COMPARISON-PATH.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.checkout_is_version_tag",
+      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.cascade_ok",
       "outcome": "passed",
-      "what": "docs/PRIVACY-COMPARISON-PATH.json: boolean `added.checkout_is_version_tag` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/PRIVACY-COMPARISON-PATH.json: boolean `added.cascade_ok` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
       "accepted_because": null,
@@ -15798,9 +15798,9 @@
         "docs/R2-ADJUDICATION-ADVERSARIAL.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:main_contains_version_tag",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:loaded",
       "outcome": "passed",
-      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `main_contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `loaded` = true, a key listed for docs/HF-DATASET-LOAD.json"
     },
     {
       "accepted_because": null,
@@ -15820,9 +15820,9 @@
         "docs/R2-ADJUDICATION-ADVERSARIAL.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.compare_agrees_with_clone",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.close_judgement_refuses_every_red_head",
       "outcome": "passed",
-      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.compare_agrees_with_clone` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.close_judgement_refuses_every_red_head` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -15831,9 +15831,9 @@
         "docs/R2-ADJUDICATION-ADVERSARIAL.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:receipt_in_tree",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:receipt_from_before_merge_never_current",
       "outcome": "passed",
-      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `receipt_in_tree` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `receipt_from_before_merge_never_current` = true, a key listed for docs/PRIVACY-ABSENCE.json"
     },
     {
       "accepted_because": null,
@@ -15919,9 +15919,9 @@
         "docs/R2-ADJUDICATION-DESIGN.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.post_delete",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.pins_hold",
       "outcome": "passed",
-      "what": "docs/R2-ADJUDICATION-DESIGN.json: boolean `added.post_delete` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+      "what": "docs/R2-ADJUDICATION-DESIGN.json: boolean `added.pins_hold` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
     },
     {
       "accepted_because": null,
@@ -15930,9 +15930,9 @@
         "docs/R2-ADJUDICATION-DESIGN.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:the order model leaves only push-3 owed",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:table_empty",
       "outcome": "passed",
-      "what": "docs/R2-ADJUDICATION-DESIGN.json: boolean `the order model leaves only push-3 owed` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/R2-ADJUDICATION-DESIGN.json: boolean `table_empty` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
     },
     {
       "accepted_because": null,
@@ -15941,9 +15941,9 @@
         "docs/R2-ADJUDICATION-DESIGN.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.the red first attempt is immutable in the hypothetical rerun control",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.tagged",
       "outcome": "passed",
-      "what": "docs/R2-ADJUDICATION-DESIGN.json: boolean `added.the red first attempt is immutable in the hypothetical rerun control` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/R2-ADJUDICATION-DESIGN.json: boolean `added.tagged` = true, a key listed for docs/PAPER-RC.json"
     },
     {
       "accepted_because": null,
@@ -15952,9 +15952,9 @@
         "docs/R2-ADJUDICATION-DESIGN.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.ledger and record agree after the rehearsal update",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.ledger adds the run exactly once",
       "outcome": "passed",
-      "what": "docs/R2-ADJUDICATION-DESIGN.json: boolean `added.ledger and record agree after the rehearsal update` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/R2-ADJUDICATION-DESIGN.json: boolean `added.ledger adds the run exactly once` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -16051,9 +16051,9 @@
         "docs/R2-ADJUDICATION-DRYRUN.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:added.ledger_is_memory_only",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:added.ledger_and_record_agree_after_update",
       "outcome": "passed",
-      "what": "docs/R2-ADJUDICATION-DRYRUN.json: boolean `added.ledger_is_memory_only` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/R2-ADJUDICATION-DRYRUN.json: boolean `added.ledger_and_record_agree_after_update` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -16062,9 +16062,9 @@
         "docs/R2-ADJUDICATION-DRYRUN.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:page_carries_run",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:p_is_the_exact_test_of_the_counts",
       "outcome": "passed",
-      "what": "docs/R2-ADJUDICATION-DRYRUN.json: boolean `page_carries_run` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/R2-ADJUDICATION-DRYRUN.json: boolean `p_is_the_exact_test_of_the_counts` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
     },
     {
       "accepted_because": null,
@@ -16073,9 +16073,9 @@
         "docs/R2-ADJUDICATION-DRYRUN.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:compare_agrees_with_clone",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:close_judgement_refuses_every_red_head",
       "outcome": "passed",
-      "what": "docs/R2-ADJUDICATION-DRYRUN.json: boolean `compare_agrees_with_clone` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+      "what": "docs/R2-ADJUDICATION-DRYRUN.json: boolean `close_judgement_refuses_every_red_head` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -16161,9 +16161,9 @@
         "docs/R2-EXECUTION-READINESS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.everything_committed",
+      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.every_commit_in_this_history",
       "outcome": "passed",
-      "what": "docs/R2-EXECUTION-READINESS.json: boolean `added.everything_committed` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/R2-EXECUTION-READINESS.json: boolean `added.every_commit_in_this_history` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -16172,9 +16172,9 @@
         "docs/R2-EXECUTION-READINESS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:header_is_the_only_section_on_the_page",
+      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:header_closed_by_its_own_quote",
       "outcome": "passed",
-      "what": "docs/R2-EXECUTION-READINESS.json: boolean `header_is_the_only_section_on_the_page` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
+      "what": "docs/R2-EXECUTION-READINESS.json: boolean `header_closed_by_its_own_quote` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
     },
     {
       "accepted_because": null,
@@ -16183,9 +16183,9 @@
         "docs/R2-EXECUTION-READINESS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.compare_agrees_with_clone",
+      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.close_judgement_refuses_every_red_head",
       "outcome": "passed",
-      "what": "docs/R2-EXECUTION-READINESS.json: boolean `added.compare_agrees_with_clone` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+      "what": "docs/R2-EXECUTION-READINESS.json: boolean `added.close_judgement_refuses_every_red_head` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -16194,9 +16194,9 @@
         "docs/R2-EXECUTION-READINESS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.heavyweight",
+      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.header_is_the_only_section_on_the_page",
       "outcome": "passed",
-      "what": "docs/R2-EXECUTION-READINESS.json: boolean `added.heavyweight` = true, a key listed for docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json"
+      "what": "docs/R2-EXECUTION-READINESS.json: boolean `added.header_is_the_only_section_on_the_page` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
     },
     {
       "accepted_because": null,
@@ -16282,9 +16282,9 @@
         "docs/R2-POWER-DESIGN.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:loaded",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:left_as_it_was",
       "outcome": "passed",
-      "what": "docs/R2-POWER-DESIGN.json: boolean `loaded` = true, a key listed for docs/HF-DATASET-LOAD.json"
+      "what": "docs/R2-POWER-DESIGN.json: boolean `left_as_it_was` = true, a key listed for docs/R2-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -16293,9 +16293,9 @@
         "docs/R2-POWER-DESIGN.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.input_is_exact_verifier_red_set",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.in_the_comparison",
       "outcome": "passed",
-      "what": "docs/R2-POWER-DESIGN.json: boolean `added.input_is_exact_verifier_red_set` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/R2-POWER-DESIGN.json: boolean `added.in_the_comparison` = true, a key listed for docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-SPREADROOTCAUSE.json"
     },
     {
       "accepted_because": null,
@@ -16304,9 +16304,9 @@
         "docs/R2-POWER-DESIGN.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:ledger_adds_four_runs_exactly_once",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:ledger and record agree after the rehearsal update",
       "outcome": "passed",
-      "what": "docs/R2-POWER-DESIGN.json: boolean `ledger_adds_four_runs_exactly_once` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/R2-POWER-DESIGN.json: boolean `ledger and record agree after the rehearsal update` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -16315,9 +16315,9 @@
         "docs/R2-POWER-DESIGN.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.protected",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.private",
       "outcome": "passed",
-      "what": "docs/R2-POWER-DESIGN.json: boolean `added.protected` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+      "what": "docs/R2-POWER-DESIGN.json: boolean `added.private` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -16403,9 +16403,9 @@
         "docs/R2-POWER-INTERVAL-REDERIVATION.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:run_record_rows_carry_exact_evidence",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:run-record refuses the red head for close",
       "outcome": "passed",
-      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `run_record_rows_carry_exact_evidence` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `run-record refuses the red head for close` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -16425,9 +16425,9 @@
         "docs/R2-POWER-INTERVAL-REDERIVATION.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:snapshots_stale",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:snapshot_is_memory_only",
       "outcome": "passed",
-      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `snapshots_stale` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `snapshot_is_memory_only` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json, docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -16524,9 +16524,9 @@
         "docs/R2-POWER-REDERIVATION.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:added.refused_wording_examples_are_refused",
+      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:added.refused_no_hypothetical_machine_d141_accepts",
       "outcome": "passed",
-      "what": "docs/R2-POWER-REDERIVATION.json: boolean `added.refused_wording_examples_are_refused` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/R2-POWER-REDERIVATION.json: boolean `added.refused_no_hypothetical_machine_d141_accepts` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
     },
     {
       "accepted_because": null,
@@ -16535,9 +16535,9 @@
         "docs/R2-POWER-REDERIVATION.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:header_closed_by_its_own_quote",
+      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:head_reaches_blob",
       "outcome": "passed",
-      "what": "docs/R2-POWER-REDERIVATION.json: boolean `header_closed_by_its_own_quote` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+      "what": "docs/R2-POWER-REDERIVATION.json: boolean `head_reaches_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
     },
     {
       "accepted_because": null,
@@ -16546,9 +16546,9 @@
         "docs/R2-POWER-REDERIVATION.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:served_by_api",
+      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:scratch_repository_removed",
       "outcome": "passed",
-      "what": "docs/R2-POWER-REDERIVATION.json: boolean `served_by_api` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+      "what": "docs/R2-POWER-REDERIVATION.json: boolean `scratch_repository_removed` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -16557,9 +16557,9 @@
         "docs/R2-POWER-REDERIVATION.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:the scratch chronology keeps the red run visible beside synthetic green runs",
+      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:the order model leaves only push-3 owed",
       "outcome": "passed",
-      "what": "docs/R2-POWER-REDERIVATION.json: boolean `the scratch chronology keeps the red run visible beside synthetic green runs` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/R2-POWER-REDERIVATION.json: boolean `the order model leaves only push-3 owed` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -16634,9 +16634,9 @@
         "docs/R2-REHEARSAL.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.evidence_kept",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.everything_committed",
       "outcome": "passed",
-      "what": "docs/R2-REHEARSAL.json: boolean `added.evidence_kept` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+      "what": "docs/R2-REHEARSAL.json: boolean `added.everything_committed` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
     },
     {
       "accepted_because": null,
@@ -16645,9 +16645,9 @@
         "docs/R2-REHEARSAL.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.present",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.prereg_v2_tag_on_github",
       "outcome": "passed",
-      "what": "docs/R2-REHEARSAL.json: boolean `added.present` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/PRIVACY-ABSENCE.json"
+      "what": "docs/R2-REHEARSAL.json: boolean `added.prereg_v2_tag_on_github` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -16656,9 +16656,9 @@
         "docs/R2-REHEARSAL.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:post_delete",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:pins_hold",
       "outcome": "passed",
-      "what": "docs/R2-REHEARSAL.json: boolean `post_delete` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+      "what": "docs/R2-REHEARSAL.json: boolean `pins_hold` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
     },
     {
       "accepted_because": null,
@@ -16667,9 +16667,9 @@
         "docs/R2-REHEARSAL.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.declared_in_probes_extra",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.credential_present",
       "outcome": "passed",
-      "what": "docs/R2-REHEARSAL.json: boolean `added.declared_in_probes_extra` = true, a key listed for docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json"
+      "what": "docs/R2-REHEARSAL.json: boolean `added.credential_present` = true, a key listed for docs/HF-PUBLISH-PLAN.json"
     },
     {
       "accepted_because": null,
@@ -16755,9 +16755,9 @@
         "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:checkout_is_version_tag",
+      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:cascade_ok",
       "outcome": "passed",
-      "what": "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json: boolean `checkout_is_version_tag` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json: boolean `cascade_ok` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
       "accepted_because": null,
@@ -16777,9 +16777,9 @@
         "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:no_key_material",
+      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:no_fork",
       "outcome": "passed",
-      "what": "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json: boolean `no_key_material` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+      "what": "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json: boolean `no_fork` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
       "accepted_because": null,
@@ -16788,9 +16788,9 @@
         "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:contains_version_tag",
+      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:contains_github_main",
       "outcome": "passed",
-      "what": "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json: boolean `contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
+      "what": "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json: boolean `contains_github_main` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -16876,9 +16876,9 @@
         "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.run-record refuses the red head for close",
+      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.rules_at_head",
       "outcome": "passed",
-      "what": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json: boolean `added.run-record refuses the red head for close` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json: boolean `added.rules_at_head` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
       "accepted_because": null,
@@ -16887,9 +16887,9 @@
         "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.ledger and record agree after the rehearsal update",
+      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.ledger adds the run exactly once",
       "outcome": "passed",
-      "what": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json: boolean `added.ledger and record agree after the rehearsal update` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json: boolean `added.ledger adds the run exactly once` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -16898,9 +16898,9 @@
         "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.table_empty",
+      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.stamp_is_current",
       "outcome": "passed",
-      "what": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json: boolean `added.table_empty` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      "what": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json: boolean `added.stamp_is_current` = true, a key listed for docs/PRIVACY-CLOSE-ATTACKS.json"
     },
     {
       "accepted_because": null,
@@ -16909,9 +16909,9 @@
         "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.weaker_than_d141_on_the_committed_evidence",
+      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.version_tag_on_github",
       "outcome": "passed",
-      "what": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json: boolean `added.weaker_than_d141_on_the_committed_evidence` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json: boolean `added.version_tag_on_github` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -16997,9 +16997,9 @@
         "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:left_as_it_was",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:ledger_is_memory_only",
       "outcome": "passed",
-      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `left_as_it_was` = true, a key listed for docs/R2-REHEARSAL.json"
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `ledger_is_memory_only` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -17008,9 +17008,9 @@
         "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:each refused wording example is refused",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:discordant_counts_agree",
       "outcome": "passed",
-      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `each refused wording example is refused` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `discordant_counts_agree` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
     },
     {
       "accepted_because": null,
@@ -17019,9 +17019,9 @@
         "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:red_head_is_refused_for_close",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:red_first_attempts_immutable_in_rerun_control",
       "outcome": "passed",
-      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `red_head_is_refused_for_close` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json, docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `red_first_attempts_immutable_in_rerun_control` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -17030,9 +17030,9 @@
         "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.rollback_refused",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.rescue_chronology_keeps_real_red_commit",
       "outcome": "passed",
-      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `added.rollback_refused` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `added.rescue_chronology_keeps_real_red_commit` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -17118,9 +17118,9 @@
         "docs/WAIVER-OWNER-D149-D211.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:uploaded",
+      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:tracked_files_differ_from_commit",
       "outcome": "passed",
-      "what": "docs/WAIVER-OWNER-D149-D211.json: boolean `uploaded` = true, a key listed for docs/HF-PUBLISH-PLAN.json, docs/PAPER-RC.json"
+      "what": "docs/WAIVER-OWNER-D149-D211.json: boolean `tracked_files_differ_from_commit` = true, a key listed for docs/HF-PUBLISH-PLAN.json"
     },
     {
       "accepted_because": null,
@@ -17129,9 +17129,9 @@
         "docs/WAIVER-OWNER-D149-D211.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:table_12_row_found",
+      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:sse4_2",
       "outcome": "passed",
-      "what": "docs/WAIVER-OWNER-D149-D211.json: boolean `table_12_row_found` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
+      "what": "docs/WAIVER-OWNER-D149-D211.json: boolean `sse4_2` = true, a key listed for docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-SPREADROOTCAUSE.json"
     },
     {
       "accepted_because": null,
@@ -17140,9 +17140,9 @@
         "docs/WAIVER-OWNER-D149-D211.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:page_carries_run",
+      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:p_is_the_exact_test_of_the_counts",
       "outcome": "passed",
-      "what": "docs/WAIVER-OWNER-D149-D211.json: boolean `page_carries_run` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/WAIVER-OWNER-D149-D211.json: boolean `p_is_the_exact_test_of_the_counts` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
     },
     {
       "accepted_because": null,
@@ -17151,9 +17151,9 @@
         "docs/WAIVER-OWNER-D149-D211.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:the order model leaves only push-3 owed",
+      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:table_empty",
       "outcome": "passed",
-      "what": "docs/WAIVER-OWNER-D149-D211.json: boolean `the order model leaves only push-3 owed` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json"
+      "what": "docs/WAIVER-OWNER-D149-D211.json: boolean `table_empty` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
     },
     {
       "accepted_because": null,
@@ -17239,9 +17239,9 @@
         "docs/WAIVER-RULE-DECISION.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:failed_after_removal",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:extension_complete",
       "outcome": "passed",
-      "what": "docs/WAIVER-RULE-DECISION.json: boolean `failed_after_removal` = true, a key listed for docs/POSTDELETE-NEGATIVE-EVIDENCE.json"
+      "what": "docs/WAIVER-RULE-DECISION.json: boolean `extension_complete` = true, a key listed for docs/R2-REHEARSAL.json"
     },
     {
       "accepted_because": null,
@@ -17261,9 +17261,9 @@
         "docs/WAIVER-RULE-DECISION.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:in_main_text",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:identical",
       "outcome": "passed",
-      "what": "docs/WAIVER-RULE-DECISION.json: boolean `in_main_text` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
+      "what": "docs/WAIVER-RULE-DECISION.json: boolean `identical` = true, a key listed for docs/AVAILABILITY.json"
     },
     {
       "accepted_because": null,
@@ -17272,9 +17272,9 @@
         "docs/WAIVER-RULE-DECISION.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:added.red_first_attempts_immutable_in_rerun_control",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:added.red_attempts_kept",
       "outcome": "passed",
-      "what": "docs/WAIVER-RULE-DECISION.json: boolean `added.red_first_attempts_immutable_in_rerun_control` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+      "what": "docs/WAIVER-RULE-DECISION.json: boolean `added.red_attempts_kept` = true, a key listed for docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
     },
     {
       "accepted_because": null,

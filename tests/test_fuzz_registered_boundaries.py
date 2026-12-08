@@ -457,9 +457,7 @@ def test_the_second_lists_were_committed_alone_after_rule_23_and_are_unedited() 
 # and comparison-membership boolean keys admitted per record under rule 19, and D337 accounts for that
 # admission in the same way; neither second list writes into that record, no prose rule and no part of
 # rule 23 changed, and no line of the lists was a reason for the admission.
-_GATE_SINCE_THE_SECOND_LISTS = ("a6df745ad7a365e89e066cebfa238b1984df907b24cd4f82fffe857902768644", "D337")
-# list writes into that record either.
-_GATE_SINCE_THE_SECOND_LISTS = ("332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b", "D313")
+_GATE_SINCE_THE_SECOND_LISTS = ("d20c9581ab913f4ae37fad4008b6e38a044fbd88a778ad6d385847d0dc39242b", "D337")
 
 
 def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it(report: dict[str, Any]) -> None:

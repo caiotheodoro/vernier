@@ -158,7 +158,7 @@
     }
   },
   "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
-  "gate_sha256": "a6df745ad7a365e89e066cebfa238b1984df907b24cd4f82fffe857902768644",
+  "gate_sha256": "d20c9581ab913f4ae37fad4008b6e38a044fbd88a778ad6d385847d0dc39242b",
   "heldout": {
     "decision": "D180",
     "gate_sha256_at_lists_commit": "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd",
@@ -3620,12 +3620,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.red_attempt_kept",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.receipt_in_tree",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.no_pull_request",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.no_key_material",
       "outcome": "refused"
     },
     {
@@ -3635,7 +3635,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:weaker_than_d141_on_the_committed_evidence",
+      "id": "dated-foreign:docs/AVAILABILITY.json:version_renamed",
       "outcome": "refused"
     },
     {
@@ -3675,17 +3675,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RED-HISTORY.json:rehearsal_all_ok",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:refuses_from_raising_alone",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RED-HISTORY.json:honest_receipt_imported",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:honest_absence_accepted",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RED-HISTORY.json:added.version_tag_on_github",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:added.validate_requested",
       "outcome": "refused"
     },
     {
@@ -3730,22 +3730,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:ledger adds the run exactly once",
+      "id": "dated-foreign:docs/CI-RUNS.json:is_fork",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.first_rater_primary_file_is_in_FROZEN_sha256",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.failed_in_log",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:p_is_the_exact_test_of_the_counts",
+      "id": "dated-foreign:docs/CI-RUNS.json:orders_differ",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.cli_writes_first_rater_extension_labels_to_that_file",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.clean",
       "outcome": "refused"
     },
     {
@@ -3765,7 +3765,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.receipt_from_before_merge_never_current",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.real_red_head_is_ancestor_of_synthetic_candidate",
       "outcome": "refused"
     },
     {
@@ -3775,12 +3775,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.validate_requested",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.uploaded",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:tampered_receipt_refused_by_key_holder",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:table_12_row_found",
       "outcome": "refused"
     },
     {
@@ -3820,7 +3820,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:snapshot_is_memory_only",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:single_ref_reaches_blob",
       "outcome": "refused"
     },
     {
@@ -3830,12 +3830,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:contains_version_tag",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:contains_github_main",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:header_is_the_only_section_on_the_page",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:header_closed_by_its_own_quote",
       "outcome": "refused"
     },
     {
@@ -3875,17 +3875,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.pins_hold",
+      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.parts_sum_to_pooled",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:waived_finding_is_the_only_finding_deletion_removes",
+      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:version_tag_has_uploaded_assets",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:the red first attempt is immutable in the hypothetical rerun control",
+      "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:tagged",
       "outcome": "refused"
     },
     {
@@ -3930,7 +3930,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:ci_workflow_carries_install_command",
+      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:checkout_on_a_github_branch",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.hand_cells_sum_to_n",
       "outcome": "refused"
     },
     {
@@ -3940,12 +3945,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.head_reaches_blob",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.ledger_is_memory_only",
+      "id": "dated-foreign:docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json:added.ledger_and_record_agree_after_update",
       "outcome": "refused"
     },
     {
@@ -3985,22 +3985,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.stamped",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.source_validate_ran",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:github_compare_agrees_with_clone",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:gated",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.ledger_is_memory_only",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.ledger_and_record_agree_after_update",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.no_key_material",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.no_fork",
       "outcome": "refused"
     },
     {
@@ -4045,12 +4045,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:head_does_not_reach_blob",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:hand_cells_sum_to_n",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:paper_source_is_version_tag_source",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:page_carries_run",
       "outcome": "refused"
     },
     {
@@ -4095,7 +4095,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:redirect_limit_exceeded",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:red_head_is_refused_for_close",
       "outcome": "refused"
     },
     {
@@ -4105,17 +4105,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.checkout_on_a_github_branch",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.checkout_is_version_tag",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.page_carries_run",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.p_is_the_exact_test_of_the_counts",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.refuses",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:refuses",
       "outcome": "refused"
     },
     {
@@ -4125,7 +4125,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:held",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.held",
       "outcome": "refused"
     },
     {
@@ -4140,27 +4140,27 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.everything_less_run_46551917799",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:everything_less_run_46551917799",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:rules_at_head",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.rollback_refused",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:gated",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.foreign_commit_receipt_refused",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.validate_ran",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:untracked_or_modified_after_commit",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:measurements_are_of_the_candidate_record",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.worktree_clean",
       "outcome": "refused"
     },
     {
@@ -4245,22 +4245,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.fma",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.flags_equal_the_freezing_machines",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.tagged",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.stamp_is_current",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:push_filter_matches",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:push_1_is_the_red_intermediate",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:credential_present",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:control_is_semantic_not_style",
       "outcome": "refused"
     },
     {
@@ -4300,17 +4300,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.version_tag_on_github",
+      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.validate_requested",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:head_does_not_reach_blob",
+      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:hand_cells_sum_to_n",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.rehearsal_all_ok",
+      "id": "dated-foreign:docs/OWNER-DECISION-DOSSIER.json:added.refuses_from_raising_alone",
       "outcome": "refused"
     },
     {
@@ -4355,22 +4355,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.receipt_from_before_merge_never_current",
+      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.real_red_head_is_ancestor_of_synthetic_candidate",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.contradictory_same_attempt_is_detected",
+      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.contains_version_tag",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.hub_space_serves_retracted_manipulation_ece",
+      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:added.hub_dataset_card_is_repo_card",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:real_red_head_is_ancestor_of_synthetic_candidate",
+      "id": "dated-foreign:docs/PAPER-PERSON-READ-OWNER-PACKET.json:pushed",
       "outcome": "refused"
     },
     {
@@ -4410,22 +4410,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:added.rescue_branch_is_not_a_close_candidate",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:added.removal_whole",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:orders_differ",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:order_model_carries_three_red_candidates_forward",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:discordant_counts_agree",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:deposited",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:push_filter_matches",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:push_1_is_the_red_intermediate",
       "outcome": "refused"
     },
     {
@@ -4470,17 +4470,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:merged_head_receipt_imported",
+      "id": "dated-foreign:docs/PAPER-RC.json:measurements_are_of_the_candidate_record",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:added.the sample final-report wording passes its own control",
+      "id": "dated-foreign:docs/PAPER-RC.json:added.tampered_receipt_refused_by_key_holder",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:integrated_chronology_keeps_three_red_heads_ordered",
+      "id": "dated-foreign:docs/PAPER-RC.json:input_is_exact_verifier_red_set",
       "outcome": "refused"
     },
     {
@@ -4520,22 +4520,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:everything_committed",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:every_commit_in_this_history",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:serves_manipulation_ece",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:served_by_api",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:no_synthetic_green_run_invented",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:no_pull_request",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:red_first_attempts_immutable_in_rerun_control",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:red_attempts_kept",
       "outcome": "refused"
     },
     {
@@ -4575,17 +4575,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.stamp_is_current",
+      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.source_all_ok",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.hub_dataset_card_is_repo_card",
+      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.honest_receipt_imported",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.said_stale",
+      "id": "dated-foreign:docs/PAPER-READ-DEBT.json:added.run_record_rows_carry_exact_evidence",
       "outcome": "refused"
     },
     {
@@ -4630,22 +4630,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:in_main_text",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:identical",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.note_names_the_pages_citing_it",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.no_synthetic_green_run_invented",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:checkout_on_a_github_branch",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:checkout_is_version_tag",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.contains_github_main",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.comparison_ran",
       "outcome": "refused"
     },
     {
@@ -4690,17 +4690,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:added.pins_hold",
+      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:added.parts_sum_to_pooled",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:three_red_candidates_are_modelled",
+      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:the red first attempt is immutable in the hypothetical rerun control",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:rehearsal_all_ok",
+      "id": "dated-foreign:docs/POSTDELETE-EXECUTION-READINESS.json:refuses_from_raising_alone",
       "outcome": "refused"
     },
     {
@@ -4740,37 +4740,37 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.the red first attempt is immutable in the hypothetical rerun control",
+      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.tagged",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:credential_present",
+      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:control_is_semantic_not_style",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:weaker_than_d141_on_the_committed_evidence",
+      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:version_tag_on_github",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.close_judgement_refuses_every_red_head",
+      "id": "dated-foreign:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.cli_writes_first_rater_extension_labels_to_that_file",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:refuses",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.refuses",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.closes_the_held_run",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:closes_the_held_run",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.held",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:held",
       "outcome": "refused"
     },
     {
@@ -4785,7 +4785,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.through_run_46551917799",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:through_run_46551917799",
       "outcome": "refused"
     },
     {
@@ -4795,22 +4795,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:page_carries_run",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.p_is_the_exact_test_of_the_counts",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:every_added_path_is_in_head_history",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:edits_the_rule",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.mypy_output_present",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:wrapper_says_does_not_hold",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.validate_ran",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:measurements_are_of_the_candidate_record",
       "outcome": "refused"
     },
     {
@@ -4850,17 +4850,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.pushed",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.push_filter_matches",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.refuses_from_lowering_alone",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.refused_wording_examples_are_refused",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.manipulation_cells_sum_to_n",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ATTACKS.json:added.main_contains_version_tag",
       "outcome": "refused"
     },
     {
@@ -4905,12 +4905,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:p_is_the_exact_test_of_the_counts",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:orders_differ",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.in_main_text",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.identical",
       "outcome": "refused"
     },
     {
@@ -4920,7 +4920,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:waived",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:version_renamed",
       "outcome": "refused"
     },
     {
@@ -4960,22 +4960,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.comparison_ran",
+      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.compare_agrees_with_clone",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.contains_version_tag",
+      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.contains_github_main",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.shallow_clone",
+      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.serves_retracted_manipulation_ece",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.checkout_is_version_tag",
+      "id": "dated-foreign:docs/PRIVACY-COMPARISON-PATH.json:added.cascade_ok",
       "outcome": "refused"
     },
     {
@@ -5015,7 +5015,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:main_contains_version_tag",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:loaded",
       "outcome": "refused"
     },
     {
@@ -5025,12 +5025,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.compare_agrees_with_clone",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.close_judgement_refuses_every_red_head",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:receipt_in_tree",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:receipt_from_before_merge_never_current",
       "outcome": "refused"
     },
     {
@@ -5070,22 +5070,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.post_delete",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.pins_hold",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:the order model leaves only push-3 owed",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:table_empty",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.the red first attempt is immutable in the hypothetical rerun control",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.tagged",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.ledger and record agree after the rehearsal update",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.ledger adds the run exactly once",
       "outcome": "refused"
     },
     {
@@ -5130,17 +5130,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:added.ledger_is_memory_only",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:added.ledger_and_record_agree_after_update",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:page_carries_run",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:p_is_the_exact_test_of_the_counts",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:compare_agrees_with_clone",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:close_judgement_refuses_every_red_head",
       "outcome": "refused"
     },
     {
@@ -5180,22 +5180,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.everything_committed",
+      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.every_commit_in_this_history",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:header_is_the_only_section_on_the_page",
+      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:header_closed_by_its_own_quote",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.compare_agrees_with_clone",
+      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.close_judgement_refuses_every_red_head",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.heavyweight",
+      "id": "dated-foreign:docs/R2-EXECUTION-READINESS.json:added.header_is_the_only_section_on_the_page",
       "outcome": "refused"
     },
     {
@@ -5235,22 +5235,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:loaded",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:left_as_it_was",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.input_is_exact_verifier_red_set",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.in_the_comparison",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:ledger_adds_four_runs_exactly_once",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:ledger and record agree after the rehearsal update",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.protected",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.private",
       "outcome": "refused"
     },
     {
@@ -5290,7 +5290,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:run_record_rows_carry_exact_evidence",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:run-record refuses the red head for close",
       "outcome": "refused"
     },
     {
@@ -5300,7 +5300,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:snapshots_stale",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:snapshot_is_memory_only",
       "outcome": "refused"
     },
     {
@@ -5345,22 +5345,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:added.refused_wording_examples_are_refused",
+      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:added.refused_no_hypothetical_machine_d141_accepts",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:header_closed_by_its_own_quote",
+      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:head_reaches_blob",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:served_by_api",
+      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:scratch_repository_removed",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:the scratch chronology keeps the red run visible beside synthetic green runs",
+      "id": "dated-foreign:docs/R2-POWER-REDERIVATION.json:the order model leaves only push-3 owed",
       "outcome": "refused"
     },
     {
@@ -5395,22 +5395,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.evidence_kept",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.everything_committed",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.present",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.prereg_v2_tag_on_github",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:post_delete",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:pins_hold",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.declared_in_probes_extra",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.credential_present",
       "outcome": "refused"
     },
     {
@@ -5450,7 +5450,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:checkout_is_version_tag",
+      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:cascade_ok",
       "outcome": "refused"
     },
     {
@@ -5460,12 +5460,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:no_key_material",
+      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:no_fork",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:contains_version_tag",
+      "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:contains_github_main",
       "outcome": "refused"
     },
     {
@@ -5505,22 +5505,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.run-record refuses the red head for close",
+      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.rules_at_head",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.ledger and record agree after the rehearsal update",
+      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.ledger adds the run exactly once",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.table_empty",
+      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.stamp_is_current",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.weaker_than_d141_on_the_committed_evidence",
+      "id": "dated-foreign:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.version_tag_on_github",
       "outcome": "refused"
     },
     {
@@ -5560,22 +5560,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:left_as_it_was",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:ledger_is_memory_only",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:each refused wording example is refused",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:discordant_counts_agree",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:red_head_is_refused_for_close",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:red_first_attempts_immutable_in_rerun_control",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.rollback_refused",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.rescue_chronology_keeps_real_red_commit",
       "outcome": "refused"
     },
     {
@@ -5615,22 +5615,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:uploaded",
+      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:tracked_files_differ_from_commit",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:table_12_row_found",
+      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:sse4_2",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:page_carries_run",
+      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:p_is_the_exact_test_of_the_counts",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:the order model leaves only push-3 owed",
+      "id": "dated-foreign:docs/WAIVER-OWNER-D149-D211.json:table_empty",
       "outcome": "refused"
     },
     {
@@ -5670,7 +5670,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:failed_after_removal",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:extension_complete",
       "outcome": "refused"
     },
     {
@@ -5680,12 +5680,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:in_main_text",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:identical",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:added.red_first_attempts_immutable_in_rerun_control",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:added.red_attempts_kept",
       "outcome": "refused"
     },
     {
