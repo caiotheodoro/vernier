@@ -1,0 +1,15 @@
+tests/test_ci_observations.py
+tests/test_close_automation.py
+tests/test_close_chain.py
+tests/test_close_integration_checklist.py
+tests/test_close_verifier_adversarial_audit.py
+tests/test_dinov2_spread_rootcause.py
+tests/test_focused_pytest_command_manifest.py
+tests/test_heavyweight_environment_contract.py
+tests/test_history_waiver_followup.py
+tests/test_replay_scope_provenance.py
+tests/test_runbook_closeorder_conditional.py
+tests/test_snapshot_claims.py
+tests/test_w23_verifier_integration_audit.py
+tests/test_w25_verifier_integration_audit.py
+tests/test_wave25run_48050750295_harvest.py

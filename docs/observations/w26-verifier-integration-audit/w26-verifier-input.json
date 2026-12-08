@@ -1,0 +1,221 @@
+{
+  "accepted_lane_heads": [
+    {
+      "head": "1052f509313fe4e14f4aeac50f3c15b59c1485ef",
+      "label": "wave-25 exact hosted red-run harvest"
+    },
+    {
+      "head": "7af26efdd7df623784acd81a8bc327419d075f63",
+      "label": "post-delete negative rehearsal evidence"
+    },
+    {
+      "head": "8a8f94a297a810669396ea7ded08f1ecc73ae32a",
+      "label": "runbook/held-run close-order conditional"
+    },
+    {
+      "head": "6198a698c2f0e1710d16d5d53d1b4c3a9b76533b",
+      "label": "Space publish-plan current-bytes retake"
+    },
+    {
+      "head": "cde411463520dd45a8439a7206fab8fe32dbaff2",
+      "label": "CI-observations held-run refusal root-cause repair"
+    },
+    {
+      "head": "2cc48ae3f09a1edb0a7fbc780c70f58a50d5b765",
+      "label": "strict-typecheck environment boundary"
+    },
+    {
+      "head": "8d83b1a27176bb9580aaf055db27b4680d68ed7c",
+      "label": "heavyweight replay scope provenance hardening"
+    },
+    {
+      "head": "5735a4084372486d70ed7bdc1edd1de237f91bec",
+      "label": "snapshot/owner-packet dependency fixed point"
+    },
+    {
+      "head": "62089724f7cd818f20bd65795ce06086c9477ea6",
+      "label": "hostile wave-25 verifier/integration audit"
+    }
+  ],
+  "audited_integration_head": "408fc4f6f8317791549c630a36b35492d2ce1251",
+  "base_commit": "b4f11d827b61c192adc3b5fddb030d969a6268ed",
+  "blocking_findings": [
+    {
+      "id": "B1",
+      "summary": "no green exact-head validation exists, and the exact affected-surface suite is red"
+    },
+    {
+      "id": "B2",
+      "summary": "close execution remains stopped, with archive/rehearsal/ledger/snapshot debt"
+    }
+  ],
+  "close_order_facts": {
+    "archive_waves_behind_integration": 2,
+    "evidence_archive_open_wave": 25,
+    "next_required_phase": "post-delete-rehearsal",
+    "owner_waiver_held_publication": "NOT DECIDED",
+    "snapshot_state": "stale",
+    "strict_red_unobserved_tail_commits": 29
+  },
+  "independent_checks": {
+    "deterministic": {
+      "excluded_not_run": [
+        "h2-replay-S10k-U",
+        "h2-replay-S10k-S",
+        "dinov2-reextraction"
+      ],
+      "generators": 21,
+      "numeric_checks": 1,
+      "result": "passed_at_final_head"
+    },
+    "diffcheck": {
+      "actual_exit_code": 2,
+      "finding_counts_by_file": {
+        "docs/archive/objects/f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff.md": 6,
+        "docs/observations/w25-verifier-integration-audit/verifier-logs/deterministic.log": 1,
+        "docs/observations/w25-verifier-integration-audit/verifier-logs/deterministic2.log": 1,
+        "docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log": 28
+      },
+      "integration_report_claimed_passed": true,
+      "trailing_whitespace_findings": 36
+    },
+    "exact_focused_pytest": {
+      "collected": 574,
+      "composition_machine_pinned_in_integration_report": false,
+      "composition_source": "machine-local process residue harvested into /tmp/w26-verifier-checks/exact-focused-tests.txt",
+      "failed": 23,
+      "failure_positions": [
+        195,
+        196,
+        253,
+        254,
+        266,
+        330,
+        331,
+        334,
+        338,
+        339,
+        340,
+        439,
+        460,
+        468,
+        470,
+        472,
+        474,
+        475,
+        476,
+        477,
+        479,
+        569,
+        570
+      ],
+      "files": 24,
+      "passed": 551,
+      "result": "failed_at_final_head",
+      "seconds": 207.98
+    },
+    "space_build": {
+      "fresh_npm_ci_after_enospc": true,
+      "node": "v24.22.2",
+      "npm": "10.8.3",
+      "planned_files": 9,
+      "result": "passed_at_final_head",
+      "vulnerabilities": {
+        "critical": 1,
+        "high": 3,
+        "total": 4
+      }
+    },
+    "typecheck": {
+      "environment_boundary": "reused torch-capable sibling-lane venv; provisioning evidence, not validation-green evidence",
+      "python": "3.11.18",
+      "result": "passed_at_final_head",
+      "source_files": 411
+    }
+  },
+  "integration_report": {
+    "authority": "wave-26 integration report",
+    "bytes": 13408,
+    "path": "/home/ubuntu/repos/hillclimb-notes/w26-reports/vernier-integration.md",
+    "sha256": "b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1"
+  },
+  "integration_report_claims": {
+    "diff_check_passed_sentence": "`git diff --check b4f11d8..HEAD` passed.",
+    "focused_pytest": "23 failed, 551 passed in 263.11s (0:04:23)",
+    "sound_integration_phrase_present": true
+  },
+  "nonblocking_findings": [
+    {
+      "id": "N1",
+      "summary": "final report falsely claims a clean git diff --check"
+    },
+    {
+      "id": "N2",
+      "summary": "the wave-26 focused batch is reproducible but not machine-pinned"
+    },
+    {
+      "id": "N3",
+      "summary": "Space dependency audit noise remains visible"
+    },
+    {
+      "id": "N4",
+      "summary": "local mirror hygiene remains environmental debt"
+    },
+    {
+      "id": "N5",
+      "summary": "full broad validation remains intentionally unrun"
+    }
+  ],
+  "range_facts": {
+    "commits": 30,
+    "deletions": 420,
+    "files_changed": 121,
+    "insertions": 11641,
+    "merge_commits": 9
+  },
+  "rejected_lane_heads": [
+    {
+      "head": "efe43fe4304685f6fad659795772cae80b18ca44",
+      "label": "integration410 command-manifest closure",
+      "shared_files_reported": 7
+    }
+  ],
+  "schema": "vernier.w26-verifier-integration-audit-input/1",
+  "source": {
+    "authority": "wave-26 independent verifier report",
+    "bytes": 25679,
+    "path": "/home/ubuntu/repos/hillclimb-notes/w26-reports/vernier-verifier.md",
+    "sha256": "0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8"
+  },
+  "verdict": "needs-fix",
+  "verifier_omissions_or_limits": [
+    {
+      "id": "W26-V1",
+      "summary": "exact focused-test composition and verifier logs were left in volatile machine-local residue rather than branch-carried evidence"
+    },
+    {
+      "id": "W26-V2",
+      "summary": "strict typecheck used a reused sibling-lane Python environment; the pass is real but not self-contained environment proof"
+    },
+    {
+      "id": "W26-V3",
+      "summary": "deterministic/typecheck/Space successes are positive fixed-point boundaries only, not validation-green evidence"
+    },
+    {
+      "id": "W26-V4",
+      "summary": "the dependency-audit result is count-level output, not a vulnerability inventory or clean supply-chain evidence"
+    },
+    {
+      "id": "W26-V5",
+      "summary": "the false diff-check sentence and imprecise sound-integration wording are outside make validate and required successor correction"
+    },
+    {
+      "id": "W26-V6",
+      "summary": "archive, rehearsal, red-ledger and snapshot debt was reproduced but no close-order repair or rehearsal was attempted"
+    },
+    {
+      "id": "W26-V7",
+      "summary": "full broad validation remained intentionally unrun, so the verifier is not positive evidence of suite-wide green"
+    }
+  ]
+}

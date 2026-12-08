@@ -1,0 +1,157 @@
+{
+  "files": [
+    {
+      "bytes": 25,
+      "file": "added-secret-scan.log",
+      "sha256": "b974eebec0f96512449d352ee04c46c5e30cceaf8d0c1e1aef69ea750aeef8d1",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 1820,
+      "file": "ancestry-surface.log",
+      "sha256": "34e83d410916426b99a65371cbc367a18f4441daa260cf94c3d34aa7d75bbbcc",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 592,
+      "file": "changed-tests.txt",
+      "sha256": "12c6da5a3975d88767ba28b49a06ec405319826de340e0f9178747109a47475c",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 2401,
+      "file": "check-deterministic.log",
+      "sha256": "b6ac9aa29a02af881745776bb6744c223e8d7d46123561a7be21ff8411472116",
+      "trailing_whitespace_lines": 1
+    },
+    {
+      "bytes": 627,
+      "file": "clean-ignored.log",
+      "sha256": "ee8523c7363ed392d8a1300b17e12032e79ecaf683cb15f6bbe6b1e678835169",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 7452,
+      "file": "collected-counts.txt",
+      "sha256": "064f24c61de2f2a87ad6c5de42a5ed1faeda28635408eeb90f74622eaf4ea342",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 357,
+      "file": "diffcheck-files.txt",
+      "sha256": "bb0ede2450db0d6f45ef30ffc71683e56211d68ef4abc28cda8930d703656f3d",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 5248,
+      "file": "diffcheck-full.txt",
+      "sha256": "90e6ef04f88f5b004e85c78bb7ff1231824511124ef77a72c7cad9dbb2603595",
+      "trailing_whitespace_lines": 36
+    },
+    {
+      "bytes": 946,
+      "file": "exact-focused-tests.txt",
+      "sha256": "0d0f778d2d81d8736023a338251fda7bd927944862e0e8a5be444e5828d4c53a",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 711,
+      "file": "final-static.log",
+      "sha256": "1757e3bc3b8c8d0808576c03f223abe7003ad0a2b3bd8e6fd8acb54088c7d93e",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 20416,
+      "file": "fixedpoints.log",
+      "sha256": "c7edc2f6b9b471b4aa15d8203be2aab5aa6b004d816db7dc0471625069b3c5ef",
+      "trailing_whitespace_lines": 1
+    },
+    {
+      "bytes": 31323,
+      "file": "focused-pytest-exact.log",
+      "sha256": "74a016a8167b31aa74a0a97fbcb2d9670afc0e5f18b66add666c8e3d314e2046",
+      "trailing_whitespace_lines": 12
+    },
+    {
+      "bytes": 33447,
+      "file": "focused-pytest.log",
+      "sha256": "5f6ef7ac3091adf09ec35932b1fcfe6d4fbb7a8e92329d91fa6b6784e8ba8b15",
+      "trailing_whitespace_lines": 13
+    },
+    {
+      "bytes": 507,
+      "file": "hf-plan-drift.log",
+      "sha256": "0b32657ef35635cbb0e710a3cebf9b6884c9a0d39015bd1de9860f0a59638473",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 228,
+      "file": "mirror-hygiene.log",
+      "sha256": "5b6bbfcc0a6f2b9e6beaecd4cab320f3479b5c82741554258e4e12797c1ad6bf",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 2165,
+      "file": "quick-gates.log",
+      "sha256": "e6ea751d4ffb9e91dfd055efb1af337d72cebea6f3dfdacc78b407067051dbdb",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 925,
+      "file": "reconstructed-focused-tests.txt",
+      "sha256": "fea7f8e3ab60976c16a3d1f7d3851010a7fa506131a2582819a4c99ac9bae224",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 175,
+      "file": "report-wording.log",
+      "sha256": "eaaf612e462447cf5d881be4e9609d5d456073fbcdcd6d8c2fdf5c6c451bc767",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 1191,
+      "file": "snapshot-freshness.log",
+      "sha256": "0e0ef53d478e4bdd6df3b416c7a955e8baac33c187243d4eb5f5127b2eb3c547",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 1386,
+      "file": "space-build-fresh.log",
+      "sha256": "8753a34e8ae3552ff2f5d354c218b68cace30e481532663ceece350d550a29a7",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 1174,
+      "file": "space-build-reuse.log",
+      "sha256": "0e2a1e810ffae0fd490bcabc3a63430a2ca25286079a5f040f2688a1162aefe9",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 2725,
+      "file": "space-build.log",
+      "sha256": "e5c0637580f76883a1c4a006ba109a111a6783c1c265956d2fe9f6c8dfcff433",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 5581,
+      "file": "static-accounting.log",
+      "sha256": "0a8eb0f04523a306ef8ccc799528ad770a64ebe0c91eda2e3f3fd7d760795c5e",
+      "trailing_whitespace_lines": 36
+    },
+    {
+      "bytes": 3246,
+      "file": "typecheck.log",
+      "sha256": "3c72b9c180a3b6a1ad9f7406eb1ea17a4e0c88b236618d939eb1bb1ffe14906e",
+      "trailing_whitespace_lines": 0
+    },
+    {
+      "bytes": 97,
+      "file": "verifier-report-wording.log",
+      "sha256": "26786c757913f9189333572a9964f1be737a0e3c57fc16e2027efb183d3e310f",
+      "trailing_whitespace_lines": 0
+    }
+  ],
+  "preservation": "byte-for-byte noncanonical lane evidence; trailing whitespace is evidence and is not cleaned",
+  "schema": "vernier.w26-verifier-log-accretion/1",
+  "source_directory": "/tmp/w26-verifier-checks"
+}

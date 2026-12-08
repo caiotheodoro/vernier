@@ -1,0 +1,72 @@
+docs/archive/objects/f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff.md:3: trailing whitespace.
++Date: 2026-12-08 UTC  
+docs/archive/objects/f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff.md:4: trailing whitespace.
++Integration branch: `hillclimb/w25-integrated-vernier`  
+docs/archive/objects/f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff.md:5: trailing whitespace.
++Final pushed head: `b4f11d827b61c192adc3b5fddb030d969a6268ed`  
+docs/archive/objects/f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff.md:6: trailing whitespace.
++Base: `hillclimb/w24-integrated-vernier` at `e4e4588b8c37f099ebd2997a7b29e67968bc5acc`  
+docs/archive/objects/f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff.md:7: trailing whitespace.
++Worktree: `/home/ubuntu/repos/w25-shared-work/vernier-integrator`  
+docs/archive/objects/f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff.md:8: trailing whitespace.
++Accepted checkpoints: **9**  
+docs/observations/w25-verifier-integration-audit/verifier-logs/deterministic.log:1: trailing whitespace.
++python3 scripts/check_deterministic_artifacts.py 
+docs/observations/w25-verifier-integration-audit/verifier-logs/deterministic2.log:1: trailing whitespace.
++python3 scripts/check_deterministic_artifacts.py 
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:336: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:349: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:364: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:380: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:391: trailing whitespace.
++    
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:398: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:445: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:487: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:500: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:511: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:521: trailing whitespace.
++tests/test_ci_runs_status.py:225: 
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:522: trailing whitespace.
++_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:538: trailing whitespace.
++E           
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:546: trailing whitespace.
++E           
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:557: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:573: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:603: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:638: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:647: trailing whitespace.
++    
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:659: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:669: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:691: trailing whitespace.
++E             
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:701: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:715: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:727: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:734: trailing whitespace.
++E         
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:820: trailing whitespace.
++python3 scripts/paper_rc_reconcile.py --accounts 
+docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log:824: trailing whitespace.
++python3 scripts/check_deterministic_artifacts.py 

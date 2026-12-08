@@ -1,0 +1,166 @@
+{
+  "audited_integration_head": "408fc4f6f8317791549c630a36b35492d2ce1251",
+  "base_commit": "b4f11d827b61c192adc3b5fddb030d969a6268ed",
+  "boundary": "a provenance observation only; it does not merge, revalidate, falsify or endorse the rejected lane and does not treat clone-local object absence as evidence",
+  "integrated_changed_files_intersecting_rejected_changed_files": [
+    "docs/DECISIONS.md",
+    "docs/observations/focused-pytest-commands/batches.input.json",
+    "docs/observations/focused-pytest-commands/manifest.json",
+    "docs/observations/focused-pytest-commands/manifest.md",
+    "docs/observations/w23-verifier-integration-audit/audit.json",
+    "docs/observations/w23-verifier-integration-audit/audit.md",
+    "scripts/focused_pytest_command_manifest.py",
+    "scripts/w23_verifier_integration_audit.py",
+    "space/public/data/stats.json"
+  ],
+  "observation_time": "not pinned: this artifact pins git-object/content facts, not a claim about the exact fetch second",
+  "observer": "wave-27 hostile audit lane, after fetching the public rejected head read-only",
+  "pinned_batch": {
+    "id": "integration-composed-w25-changed-test-surface-reconstruction",
+    "pinned_test_file_count": 17,
+    "result_observation": {
+      "failed": 0,
+      "passed": 377,
+      "scope": "independent verifier reconstruction over the complete wave-25 changed test surface at the wave-25 integration head",
+      "source": "w25-independent-verifier",
+      "status": "passed"
+    },
+    "test_files": [
+      {
+        "bytes_at_rejected_head": 14742,
+        "changed_in_integrated_range": false,
+        "path": "tests/test_clone_mirror_provenance.py",
+        "sha256_at_rejected_head": "7a0546a89238af19894d46393f4556f234c7c6721481e363a21b9cb32924b3e6"
+      },
+      {
+        "bytes_at_rejected_head": 23670,
+        "changed_in_integrated_range": true,
+        "path": "tests/test_close_automation.py",
+        "sha256_at_rejected_head": "ae104b58ebc5be4357817d93dd68d75e11507cfd1f4ad3c0b95ce48c67a3a07c"
+      },
+      {
+        "bytes_at_rejected_head": 35652,
+        "changed_in_integrated_range": true,
+        "path": "tests/test_close_chain.py",
+        "sha256_at_rejected_head": "bd1a4f294d7a2b7ca54b350a7b0715d7e03cac3a039414f0756e3bd707aa21c6"
+      },
+      {
+        "bytes_at_rejected_head": 9566,
+        "changed_in_integrated_range": true,
+        "path": "tests/test_close_integration_checklist.py",
+        "sha256_at_rejected_head": "9e3787bf4fb8c559df42f0c6d507f19f237378e91aa1de1573c124e60027ccf5"
+      },
+      {
+        "bytes_at_rejected_head": 6485,
+        "changed_in_integrated_range": false,
+        "path": "tests/test_close_restart.py",
+        "sha256_at_rejected_head": "4755e3e2d105add3013a10e443ad41faeed3a2d8a56c3f7554b8888ed695be90"
+      },
+      {
+        "bytes_at_rejected_head": 19629,
+        "changed_in_integrated_range": true,
+        "path": "tests/test_close_verifier_adversarial_audit.py",
+        "sha256_at_rejected_head": "3e707b42fcf8660f312ca9445df879fe867d72c3cb320c0466d56a1189c76d4f"
+      },
+      {
+        "bytes_at_rejected_head": 66038,
+        "changed_in_integrated_range": false,
+        "path": "tests/test_evidence_archive.py",
+        "sha256_at_rejected_head": "d842576a36760c337bb456af064608f55b7b51fc2b7fce2ba275f5bdf5551984"
+      },
+      {
+        "bytes_at_rejected_head": 26151,
+        "changed_in_integrated_range": false,
+        "path": "tests/test_evidence_archive_completeness.py",
+        "sha256_at_rejected_head": "ec2edd5b5460308caf451f66cf2d6fc7b9fe351b8216aa758a6e147336b168ee"
+      },
+      {
+        "bytes_at_rejected_head": 6332,
+        "changed_in_integrated_range": false,
+        "path": "tests/test_finalrun_48022881658_completion_ledger.py",
+        "sha256_at_rejected_head": "e5ce2aadbc13133ba9f87ca8235d5a97f2ae4165d70f0735ec9eddd9cca1722b"
+      },
+      {
+        "bytes_at_rejected_head": 6795,
+        "changed_in_integrated_range": true,
+        "path": "tests/test_focused_pytest_command_manifest.py",
+        "sha256_at_rejected_head": "2f587bc2e16acf2e26237ee208b85ff344b5375cbaf4f631e94eef4d87c6482e"
+      },
+      {
+        "bytes_at_rejected_head": 11388,
+        "changed_in_integrated_range": false,
+        "path": "tests/test_heldrun_rehearsal_execution_readiness.py",
+        "sha256_at_rejected_head": "2a30db1d579e80de8a9f94e1a568fd5c33546a91dc1f0ad88465400209aca533"
+      },
+      {
+        "bytes_at_rejected_head": 9759,
+        "changed_in_integrated_range": false,
+        "path": "tests/test_mirror_ref_repair.py",
+        "sha256_at_rejected_head": "a24335a83a89f6fc3f7e2a2b30243a97f68337279c832707301b8dd9abb8bbb4"
+      },
+      {
+        "bytes_at_rejected_head": 29055,
+        "changed_in_integrated_range": false,
+        "path": "tests/test_postdelete_execution_readiness.py",
+        "sha256_at_rejected_head": "c51cf4fbacf8e7871848cd3e37fb50eabc6d0acb499cf9bcff86bd4b98bb9fae"
+      },
+      {
+        "bytes_at_rejected_head": 3333,
+        "changed_in_integrated_range": true,
+        "path": "tests/test_runbook_closeorder_conditional.py",
+        "sha256_at_rejected_head": "16acbf71ae05ba58190d086d17f503b76557e8127328bf6383127db73c3121db"
+      },
+      {
+        "bytes_at_rejected_head": 12642,
+        "changed_in_integrated_range": false,
+        "path": "tests/test_validation_log_hosted_artifact.py",
+        "sha256_at_rejected_head": "c7fbfc68af28507852108a42823af2b4e1699fd63c08ffffce517cef9bda99b8"
+      },
+      {
+        "bytes_at_rejected_head": 11361,
+        "changed_in_integrated_range": true,
+        "path": "tests/test_w23_verifier_integration_audit.py",
+        "sha256_at_rejected_head": "0fbd463783d666e6363c44455286d570878a8e7f7a76d124fe75c74485def616"
+      },
+      {
+        "bytes_at_rejected_head": 12024,
+        "changed_in_integrated_range": false,
+        "path": "tests/test_w24_verifier_integration_audit.py",
+        "sha256_at_rejected_head": "beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e"
+      }
+    ]
+  },
+  "pinned_overlap_count": 7,
+  "pinned_test_files_changed_in_integrated_range": [
+    "tests/test_close_automation.py",
+    "tests/test_close_chain.py",
+    "tests/test_close_integration_checklist.py",
+    "tests/test_close_verifier_adversarial_audit.py",
+    "tests/test_focused_pytest_command_manifest.py",
+    "tests/test_runbook_closeorder_conditional.py",
+    "tests/test_w23_verifier_integration_audit.py"
+  ],
+  "rejected_changed_files": [
+    "docs/DECISIONS.md",
+    "docs/observations/focused-pytest-commands/batches.input.json",
+    "docs/observations/focused-pytest-commands/manifest.json",
+    "docs/observations/focused-pytest-commands/manifest.md",
+    "docs/observations/w23-verifier-integration-audit/audit.json",
+    "docs/observations/w23-verifier-integration-audit/audit.md",
+    "scripts/focused_pytest_command_manifest.py",
+    "scripts/integration_report_wording.py",
+    "scripts/w23_verifier_integration_audit.py",
+    "space/public/data/stats.json",
+    "tests/test_integration_composed_command_manifest.py"
+  ],
+  "rejected_lane": {
+    "branch": "hillclimb/w26/vernier-integration410-commandmanifest-closure",
+    "head": "efe43fe4304685f6fad659795772cae80b18ca44"
+  },
+  "same_control_surface_evidence": {
+    "accepted_integration_position": "forward commands carry no historical result for the unreconstructed wave-25 410/377 claims",
+    "both_write": "docs/observations/focused-pytest-commands/manifest.{json,md} from docs/observations/focused-pytest-commands/batches.input.json",
+    "rejected_lane_position": "a byte-pinned 377-passed reconstruction is represented as a current result at its own head"
+  },
+  "schema": "vernier.w26-rejected-lane-overlap-observation/1"
+}

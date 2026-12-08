@@ -1,0 +1,445 @@
+start=2026-12-08T17:48:43Z
+reconstructed 24-file 574-test affected-surface batch; exact integration composition was not pinned; see report
+........................................................................ [ 12%]
+........................................................................ [ 25%]
+..................................................FF.................... [ 37%]
+....................................FF...........F...................... [ 50%]
+.........................................FF..F...FFF.................... [ 62%]
+........................................................................ [ 75%]
+.....................................F.................................. [ 87%]
+....................F....................F.......F.F.F.FFFF.F...FF....   [100%]
+=================================== FAILURES ===================================
+_______ test_the_boundary_row_uses_d246_provenance_not_verbatim_history ________
+
+    def test_the_boundary_row_uses_d246_provenance_not_verbatim_history() -> None:
+        """The D205 entry is immutable history; a disclosed `differs` relation is not a retake failure."""
+        boundary = audit.boundary_surfaces(_REPO)
+        provenance = boundary["adoption_figures"]["provenance"]
+        assert "generated_sentence_is_in_decision_entry" not in boundary["adoption_figures"]
+        assert provenance["relation"] == "differs"
+        assert provenance["mutant_count_delta"] != 0
+>       assert provenance["current"] is True
+E       assert False is True
+
+tests/test_close_verifier_adversarial_audit.py:208: AssertionError
+___ test_the_boundary_provenance_control_fires_on_staleness_and_input_drift ____
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-707/test_the_boundary_provenance_c0')
+
+    def test_the_boundary_provenance_control_fires_on_staleness_and_input_drift(tmp_path: Path) -> None:
+        """Scratch attacks: copying the current tree is green, while staleness or input drift is not."""
+        _copy_boundary_tree(tmp_path)
+        copied = audit.boundary_surfaces(tmp_path)
+>       assert copied["adoption_figures"]["provenance"]["current"] is True
+E       assert False is True
+
+tests/test_close_verifier_adversarial_audit.py:241: AssertionError
+__ test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes ___
+
+    def test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes() -> None:
+        assert (_REPO / hwf.REPORT_MD).read_text() == hwf.render(_record())
+>       assert hwf.check(_REPO) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function check at 0x757c04739a80>(PosixPath('/home/ubuntu/repos/w26-shared-work/vernier-verifier'))
+E        +    where <function check at 0x757c04739a80> = hwf.check
+
+tests/test_history_waiver_followup.py:367: AssertionError
+----------------------------- Captured stderr call -----------------------------
+history-waiver-followup: removal rehearsal: the removal edit changed since it was rehearsed; run `make waiver-followup-rehearse`
+history-waiver-followup: removal rehearsal: it appended D262, and the next free entry in docs/DECISIONS.md is now D330; run `make waiver-followup-rehearse`
+_ test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands _
+
+    def test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands() -> None:
+        record = _record()
+        assert record["clone"] and record["clone"]["rules_at_head"]
+        if record["github"]:
+            assert all(record["github"]["verdict"].values())
+        rehearsal = record["removal_rehearsal"]
+        if rehearsal:
+            assert rehearsal["all_ok"] and all(s["ok"] for s in rehearsal["steps"])
+            if secret_scan.HISTORY_WAIVERS:
+>               assert rehearsal["removal_inputs_sha256"] == hwf.removal_inputs_digest(_REPO), "run `make waiver-followup-rehearse`"
+E               AssertionError: run `make waiver-followup-rehearse`
+E               assert 'f372e2c19891...55f7a9ab0b9a1' == '93b818efcfa4...826004aebbf67'
+E                 
+E                 - 93b818efcfa4ec1f50ae94037e3dba5ea4bce975743b5153276826004aebbf67
+E                 + f372e2c1989180aebaa47ca7e5e496db81e06b3dd1299dc8cdc55f7a9ab0b9a1
+
+tests/test_history_waiver_followup.py:379: AssertionError
+_ test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history _
+
+    def test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history() -> None:
+        record = _record()
+        if not secret_scan.HISTORY_WAIVERS:
+            pytest.skip("the waiver is removed: the record is what was observed before it")
+        rehearsal = record["removal_rehearsal"]
+        if rehearsal:
+            expected = f"D{hwc._next_decision((_REPO / hwc.DECISIONS_DOC).read_text()):03d}"
+>           assert hwf.rehearsed_entry(rehearsal) == [expected], "run `make waiver-followup-rehearse`"
+E           AssertionError: run `make waiver-followup-rehearse`
+E           assert ['D262'] == ['D330']
+E             
+E             At index 0 diff: 'D262' != 'D330'
+E             Use -v to get more diff
+
+tests/test_history_waiver_followup.py:603: AssertionError
+_____ test_boundary_and_negative_rehearsal_interpretations_remain_negative _____
+
+report = {'accepted_and_reconciled_lanes': {'accepted_lanes': [{'ancestor_of_audited_head': True, 'decision': 'D301', 'head': '...he current lane tree; correction of a stale pin is not close progress and does not make hosted validation green"}, ...}
+
+    def test_boundary_and_negative_rehearsal_interpretations_remain_negative(report: dict[str, Any]) -> None:
+        boundary = report["boundary_adoption_completeness"]
+>       assert boundary["retake_incomplete"] is False
+E       assert True is False
+
+tests/test_w23_verifier_integration_audit.py:85: AssertionError
+_________ test_the_four_mechanical_control_pin_corrections_are_visible _________
+
+report = {'accepted_and_reconciled_lanes': {'accepted_lanes': [{'ancestor_of_audited_head': True, 'decision': 'D301', 'head': '...he current lane tree; correction of a stale pin is not close progress and does not make hosted validation green"}, ...}
+
+    def test_the_four_mechanical_control_pin_corrections_are_visible(report: dict[str, Any]) -> None:
+        controls = report["control_pin_reconciliation"]
+>       assert controls["all_four_mechanical_pins_corrected"] is True
+E       assert False is True
+
+tests/test_w23_verifier_integration_audit.py:110: AssertionError
+_ test_open_items_keep_red_close_and_scope_debt_visible_without_reopened_n1_n2 _
+
+report = {'accepted_and_reconciled_lanes': {'accepted_lanes': [{'ancestor_of_audited_head': True, 'decision': 'D301', 'head': '...he current lane tree; correction of a stale pin is not close progress and does not make hosted validation green"}, ...}
+
+    def test_open_items_keep_red_close_and_scope_debt_visible_without_reopened_n1_n2(report: dict[str, Any]) -> None:
+        open_items = report["open_items"]
+        assert "B1:exact-wave23-head-hosted-validation-red-cannot-be-made-green-retroactively" in open_items
+        assert "B2:close-order-execution-still-stopped-before-post-delete-rehearsal" in open_items
+        assert "B2:wave23-red-run-not-yet-observed-recorded-archived-and-ledgered-in-the-lawful-phase" not in open_items
+>       assert "B3:registered-boundary-adoption-retake-incomplete" not in open_items
+E       AssertionError: assert 'B3:registered-boundary-adoption-retake-incomplete' not in ['B1:exact-wave23-head-hosted-validation-red-cannot-be-made-green-retroactively', 'B2:close-order-execution-still-stop...apshot-and-held-run-packet-validation-debt-remains', 'N3:offline-reproduction-removes-no-heavyweight-scope-limit', ...]
+
+tests/test_w23_verifier_integration_audit.py:192: AssertionError
+__________ test_red_hosted_posture_and_horizon_skew_are_not_inverted ___________
+
+report = {'close_order_dependency_correctness': {'classification': 'the accepted order is dependency-correct as a pure model: t...nothing. This is procedural audit evidence; it decides no owner, waiver, held-run, publication or close question', ...}
+
+    def test_red_hosted_posture_and_horizon_skew_are_not_inverted(report: dict[str, Any]) -> None:
+        red = report["hosted_red_validation_posture"]
+        assert red["all_ten_worker_runs_in_red_ledger"] is True
+        assert red["all_ten_worker_runs_faithfully_red"] is True
+        assert red["any_worker_run_green"] is False
+>       assert red["matches_verifier_strict_red_facts"] is True
+E       assert False is True
+
+tests/test_w25_verifier_integration_audit.py:75: AssertionError
+_____________ test_wave24_accretion_is_sufficient_but_never_green ______________
+
+report = {'close_order_dependency_correctness': {'classification': 'the accepted order is dependency-correct as a pure model: t...nothing. This is procedural audit evidence; it decides no owner, waiver, held-run, publication or close question', ...}
+
+    def test_wave24_accretion_is_sufficient_but_never_green(report: dict[str, Any]) -> None:
+        accretion = report["wave24_evidence_accretion_sufficiency"]
+        assert accretion["preledger_artifact_object_present"] is True
+        assert accretion["preledger_artifact_digest_equals_filename"] is True
+        assert accretion["final_run_artifact_outcome"] == "refused-rule15"
+        assert accretion["final_run_noncanonical_log_not_archived"] is True
+        assert accretion["w24_machine_audit_complete_under_archive_rules"] is True
+        assert accretion["wave24_citations_neither_held_nor_declared_not_held"] == 0
+        assert accretion["wave24_validate_log_artifact_backings"] == 2
+        assert accretion["complete_enough_for_wave24_accounting"] is True
+>       assert accretion["wave25_integration_report_archived"] is False
+E       assert True is False
+
+tests/test_w25_verifier_integration_audit.py:97: AssertionError
+________ test_close_order_and_rejection_evidence_are_dependency_bounded ________
+
+report = {'close_order_dependency_correctness': {'classification': 'the accepted order is dependency-correct as a pure model: t...nothing. This is procedural audit evidence; it decides no owner, waiver, held-run, publication or close question', ...}
+
+    def test_close_order_and_rejection_evidence_are_dependency_bounded(report: dict[str, Any]) -> None:
+        close = report["close_order_dependency_correctness"]
+        assert close["positions"]["post-delete-rehearsal"] == 5
+        assert close["positions"]["held-run-history-rehearsal"] == 8
+        assert close["positions"]["close-verifier-adversarial-audit"] == 9
+        assert close["positions"]["ci-runs-record"] == 14
+        assert close["positions"]["ci-red-ledger"] == 15
+        assert close["pure_order_violations"] == []
+        assert close["push_gate_table_errors"] == []
+        assert close["held_run_after_every_declared_upstream"] is True
+        assert close["held_run_before_pre_push_audit"] is True
+        assert close["owner_dossier_retaken_with_rehearsal"] is True
+        assert close["owner_dossier_also_has_post_snapshot_phase"] is True
+>       assert close["close_audit_open_items"] == ["B2:held-run-history-rehearsal-stale"]
+E       AssertionError: assert ['B2:held-run...e-incomplete'] == ['B2:held-run...earsal-stale']
+E         
+E         Left contains one more item: 'B3:registered-boundary-retake-incomplete'
+E         Use -v to get more diff
+
+tests/test_w25_verifier_integration_audit.py:116: AssertionError
+_ test_this_repository_holds_the_thirteenth_wave_closed_with_its_three_red_runs _
+
+    def test_this_repository_holds_the_thirteenth_wave_closed_with_its_three_red_runs() -> None:
+        manifest, reports = _wave13()
+        assert sorted(reports) == sorted(ea.ROLES)
+        closure = next(c for c in ea.wave_closure(_REPO, manifest) if c["wave"] == 13)
+        assert closure["state"] == ea.CLOSED and closure["runs_lacking"] == []
+        commit = reports[ea.ROLES[0]]["describes"]["commit"]
+        assert reports[ea.ROLES[1]]["describes"]["commit"] == commit
+        assert reports[ea.ROLES[0]]["describes"]["branch"] == "hillclimb/w13-integrated-vernier"
+        observations = ea._observations(_REPO, manifest)
+        named = set(ea._run_ids((_REPO / reports[ea.ROLES[0]]["object"]).read_text())) | set(ea._run_ids((_REPO / reports[ea.ROLES[1]]["object"]).read_text()))
+        assert named <= set(observations)
+        on_branch = {run_id: body["run"] for run_id, (_, body) in observations.items() if body["run"]["head_branch"] == "hillclimb/w13-integrated-vernier"}
+        # closed is a complete record, not a green one: every run observed on that branch failed, and the archive says so
+        assert len(on_branch) == 3 and {r["conclusion"] for r in on_branch.values()} == {"failure"}
+        assert [r["conclusion"] for r in closure["runs_on_commit"]] == ["failure"]
+        assert sum(1 for r in on_branch.values() if r["head_sha"] == commit) == 1
+>       assert ea.check(_REPO)[0] == []
+E       AssertionError: assert ['this tree i..., read-only)'] == []
+E         
+E         Left contains one more item: 'this tree is of the integration of wave 26 (hillclimb/w26-integrated-vernier: the branch checked out) and the record ...dence-archive-close WAVE=25 REPORTS=<dir holding vernier-integration.md and vernier-verifier.md>` (network, read-only)'
+E         Use -v to get more diff
+
+tests/test_evidence_archive_completeness.py:374: AssertionError
+_ test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole _
+
+record = {'decision': {'status': 'NOT DECIDED', 'whose': "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141...rt(s)', 'holds': True}, ...], 'commit': '49975583f786cc37014cba2dbd23f56b6fef7875', ...}}, 'evidence_whole': True, ...}
+
+    def test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole(record: dict[str, Any]) -> None:
+        findings, notes = packet.check(_REPO)
+>       assert findings == []
+E       AssertionError: assert ['docs/archiv...-in-history`'] == []
+E         
+E         Left contains 2 more items, first extra item: 'docs/archive/ is 2 waves behind the integration of wave 26; one is the most the order of events needs (rule 11)'
+E         Use -v to get more diff
+
+tests/test_ci_held_owner_packet.py:62: AssertionError
+_ test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held _
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-707/test_check_refuses_a_stale_rec0')
+
+    def test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held(tmp_path: Path) -> None:
+        root = _copy(tmp_path)
+        (root / packet.RENDERING).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(_REPO / packet.RENDERING, root / packet.RENDERING)
+>       assert packet.check(root, env={})[0] == []
+E       AssertionError: assert ['docs/observ...-in-history`'] == []
+E         
+E         Left contains one more item: 'docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate p...tions.py, scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`'
+E         Use -v to get more diff
+
+tests/test_ci_held_owner_packet.py:242: AssertionError
+_ test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed _
+
+    def test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed() -> None:
+        lag = packet.archive_lag(_REPO, env={})
+        assert lag["integration_wave"] is not None and lag["newest_closed_wave"] is not None
+>       assert 0 <= lag["lag"] <= packet.MAX_ARCHIVE_LAG
+E       assert 2 <= 1
+E        +  where 1 = packet.MAX_ARCHIVE_LAG
+
+tests/test_ci_held_owner_packet.py:382: AssertionError
+____________ test_a_tree_two_waves_ahead_of_its_archive_is_refused _____________
+
+    def test_a_tree_two_waves_ahead_of_its_archive_is_refused() -> None:
+        lag = packet.archive_lag(_REPO, env={})
+        ahead = f"hillclimb/w{lag['newest_closed_wave'] + 2}-integrated-{ea.PROJECT}"
+        findings, _ = packet.status(_REPO, env={"GITHUB_REF_NAME": ahead})
+        assert any("waves behind" in f for f in findings)
+        one = f"hillclimb/w{lag['newest_closed_wave'] + 1}-integrated-{ea.PROJECT}"
+        findings, notes = packet.status(_REPO, env={"GITHUB_REF_NAME": one})
+>       assert findings == [] and any("make evidence-archive-close WAVE=" in n for n in notes)
+E       AssertionError: assert (['docs/archiv...ds (rule 11)'] == []
+E         
+E         Left contains one more item: 'docs/archive/ is 2 waves behind the integration of wave 26; one is the most the order of events needs (rule 11)'
+E         Use -v to get more diff)
+
+tests/test_ci_held_owner_packet.py:418: AssertionError
+____________ test_nothing_was_decided_and_nothing_knows_the_packet _____________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x757bb06dab50>
+record = {'decision': {'status': 'NOT DECIDED', 'whose': "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141...rt(s)', 'holds': True}, ...], 'commit': '49975583f786cc37014cba2dbd23f56b6fef7875', ...}}, 'evidence_whole': True, ...}
+
+    def test_nothing_was_decided_and_nothing_knows_the_packet(capsys: pytest.CaptureFixture[str], record: dict[str, Any]) -> None:
+        assert record["decision"] == {"status": packet.NOT_DECIDED, "whose": record["decision"]["whose"], "written_here": "none"}
+        for rel in ("scripts/dinov2_observations.py", "scripts/check_ci_observations.py", "scripts/check_dinov2_reextraction.py", "scripts/dinov2_owner_decision.py", "scripts/evidence_archive.py"):
+            assert "ci_held_owner_packet" not in (_REPO / rel).read_text(), rel
+        assert obs.HEADROOM_MIN == 5.0 and obs.HEADROOM_MAX == 10.0
+        assert obs.held_runs(_REPO) == [_HELD]
+>       assert packet.main(["--check"]) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function main at 0x757c04ad4360>(['--check'])
+E        +    where <function main at 0x757c04ad4360> = packet.main
+
+tests/test_ci_held_owner_packet.py:434: AssertionError
+----------------------------- Captured stdout call -----------------------------
+ci-held-owner-packet: evidence hashes: the owner dossier's byte bindings of this packet are current
+ci-held-owner-packet: evidence rollback: a mistaken retake is reversed only by a new commit that restores the prior rehearsal, packet and dossier bytes; the superseded rehearsal remains in git history and no pushed or archived evidence is rewritten
+ci-held-owner-packet: run 46605091535: docs/CI-RUNS.json lists it under hillclimb/w5-integrated-vernier, 4 of 9 from the newest, 10 kept per branch: 6 newer run(s) of that branch before a retake drops it
+ci-held-owner-packet: run 46605091535: named by 11 archived report(s) (waves 5, 8, 12, 13, 14, 15); observation in the archive: yes
+ci-held-owner-packet: run 46605091535: artifact digests in its provenance record against the bytes at its commit: 88 of 88 match
+ci-held-owner-packet: archive: the newest integration this tree is of is wave 26 (the branch checked out); the newest wave closed in docs/archive/ is wave 24: 2 wave(s) behind
+ci-held-owner-packet: archive: when wave 26's two reports exist: `make evidence-archive-close WAVE=26 REPORTS=<dir holding vernier-integration.md and vernier-verifier.md>` (network, read-only)
+ci-held-owner-packet: archive: wave 25 is open: no finished run on the commit it is about is observed
+ci-held-owner-packet: archive: wave 25 independent verifier report names `validate.log`: neither held nor declared not held (`make evidence-archive-cite` or `make evidence-archive-not-held`)
+ci-held-owner-packet: archive: wave 25 integration report names `validate.log`: neither held nor declared not held (`make evidence-archive-cite` or `make evidence-archive-not-held`)
+ci-held-owner-packet: rehearsed in clones of 76ac63611472 (2026-12-07T09:01:03Z): after `retain`, the rewrites and completion, 1 of 4 gate(s) refuse (scripts/ci_held_owner_packet.py --check)
+ci-held-owner-packet: rehearsed in clones of 76ac63611472 (2026-12-07T09:01:03Z): after `release`, the rewrites and completion, 1 of 4 gate(s) refuse (scripts/check_ci_observations.py)
+ci-held-owner-packet: rehearsed in clones of 76ac63611472 (2026-12-07T09:01:03Z): after `withdraw`, the rewrites and completion, 0 of 4 gate(s) refuse
+----------------------------- Captured stderr call -----------------------------
+ci-held-owner-packet: docs/archive/ is 2 waves behind the integration of wave 26; one is the most the order of events needs (rule 11)
+ci-held-owner-packet: docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here (gate/tolerance program input(s): changed scripts/check_ci_observations.py, scripts/dinov2_observations.py, scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`
+ci-held-owner-packet: REFUSING, 2 finding(s).
+______ test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing ______
+
+record = {'decision': {'status': 'NOT DECIDED', 'whose': "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141...rt(s)', 'holds': True}, ...], 'commit': '49975583f786cc37014cba2dbd23f56b6fef7875', ...}}, 'evidence_whole': True, ...}
+
+    def test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing(record: dict[str, Any]) -> None:
+        stored = _rehearsal()
+        findings, notes = packet.rehearsal_errors(_REPO)
+>       assert findings == [] and len(notes) == len(packet.DISPOSITIONS)
+E       AssertionError: assert (['docs/observ...-in-history`'] == []
+E         
+E         Left contains one more item: 'docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate p...tions.py, scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`'
+E         Use -v to get more diff)
+
+tests/test_ci_held_owner_packet.py:462: AssertionError
+_ test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history _
+
+record = {'decision': {'status': 'NOT DECIDED', 'whose': "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141...rt(s)', 'holds': True}, ...], 'commit': '49975583f786cc37014cba2dbd23f56b6fef7875', ...}}, 'evidence_whole': True, ...}
+
+    def test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history(record: dict[str, Any]) -> None:
+        stored = _rehearsal()["dispositions"]
+        held_files = sorted(p.name for p in (_REPO / obs.HELD_DIR / _HELD).iterdir())
+        assert stored["retain"]["changed_by_the_step"] == [] and stored["retain"]["changed_further_by_the_rewrites"] == []
+>       assert all(v["exit_code"] == 0 for v in stored["retain"]["gates_after_the_rewrites"].values())
+E       assert False
+E        +  where False = all(<generator object test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history.<locals>.<genexpr> at 0x757bafd8d490>)
+
+tests/test_ci_held_owner_packet.py:480: AssertionError
+_ test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state _
+
+    def test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state() -> None:
+        """The negative intermediate state stays visible: the packet refuses until its files are removed; completion is then rehearsed."""
+        assert "FileNotFoundError" not in json.dumps(_rehearsal())
+        stored = _rehearsal()["dispositions"]
+        rm_packet = f"git rm -q -r {packet.PACKET_DIR}"
+        rm_page = f"git rm -q {packet.RENDERING}"
+        for name in ("release", "withdraw"):
+            assert stored[name]["gates_after_the_rewrites"]["scripts/ci_held_owner_packet.py --check"]["exit_code"] != 0
+            assert stored[name]["gates_after_the_rewrites"]["scripts/dinov2_owner_decision.py --check"]["exit_code"] == 0
+            assert stored[name]["rewrites"]["scripts/dinov2_owner_decision.py --write"] == 0
+            assert stored[name]["completion_steps"] == [rm_packet, rm_page]
+            assert any(line.startswith(f"D  {packet.PACKET_DIR}/") for line in stored[name]["changed_by_completion"])
+            assert any(line == f"D  {packet.RENDERING}" for line in stored[name]["changed_by_completion"])
+            final = stored[name]["gates_after_completion"]
+            assert final["scripts/ci_held_owner_packet.py --check"]["exit_code"] == 0
+            assert final["scripts/dinov2_owner_decision.py --check"]["exit_code"] == 0
+            assert final["scripts/evidence_archive.py --check"]["exit_code"] == 0
+            assert set(stored[name]["rewrites"]) == {" ".join(c) for c in packet.REHEARSAL_REWRITES}
+        assert stored["release"]["gates_after_completion"]["scripts/check_ci_observations.py"]["exit_code"] == 1
+        assert stored["withdraw"]["gates_after_completion"]["scripts/check_ci_observations.py"]["exit_code"] == 0
+>       assert stored["retain"]["completion_steps"] == [] and all(v["exit_code"] == 0 for v in stored["retain"]["gates_after_completion"].values())
+E       assert ([] == []
+E         
+E         Use -v to get more diff and False)
+E        +  where False = all(<generator object test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state.<locals>.<genexpr> at 0x757bb0414520>)
+
+tests/test_ci_held_owner_packet.py:511: AssertionError
+__ test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused __
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-707/test_a_rehearsal_of_other_byte0')
+
+    def test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused(tmp_path: Path) -> None:
+        root = _copy(tmp_path)
+>       assert packet.rehearsal_errors(root)[0] == []
+E       AssertionError: assert ['docs/observ...-in-history`'] == []
+E         
+E         Left contains one more item: 'docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate p...tions.py, scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`'
+E         Use -v to get more diff
+
+tests/test_ci_held_owner_packet.py:516: AssertionError
+________ test_packet_retake_hash_consequences_and_rollback_are_explicit ________
+
+    def test_packet_retake_hash_consequences_and_rollback_are_explicit() -> None:
+        consequences = packet.evidence_hash_consequences(_REPO)
+        by_file = {row["file"]: row for row in consequences["files"]}
+        assert sorted(by_file) == sorted([packet.RECORD, packet.RECEIPT, packet.REHEARSAL, packet.RENDERING])
+        assert all(row["bound_by"] == "docs/OWNER-DECISION-DOSSIER.json" for row in by_file.values())
+        assert consequences["stale"] == [] and all(row["binding_is_current"] for row in by_file.values())
+        assert "new commit" in consequences["rollback"] and "no pushed or archived evidence is rewritten" in consequences["rollback"]
+        findings, notes = packet.status(_REPO, env={})
+>       assert findings == [] and any("evidence hashes" in note for note in notes) and any("evidence rollback" in note for note in notes)
+E       AssertionError: assert (['docs/archiv...ds (rule 11)'] == []
+E         
+E         Left contains one more item: 'docs/archive/ is 2 waves behind the integration of wave 26; one is the most the order of events needs (rule 11)'
+E         Use -v to get more diff)
+
+tests/test_ci_held_owner_packet.py:556: AssertionError
+_ test_archive_completeness_and_close_order_semantics_remain_hostilely_separate _
+
+report = {'boundary_adoption_sufficiency': {'baseline_mutant_rows': 1781, 'baseline_same_corpus_in_order': True, 'classificatio...act-head validation even if validate eventually passes', 'head': 'e4e4588b8c37f099ebd2997a7b29e67968bc5acc', ...}, ...}
+
+    def test_archive_completeness_and_close_order_semantics_remain_hostilely_separate(report: dict[str, Any]) -> None:
+        accretion = report["wave24_red_evidence_accretion"]
+        assert accretion["preledger_in_red_ledger"] is True
+        assert accretion["preledger_in_ci_runs"] is True
+        assert accretion["preledger_artifact_in_manifest_by_digest"] is True
+        assert accretion["preledger_artifact_object_bytes_present"] is True
+        assert accretion["final_in_ci_runs"] is True
+        assert accretion["final_in_red_ledger"] is True
+        assert accretion["final_artifact_in_manifest_by_run"] is False
+        assert accretion["final_artifact_rule15_refusal_recorded"] is True
+        assert accretion["complete_under_archive_rules"] is True
+        assert accretion["archive_check_passed_in_verifier_input"] is True
+        assert accretion["wave24_verifier_report_object_bytes_present"] is True
+        assert accretion["wave24_integration_report_object_bytes_present"] is True
+        assert accretion["handoff_archive_predates_integration_visible"] is True
+        assert "not be read as evidence completeness" in accretion["classification"]
+        assert "green validation" in accretion["classification"]
+    
+        close = report["close_order_semantics"]
+        assert close["close_order_positions"]["post-delete-rehearsal"] == 5
+        assert close["close_order_positions"]["ci-runs-record"] == 14
+        assert close["close_order_positions"]["ci-red-ledger"] == 15
+        assert close["close_order_positions_have_rehearsal_before_record_before_ledger"] is True
+>       assert close["close_audit_open_items"] == ["B2:held-run-history-rehearsal-stale"]
+E       AssertionError: assert ['B2:held-run...e-incomplete'] == ['B2:held-run...earsal-stale']
+E         
+E         Left contains one more item: 'B3:registered-boundary-retake-incomplete'
+E         Use -v to get more diff
+
+tests/test_w24_verifier_integration_audit.py:95: AssertionError
+___ test_boundary_retake_sufficiency_and_postdelete_non_evidence_are_bounded ___
+
+report = {'boundary_adoption_sufficiency': {'baseline_mutant_rows': 1781, 'baseline_same_corpus_in_order': True, 'classificatio...act-head validation even if validate eventually passes', 'head': 'e4e4588b8c37f099ebd2997a7b29e67968bc5acc', ...}, ...}
+
+    def test_boundary_retake_sufficiency_and_postdelete_non_evidence_are_bounded(report: dict[str, Any]) -> None:
+        boundary = report["boundary_adoption_sufficiency"]
+>       assert boundary["retake_incomplete"] is False
+E       assert True is False
+
+tests/test_w24_verifier_integration_audit.py:103: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_row_uses_d246_provenance_not_verbatim_history
+FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_provenance_control_fires_on_staleness_and_input_drift
+FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes
+FAILED tests/test_history_waiver_followup.py::test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands
+FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history
+FAILED tests/test_w23_verifier_integration_audit.py::test_boundary_and_negative_rehearsal_interpretations_remain_negative
+FAILED tests/test_w23_verifier_integration_audit.py::test_the_four_mechanical_control_pin_corrections_are_visible
+FAILED tests/test_w23_verifier_integration_audit.py::test_open_items_keep_red_close_and_scope_debt_visible_without_reopened_n1_n2
+FAILED tests/test_w25_verifier_integration_audit.py::test_red_hosted_posture_and_horizon_skew_are_not_inverted
+FAILED tests/test_w25_verifier_integration_audit.py::test_wave24_accretion_is_sufficient_but_never_green
+FAILED tests/test_w25_verifier_integration_audit.py::test_close_order_and_rejection_evidence_are_dependency_bounded
+FAILED tests/test_evidence_archive_completeness.py::test_this_repository_holds_the_thirteenth_wave_closed_with_its_three_red_runs
+FAILED tests/test_ci_held_owner_packet.py::test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole
+FAILED tests/test_ci_held_owner_packet.py::test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held
+FAILED tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed
+FAILED tests/test_ci_held_owner_packet.py::test_a_tree_two_waves_ahead_of_its_archive_is_refused
+FAILED tests/test_ci_held_owner_packet.py::test_nothing_was_decided_and_nothing_knows_the_packet
+FAILED tests/test_ci_held_owner_packet.py::test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing
+FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history
+FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state
+FAILED tests/test_ci_held_owner_packet.py::test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused
+FAILED tests/test_ci_held_owner_packet.py::test_packet_retake_hash_consequences_and_rollback_are_explicit
+FAILED tests/test_w24_verifier_integration_audit.py::test_archive_completeness_and_close_order_semantics_remain_hostilely_separate
+FAILED tests/test_w24_verifier_integration_audit.py::test_boundary_retake_sufficiency_and_postdelete_non_evidence_are_bounded
+24 failed, 550 passed in 247.10s (0:04:07)
+rc=1
+end=2026-12-08T17:52:51Z

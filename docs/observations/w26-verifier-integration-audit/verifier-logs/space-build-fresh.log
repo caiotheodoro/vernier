@@ -1,0 +1,42 @@
+start=2026-12-08T18:05:26Z
+fresh npm ci retry after disk space recovered
+cd space && npm ci && npm run build
+
+added 131 packages, and audited 132 packages in 7s
+
+16 packages are looking for funding
+  run `npm fund` for details
+
+4 vulnerabilities (3 high, 1 critical)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+
+> vernier-space@0.1.0 build
+> tsc --noEmit -p tsconfig.json && vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 633 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.96 kB │ gzip:   0.53 kB
+dist/assets/index-DC8o_Aew.css   15.10 kB │ gzip:   3.60 kB
+dist/assets/index-BpZbnZUa.js   591.89 kB │ gzip: 178.91 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.68s
+space_rc=0
+python3 scripts/check_space_build.py
+space-build: built here with node v24.22.2, npm 10.8.3; the plan (2bf6720e33db) recorded node v24.22.2, npm 10.8.3
+space-build: 9 file(s), each the bytes the plan names
+space-build check: ok
+check_rc=0
+hf-publish check: ok
+hf_rc=0
+end=2026-12-08T18:05:44Z

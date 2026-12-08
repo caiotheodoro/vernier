@@ -1,0 +1,102 @@
+start=2026-12-08T17:37:34Z
+{
+  "python": "3.11.18",
+  "python_executable": "/home/ubuntu/repos/w26-shared-work/vernier-HEAVY_ALLOWED-postdelete-environment-torch-rehearsal/.venv/bin/python3",
+  "modules": [
+    {
+      "name": "numpy",
+      "import_name": "numpy",
+      "distribution": "numpy",
+      "heavyweight": false,
+      "contract_group": "dinov2-replay-and-typecheck",
+      "declaring_extra": "probes",
+      "present": true,
+      "distribution_version": "2.4.3",
+      "constraint_pin": "2.4.3",
+      "version_matches_constraint": true
+    },
+    {
+      "name": "pillow",
+      "import_name": "PIL",
+      "distribution": "pillow",
+      "heavyweight": false,
+      "contract_group": "dinov2-replay-and-typecheck",
+      "declaring_extra": "probes",
+      "present": true,
+      "distribution_version": "12.3.0",
+      "constraint_pin": "12.3.0",
+      "version_matches_constraint": true
+    },
+    {
+      "name": "scikit-learn",
+      "import_name": "sklearn",
+      "distribution": "scikit-learn",
+      "heavyweight": false,
+      "contract_group": "dinov2-replay-and-typecheck",
+      "declaring_extra": "probes",
+      "present": true,
+      "distribution_version": "1.8.0",
+      "constraint_pin": "1.8.0",
+      "version_matches_constraint": true
+    },
+    {
+      "name": "torch",
+      "import_name": "torch",
+      "distribution": "torch",
+      "heavyweight": true,
+      "contract_group": "dinov2-replay-and-typecheck",
+      "declaring_extra": "probes",
+      "present": true,
+      "distribution_version": "2.14.0",
+      "constraint_pin": "2.14.0",
+      "version_matches_constraint": true
+    },
+    {
+      "name": "transformers",
+      "import_name": "transformers",
+      "distribution": "transformers",
+      "heavyweight": true,
+      "contract_group": "dinov2-replay-and-typecheck",
+      "declaring_extra": "probes",
+      "present": true,
+      "distribution_version": "5.16.1",
+      "constraint_pin": "5.16.1",
+      "version_matches_constraint": true
+    },
+    {
+      "name": "aiohttp",
+      "import_name": "aiohttp",
+      "distribution": "aiohttp",
+      "heavyweight": false,
+      "contract_group": "strict-typecheck-cloud",
+      "declaring_extra": "cloud",
+      "present": true,
+      "distribution_version": "3.14.3",
+      "constraint_pin": "3.14.3",
+      "version_matches_constraint": true
+    },
+    {
+      "name": "modal",
+      "import_name": "modal",
+      "distribution": "modal",
+      "heavyweight": false,
+      "contract_group": "strict-typecheck-cloud",
+      "declaring_extra": "cloud",
+      "present": true,
+      "distribution_version": "1.5.5",
+      "constraint_pin": "1.5.5",
+      "version_matches_constraint": true
+    }
+  ],
+  "missing": [],
+  "version_mismatches": [],
+  "satisfies_contract": true,
+  "install_command": "pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt",
+  "reading": "a nonzero probe is an environment-provisioning refusal input, not validation evidence and not a negative scientific result"
+}
+heavyweight-environment-contract: the current Python satisfies the declared module contract
+probe_rc=0
+python3 -m mypy src/vernier tests scripts cloud
+Success: no issues found in 411 source files
+rc=0
+end=2026-12-08T17:38:53Z

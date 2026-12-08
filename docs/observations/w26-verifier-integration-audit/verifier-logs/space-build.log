@@ -1,0 +1,50 @@
+start=2026-12-08T18:01:39Z
+v24.22.2
+10.8.3
+== make space
+cd space && npm ci && npm run build
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm error A complete log of this run can be found in: /home/ubuntu/.npm/_logs/2026-12-08T18_01_39_440Z-debug-0.log
+make: *** [Makefile:74: space] Error 1
+space_rc=2
+== check-space-build
+python3 scripts/check_space_build.py
+space-build: space/dist/index.html is missing: run `make space` first (needs node)
+space-build: built here with node v24.22.2, npm 10.8.3; the plan (2bf6720e33db) recorded node v24.22.2, npm 10.8.3
+space-build check: FAIL
+make: *** [Makefile:382: check-space-build] Error 1
+check_rc=2
+== hf publish check
+Traceback (most recent call last):
+  File "/home/ubuntu/repos/w26-shared-work/vernier-verifier/scripts/hf_publish.py", line 1546, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ubuntu/repos/w26-shared-work/vernier-verifier/scripts/hf_publish.py", line 1404, in main
+    errors = check()
+             ^^^^^^^
+  File "/home/ubuntu/repos/w26-shared-work/vernier-verifier/scripts/hf_publish.py", line 1349, in check
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/tempfile.py", line 871, in __init__
+    self.name = mkdtemp(suffix, prefix, dir)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/tempfile.py", line 374, in mkdtemp
+    prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/tempfile.py", line 127, in _sanitize_params
+    dir = gettempdir()
+          ^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/tempfile.py", line 316, in gettempdir
+    return _os.fsdecode(_gettempdir())
+                        ^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/tempfile.py", line 309, in _gettempdir
+    tempdir = _get_default_tempdir()
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/tempfile.py", line 224, in _get_default_tempdir
+    raise FileNotFoundError(_errno.ENOENT,
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/tmp', '/var/tmp', '/usr/tmp', '/home/ubuntu/repos/w26-shared-work/vernier-verifier']
+hf_rc=1
+== continuity
+hf-plan-continuity check: ok
+cont_rc=0
+end=2026-12-08T18:01:50Z
