@@ -96,22 +96,27 @@ def test_wave25_forward_reconstruction_commands_are_explicitly_non_historical(re
 
 
 def test_wave26_exact_red_batch_is_machine_pinned_without_greenwashing(record: dict[str, Any]) -> None:
-    batch = _batch(record, "w26-verifier-exact-affected-surface")
-    assert tuple(row["path"] for row in batch["test_files"]) == manifest.W26_EXACT_AFFECTED_SURFACE_FILES
+    batch = _batch(record, "w26-integration-affected-surface-recovered")
     assert len(batch["test_files"]) == 24
-    assert batch["result_observation"]["status"] == "failed"
-    assert batch["result_observation"]["collected"] == 574
-    assert batch["result_observation"]["passed"] == 551
-    assert batch["result_observation"]["failed"] == 23
-    assert batch["result_observation"]["passed_plus_failed_equals_collected"] is True
-    assert batch["result_observation"]["red_result_is_not_validation_green_evidence"] is True
-    assert batch["result_observation"]["observed_tree"] == "408fc4f6f8317791549c630a36b35492d2ce1251"
-    assert batch["result_observation"]["not_byte_provenance_for_current_files"] is True
+    assert batch["test_files"][0]["path"] == "tests/test_ci_observations.py"
+    assert batch["test_files"][-1]["path"] == "tests/test_w24_verifier_integration_audit.py"
+    result = batch["result_observation"]
+    assert result["status"] == "failed"
+    assert result["collected"] == 574
+    assert result["passed"] == 551
+    assert result["failed"] == 23
+    assert result["passed"] + result["failed"] == result["collected"]
+    assert "not presented as the original integrator invocation" in result["command_provenance"]
+    assert "not a pre-execution pin" in result["command_provenance"]
+    assert result["head_sha"] == "408fc4f6f8317791549c630a36b35492d2ce1251"
+    assert batch["execution_pinning"]["mode"] == "post-hoc-composition-recovery"
+    assert batch["execution_pinning"]["pinned_before_execution"] is False
+    assert any(row["current_bytes_equal_result_head"] is False for row in batch["test_files"])
     assert batch["command"]["argv"][:3] == ["python3.11", "-m", "pytest"]
     assert "tests/test_ci_observations.py" in batch["command"]["shell"]
     assert "tests/test_w24_verifier_integration_audit.py" in batch["command"]["shell"]
     text = manifest.render_md(record)
-    assert "Recorded red observation: 551 passed, 23 failed" in text
+    assert "Recorded observation: 551 passed, 23 failed" in text
     assert "not validation-green evidence" in text
 
 
@@ -143,7 +148,7 @@ def test_input_attacks_are_detected() -> None:
         lambda found: found["batches"][-1]["test_files"].reverse(),
         lambda found: found["batches"][-1]["result_observation"].__setitem__("failed", 0),
         lambda found: found["batches"][-1]["result_observation"].__setitem__("collected", 573),
-        lambda found: found["batches"][-1]["result_observation"].__setitem__("not_byte_provenance_for_current_files", False),
+        lambda found: found["batches"][-1]["execution_pinning"].__setitem__("pinned_before_execution", True),
         lambda found: found["unreconstructed_historical_claims"][0].__setitem__("claimed_passed", 156),
         lambda found: found["unreconstructed_historical_claims"][0].__setitem__("reason", "missing"),
     )

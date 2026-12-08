@@ -73,7 +73,7 @@ def test_reports_and_verifier_residue_are_byte_exact_noncanonical_evidence(repor
     assert reports["integration_false_diffcheck_sentence_present"] is True
     assert reports["integration_sound_integration_phrase_present"] is True
     assert reports["verifier_diffcheck_false_finding_present"] is True
-    assert reports["canonical_archive_objects_present"] == {"integration": False, "verifier": False}
+    assert reports["canonical_archive_objects_present"] == {"integration": True, "verifier": True}
     assert sum(row["trailing_whitespace_lines"] for row in reports["files"]) == 4
 
     logs = report["verifier_log_accretion"]
@@ -159,7 +159,9 @@ def test_close_order_and_structural_debt_are_dependency_bounded(report: dict[str
     assert close["positions"]["ci-red-ledger"] == 15
     assert close["pure_order_violations"] == []
     assert close["push_gate_table_errors"] == []
-    assert close["close_audit_has_b2_and_b3"] is True
+    assert close["close_audit_has_b2_and_b3"] is False
+    assert close["close_audit_b2_still_open"] is True
+    assert close["close_audit_b3_repaired_since_verifier_horizon"] is True
     assert close["archive_refusal_reproduced_in_verifier_log"] is True
     assert close["held_packet_two_refusals_reproduced_in_verifier_log"] is True
     assert close["strict_red_twenty_nine_tail_reproduced_in_verifier_log"] is True

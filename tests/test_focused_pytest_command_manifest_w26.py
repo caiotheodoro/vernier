@@ -109,10 +109,18 @@ def test_the_wave26_recovered_composition_is_exact_red_posthoc_provenance_withou
     assert residue["extracted_bash_command"].startswith("cd /home/ubuntu/repos/w26-shared-work/vernier-integrator")
     assert batch["command"]["argv"][:4] == ["python3.11", "-m", "pytest", "-q"]
     assert batch["command"]["argv"][4:] == paths
-    assert batch["static_test_function_count"] == 434
+    assert batch["static_test_function_count"] == 437
     assert batch["result_head_file_bytes"]["head_sha"] == result["head_sha"]
-    assert batch["result_head_file_bytes"]["all_current_files_equal_result_head"] is True
-    assert all(row["current_bytes_equal_result_head"] is True for row in batch["test_files"])
+    assert batch["result_head_file_bytes"]["all_current_files_equal_result_head"] is False
+    assert [row["path"] for row in batch["test_files"] if row["current_bytes_equal_result_head"] is False] == [
+        "tests/test_focused_pytest_command_manifest.py",
+        "tests/test_history_waiver_followup.py",
+        "tests/test_runbook_closeorder_conditional.py",
+        "tests/test_snapshot_claims.py",
+        "tests/test_w23_verifier_integration_audit.py",
+        "tests/test_w25_verifier_integration_audit.py",
+        "tests/test_w24_verifier_integration_audit.py",
+    ]
 
 
 def test_schema3_requires_explicit_execution_pinning_provenance_for_nonlegacy_batches() -> None:
@@ -236,7 +244,7 @@ def test_the_committed_manifest_and_cli_carry_the_recovered_batch(record: dict[s
     assert "Recovered composition: newline-joined file list sha256" in text
     assert "Observed invocation residue" in text
     assert "$(cat /tmp/changedtests)" in text
-    assert "all current files equal those bytes: `true`" in text
+    assert "all current files equal those bytes: `false`" in text
     assert "Future result-bearing batches" in text
     assert "legacy forward rows cannot acquire results" in text
     result = subprocess.run(

@@ -8,7 +8,7 @@ This packet decides no owner question, closes no wave, archives no report and le
 - Verifier verdict carried: `needs-fix` at `8104946be5b91b0400ca157ff956a7d3e8ae935b`.
 - Final validate census carried from the pinned report: 25 failed, 3920 passed, 10 skipped.
 - Verifier split: 14 substantive/generated-provenance failures against 11 operational cascade/currency failures.
-- Hostile re-read: supported in direction: the pinned wave-20 report was red; in this tree boundary downstream debt remains machine-visible, the negative-evidence composition is still incomplete, wave-20 red-run carriage is complete, and the pinned pre-removal operational-cascade observation is still open.
+- Hostile re-read: supported in direction: the pinned wave-20 report was red; in this tree boundary downstream debt remains machine-visible, the negative-evidence composition is repaired, wave-20 red-run carriage is complete, and the pinned pre-removal operational-cascade observation is still open.
 
 ## Machine-checked surfaces
 
@@ -17,7 +17,7 @@ This packet decides no owner question, closes no wave, archives no report and le
 - Wave-20 red evidence still owed: no; runs not faithfully carried: none.
 - Pinned pre-removal operational-cascade observation still open: yes; check exit codes: owner_dossier_currency=0, postdelete_rehearsal_currency=1, runbook_rehearsal_currency=1, strict_red_ledger=1. Captured at `2026-12-07T06:13:26Z` on base `186e405d145f3f3b142ad2335094414f607b0d23`; not a live reading of this validating clone.
 - Post-removal negative record preserved as immutable input: `docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.json` at SHA-256 `54c773d3b78ab07c8899e368216ef6d3b6a38ac57e0889675cb49c1ce8c44be9`; the provenance repair pins cascade evidence rather than rewriting that negative record.
-- Existing evidence-archive check findings: 1; wave-20 archive objects: 2 (`closed`).
+- Existing evidence-archive check findings: 0; wave-20 archive objects: 2 (`closed`).
 - Secret waiver narrow: yes; one `credential-assignment` waiver at one content-addressed object and digest `ac1ae4862946`, with 6 occurrence(s) inside those exact bytes; synthetic-control generator present: yes.
 - Historical snapshot fixed point structurally supported: yes; exactly four snapshot files: yes. This is not validation-green evidence.
 - Mirror debt transparently carried rather than hidden: yes; wave-20 decision-date defects still present: no.
@@ -27,7 +27,6 @@ This packet decides no owner question, closes no wave, archives no report and le
 ## Open items derived from the pinned evidence and this tree's static artifacts
 
 - `B2:registered-boundary-downstream-evidence-stale`
-- `B3:negative-evidence-composition-incomplete`
 - `B4:red-tail-and-operational-cascade-incomplete`
 
 ## Corrections implemented in this lane

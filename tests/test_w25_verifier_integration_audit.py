@@ -129,10 +129,10 @@ def test_close_order_and_rejection_evidence_are_dependency_bounded(report: dict[
     assert close["held_run_before_pre_push_audit"] is True
     assert close["owner_dossier_retaken_with_rehearsal"] is True
     assert close["owner_dossier_also_has_post_snapshot_phase"] is True
-    assert close["close_audit_open_items"] == ["B2:held-run-history-rehearsal-stale", "B3:registered-boundary-retake-incomplete"]
+    assert close["close_audit_open_items"] == ["B2:held-run-history-rehearsal-stale"]
     assert close["close_audit_open_item_at_verifier_horizon"] == "B2:held-run-history-rehearsal-stale"
     assert close["close_audit_horizon_item_still_open"] is True
-    assert close["close_audit_items_accreted_since_horizon"] == ["B3:registered-boundary-retake-incomplete"]
+    assert close["close_audit_items_accreted_since_horizon"] == []
     assert close["matches_verifier_close_facts"] is True
     assert close["rehearsal_executed_by_this_audit"] is False
 

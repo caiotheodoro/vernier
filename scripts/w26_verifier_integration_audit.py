@@ -302,7 +302,7 @@ def report_preservation_surface(root: Path) -> dict[str, Any]:
         "verifier_diffcheck_false_finding_present": "**`git diff --check` claim is false.**" in verifier_text,
         "verifier_needs_fix_verdict_present": "**Verdict: `needs-fix`, not rejection.**" in verifier_text,
         "canonical_archive_objects_present": {"integration": archive_integration.is_file(), "verifier": archive_verifier.is_file()},
-        "classification": "the two outside reports are preserved byte-for-byte as noncanonical lane evidence; preserving the false sentence is not endorsing it, and copying reports here is not evidence-archive wave closure",
+        "classification": "the two outside reports are preserved byte-for-byte as noncanonical lane evidence; preserving the false sentence is not endorsing it. Canonical archive objects may also exist because the separate wave-27 archive-completion lane filed them as record completeness; these lane copies are still not what closed the archive",
     }
 
 
@@ -490,6 +490,8 @@ def close_order_surface(root: Path, found: dict[str, Any]) -> dict[str, Any]:
         "push_gate_table_errors": close_chain.push_gate_table_errors(),
         "close_audit_open_items": close_audit.get("open_items"),
         "close_audit_has_b2_and_b3": close_audit.get("open_items") == ["B2:held-run-history-rehearsal-stale", "B3:registered-boundary-retake-incomplete"],
+        "close_audit_b2_still_open": "B2:held-run-history-rehearsal-stale" in (close_audit.get("open_items") or []),
+        "close_audit_b3_repaired_since_verifier_horizon": "B3:registered-boundary-retake-incomplete" not in (close_audit.get("open_items") or []),
         "input_next_required_phase": found["close_order_facts"]["next_required_phase"],
         "postdelete_no_execution_boundary_present": any("does not execute the heavyweight rehearsals itself" in str(row) for row in postdelete.get("non_claims") or []),
         "heldrun_no_retake_claim_boundary_present": any("not evidence that the rehearsal has been retaken" in str(row) for row in heldreadiness.get("non_claims") or []),
@@ -499,7 +501,7 @@ def close_order_surface(root: Path, found: dict[str, Any]) -> dict[str, Any]:
         "snapshot_stale_reproduced_in_verifier_log": "snapshot freshness: STALE" in snapshot,
         "publish_plan_current_but_four_commits_old_in_verifier_log": "HEAD is 4 commit(s) past it" in snapshot,
         "rehearsal_snapshot_or_ledger_retake_by_this_audit": False,
-        "classification": "the pure close order remains dependency-correct, but execution is stopped: archive closure, held-run rehearsal, red-ledger horizon, availability snapshot and registered-boundary retake debt are real and deliberately visible",
+        "classification": "the pure close order remains dependency-correct, but execution is stopped at the audited head: archive closure, held-run rehearsal, red-ledger horizon, availability snapshot and registered-boundary retake debt are historical verifier facts reproduced in the preserved logs. Wave-27 lanes repair some of that debt forward; current open items are derived separately and no repair is read as close execution",
     }
 
 
@@ -620,7 +622,7 @@ def build(root: Path) -> dict[str, Any]:
         "N3:npm-dependency-audit-noise-remains-visible-and-is-not-clean-supply-chain-evidence",
         "N4:local-mirror-hygiene-remains-environmental-debt-not-branch-evidence",
         "N5:full-broad-validation-remains-intentionally-unrun-at-the-audited-head",
-        "W26-A1:wave26-reports-and-verifier-logs-are-noncanonically-preserved-not-evidence-archive-wave-closure",
+        "W26-A1:wave26-reports-and-verifier-logs-are-noncanonically-preserved-here-while-canonical-archive-closure-is-separate-record-completeness",
         "W26-A2:strict-typecheck-positive-proof-is-environmentally-bound-to-a-reused-provisioned-python311-environment",
         "W26-A3:positive-static-fixed-points-are-not-validation-green-evidence",
     ]
