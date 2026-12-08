@@ -1,51 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 534" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 422" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" style="font-variant-numeric:tabular-nums">
 <title>Published prevalence against PPI++ estimate and 95% iid interval, percent of frames: Egocentric-10K ≥1 hand published 96.42, measured 92.43 [86.95, 97.92], gold n 63; Ego4D ≥1 hand published 67.33, measured 61.20 [50.22, 72.19], gold n 30; EPIC-KITCHENS-100 ≥1 hand published 90.37, measured 89.42 [83.26, 95.57], gold n 60; Egocentric-10K active manipulation published 91.66, measured 85.06 [77.90, 92.21], gold n 63; Ego4D active manipulation published 50.07, measured 50.00 [36.65, 63.35], gold n 30; EPIC-KITCHENS-100 active manipulation published 85.04, measured 86.07 [78.17, 93.97], gold n 60</title>
-<text x="8" y="34" fill="#fffff5" font-size="23" text-anchor="start">Published figure against measured interval</text>
-<text x="8" y="66" fill="#9a9a90" font-size="23" text-anchor="start">Percent of frames. Measured: PPI++ on human gold, 95% iid.</text>
-<text x="634" y="116" fill="#9a9a90" font-size="23" text-anchor="end">published</text>
-<text x="872" y="116" fill="#9a9a90" font-size="23" text-anchor="end">measured</text>
-<path fill="#9a9a90" d="M311.5 442h1v8h-1z"/><text x="312" y="474" fill="#9a9a90" font-size="23" text-anchor="middle">40</text>
-<path fill="#9a9a90" d="M391.5 442h1v8h-1z"/><text x="392" y="474" fill="#9a9a90" font-size="23" text-anchor="middle">60</text>
-<path fill="#9a9a90" d="M471.5 442h1v8h-1z"/><text x="472" y="474" fill="#9a9a90" font-size="23" text-anchor="middle">80</text>
-<path fill="#9a9a90" d="M551.5 442h1v8h-1z"/><text x="552" y="474" fill="#9a9a90" font-size="23" text-anchor="middle">100</text>
-<path fill="#9a9a90" d="M272 442h280v1h-280z"/>
-<text x="8" y="518" fill="#9a9a90" font-size="23" text-anchor="start">Human gold labels per corpus, in row order: 63, 30, 60.</text>
-<text x="8" y="116" fill="#9a9a90" font-size="23" text-anchor="start">≥1 hand</text>
-<text x="8" y="156" fill="#fffff5" font-size="23" text-anchor="start">Egocentric-10K</text>
-<path fill="#fffff5" d="M535.7 130h4v16h-4z"/>
-<path fill="none" stroke="#9a9a90" stroke-width="3" d="M499.8 154H543.7M499.8 148v12M543.7 148v12"/>
-<circle cx="521.7" cy="154" r="5.5" fill="#fffff5"/>
-<text x="634" y="156" fill="#fffff5" font-size="23" text-anchor="end">96.42</text>
-<text x="872" y="156" fill="#fffff5" font-size="23" text-anchor="end">92.43 [86.95, 97.92]</text>
-<text x="8" y="196" fill="#fffff5" font-size="23" text-anchor="start">Ego4D</text>
-<path fill="#fffff5" d="M419.3 170h4v16h-4z"/>
-<path fill="none" stroke="#9a9a90" stroke-width="3" d="M352.9 194H440.7M352.9 188v12M440.7 188v12"/>
-<circle cx="396.8" cy="194" r="5.5" fill="#fffff5"/>
-<text x="634" y="196" fill="#fffff5" font-size="23" text-anchor="end">67.33</text>
-<text x="872" y="196" fill="#fffff5" font-size="23" text-anchor="end">61.20 [50.22, 72.19]</text>
-<text x="8" y="236" fill="#fffff5" font-size="23" text-anchor="start">EPIC-KITCHENS-100</text>
-<path fill="#fffff5" d="M511.5 210h4v16h-4z"/>
-<path fill="none" stroke="#9a9a90" stroke-width="3" d="M485.0 234H534.3M485.0 228v12M534.3 228v12"/>
-<circle cx="509.7" cy="234" r="5.5" fill="#fffff5"/>
-<text x="634" y="236" fill="#fffff5" font-size="23" text-anchor="end">90.37</text>
-<text x="872" y="236" fill="#fffff5" font-size="23" text-anchor="end">89.42 [83.26, 95.57]</text>
-<text x="8" y="292" fill="#9a9a90" font-size="23" text-anchor="start">Active manipulation</text>
-<text x="8" y="332" fill="#fffff5" font-size="23" text-anchor="start">Egocentric-10K</text>
-<path fill="#fffff5" d="M516.6 306h4v16h-4z"/>
-<path fill="none" stroke="#9a9a90" stroke-width="3" d="M463.6 330H520.8M463.6 324v12M520.8 324v12"/>
-<circle cx="492.2" cy="330" r="5.5" fill="#fffff5"/>
-<text x="634" y="332" fill="#fffff5" font-size="23" text-anchor="end">91.66</text>
-<text x="872" y="332" fill="#fffff5" font-size="23" text-anchor="end">85.06 [77.90, 92.21]</text>
-<text x="8" y="372" fill="#fffff5" font-size="23" text-anchor="start">Ego4D</text>
-<path fill="#fffff5" d="M350.3 346h4v16h-4z"/>
-<path fill="none" stroke="#9a9a90" stroke-width="3" d="M298.6 370H405.4M298.6 364v12M405.4 364v12"/>
-<circle cx="352.0" cy="370" r="5.5" fill="#fffff5"/>
-<text x="634" y="372" fill="#fffff5" font-size="23" text-anchor="end">50.07</text>
-<text x="872" y="372" fill="#fffff5" font-size="23" text-anchor="end">50.00 [36.65, 63.35]</text>
-<text x="8" y="412" fill="#fffff5" font-size="23" text-anchor="start">EPIC-KITCHENS-100</text>
-<path fill="#fffff5" d="M490.2 386h4v16h-4z"/>
-<path fill="none" stroke="#9a9a90" stroke-width="3" d="M464.7 410H527.9M464.7 404v12M527.9 404v12"/>
-<circle cx="496.3" cy="410" r="5.5" fill="#fffff5"/>
-<text x="634" y="412" fill="#fffff5" font-size="23" text-anchor="end">85.04</text>
-<text x="872" y="412" fill="#fffff5" font-size="23" text-anchor="end">86.07 [78.17, 93.97]</text>
+<path fill="#2f3742" d="M295 40h2v296h-2zM375 40h2v296h-2zM455 40h2v296h-2zM535 40h2v296h-2z"/>
+<text x="620" y="28" fill="#9a9a90" font-size="23" text-anchor="end">published</text>
+<text x="872" y="28" fill="#9a9a90" font-size="23" text-anchor="end">measured</text>
+<text x="296" y="364" fill="#9a9a90" font-size="23" text-anchor="middle">40</text>
+<text x="376" y="364" fill="#9a9a90" font-size="23" text-anchor="middle">60</text>
+<text x="456" y="364" fill="#9a9a90" font-size="23" text-anchor="middle">80</text>
+<text x="536" y="364" fill="#9a9a90" font-size="23" text-anchor="middle">100</text>
+<text x="8" y="408" fill="#9a9a90" font-size="23" text-anchor="start">Percent of frames. Human gold labels per corpus, in row order: 63, 30, 60.</text>
+<text x="8" y="28" fill="#9a9a90" font-size="23" text-anchor="start">≥1 hand</text>
+<text x="8" y="68" fill="#fffff5" font-size="23" text-anchor="start">Egocentric-10K</text>
+<path fill="#9a9a90" d="M519.7 42h4v16h-4z"/>
+<path fill="none" stroke="#fffff5" stroke-width="2.7" d="M483.8 66H527.7M483.8 60v12M527.7 60v12"/>
+<circle cx="505.7" cy="66" r="5.5" fill="#fffff5"/>
+<text x="620" y="68" fill="#9a9a90" font-size="23" text-anchor="end">96.42</text>
+<text x="872" y="68" fill="#fffff5" font-size="23" text-anchor="end">92.43 <tspan fill="#9a9a90">[86.95, 97.92]</tspan></text>
+<text x="8" y="108" fill="#fffff5" font-size="23" text-anchor="start">Ego4D</text>
+<path fill="#9a9a90" d="M403.3 82h4v16h-4z"/>
+<path fill="none" stroke="#fffff5" stroke-width="2.7" d="M336.9 106H424.7M336.9 100v12M424.7 100v12"/>
+<circle cx="380.8" cy="106" r="5.5" fill="#fffff5"/>
+<text x="620" y="108" fill="#9a9a90" font-size="23" text-anchor="end">67.33</text>
+<text x="872" y="108" fill="#fffff5" font-size="23" text-anchor="end">61.20 <tspan fill="#9a9a90">[50.22, 72.19]</tspan></text>
+<text x="8" y="148" fill="#fffff5" font-size="23" text-anchor="start">EPIC-KITCHENS-100</text>
+<path fill="#9a9a90" d="M495.5 122h4v16h-4z"/>
+<path fill="none" stroke="#fffff5" stroke-width="2.7" d="M469.0 146H518.3M469.0 140v12M518.3 140v12"/>
+<circle cx="493.7" cy="146" r="5.5" fill="#fffff5"/>
+<text x="620" y="148" fill="#9a9a90" font-size="23" text-anchor="end">90.37</text>
+<text x="872" y="148" fill="#fffff5" font-size="23" text-anchor="end">89.42 <tspan fill="#9a9a90">[83.26, 95.57]</tspan></text>
+<text x="8" y="204" fill="#9a9a90" font-size="23" text-anchor="start">Active manipulation</text>
+<text x="8" y="244" fill="#fffff5" font-size="23" text-anchor="start">Egocentric-10K</text>
+<path fill="#9a9a90" d="M500.6 218h4v16h-4z"/>
+<path fill="none" stroke="#fffff5" stroke-width="2.7" d="M447.6 242H504.8M447.6 236v12M504.8 236v12"/>
+<circle cx="476.2" cy="242" r="5.5" fill="#fffff5"/>
+<text x="620" y="244" fill="#9a9a90" font-size="23" text-anchor="end">91.66</text>
+<text x="872" y="244" fill="#fffff5" font-size="23" text-anchor="end">85.06 <tspan fill="#9a9a90">[77.90, 92.21]</tspan></text>
+<text x="8" y="284" fill="#fffff5" font-size="23" text-anchor="start">Ego4D</text>
+<path fill="#9a9a90" d="M334.3 258h4v16h-4z"/>
+<path fill="none" stroke="#fffff5" stroke-width="2.7" d="M282.6 282H389.4M282.6 276v12M389.4 276v12"/>
+<circle cx="336.0" cy="282" r="5.5" fill="#fffff5"/>
+<text x="620" y="284" fill="#9a9a90" font-size="23" text-anchor="end">50.07</text>
+<text x="872" y="284" fill="#fffff5" font-size="23" text-anchor="end">50.00 <tspan fill="#9a9a90">[36.65, 63.35]</tspan></text>
+<text x="8" y="324" fill="#fffff5" font-size="23" text-anchor="start">EPIC-KITCHENS-100</text>
+<path fill="#9a9a90" d="M474.2 298h4v16h-4z"/>
+<path fill="none" stroke="#fffff5" stroke-width="2.7" d="M448.7 322H511.9M448.7 316v12M511.9 316v12"/>
+<circle cx="480.3" cy="322" r="5.5" fill="#fffff5"/>
+<text x="620" y="324" fill="#9a9a90" font-size="23" text-anchor="end">85.04</text>
+<text x="872" y="324" fill="#fffff5" font-size="23" text-anchor="end">86.07 <tspan fill="#9a9a90">[78.17, 93.97]</tspan></text>
 </svg>

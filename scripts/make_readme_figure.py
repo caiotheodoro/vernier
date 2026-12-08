@@ -9,6 +9,9 @@ repository measured against human gold, for the three compared corpora and both 
 with the same two-decimal percent format as `scripts/export_paper_tables.py`, so the figure
 and `paper/generated/prevalence.tex` cannot disagree. Nothing is typed by hand; the axis
 gridlines are positions, not measurements.
+
+Tone carries the series: what the vendor published is muted, what was measured here is loud.
+The figure has no title of its own; the README caption under it says what it shows.
 """
 
 from __future__ import annotations
@@ -29,17 +32,19 @@ _CORPUS_LABEL = {
     "epic-kitchens-100": "EPIC-KITCHENS-100",
 }
 _TASK_LABEL = {"hand_count": "≥1 hand", "manipulation": "Active manipulation"}
+# `grid` is the quietest step that still reads on its ground; `stroke` is thinner on dark,
+# where a light line on a dark ground looks heavier than the same line in ink on white.
 _THEMES = {
-    "light": {"ink": "#111111", "muted": "#666660"},
-    "dark": {"ink": "#fffff5", "muted": "#9a9a90"},
+    "light": {"loud": "#111111", "muted": "#666660", "grid": "#d9d8cb", "stroke": "3"},
+    "dark": {"loud": "#fffff5", "muted": "#9a9a90", "grid": "#2f3742", "stroke": "2.7"},
 }
 _FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 
 _W = 880
 _SIZE = 23  # 10 px when the README shows the figure 390 px wide
-_PLOT_L, _PLOT_R = 272, 552  # the percent axis
-_COL_PUBLISHED, _COL_MEASURED = 634, 872  # right edges of the two number columns
-_GROUP_Y = (116, 292)  # baseline of each task heading
+_PLOT_L, _PLOT_R = 256, 536  # the percent axis
+_COL_PUBLISHED, _COL_MEASURED = 620, 872  # right edges of the two number columns
+_GROUP_Y = (28, 204)  # baseline of each task heading
 _ROW_STEP = 40
 _GRID_STEP = 20
 
@@ -83,10 +88,11 @@ def render(data: dict[str, Any], theme: str) -> str:
     gold = [[str(b["ppi"]["n_gold"]) for b in group] for group in by_task.values()]
     if any(g != gold[0] for g in gold):
         raise SystemExit("gold counts now differ between tasks; the footnote needs a column")
-    last_row = _GROUP_Y[-1] + _ROW_STEP * len(gold[-1])
-    axis_y = last_row + 30
-    note_y = axis_y + 76
-    height = note_y + 16
+    grid_top = _GROUP_Y[0] + 12
+    grid_bottom = _GROUP_Y[-1] + _ROW_STEP * len(gold[-1]) + 12
+    axis_y = grid_bottom + 28
+    note_y = axis_y + 44
+    height = note_y + 14
     summary = "; ".join(
         f"{_CORPUS_LABEL[b['corpus']]} {_TASK_LABEL[b['task']].lower()} published "
         f"{_pct(b['published'])}, measured {_pct(b['ppi']['value'])} "
@@ -95,25 +101,20 @@ def render(data: dict[str, Any], theme: str) -> str:
     )
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_W} {height}" role="img" '
-        f'font-family="{_FONT}">',
+        f'font-family="{_FONT}" style="font-variant-numeric:tabular-nums">',
         f"<title>Published prevalence against {method} estimate and {level} iid interval, "
         f"percent of frames: {summary}</title>",
-        text(8, 34, "Published figure against measured interval", c["ink"]),
-        text(8, 66, f"Percent of frames. Measured: {method} on human gold, {level} iid.", c["muted"]),
         text(_COL_PUBLISHED, _GROUP_Y[0], "published", c["muted"], "end"),
         text(_COL_MEASURED, _GROUP_Y[0], "measured", c["muted"], "end"),
     ]
     grid = axis_lo + (-axis_lo % _GRID_STEP)
+    lines = ""
     while grid <= axis_hi:
-        out.append(
-            f'<path fill="{c["muted"]}" d="M{x(grid) - 0.5:.1f} {axis_y}h1v8h-1z"/>'
-            + text(x(grid), axis_y + 32, f"{grid:.0f}", c["muted"], "middle")
-        )
+        lines += f"M{x(grid) - 1:g} {grid_top}h2v{grid_bottom - grid_top}h-2z"
+        out.append(text(x(grid), axis_y, f"{grid:.0f}", c["muted"], "middle"))
         grid += _GRID_STEP
-    out.append(
-        f'<path fill="{c["muted"]}" d="M{_PLOT_L} {axis_y}h{_PLOT_R - _PLOT_L}v1h-{_PLOT_R - _PLOT_L}z"/>'
-    )
-    note = f"Human gold labels per corpus, in row order: {', '.join(gold[0])}."
+    out.insert(2, f'<path fill="{c["grid"]}" d="{lines}"/>')  # under every mark and label
+    note = f"Percent of frames. Human gold labels per corpus, in row order: {', '.join(gold[0])}."
     out.append(text(8, note_y, note, c["muted"]))
     for (task, group), head_y in zip(by_task.items(), _GROUP_Y):
         out.append(text(8, head_y, _TASK_LABEL[task], c["muted"]))
@@ -123,19 +124,20 @@ def render(data: dict[str, Any], theme: str) -> str:
             p = b["ppi"]
             lo, hi = x(p["ci"]["lo"] * 100), x(p["ci"]["hi"] * 100)
             out += [
-                text(8, y, _CORPUS_LABEL[b["corpus"]], c["ink"]),
+                text(8, y, _CORPUS_LABEL[b["corpus"]], c["loud"]),
                 # the published figure: one tick on the upper scale, no width
-                f'<path fill="{c["ink"]}" d="M{x(b["published"] * 100) - 2:.1f} {mid - 18}h4v16h-4z"/>',
+                f'<path fill="{c["muted"]}" d="M{x(b["published"] * 100) - 2:.1f} {mid - 18}h4v16h-4z"/>',
                 # the measured interval: a span on the lower scale, with its estimate
-                f'<path fill="none" stroke="{c["muted"]}" stroke-width="3" '
+                f'<path fill="none" stroke="{c["loud"]}" stroke-width="{c["stroke"]}" '
                 f'd="M{lo:.1f} {mid + 6}H{hi:.1f}M{lo:.1f} {mid}v12M{hi:.1f} {mid}v12"/>',
-                f'<circle cx="{x(p["value"] * 100):.1f}" cy="{mid + 6}" r="5.5" fill="{c["ink"]}"/>',
-                text(_COL_PUBLISHED, y, _pct(b["published"]), c["ink"], "end"),
+                f'<circle cx="{x(p["value"] * 100):.1f}" cy="{mid + 6}" r="5.5" fill="{c["loud"]}"/>',
+                text(_COL_PUBLISHED, y, _pct(b["published"]), c["muted"], "end"),
                 text(
                     _COL_MEASURED,
                     y,
-                    f"{_pct(p['value'])} [{_pct(p['ci']['lo'])}, {_pct(p['ci']['hi'])}]",
-                    c["ink"],
+                    f'{_pct(p["value"])} <tspan fill="{c["muted"]}">'
+                    f'[{_pct(p["ci"]["lo"])}, {_pct(p["ci"]["hi"])}]</tspan>',
+                    c["loud"],
                     "end",
                 ),
             ]

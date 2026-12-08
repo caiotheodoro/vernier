@@ -20,7 +20,7 @@ The cheaper distilled judge missed its target and ships as a labelled negative.<
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-    <img src="docs/assets/hero-light.svg" alt="Illustration, not data: a ruler with one tall tick marked claim, and a shorter sliding scale below it marked measured. One pair of ticks lines up." width="880">
+    <img src="docs/assets/hero-light.svg" alt="Illustration, not data: a ruler with one tall tick marked claim, and a shorter sliding scale below it marked measured. One pair of ticks lines up, marked estimate." width="880">
   </picture>
 </p>
 
