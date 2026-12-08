@@ -101,14 +101,14 @@
     }
   },
   "removal_rehearsal": {
-    "generated_by": "scripts/history_waiver_followup.py rehearse-removal --validate",
-    "observed_at": "2026-12-06T08:59:03Z",
-    "head_commit": "c498f335552b943fe97b364b6dc02b2142a90cbd",
+    "generated_by": "scripts/history_waiver_followup.py rehearse-removal",
+    "observed_at": "2026-12-08T18:48:53Z",
+    "head_commit": "935c6edf2cde38191d5e03b3ed6f899fe02e92d3",
     "worktree_clean": true,
-    "removal_inputs_sha256": "f372e2c1989180aebaa47ca7e5e496db81e06b3dd1299dc8cdc55f7a9ab0b9a1",
+    "removal_inputs_sha256": "93b818efcfa4ec1f50ae94037e3dba5ea4bce975743b5153276826004aebbf67",
     "python": "3.11.18",
-    "validate_requested": true,
-    "scratch_remote_refs": 165,
+    "validate_requested": false,
+    "scratch_remote_refs": 224,
     "refs_deleted_on_the_scratch_remote": [
       "hillclimb/w1/vernier-artifact-release"
     ],
@@ -147,7 +147,7 @@
       },
       {
         "step": "apply-removal after the deletion",
-        "expect": "exit 0; exactly the seven removal files plus the cascaded owner-dossier files change",
+        "expect": "exit 0; every removal-edit file changes, no unrelated file changes, and a cascade output is moved exactly when its bytes differ",
         "observed": {
           "exit": 0,
           "changed": [
@@ -157,10 +157,47 @@
             "docs/HISTORY-WAIVER-CLEANUP.md",
             "docs/OWNER-DECISION-DOSSIER.json",
             "docs/OWNER-DECISION-DOSSIER.md",
+            "docs/POSTDELETE-EXECUTION-READINESS.json",
             "docs/PRIVACY-CI.md",
             "docs/patches/history-waiver-removal.patch",
             "scripts/secret_scan.py"
-          ]
+          ],
+          "shape": {
+            "ok": true,
+            "missing_removal_files": [],
+            "unrelated_changed_files": [],
+            "cascade_declared": [
+              "docs/POSTDELETE-EXECUTION-READINESS.json",
+              "docs/POSTDELETE-EXECUTION-READINESS.md",
+              "docs/OWNER-DECISION-DOSSIER.json",
+              "docs/OWNER-DECISION-DOSSIER.md"
+            ],
+            "cascade_moved": [
+              "docs/POSTDELETE-EXECUTION-READINESS.json",
+              "docs/OWNER-DECISION-DOSSIER.json",
+              "docs/OWNER-DECISION-DOSSIER.md"
+            ],
+            "cascade_byte_identical": [
+              "docs/POSTDELETE-EXECUTION-READINESS.md"
+            ],
+            "cascade_missing_outputs": [],
+            "cascade_moved_not_in_status": [],
+            "cascade_unmoved_in_status": [],
+            "cascade_before_sha256": {
+              "docs/POSTDELETE-EXECUTION-READINESS.json": "e5c9aa7cdc95d9780bdcb9b63fc3a769d79881670e86133757d3e46ec5f60e38",
+              "docs/POSTDELETE-EXECUTION-READINESS.md": "e3bcb233edd8bca071464731b12a0140e7c5c5b00118a185193df8a196c012a3",
+              "docs/OWNER-DECISION-DOSSIER.json": "f86c60f83fd00fe2db177a1d483b7161b55e5390759196387307df2444c13872",
+              "docs/OWNER-DECISION-DOSSIER.md": "74e61f5778fa00bee0df00350cd419a283adf818da689f387f91ef5dcd7bdb13"
+            },
+            "cascade_after_sha256": {
+              "docs/POSTDELETE-EXECUTION-READINESS.json": "cb0c7e6822e8b94c784c8625a426c6e87f5b345ffc11d2a53329df403ccfd113",
+              "docs/POSTDELETE-EXECUTION-READINESS.md": "e3bcb233edd8bca071464731b12a0140e7c5c5b00118a185193df8a196c012a3",
+              "docs/OWNER-DECISION-DOSSIER.json": "a92bbde72072295962ac67f569c9f3d8eb61a5e5fc8e7052d35aee415ad5077f",
+              "docs/OWNER-DECISION-DOSSIER.md": "8c46e8ab6b506fd1c0973b5eedf3cdeef5097d586d5f9f8c8faad8c006625644"
+            },
+            "cascade_ok": true
+          },
+          "said": "history-waiver-cleanup: waiver removed; D331 appended; post-delete cascade regenerated 4 declared output(s): 3 moved, 1 byte-identical. Next: steps 5 and 6 of docs/HISTORY-WAIVER-CLEANUP.md."
         },
         "ok": true
       },
@@ -169,7 +206,7 @@
         "expect": "the text before is a prefix of the text after; one entry appended, numbered next",
         "observed": {
           "appended": [
-            "D262"
+            "D331"
           ]
         },
         "ok": true
@@ -209,17 +246,26 @@
       },
       {
         "step": "post-delete cascade",
-        "expect": "the removal retook every file the cascade model declares, and each cascaded artifact's own checker passes on the tree left",
+        "expect": "the removal regenerated every artifact the cascade model declares; every declared output exists and is current, whether its bytes moved or were byte-identical",
         "observed": {
           "exit": 0,
+          "apply_removal_exit": 0,
           "files": [
+            "docs/POSTDELETE-EXECUTION-READINESS.json",
             "docs/OWNER-DECISION-DOSSIER.json",
             "docs/OWNER-DECISION-DOSSIER.md"
+          ],
+          "byte_identical": [
+            "docs/POSTDELETE-EXECUTION-READINESS.md"
           ],
           "declared": [
+            "docs/POSTDELETE-EXECUTION-READINESS.json",
+            "docs/POSTDELETE-EXECUTION-READINESS.md",
             "docs/OWNER-DECISION-DOSSIER.json",
             "docs/OWNER-DECISION-DOSSIER.md"
           ],
+          "missing_outputs": [],
+          "status_mismatch": [],
           "said": "post-delete-cascade: every cascaded artifact is current"
         },
         "ok": true
@@ -295,6 +341,218 @@
       }
     ],
     "all_ok": true,
-    "validate_ran": true
+    "validate_ran": false,
+    "carried_validation_evidence": {
+      "what": "validation-only steps carried byte-for-byte from the validation-bearing record this mechanics-only retake replaced; they are evidence about the source rehearsal's commit, not about this rehearsal's head_commit",
+      "step_names": [
+        "the conditional snapshot test files on the commit itself, before the removal",
+        "commit in the scratch clone",
+        "make -k validate on the committed tree the removal leaves"
+      ],
+      "source_head_commit": "c498f335552b943fe97b364b6dc02b2142a90cbd",
+      "source_observed_at": "2026-12-06T08:59:03Z",
+      "source_removal_inputs_sha256": "f372e2c1989180aebaa47ca7e5e496db81e06b3dd1299dc8cdc55f7a9ab0b9a1",
+      "source_generated_by": "scripts/history_waiver_followup.py rehearse-removal --validate",
+      "source_validate_ran": true,
+      "source_all_ok": true,
+      "source_rehearsal": {
+        "generated_by": "scripts/history_waiver_followup.py rehearse-removal --validate",
+        "observed_at": "2026-12-06T08:59:03Z",
+        "head_commit": "c498f335552b943fe97b364b6dc02b2142a90cbd",
+        "worktree_clean": true,
+        "removal_inputs_sha256": "f372e2c1989180aebaa47ca7e5e496db81e06b3dd1299dc8cdc55f7a9ab0b9a1",
+        "python": "3.11.18",
+        "validate_requested": true,
+        "scratch_remote_refs": 165,
+        "refs_deleted_on_the_scratch_remote": [
+          "hillclimb/w1/vernier-artifact-release"
+        ],
+        "steps": [
+          {
+            "step": "the conditional snapshot test files on the commit itself, before the removal",
+            "expect": "the run ends as a pytest run ends, fails in no file but those asked, and leaves the scratch clone unchanged; whether each fails is the observation D211's rule reads, and either answer is as expected",
+            "observed": {
+              "asked": [
+                "tests/test_hf_dry_run.py"
+              ],
+              "exit": 0,
+              "pytest": [
+                "23 passed, 1 skipped"
+              ],
+              "test_files_failed": [],
+              "log_sha256": "6eb84a8dead19d0a99505bea209594c04e8045e338f722edf8828d7633b2ecdf",
+              "changed": []
+            },
+            "ok": true
+          },
+          {
+            "step": "apply-removal while the branch exists",
+            "expect": "exit 1, REFUSING, no file changed",
+            "observed": {
+              "exit": 1,
+              "changed": []
+            },
+            "ok": true
+          },
+          {
+            "step": "branch deleted on the scratch remote, scratch clone fetched with --prune",
+            "expect": "no ref of the clone reaches a waived blob",
+            "observed": [],
+            "ok": true
+          },
+          {
+            "step": "apply-removal after the deletion",
+            "expect": "exit 0; exactly the seven removal files plus the cascaded owner-dossier files change",
+            "observed": {
+              "exit": 0,
+              "changed": [
+                "docs/DECISIONS.md",
+                "docs/HANDOFF.md",
+                "docs/HISTORY-WAIVER-CLEANUP.json",
+                "docs/HISTORY-WAIVER-CLEANUP.md",
+                "docs/OWNER-DECISION-DOSSIER.json",
+                "docs/OWNER-DECISION-DOSSIER.md",
+                "docs/PRIVACY-CI.md",
+                "docs/patches/history-waiver-removal.patch",
+                "scripts/secret_scan.py"
+              ]
+            },
+            "ok": true
+          },
+          {
+            "step": "docs/DECISIONS.md",
+            "expect": "the text before is a prefix of the text after; one entry appended, numbered next",
+            "observed": {
+              "appended": [
+                "D262"
+              ]
+            },
+            "ok": true
+          },
+          {
+            "step": "scripts/secret_scan.py and the cleanup report",
+            "expect": "the table is empty; the report gains post_delete and keeps the evidence taken before",
+            "observed": {
+              "table_empty": true,
+              "post_delete": true,
+              "evidence_kept": true
+            },
+            "ok": true
+          },
+          {
+            "step": "the three files the patch covers",
+            "expect": "byte-identical to what docs/patches/history-waiver-removal.patch produces",
+            "observed": true,
+            "ok": true
+          },
+          {
+            "step": "scripts/secret_scan.py --history",
+            "expect": "exit 0, no WAIVED line",
+            "observed": {
+              "exit": 0,
+              "waived_lines": 0
+            },
+            "ok": true
+          },
+          {
+            "step": "history_waiver_cleanup.py verify --check",
+            "expect": "exit 0: the report is the record of the removal",
+            "observed": {
+              "exit": 0
+            },
+            "ok": true
+          },
+          {
+            "step": "post-delete cascade",
+            "expect": "the removal retook every file the cascade model declares, and each cascaded artifact's own checker passes on the tree left",
+            "observed": {
+              "exit": 0,
+              "files": [
+                "docs/OWNER-DECISION-DOSSIER.json",
+                "docs/OWNER-DECISION-DOSSIER.md"
+              ],
+              "declared": [
+                "docs/OWNER-DECISION-DOSSIER.json",
+                "docs/OWNER-DECISION-DOSSIER.md"
+              ],
+              "said": "post-delete-cascade: every cascaded artifact is current"
+            },
+            "ok": true
+          },
+          {
+            "step": "apply-removal a second time",
+            "expect": "exit 0, nothing written twice",
+            "observed": {
+              "exit": 0
+            },
+            "ok": true
+          },
+          {
+            "step": "make space-stats",
+            "expect": "exit 0",
+            "observed": {
+              "exit": 0,
+              "also_changed": [
+                "space/public/data/stats.json"
+              ]
+            },
+            "ok": true
+          },
+          {
+            "step": "scripts/snapshot_freshness.py after make space-stats",
+            "expect": "exit 1, naming space/public/data/stats.json alone: the new decision entry changes the Space's statistics, which both dated snapshots hash (D125)",
+            "observed": {
+              "exit": 1,
+              "files_named": [
+                "space/public/data/stats.json"
+              ]
+            },
+            "ok": true
+          },
+          {
+            "step": "commit in the scratch clone",
+            "expect": "the tree is clean afterwards",
+            "observed": {
+              "exit": 0,
+              "clean": true
+            },
+            "ok": true
+          },
+          {
+            "step": "make -k validate on the committed tree the removal leaves",
+            "expect": "the only targets that fail are the two snapshot gates and the test suite; the only test files with a failure are the three that hold the snapshots to the Space's statistics, and the fourth if and only if it failed before the removal (D211); no tracked file is written",
+            "observed": {
+              "exit": 2,
+              "pytest": [
+                "4 failed, 3776 passed, 25 skipped"
+              ],
+              "targets_failed": [
+                "check-hf-publish",
+                "check-release-metadata",
+                "test"
+              ],
+              "test_files_failed": [
+                "tests/test_check_release_metadata.py",
+                "tests/test_hf_publish.py",
+                "tests/test_snapshot_freshness.py"
+              ],
+              "also_changed": [],
+              "baseline_test_files_failed": [],
+              "expected_test_files": [
+                "tests/test_check_release_metadata.py",
+                "tests/test_hf_publish.py",
+                "tests/test_snapshot_freshness.py"
+              ],
+              "rule": "D211: the three required snapshot test files fail; a conditional one fails if and only if it failed before the removal",
+              "log_sha256": "684da2e15e7d2925c8c8cbc60381764d77ac220b71fd600123981596180de1f2"
+            },
+            "ok": true
+          }
+        ],
+        "all_ok": true,
+        "validate_ran": true
+      },
+      "not_validation_of_head_commit": "935c6edf2cde38191d5e03b3ed6f899fe02e92d3"
+    }
   }
 }

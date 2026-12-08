@@ -16,13 +16,14 @@
     "that a probe-inferred baseline is what the rehearsal of that commit would have observed: the probe ran later, in another scratch clone, on four files and no gate",
     "that a rehearsal under a restored D149 can never hold again: only that it cannot on the trees probed, and that whether the fourth file fails is a property of the wave, not of the removal",
     "anything about the floor-and-counterfactual rule of the ninth and tenth waves or the other candidates of docs/WAIVER-EQUALITY-RULE-ANALYSIS.md: they are not the question the owner is asked, and those pages carry them",
-    "that the narrowed probe is a rehearsal: it runs two gates and four files and cannot see a fifth file or another gate failing"
+    "that the narrowed probe is a rehearsal: it runs two gates and four files and cannot see a fifth file or another gate failing",
+    "that validation evidence carried forward by a mechanics-only committed record is validation of that record's head: the carried source commit and observation are named, and the full retake remains owed"
   ],
   "evidence": [
     {
       "file": "docs/HISTORY-WAIVER-FOLLOWUP.json",
-      "origin": "the committed record of the waiver rehearsal: observed at 2026-12-06T08:59:03Z on c498f33 and read live",
-      "sha256": "2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484"
+      "origin": "the committed record of the waiver rehearsal: a mechanics-only retake observed at 2026-12-08T18:48:53Z on 935c6ed, carrying validation evidence observed at 2026-12-06T08:59:03Z on c498f33 without making it current",
+      "sha256": "a4f2145634eba910a36cb3a511806328023e72f0b9de4b8f87ff338574f917ae"
     },
     {
       "file": "docs/observations/waiver-rehearsal/w14-committed-record-b98baf3.json",
@@ -87,54 +88,70 @@
   ],
   "implementation_check": {
     "the committed record": {
+      "carries_validation_forward": "yes",
       "file": "docs/HISTORY-WAIVER-FOLLOWUP.json",
       "rule_problems_before_the_removal": [],
-      "rule_problems_on_the_tree_the_removal_leaves": []
+      "rule_problems_on_the_tree_the_removal_leaves": [],
+      "validate_ran": "no"
     },
     "the first wave-21 integration's completed not-held run": {
+      "carries_validation_forward": "no",
       "file": "docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.json",
       "rule_problems_before_the_removal": [],
-      "rule_problems_on_the_tree_the_removal_leaves": []
+      "rule_problems_on_the_tree_the_removal_leaves": [],
+      "validate_ran": "yes"
     },
     "the fourteenth integration's first run": {
+      "carries_validation_forward": "no",
       "file": "docs/observations/waiver-rehearsal/w14-integration-run-1-94ca359.json",
       "rule_problems_before_the_removal": [],
-      "rule_problems_on_the_tree_the_removal_leaves": []
+      "rule_problems_on_the_tree_the_removal_leaves": [],
+      "validate_ran": "yes"
     },
     "the thirteenth integration's second run": {
+      "carries_validation_forward": "no",
       "file": "docs/observations/waiver-rehearsal/w13-integration-run-2-8169b5e.json",
       "rule_problems_before_the_removal": [
         "removal rehearsal: it was decided by D149's typed list and observed no baseline; the rule in this checkout is D211's. Run `make waiver-followup-rehearse`"
       ],
-      "rule_problems_on_the_tree_the_removal_leaves": []
+      "rule_problems_on_the_tree_the_removal_leaves": [],
+      "validate_ran": "yes"
     },
     "the twelfth close's record": {
+      "carries_validation_forward": "no",
       "file": "docs/observations/waiver-rehearsal/w12-committed-record-6124d48.json",
       "rule_problems_before_the_removal": [
         "removal rehearsal: it was decided by D149's typed list and observed no baseline; the rule in this checkout is D211's. Run `make waiver-followup-rehearse`"
       ],
-      "rule_problems_on_the_tree_the_removal_leaves": []
+      "rule_problems_on_the_tree_the_removal_leaves": [],
+      "validate_ran": "yes"
     },
     "the wave-19 integration's completed not-held run": {
+      "carries_validation_forward": "no",
       "file": "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json",
       "rule_problems_before_the_removal": [],
-      "rule_problems_on_the_tree_the_removal_leaves": []
+      "rule_problems_on_the_tree_the_removal_leaves": [],
+      "validate_ran": "yes"
     },
     "the wave-22 completed not-held retake": {
+      "carries_validation_forward": "no",
       "file": "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.json",
       "rule_problems_before_the_removal": [],
-      "rule_problems_on_the_tree_the_removal_leaves": []
+      "rule_problems_on_the_tree_the_removal_leaves": [],
+      "validate_ran": "yes"
     },
     "the wave-23 completed not-held repaired retake": {
+      "carries_validation_forward": "no",
       "file": "docs/observations/waiver-rehearsal/postdelete-failed-172c7976e291-20261207T080746Z.json",
       "rule_problems_before_the_removal": [],
-      "rule_problems_on_the_tree_the_removal_leaves": []
+      "rule_problems_on_the_tree_the_removal_leaves": [],
+      "validate_ran": "yes"
     }
   },
   "options": {
     "affirm-d211": {
       "exact_consequences": [
-        "the committed record stays accepted and the fourteenth close stands; nothing is retaken",
+        "the validation evidence carried by the committed record stays readable and the fourteenth close stands; a full validation retake of current content remains separate close-order work",
         "D222's disclosed one-place loosening stands with it: on the tree the removal leaves, a record taken under D149's list is not refused for having no baseline, because it cannot be rehearsed again there",
         "a failure of the conditional file that was already there before the removal is counted as expected and cannot be told from the removal's own work at file granularity: the rule reads files, not tests (the by-test variant of docs/WAIVER-EQUALITY-RULE-ANALYSIS.md is not adopted)",
         "the baseline is observed by the rehearsal itself, in its own scratch clone, on the same machine: a baseline that did not end as a pytest run ends, or that left the clone changed, gives no expectation and the step does not hold",
@@ -158,7 +175,7 @@
     },
     "restore-d149": {
       "exact_consequences": [
-        "the committed record \u2014 three files failing, no fourth \u2014 is refused by the restored equality: tests/test_history_waiver_followup.py and tests/test_history_waiver_owner.py fail again, the close of the fourteenth head unwinds, and the head is red as the thirteenth was",
+        "the validation evidence the committed record carries \u2014 three files failing, no fourth \u2014 is refused by the restored equality: tests/test_history_waiver_followup.py and tests/test_history_waiver_owner.py fail again, the close of the fourteenth head unwinds, and the head is red as the thirteenth was",
         "no new rehearsal can hold on a tree where the fourth file passes before the removal and after it, which the probes say is every probed commit of this tree since 3f5878d: the close stays blocked until a wave moves a file the publish plan's derived half holds \u2014 a property of the wave, not of the removal, which is the impossibility D212 states",
         "D222's loosening goes with D222: nothing is loosened, and nothing can hold either",
         "the kept runs under docs/observations/waiver-rehearsal/ stay; they are observations"
@@ -196,6 +213,7 @@
   },
   "runs": [
     {
+      "all_ok": null,
       "baseline": {
         "failed": null,
         "source": null
@@ -239,9 +257,11 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "cannot be compared: one is not decidable",
+      "validation_carried_forward": null,
       "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
+      "all_ok": null,
       "baseline": {
         "failed": null,
         "source": null
@@ -285,9 +305,11 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "cannot be compared: one is not decidable",
+      "validation_carried_forward": null,
       "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
+      "all_ok": null,
       "baseline": {
         "failed": [
           "tests/test_hf_dry_run.py"
@@ -334,9 +356,11 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "agree",
+      "validation_carried_forward": null,
       "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
+      "all_ok": null,
       "baseline": {
         "failed": null,
         "source": null
@@ -381,9 +405,11 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "cannot be compared: one is not decidable",
+      "validation_carried_forward": null,
       "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
+      "all_ok": null,
       "baseline": {
         "failed": null,
         "source": null
@@ -428,9 +454,11 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "cannot be compared: one is not decidable",
+      "validation_carried_forward": null,
       "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
+      "all_ok": null,
       "baseline": {
         "failed": null,
         "source": null
@@ -475,9 +503,11 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "cannot be compared: one is not decidable",
+      "validation_carried_forward": null,
       "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
+      "all_ok": null,
       "baseline": {
         "failed": null,
         "source": null
@@ -522,9 +552,11 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "cannot be compared: one is not decidable",
+      "validation_carried_forward": null,
       "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
+      "all_ok": null,
       "baseline": {
         "failed": [
           "tests/test_hf_dry_run.py"
@@ -571,9 +603,11 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "agree",
+      "validation_carried_forward": null,
       "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
+      "all_ok": null,
       "baseline": {
         "failed": [
           "tests/test_hf_dry_run.py"
@@ -625,9 +659,11 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "agree",
+      "validation_carried_forward": null,
       "what": "the one full rehearsal under the floor-and-counterfactual rule that ran to its end"
     },
     {
+      "all_ok": null,
       "baseline": {
         "failed": [
           "tests/test_hf_dry_run.py"
@@ -674,9 +710,11 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "agree",
+      "validation_carried_forward": null,
       "what": "the twelfth close's rehearsal; its record is the committed one"
     },
     {
+      "all_ok": null,
       "baseline": {
         "failed": [],
         "source": "inferred from w13-rehearsed-34be031: a probe of the commit taken later, in another scratch clone, on the four files only"
@@ -727,9 +765,11 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "agree",
+      "validation_carried_forward": null,
       "what": "the thirteenth integration's first rehearsal; its record was not committed"
     },
     {
+      "all_ok": null,
       "baseline": {
         "failed": [],
         "source": "inferred from w13-rehearsed-8169b5e: a probe of the commit taken later, in another scratch clone, on the four files only"
@@ -773,9 +813,11 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "differ",
+      "validation_carried_forward": null,
       "what": "the thirteenth integration's second rehearsal; its record was not committed"
     },
     {
+      "all_ok": "yes",
       "baseline": {
         "failed": [],
         "source": "carried by the run's own baseline step"
@@ -819,9 +861,11 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "differ",
+      "validation_carried_forward": "no",
       "what": "the fourteenth close's rehearsal; its record is kept byte for byte here because the committed record has since been retaken"
     },
     {
+      "all_ok": "no",
       "baseline": {
         "failed": [],
         "source": "carried by the run's own baseline step"
@@ -870,9 +914,11 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "agree",
+      "validation_carried_forward": "no",
       "what": "the fourteenth integration's first full rehearsal; its record was not committed (D222)"
     },
     {
+      "all_ok": "no",
       "baseline": {
         "failed": [],
         "source": "carried by the run's own baseline step"
@@ -931,9 +977,11 @@
         "tests/test_w17_red_run_ledgering_rehearsal.py"
       ],
       "the_two_rules": "agree",
+      "validation_carried_forward": "no",
       "what": "the wave-19 integration's completed full rehearsal; it did not hold, so its record was not committed and is kept byte for byte here"
     },
     {
+      "all_ok": "no",
       "baseline": {
         "failed": [],
         "source": "carried by the run's own baseline step"
@@ -990,9 +1038,11 @@
         "tests/test_w20_integration_audit.py"
       ],
       "the_two_rules": "agree",
+      "validation_carried_forward": "no",
       "what": "the first wave-21 integration's completed full rehearsal; it did not hold, so its record was not committed and is kept byte for byte here"
     },
     {
+      "all_ok": "no",
       "baseline": {
         "failed": [],
         "source": "carried by the run's own baseline step"
@@ -1050,9 +1100,11 @@
         "tests/test_w20_integration_audit.py"
       ],
       "the_two_rules": "agree",
+      "validation_carried_forward": "no",
       "what": "the wave-22 post-delete rehearsal retake; it completed and did not hold, with post-delete shape failures before validation as well as validation failures, so its record was not committed and is kept byte for byte here"
     },
     {
+      "all_ok": "no",
       "baseline": {
         "failed": [],
         "source": "carried by the run's own baseline step"
@@ -1107,9 +1159,11 @@
         "tests/test_w20_integration_audit.py"
       ],
       "the_two_rules": "agree",
+      "validation_carried_forward": "no",
       "what": "the wave-23 repaired post-delete rehearsal retake; it completed and did not hold, with the repaired pre-validation shape rows holding and validation failures remaining, so its record was not committed and is kept byte for byte here"
     },
     {
+      "all_ok": "yes",
       "baseline": {
         "failed": [],
         "source": "carried by the run's own baseline step"
@@ -1153,9 +1207,11 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "differ",
-      "what": "the rehearsal whose record is the committed one today"
+      "validation_carried_forward": "yes",
+      "what": "the validation evidence carried byte-for-byte by the committed mechanics-only record; not validation of that record's head"
     },
     {
+      "all_ok": null,
       "baseline": {
         "failed": [],
         "source": "carried by the run's own baseline step"
@@ -1199,6 +1255,7 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "differ",
+      "validation_carried_forward": null,
       "what": "a narrowed run: two gates and four test files only; not a rehearsal and never the record"
     }
   ],
@@ -1211,11 +1268,12 @@
           "tests/test_hf_publish.py",
           "tests/test_snapshot_freshness.py"
         ],
-        "reading": "does not hold"
+        "reading": "does not hold",
+        "validation_carried_forward": "yes"
       },
       "read_from": "docs/HISTORY-WAIVER-FOLLOWUP.json, read by wrd.equality_reading",
       "stands": "yes",
-      "statement": "Under D149's typed equality of four the committed record does not hold: three files failed on the tree the removal left, not four."
+      "statement": "Under D149's typed equality of four the validation evidence carried by the committed record does not hold: three files failed on the tree the removal left, not four."
     },
     {
       "observed": {
@@ -1228,19 +1286,22 @@
           "tests/test_hf_publish.py",
           "tests/test_snapshot_freshness.py"
         ],
-        "reading": "holds"
+        "reading": "holds",
+        "validation_carried_forward": "yes"
       },
       "read_from": "docs/HISTORY-WAIVER-FOLLOWUP.json, read by the rule with the record's own baseline step",
       "stands": "yes",
-      "statement": "Under D211's conditional-baseline rule the committed record holds, from its own carried baseline: nothing of the conditional file failed before the removal, and it did not fail after it."
+      "statement": "Under D211's conditional-baseline rule the validation evidence carried by the committed record holds, from its own carried baseline: nothing of the conditional file failed before the removal, and it did not fail after it."
     },
     {
       "observed": {
-        "problems": []
+        "carries_validation_forward": "yes",
+        "problems": [],
+        "validate_ran": "no"
       },
       "read_from": "scripts/history_waiver_followup.py rule_problems, run on the committed record",
       "stands": "yes",
-      "statement": "The checkout's own `check` accepts the committed record on this tree: `rule_problems` returns nothing for it."
+      "statement": "The checkout's own rule-consistency check returns no problem for the committed mechanics-only record; because `validate_ran` is no, this is the absence of a new validation claim to re-read, not validation of the current head."
     },
     {
       "observed": {

@@ -58,7 +58,7 @@
     },
     {
       "path": "scripts/waiver_rule_decision.py",
-      "sha256": "40fe2de00294d95cddc8829e85d3c1beca95f3bf6a9934b74e3089d2a702a473"
+      "sha256": "a38b7ffea8c296e186f5a468e2d7cd30c9ed88b0315a1774eebf32daeb156e31"
     },
     {
       "path": "scripts/heavyweight_environment_contract.py",
@@ -70,7 +70,7 @@
     },
     {
       "path": "scripts/history_waiver_followup.py",
-      "sha256": "cfeb1275d6f5415ccdae35d35e2191f9da44b22a92c8cfcf4075845cdde8b73a"
+      "sha256": "a13261e827da5742c62d7c408a22ce9785cc4879481e2de7e3b022505f0f4414"
     },
     {
       "path": "scripts/post_delete_cascade.py",

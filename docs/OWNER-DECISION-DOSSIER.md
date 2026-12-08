@@ -43,7 +43,7 @@ Choices and reversals:
 the owner writes a dated entry adopting the conditional-baseline rule D211 implemented: the three required files must fail, the fourth fails if and only if it failed on the commit itself, observed by the rehearsal's baseline step. No code changes: it is the rule the checkout already carries.
 
 Exact consequences:
-- the committed record stays accepted and the fourteenth close stands; nothing is retaken
+- the validation evidence carried by the committed record stays readable and the fourteenth close stands; a full validation retake of current content remains separate close-order work
 - D222's disclosed one-place loosening stands with it: on the tree the removal leaves, a record taken under D149's list is not refused for having no baseline, because it cannot be rehearsed again there
 - a failure of the conditional file that was already there before the removal is counted as expected and cannot be told from the removal's own work at file granularity: the rule reads files, not tests (the by-test variant of docs/WAIVER-EQUALITY-RULE-ANALYSIS.md is not adopted)
 - the baseline is observed by the rehearsal itself, in its own scratch clone, on the same machine: a baseline that did not end as a pytest run ends, or that left the clone changed, gives no expectation and the step does not hold
@@ -68,7 +68,7 @@ Reversal:
 the owner writes a dated entry reversing D211, then reverts D211's code commit and D222's commit. `SNAPSHOT_TESTS` is again compared for equality with the typed four; the baseline step, the narrowed probe and the scratch walk go.
 
 Exact consequences:
-- the committed record — three files failing, no fourth — is refused by the restored equality: tests/test_history_waiver_followup.py and tests/test_history_waiver_owner.py fail again, the close of the fourteenth head unwinds, and the head is red as the thirteenth was
+- the validation evidence the committed record carries — three files failing, no fourth — is refused by the restored equality: tests/test_history_waiver_followup.py and tests/test_history_waiver_owner.py fail again, the close of the fourteenth head unwinds, and the head is red as the thirteenth was
 - no new rehearsal can hold on a tree where the fourth file passes before the removal and after it, which the probes say is every probed commit of this tree since 3f5878d: the close stays blocked until a wave moves a file the publish plan's derived half holds — a property of the wave, not of the removal, which is the impossibility D212 states
 - D222's loosening goes with D222: nothing is loosened, and nothing can hold either
 - the kept runs under docs/observations/waiver-rehearsal/ stay; they are observations
@@ -485,9 +485,9 @@ Reversal:
 
 | file | SHA-256 | bytes | role |
 |---|---|---:|---|
-| `docs/WAIVER-OWNER-D149-D211.json` | `d4e3dcdc386ab3cefc61c31ac206016ff70112da54689aa0be94bb490cab33de` | 56488 | the waiver-rule owner package |
-| `docs/WAIVER-OWNER-D149-D211.md` | `dc7adb71cd9829cbcd548bc3a64505b6dd4a8a8c1c1ad9b68050a0b09a840743` | 24055 | the rendering of the waiver-rule owner package |
-| `docs/HISTORY-WAIVER-FOLLOWUP.json` | `2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484` | 9682 | the committed post-delete waiver rehearsal record |
+| `docs/WAIVER-OWNER-D149-D211.json` | `2725b6ce7e90bf7e5cfd8ef05d10be0d91402242a47a4014e9e3f67c00abde4f` | 59203 | the waiver-rule owner package |
+| `docs/WAIVER-OWNER-D149-D211.md` | `a74d0c3f95c5318dfd2e73b8d57c0c7ef3c9d21e6cff97e40157bae65c7490c0` | 24772 | the rendering of the waiver-rule owner package |
+| `docs/HISTORY-WAIVER-FOLLOWUP.json` | `a4f2145634eba910a36cb3a511806328023e72f0b9de4b8f87ff338574f917ae` | 20730 | the committed post-delete waiver rehearsal record |
 | `docs/observations/held-run-owner-packet/packet.json` | `b4ac4b194d09273cffb489cc371e0634fb32ab64fd6b7c5dbd257ffe4833c5e5` | 24444 | the held-run owner packet |
 | `docs/observations/held-run-owner-packet/artifact-receipt.json` | `6e8d8fa6d1f5399f4c37bdb976067aa7b2441f63a09709b62ac0d2dc9690e0d1` | 1618 | the dated artifact receipt binding held bytes to GitHub |
 | `docs/observations/held-run-owner-packet/history-rehearsal.json` | `12e8e2577029d02e9270d646650fcf4239aa863f5a11d014775543a082b834ce` | 14340 | the in-history rehearsal of the held-run dispositions |

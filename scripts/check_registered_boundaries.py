@@ -594,7 +594,7 @@ DATED_BOOLEANS: dict[str, frozenset[str]] = {
     # the clone, GitHub's compare and the removal rehearsals
     "docs/HISTORY-WAIVER-FOLLOWUP.json": frozenset({
         "all_ok", "api_answered", "authenticated", "blob_in_clone", "branch_is_not_protected",
-        "branch_tip_is_the_one_verified", "clean", "compare_agrees_with_clone", "evidence_kept",
+        "branch_tip_is_the_one_verified", "cascade_ok", "clean", "compare_agrees_with_clone", "evidence_kept",
         "github_compare_agrees_with_clone", "is_fork", "no_fork", "no_pull_request", "observed", "ok", "post_delete",
         "protected", "rules_at_head", "served_by_api", "source_all_ok", "source_validate_ran", "table_empty",
         "tip_is_head_of_no_other_branch", "validate_ran", "validate_requested", "worktree_clean"
