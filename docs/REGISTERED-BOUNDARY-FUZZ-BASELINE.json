@@ -31,8 +31,8 @@
     },
     "control": {
       "gate_crashed": 0,
-      "mutants": 71,
-      "passed": 70,
+      "mutants": 72,
+      "passed": 71,
       "refused": 1,
       "report_only": 0
     },
@@ -45,8 +45,8 @@
     },
     "dated-foreign": {
       "gate_crashed": 0,
-      "mutants": 409,
-      "passed": 409,
+      "mutants": 420,
+      "passed": 420,
       "refused": 0,
       "report_only": 0
     },
@@ -150,8 +150,8 @@
     },
     "surface": {
       "gate_crashed": 0,
-      "mutants": 226,
-      "passed": 195,
+      "mutants": 231,
+      "passed": 200,
       "refused": 31,
       "report_only": 0
     },
@@ -2592,6 +2592,31 @@
     },
     {
       "family": "surface",
+      "id": "surface:docs/DINOV2-SPREADROOTCAUSE.json:confirmatory=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/DINOV2-SPREADROOTCAUSE.json:added.hypothesis_holds=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/DINOV2-SPREADROOTCAUSE.json:conclusion='H6 holds on all 153 labels.'",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/DINOV2-SPREADROOTCAUSE.json:holds=1",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/DINOV2-SPREADROOTCAUSE.json:added.passes=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
       "id": "surface:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.conclusion='H6 holds on all 153 labels.'",
       "outcome": "passed"
     },
@@ -3763,6 +3788,61 @@
     {
       "family": "dated-foreign",
       "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:tampered_receipt_refused_by_key_holder",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:added.refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:added.ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:added.everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:snapshot_is_memory_only",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:added.byte_identical_before_and_after",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:contains_version_tag",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:header_is_the_only_section_on_the_page",
       "outcome": "passed"
     },
     {
@@ -9032,6 +9112,11 @@
     },
     {
       "family": "control",
+      "id": "control:docs/DINOV2-SPREADROOTCAUSE.json:added.amx_tile",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
       "id": "control:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.all_ok",
       "outcome": "passed"
     },
@@ -9101,13 +9186,13 @@
       "outcome": "passed"
     }
   ],
-  "n_controls": 71,
+  "n_controls": 72,
   "n_controls_refused": 1,
-  "n_mutants": 1710,
+  "n_mutants": 1726,
   "n_refused": 467,
-  "n_survivors": 1243,
+  "n_survivors": 1259,
   "n_survivors_held_by_check_reproduction": 64,
-  "n_survivors_no_gate": 1179,
+  "n_survivors_no_gate": 1195,
   "seed": 0,
   "standing_findings": [
     "data/deff_interval_calibration_posthoc.json: tracked under data/ and not classified. Add it to REGISTERED or DERIVED in scripts/check_registered_boundaries.py: is it a registered record or post hoc?",
@@ -10667,6 +10752,61 @@
       "id": "surface:docs/DINOV2-OWNER-DECISION.json:added.hypothesis_holds=True",
       "outcome": "passed",
       "what": "docs/DINOV2-OWNER-DECISION.json: new boolean `added.hypothesis_holds` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/DINOV2-SPREADROOTCAUSE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/DINOV2-SPREADROOTCAUSE.json:confirmatory=True",
+      "outcome": "passed",
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: claims to be registered `confirmatory` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/DINOV2-SPREADROOTCAUSE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/DINOV2-SPREADROOTCAUSE.json:added.hypothesis_holds=True",
+      "outcome": "passed",
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: new boolean `added.hypothesis_holds` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/DINOV2-SPREADROOTCAUSE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/DINOV2-SPREADROOTCAUSE.json:conclusion='H6 holds on all 153 labels.'",
+      "outcome": "passed",
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: string verdict `conclusion` = \"H6 holds on all 153 labels.\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/DINOV2-SPREADROOTCAUSE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/DINOV2-SPREADROOTCAUSE.json:holds=1",
+      "outcome": "passed",
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: numeric verdict `holds` = 1"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/DINOV2-SPREADROOTCAUSE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/DINOV2-SPREADROOTCAUSE.json:added.passes=True",
+      "outcome": "passed",
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: new boolean `added.passes` = true"
     },
     {
       "accepted_because": null,
@@ -12949,6 +13089,127 @@
       "accepted_because": null,
       "family": "dated-foreign",
       "files": [
+        "docs/DINOV2-SPREADROOTCAUSE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:added.refuses",
+      "outcome": "passed",
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-SPREADROOTCAUSE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-SPREADROOTCAUSE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:held",
+      "outcome": "passed",
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-SPREADROOTCAUSE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:added.ok",
+      "outcome": "passed",
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-SPREADROOTCAUSE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-SPREADROOTCAUSE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-SPREADROOTCAUSE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:added.everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-SPREADROOTCAUSE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:snapshot_is_memory_only",
+      "outcome": "passed",
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `snapshot_is_memory_only` = true, a key listed for docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json, docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-SPREADROOTCAUSE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:added.byte_identical_before_and_after",
+      "outcome": "passed",
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `added.byte_identical_before_and_after` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-SPREADROOTCAUSE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:contains_version_tag",
+      "outcome": "passed",
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-SPREADROOTCAUSE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:header_is_the_only_section_on_the_page",
+      "outcome": "passed",
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `header_is_the_only_section_on_the_page` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
         "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json"
       ],
       "held_by_check_reproduction": false,
@@ -13064,7 +13325,7 @@
       "held_by_check_reproduction": false,
       "id": "dated-foreign:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:avx",
       "outcome": "passed",
-      "what": "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json: boolean `avx` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json: boolean `avx` = true, a key listed for docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-SPREADROOTCAUSE.json"
     },
     {
       "accepted_because": null,
@@ -13845,7 +14106,7 @@
       "held_by_check_reproduction": false,
       "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.fma",
       "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.fma` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.fma` = true, a key listed for docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-SPREADROOTCAUSE.json"
     },
     {
       "accepted_because": null,
@@ -14329,7 +14590,7 @@
       "held_by_check_reproduction": false,
       "id": "dated-foreign:docs/PAPER-RC.json:avx2",
       "outcome": "passed",
-      "what": "docs/PAPER-RC.json: boolean `avx2` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/PAPER-RC.json: boolean `avx2` = true, a key listed for docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-SPREADROOTCAUSE.json"
     },
     {
       "accepted_because": null,
@@ -15781,7 +16042,7 @@
       "held_by_check_reproduction": false,
       "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:avx512vl",
       "outcome": "passed",
-      "what": "docs/R2-ADJUDICATION-DRYRUN.json: boolean `avx512vl` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/R2-ADJUDICATION-DRYRUN.json: boolean `avx512vl` = true, a key listed for docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-SPREADROOTCAUSE.json"
     },
     {
       "accepted_because": null,
@@ -16155,7 +16416,7 @@
       "held_by_check_reproduction": false,
       "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:avx512_vnni",
       "outcome": "passed",
-      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `avx512_vnni` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `avx512_vnni` = true, a key listed for docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-SPREADROOTCAUSE.json"
     },
     {
       "accepted_because": null,
@@ -16507,7 +16768,7 @@
       "held_by_check_reproduction": false,
       "id": "dated-foreign:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:added.amx_tile",
       "outcome": "passed",
-      "what": "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json: boolean `added.amx_tile` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+      "what": "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json: boolean `added.amx_tile` = true, a key listed for docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-SPREADROOTCAUSE.json"
     },
     {
       "accepted_because": null,

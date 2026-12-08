@@ -196,8 +196,10 @@ def test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_
     entries = [e for e in manifest["objects"] if e.get("kind") == ea.HOSTED_VALIDATION_LOG]
     by_run = {str((e.get("run") or {}).get("id")): e for e in entries}
     # The three wave-sixteen artifacts the test was written against, plus later red-run
-    # artifacts accreted under D265/D267, D284, D294, D308 and D314, and the completed
-    # wave-24 pre-ledger red artifact: the archive grows by accretion and no entry is
+    # artifacts accreted under D265/D267, D284, D294, D308 and D314, the completed
+    # wave-24 pre-ledger red artifact, and the final wave-25 red artifact harvested
+    # byte-for-byte in wave 26 (run 48050750295, the exact wave-25 integrated head):
+    # the archive grows by accretion and no entry is
     # rewritten. These artifacts remain red evidence, not validation.
     assert sorted(by_run) == [
         "47569991540",
@@ -210,6 +212,7 @@ def test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_
         "47742503708",
         "47786159957",
         "48016553768",
+        "48050750295",
     ]
     expected_heads = {
         "47569991540": "724980b4f708adb4871bfb40861de0d93c1d53af",
@@ -222,6 +225,7 @@ def test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_
         "47742503708": "186e405d145f3f3b142ad2335094414f607b0d23",
         "47786159957": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
         "48016553768": "ea24883a2c5fe17b4dea75d368e1c04d4a1830b3",
+        "48050750295": "b4f11d827b61c192adc3b5fddb030d969a6268ed",
     }
     expected_zip_digests = {
         "47569991540": "78283fd8cc9ab62d731cccd73ad28c5031a484cce933ff817049ff09a54c63bf",
@@ -234,6 +238,7 @@ def test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_
         "47742503708": "99dcc2275642b6c9b4fba63140662b9be87c5877b5db174019b0c0911c182519",
         "47786159957": "48f6644e560f5c2330375dc26f1e66400f7dae6a57b8e2ed18e34b62c6d035e0",
         "48016553768": "f3ee70ce0c1d49cbae8e1fc2e10fee825e408fcc7a3170765e68d4268bfb2436",
+        "48050750295": "4b5c3992ba1b066c3ba56e7c28305fdc94b338a1562f7651c9e2c14942adf30f",
     }
     for run_id, head in expected_heads.items():
         entry = by_run[run_id]
@@ -245,7 +250,7 @@ def test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_
         assert entry["sha256"] == expected_zip_digests[run_id]
         assert hashlib.sha256((_REPO / entry["object"]).read_bytes()).hexdigest() == expected_zip_digests[run_id]
     findings, held = ea.hosted_validation_log_errors(_REPO, manifest)
-    assert findings == [] and len(held) == 10
+    assert findings == [] and len(held) == 11
     index = (_REPO / ea.INDEX).read_text()
     assert "| 47571313754 | `e2aeade1dd32` |" in index and "| 2 | failure |" in index
 
