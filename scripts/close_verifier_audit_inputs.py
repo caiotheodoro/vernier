@@ -44,6 +44,7 @@ READS = (
     "scripts/boundary_adoption_package.py",
     "scripts/check_registered_boundaries.py",
     "scripts/fuzz_registered_boundaries.py",
+    "scripts/compact_json.py",
     "scripts/boundary_survivor_prototypes.py",
     "scripts/registered_boundary_adoption_attacks.py",
     "scripts/ci_held_owner_packet.py",
@@ -73,6 +74,7 @@ REQUIRED = (
     "scripts/close_verifier_adversarial_audit.py",
     "scripts/close_chain.py",
     "scripts/boundary_adoption_package.py",
+    "scripts/compact_json.py",
     "scripts/ci_held_owner_packet.py",
     "scripts/dinov2_observations.py",
 )

@@ -71,7 +71,7 @@ def test_the_boundary_digest_and_corpus_debt_is_derived_not_asserted(report: dic
     assert boundary["postdelete_boolean_admission_present_in_gate"] is True
     assert boundary["artifacts_with_stale_gate_digest"] == []
     assert boundary["test_sentinel"]["matches_current_gate"] is True
-    assert boundary["test_sentinel"]["entry"] == "D283"
+    assert boundary["test_sentinel"]["entry"] == "D311"
     assert boundary["postdelete_negative_evidence_mutant_rows_in_committed_fuzz_report"] > 0
     assert boundary["retake_incomplete"] is False
     assert "B2:registered-boundary-downstream-evidence-stale" not in report["open_items"]
