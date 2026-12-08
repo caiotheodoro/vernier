@@ -1,6 +1,15 @@
 {
   "not_held": [
     {
+      "cited_as": ".git/objects/info/alternates",
+      "cited_by": "docs/archive/objects/0a8050b16b4b601a90fed7bd864f6f4c077eb6ff7492082054953b9e8c8f7428.md",
+      "reason": "not-a-kind",
+      "recorded": {
+        "at_commit": "7f8985d70bb40cea766bb4665a187aba5691d760",
+        "utc": "2026-12-08T06:28:06Z"
+      }
+    },
+    {
       "cited_as": "/tmp/w18-push1-validate-job.log",
       "cited_by": "docs/archive/objects/22c007ae2475949f0e5013db51e5c9a6b3b7d8aaa13ceda06d66465ae4f89ff2.md",
       "reason": "too-large",
@@ -2425,6 +2434,35 @@
         "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
       },
       "title": "validate.log, cited by the wave 12 independent verifier report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f8985d70bb40cea766bb4665a187aba5691d760",
+        "utc": "2026-12-08T06:28:03Z"
+      },
+      "bytes": 4542,
+      "citations": [
+        {
+          "cited_as": "validate.log",
+          "file_name": "validate.log",
+          "report": "docs/archive/objects/0a8050b16b4b601a90fed7bd864f6f4c077eb6ff7492082054953b9e8c8f7428.md"
+        },
+        {
+          "cited_as": "validate.log",
+          "file_name": "validate.log",
+          "report": "docs/archive/objects/dfe8deb1a35fe11464109a294f029aca33bdef639daf28f9462421f122ed9f41.md"
+        }
+      ],
+      "cited_as": "validate.log",
+      "cited_by": "docs/archive/objects/0a8050b16b4b601a90fed7bd864f6f4c077eb6ff7492082054953b9e8c8f7428.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/02759d4b1ccdabf4263d27c4303e8578c404b7c47663737b6f03291e36902b46.log",
+      "sha256": "02759d4b1ccdabf4263d27c4303e8578c404b7c47663737b6f03291e36902b46",
+      "source": {
+        "file_name": "validate.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "validate.log, cited by the wave 22 independent verifier report"
     },
     {
       "archived": {

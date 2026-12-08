@@ -227,6 +227,17 @@ def test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_
         assert entry["artifact"]["digest"] == "sha256:" + entry["sha256"]
     findings, held = ea.hosted_validation_log_errors(_REPO, manifest)
     assert findings == [] and len(held) == 8
+    # The wave-22 reports cite the canonical log itself. The archive holds the exact bytes
+    # extracted from the served artifact zip, under the same digest the artifact metadata parses,
+    # and files that one object against both reports rather than inventing a second copy.
+    w22 = by_run["47742503708"]
+    log_sha = w22["validation_log"]["sha256"]
+    cited = [e for e in manifest["objects"] if e.get("kind") == "cited-file" and e.get("sha256") == log_sha]
+    assert len(cited) == 1
+    with zipfile.ZipFile(_REPO / w22["object"]) as archive:
+        assert archive.read(w22["validation_log"]["member"]) == (_REPO / cited[0]["object"]).read_bytes()
+    wave22_reports = {e["object"] for e in manifest["objects"] if e.get("kind") == "report" and e.get("wave") == 22}
+    assert {c["report"] for c in cited[0]["citations"]} == wave22_reports
     index = (_REPO / ea.INDEX).read_text()
     assert "| 47571313754 | `e2aeade1dd32` |" in index and "| 2 | failure |" in index
 

@@ -157,6 +157,8 @@ column on one line is held by the gate.
 
 | Cited by | As (the report's words) | Line | File name | Object | Bytes | Archived (UTC) |
 |---|---|---|---|---|---|---|
+| wave 22 independent verifier report [`0a8050b16b4b`](objects/0a8050b16b4b601a90fed7bd864f6f4c077eb6ff7492082054953b9e8c8f7428.md) | `validate.log` | 98 | `validate.log` | [`02759d4b1ccd`](objects/02759d4b1ccdabf4263d27c4303e8578c404b7c47663737b6f03291e36902b46.log) | 4542 | 2026-12-08T06:28:03Z |
+| wave 22 integration report [`dfe8deb1a35f`](objects/dfe8deb1a35fe11464109a294f029aca33bdef639daf28f9462421f122ed9f41.md) | `validate.log` | 135 | `validate.log` | [`02759d4b1ccd`](objects/02759d4b1ccdabf4263d27c4303e8578c404b7c47663737b6f03291e36902b46.log) | 4542 | 2026-12-08T06:28:03Z |
 | wave 19 independent verifier report [`22c007ae2475`](objects/22c007ae2475949f0e5013db51e5c9a6b3b7d8aaa13ceda06d66465ae4f89ff2.md) | `/tmp/w19-full-pytest.log` | 13 | `w19-full-pytest.log` | [`d5cfe8a50f51`](objects/d5cfe8a50f5146886113e76c53c299a5bd89ede07b30fc9f7b9039358ba747a6.log) | 2140 | 2026-12-06T18:01:54Z |
 | wave 19 integration report [`48e2c8eddc67`](objects/48e2c8eddc672334b28231becd30640337b5f7109a6d0d18f14f9c3f3eb810ba.md) | `/tmp/w19-full-pytest.log` | 91 | `w19-full-pytest.log` | [`d5cfe8a50f51`](objects/d5cfe8a50f5146886113e76c53c299a5bd89ede07b30fc9f7b9039358ba747a6.log) | 2140 | 2026-12-06T18:01:54Z |
 | wave 20 independent verifier report [`2da171197b1b`](objects/2da171197b1ba608dc013f9cadb4b8a91226d743c5357f5bc7f9b38a32cb8061.md) | `/tmp/w20-full-pytest.log` | 14 | `w20-full-pytest.log` | [`47a689431f47`](objects/47a689431f471dce32d327fc7defe2e4b0f5ccb77a2ec124533b2b8cf8db91b5.log) | 1902 | 2026-12-06T20:47:28Z |
@@ -279,6 +281,7 @@ the file held. The claims that rested on these files rest on the report alone.
 
 | Cited by | As (the report's words) | Line | Why it is not held | Recorded at commit | Recorded (UTC) |
 |---|---|---|---|---|---|
+| wave 22 independent verifier report [`0a8050b16b4b`](objects/0a8050b16b4b601a90fed7bd864f6f4c077eb6ff7492082054953b9e8c8f7428.md) | `.git/objects/info/alternates` | 11 | it does not end in one of .log, .txt, .json, .md, or is not text | `7f8985d70bb4` | 2026-12-08T06:28:06Z |
 | wave 19 independent verifier report [`22c007ae2475`](objects/22c007ae2475949f0e5013db51e5c9a6b3b7d8aaa13ceda06d66465ae4f89ff2.md) | `/tmp/w18-push1-validate-job.log` | 215 | it is larger than the 262144 bytes a cited file may have | `e762eea10a2a` | 2026-12-06T18:01:54Z |
 | wave 13 independent verifier report [`32b1c0f880fa`](objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md) | `.git/w13-verify/` | 9 | the directory that held it was removed from the machine before it was copied | `f09393a72707` | 2026-12-04T02:04:39Z |
 | wave 13 independent verifier report [`32b1c0f880fa`](objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md) | `extra.summary` | 83 | the directory that held it was removed from the machine before it was copied | `f09393a72707` | 2026-12-04T02:04:39Z |
