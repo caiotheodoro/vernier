@@ -527,7 +527,7 @@ def frozen_surface(root: Path) -> dict[str, Any]:
 
 def command_manifest_correction_surface(root: Path) -> dict[str, Any]:
     record = focused_manifest.build(root)
-    batch = next((row for row in record.get("batches") or [] if row.get("id") == "w26-verifier-exact-affected-surface"), {})
+    batch: dict[str, Any] = next((row for row in record.get("batches") or [] if row.get("id") == "w26-verifier-exact-affected-surface"), {})
     result = batch.get("result_observation") or {}
     files = tuple(str(row.get("path")) for row in batch.get("test_files") or [])
     return {
