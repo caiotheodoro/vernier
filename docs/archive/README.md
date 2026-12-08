@@ -43,6 +43,8 @@ status lines. For what is true now, read `docs/HANDOFF.md`.
 | 22 | integration report | `hillclimb/w22-integrated-vernier` | `186e405d145f3f3b142ad2335094414f607b0d23` | [`dfe8deb1a35f`](objects/dfe8deb1a35fe11464109a294f029aca33bdef639daf28f9462421f122ed9f41.md) | 21522 | `186e405d145f` |
 | 23 | independent verifier report | `hillclimb/w23-integrated-vernier` | `3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312` | [`a5a78bf21bb9`](objects/a5a78bf21bb99793de740f7a859a8967e682a25bd5fe6543f604c450a780a901.md) | 27731 | `3c3e7ecb1538` |
 | 23 | integration report | `hillclimb/w23-integrated-vernier` | `3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312` | [`2b0529cea72c`](objects/2b0529cea72c9413b4650a34ce9c84b3a0da9e0ac8342c62093ee21314881f62.md) | 12240 | `3c3e7ecb1538` |
+| 24 | independent verifier report | `hillclimb/w24-integrated-vernier` | `e4e4588b8c37f099ebd2997a7b29e67968bc5acc` | [`f76c3f85bcaf`](objects/f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6.md) | 25552 | `3500f52e34e0` |
+| 24 | integration report | `hillclimb/w24-integrated-vernier` | `e4e4588b8c37f099ebd2997a7b29e67968bc5acc` | [`c8b6ddeb765a`](objects/c8b6ddeb765a2c2bed043870f18054dd343dde70c9eefbe31d9e1c34d26c9efd.md) | 20006 | `3500f52e34e0` |
 | 4 | independent verifier report | `hillclimb/w4-integrated-vernier` | `a6693f4818f8cc3fb3ce149d5de0e0a0acc75aa8` | [`00afc84f00c8`](objects/00afc84f00c8e556282f84a6f9070d3646131ee9d119dabc42e494db3767a2d6.md) | 8900 | `fdcdbc8366c0` |
 | 5 | independent verifier report | `hillclimb/w5-integrated-vernier` | `fdcdbc8366c04e8bf7588632831a3e9494dc8b32` | [`c906419f3ba1`](objects/c906419f3ba1a8656588f42929af4686455af8e2da1513936d719f287e618488.md) | 8873 | `fdcdbc8366c0` |
 | 5 | integration report | `hillclimb/w5-integrated-vernier` | `fdcdbc8366c04e8bf7588632831a3e9494dc8b32` | [`b73bede91b49`](objects/b73bede91b497c1fde4230bf4a4517dee6dbc8ee1d3362171f069f6a22cac841.md) | 16354 | `fdcdbc8366c0` |
@@ -83,6 +85,7 @@ Closed says the record is complete; how the run ended is in its own column.
 | 21 | `57f460fb3a80` | independent verifier report, integration report | 4 / 4 | 47716097675 completed / failure | closed |
 | 22 | `186e405d145f` | independent verifier report, integration report | 3 / 3 | 47742503708 completed / failure | closed |
 | 23 | `3c3e7ecb1538` | independent verifier report, integration report | 2 / 2 | 47786159957 completed / failure | closed |
+| 24 | `e4e4588b8c37` | independent verifier report, integration report | 11 / 11 | 48022881658 completed / failure | closed |
 
 **A closed wave is a complete record, not a chain of green commits.**
 Listed per wave: the observed runs on the wave's own branch, on a commit other than the one its
@@ -111,6 +114,7 @@ keeps the red runs the run record listed.
 - wave 21: 1 such run(s) observed: 47710021766 on `6469fa7840d6` (`failure`).
 - wave 22: no such run is observed.
 - wave 23: no such run is observed.
+- wave 24: 1 such run(s) observed: 48016553768 on `ea24883a2c5f` (`failure`).
 
 ## What each report is, and the runs it names
 
@@ -142,6 +146,8 @@ keeps the red runs the run record listed.
 - **wave 22 integration report**, [`dfe8deb1a35f`](objects/dfe8deb1a35fe11464109a294f029aca33bdef639daf28f9462421f122ed9f41.md): SHA-256 `dfe8deb1a35fe11464109a294f029aca33bdef639daf28f9462421f122ed9f41`, source file name `vernier-integration.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 3 workflow run(s); 3 have an observation below.
 - **wave 23 independent verifier report**, [`a5a78bf21bb9`](objects/a5a78bf21bb99793de740f7a859a8967e682a25bd5fe6543f604c450a780a901.md): SHA-256 `a5a78bf21bb99793de740f7a859a8967e682a25bd5fe6543f604c450a780a901`, source file name `vernier-verifier.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 2 workflow run(s); 2 have an observation below.
 - **wave 23 integration report**, [`2b0529cea72c`](objects/2b0529cea72c9413b4650a34ce9c84b3a0da9e0ac8342c62093ee21314881f62.md): SHA-256 `2b0529cea72c9413b4650a34ce9c84b3a0da9e0ac8342c62093ee21314881f62`, source file name `vernier-integrator.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 1 workflow run(s); 1 have an observation below.
+- **wave 24 independent verifier report**, [`f76c3f85bcaf`](objects/f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6.md): SHA-256 `f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6`, source file name `vernier-verifier.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 3 workflow run(s); 3 have an observation below.
+- **wave 24 integration report**, [`c8b6ddeb765a`](objects/c8b6ddeb765a2c2bed043870f18054dd343dde70c9eefbe31d9e1c34d26c9efd.md): SHA-256 `c8b6ddeb765a2c2bed043870f18054dd343dde70c9eefbe31d9e1c34d26c9efd`, source file name `vernier-integration.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 11 workflow run(s); 11 have an observation below.
 - **wave 4 independent verifier report**, [`00afc84f00c8`](objects/00afc84f00c8e556282f84a6f9070d3646131ee9d119dabc42e494db3767a2d6.md): SHA-256 `00afc84f00c8e556282f84a6f9070d3646131ee9d119dabc42e494db3767a2d6`, source file name `vernier.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 2 workflow run(s); 2 have an observation below.
 - **wave 5 independent verifier report**, [`c906419f3ba1`](objects/c906419f3ba1a8656588f42929af4686455af8e2da1513936d719f287e618488.md): SHA-256 `c906419f3ba1a8656588f42929af4686455af8e2da1513936d719f287e618488`, source file name `vernier.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 9 workflow run(s); 9 have an observation below.
 - **wave 5 integration report**, [`b73bede91b49`](objects/b73bede91b497c1fde4230bf4a4517dee6dbc8ee1d3362171f069f6a22cac841.md): SHA-256 `b73bede91b497c1fde4230bf4a4517dee6dbc8ee1d3362171f069f6a22cac841`, source file name `vernier-integration.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 21 workflow run(s); 21 have an observation below.
@@ -386,7 +392,17 @@ answered at the time shown. A run a report calls unfinished or does not conclude
 | 47710021766 | `hillclimb/w21-integrated-vernier` | `6469fa7840d6` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`92a22eca3d69`](objects/92a22eca3d69ce23329d2273ef507b4fc68070d37a2550393401a773040151cc.json) | 2026-12-07T00:51:49Z | `0dcd6c50b487`, `59f8ab186397`, `0a8050b16b4b`, `dfe8deb1a35f` |
 | 47716097675 | `hillclimb/w21-integrated-vernier` | `57f460fb3a80` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`d56d60cc598c`](objects/d56d60cc598cef595903d77c39ff61096abe0318abdee8706bc6a174b3b988f9.json) | 2026-12-07T00:51:52Z | `0dcd6c50b487`, `59f8ab186397`, `0a8050b16b4b`, `dfe8deb1a35f` |
 | 47742503708 | `hillclimb/w22-integrated-vernier` | `186e405d145f` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`8b7623388c92`](objects/8b7623388c9271d811aa124097a5e65a49c28053c05ed0c1aeb5dab429fde460.json) | 2026-12-07T06:10:59Z | `0a8050b16b4b`, `dfe8deb1a35f`, `a5a78bf21bb9`, `2b0529cea72c` |
-| 47786159957 | `hillclimb/w23-integrated-vernier` | `3c3e7ecb1538` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`13110559f6fb`](objects/13110559f6fb48d76f71abdf4349eab2338f2d3063fe19e77692874bf297c679.json) | 2026-12-08T05:56:53Z | `a5a78bf21bb9` |
+| 47786159957 | `hillclimb/w23-integrated-vernier` | `3c3e7ecb1538` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`13110559f6fb`](objects/13110559f6fb48d76f71abdf4349eab2338f2d3063fe19e77692874bf297c679.json) | 2026-12-08T05:56:53Z | `a5a78bf21bb9`, `f76c3f85bcaf`, `c8b6ddeb765a` |
+| 47998147248 | `hillclimb/w24/vernier-heavyweight-boolean-pin-table-repair` | `75390920f216` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`afa7be5a9f94`](objects/afa7be5a9f94bf1c31af830c2165c9873abae6f28ce22c0a44748fc30f2d1086.json) | 2026-12-08T09:46:48Z | `c8b6ddeb765a` |
+| 47998399789 | `hillclimb/w24/vernier-negativeevidence-survivorship-wording-controls-repair` | `8125d58ebb86` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`793032d1c54d`](objects/793032d1c54d83310ff2326454b49bdbfc4a40591a5b91631c8294618f6f4871.json) | 2026-12-08T09:46:53Z | `c8b6ddeb765a` |
+| 47998486827 | `hillclimb/w24/vernier-validationlog-artifact-accretion-control-repair` | `274c1de5424b` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`1927149858ca`](objects/1927149858ca7e887c789274b9368a5d4e68e2c5c621f8f8cf646f4889fca9fd.json) | 2026-12-08T09:46:58Z | `c8b6ddeb765a` |
+| 47999168547 | `hillclimb/w24/vernier-heldrun-rehearsal-wording-countpins-repair` | `a24787f460af` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`9d03a197eaee`](objects/9d03a197eaee35af76cab84825cb8293f2f19da308524803260554a06f435ffa.json) | 2026-12-08T09:47:03Z | `c8b6ddeb765a` |
+| 48000225734 | `hillclimb/w24/vernier-runbook-rehearsal-closeorder-conditional` | `1c0bcc8430ca` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`b3fc31d729e8`](objects/b3fc31d729e8f25a549f7da36b0e4f36d6b00e5012b964800eb1daea09bca056.json) | 2026-12-08T09:47:08Z | `c8b6ddeb765a` |
+| 48001500699 | `hillclimb/w24/vernier-adversarial-w23-verifier-integration-audit` | `34f034c4f329` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`a646d8aa45b8`](objects/a646d8aa45b8c3c272e2a4a2bf2fffe2c29284179f5811afbce676a00c88d988.json) | 2026-12-08T09:47:12Z | `c8b6ddeb765a` |
+| 48001894233 | `hillclimb/w24/vernier-wave23-redrun-47786159957-ledger-closechain` | `add3d51128ef` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`4ba2adcbc6fb`](objects/4ba2adcbc6fb16b4da8dd20024129b954103731d0eac35554a0d3afeae96157a.json) | 2026-12-08T09:47:17Z | `c8b6ddeb765a` |
+| 48005127732 | `hillclimb/w24/vernier-registeredboundary-downstream-retake-completion` | `ad60a7672fb0` | completed / failure | space: the built Space is the bytes the publish plan names | [`bf92d6d0baa8`](objects/bf92d6d0baa8179ba318526e27a18b272d4f2b772713cba4aed055fb4fdbb847.json) | 2026-12-08T09:47:26Z | `c8b6ddeb765a` |
+| 48016553768 | `hillclimb/w24-integrated-vernier` | `ea24883a2c5f` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`3e586acabbf9`](objects/3e586acabbf9ad939e74aa8a96a5337dea93c64a4a228e7e3e3981e33a0ad0bb.json) | 2026-12-08T09:47:30Z | `f76c3f85bcaf`, `c8b6ddeb765a` |
+| 48022881658 | `hillclimb/w24-integrated-vernier` | `e4e4588b8c37` | completed / failure | space: the built Space is the bytes the publish plan names | [`def38c4fb22f`](objects/def38c4fb22f76a10774edc431d251aa8129262897caebee9712965c7d9a5bf7.json) | 2026-12-08T09:47:34Z | `f76c3f85bcaf`, `c8b6ddeb765a` |
 
 ## Lines of a report that call a run unfinished, and how the run ended
 
@@ -587,6 +603,73 @@ The freeze-gate repair commit `530cf1b012dfdaa341448eb2190ae341dbf70af3` was pus
 
 - Run 47684720018 on `a73c58f006ea` (`hillclimb/w20-integrated-vernier`): completed / failure; failed steps: validate: freeze gate (manifest, and no frozen path or registered record changed since the base); validate: validation log artifact. Observation [`2229d8fb1b62`](objects/2229d8fb1b62f879350f4fedaabde9505c81665704d04ed4ddb0f017e90aee31.json), taken 2026-12-06T20:47:10Z.
 - Run 47685294283 on `8104946be5b9` (`hillclimb/w20-integrated-vernier`): completed / failure; failed steps: validate: make validate (self-attributing validation log). Observation [`140b7e6f0ede`](objects/140b7e6f0ede64ec4f3efc7788507c910a238cf7384dd6fb0cfaf639a0739c3f.json), taken 2026-12-06T20:47:14Z.
+
+**wave 24 independent verifier report** [`f76c3f85bcaf`](objects/f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6.md), line 9:
+
+```
+The branch is not ready. The only completed hosted validation of wave-24 integration content is red: run `48016553768` on pre-ledger head `ea24883a2c5fe17b4dea75d368e1c04d4a1830b3` finished with **18 failed, 4075 passed, 9 skipped**, and its Space job failed. More importantly, final-head run `48022881658` on `e4e4588b8c37f099ebd2997a7b29e67968bc5acc` was still in progress at 2026-12-08T09:10Z, but its Space job had already completed **failure**; therefore that run cannot become a green exact-head validation even if validate eventually passes. Close execution remains correctly stopped at `post-delete-rehearsal`, ordered rehearsal/snapshot/owner-packet debt remains, and the completed wave-24 validation-log artifact is not yet archived. Nothing in the integration report hides this, but it remains a needs-fix branch.
+```
+
+- Run 48016553768 on `ea24883a2c5f` (`hillclimb/w24-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log). Observation [`3e586acabbf9`](objects/3e586acabbf9ad939e74aa8a96a5337dea93c64a4a228e7e3e3981e33a0ad0bb.json), taken 2026-12-08T09:47:30Z.
+- Run 48022881658 on `e4e4588b8c37` (`hillclimb/w24-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names. Observation [`def38c4fb22f`](objects/def38c4fb22f76a10774edc431d251aa8129262897caebee9712965c7d9a5bf7.json), taken 2026-12-08T09:47:34Z.
+
+**wave 24 independent verifier report** [`f76c3f85bcaf`](objects/f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6.md), line 133:
+
+```
+Run `48022881658` is on exact final head `e4e4588b8c37f099ebd2997a7b29e67968bc5acc`. At 2026-12-08T09:10Z the run remained `in_progress`: `history` had completed success, `validate` remained in progress, and `space` had completed failure. The final Space log has the same byte-pin/environment mismatch as the pre-ledger run. Consequently, whatever validate eventually does, this run cannot supply green exact-head validation.
+```
+
+- Run 48022881658 on `e4e4588b8c37` (`hillclimb/w24-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names. Observation [`def38c4fb22f`](objects/def38c4fb22f76a10774edc431d251aa8129262897caebee9712965c7d9a5bf7.json), taken 2026-12-08T09:47:34Z.
+
+**wave 24 independent verifier report** [`f76c3f85bcaf`](objects/f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6.md), line 196:
+
+```
+Final-head run `48022881658` remains unfinished in validate, but its Space job is already a completed failure caused by the same publish-plan byte-pin/environment drift. Therefore there is no possible green hosted validation outcome for exact head `e4e4588b8c37f099ebd2997a7b29e67968bc5acc` in that run. The only completed wave-24 integration validation is already red with 18 failures. This alone prevents a ready verdict.
+```
+
+- Run 48022881658 on `e4e4588b8c37` (`hillclimb/w24-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names. Observation [`def38c4fb22f`](objects/def38c4fb22f76a10774edc431d251aa8129262897caebee9712965c7d9a5bf7.json), taken 2026-12-08T09:47:34Z.
+
+**wave 24 independent verifier report** [`f76c3f85bcaf`](objects/f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6.md), line 204:
+
+```
+Run `48016553768`'s validation artifact is completed public evidence but is not yet archived in the repository evidence archive: no object exists at the served zip digest `f3ee70ce0c1d49cbae8e1fc2e10fee825e408fcc7a3170765e68d4268bfb2436`. Final-head run `48022881658` is not yet in the run record or red ledger because it is unfinished; once complete, it must be observed, recorded, ledgered if red, and artifact-archived in the encoded order. These omissions are disclosed and not yet dishonest, but they must be repaired before any close-ready claim.
+```
+
+- Run 48016553768 on `ea24883a2c5f` (`hillclimb/w24-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log). Observation [`3e586acabbf9`](objects/3e586acabbf9ad939e74aa8a96a5337dea93c64a4a228e7e3e3981e33a0ad0bb.json), taken 2026-12-08T09:47:30Z.
+- Run 48022881658 on `e4e4588b8c37` (`hillclimb/w24-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names. Observation [`def38c4fb22f`](objects/def38c4fb22f76a10774edc431d251aa8129262897caebee9712965c7d9a5bf7.json), taken 2026-12-08T09:47:34Z.
+
+**wave 24 integration report** [`c8b6ddeb765a`](objects/c8b6ddeb765a2c2bed043870f18054dd343dde70c9eefbe31d9e1c34d26c9efd.md), line 15:
+
+```
+A preservation push of the coherent pre-ledger head `ea24883a2c5fe17b4dea75d368e1c04d4a1830b3` was made while measurements were still running. That push was explicitly checkpoint preservation, not a validation-completion claim. It produced completed hosted red run `48016553768`: 18 failed, 4075 passed, 9 skipped in the validate job, with the Space job also failed and the history/privacy job green. The final ledger-bearing head is `e4e4588b8c37f099ebd2997a7b29e67968bc5acc`; its own hosted run `48022881658` was unfinished when this report was written and is not validation evidence yet.
+```
+
+- Run 48016553768 on `ea24883a2c5f` (`hillclimb/w24-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log). Observation [`3e586acabbf9`](objects/3e586acabbf9ad939e74aa8a96a5337dea93c64a4a228e7e3e3981e33a0ad0bb.json), taken 2026-12-08T09:47:30Z.
+- Run 48022881658 on `e4e4588b8c37` (`hillclimb/w24-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names. Observation [`def38c4fb22f`](objects/def38c4fb22f76a10774edc431d251aa8129262897caebee9712965c7d9a5bf7.json), taken 2026-12-08T09:47:34Z.
+
+**wave 24 integration report** [`c8b6ddeb765a`](objects/c8b6ddeb765a2c2bed043870f18054dd343dde70c9eefbe31d9e1c34d26c9efd.md), line 171:
+
+```
+After hosted run `48016553768` finished and all runs on the integration history were complete, `python3 scripts/ci_red_history.py --observe` read 423 workflow runs, 385 of them on this history. It added nine red runs and found zero unfinished:
+```
+
+- Run 48016553768 on `ea24883a2c5f` (`hillclimb/w24-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log). Observation [`3e586acabbf9`](objects/3e586acabbf9ad939e74aa8a96a5337dea93c64a4a228e7e3e3981e33a0ad0bb.json), taken 2026-12-08T09:47:30Z.
+
+**wave 24 integration report** [`c8b6ddeb765a`](objects/c8b6ddeb765a2c2bed043870f18054dd343dde70c9eefbe31d9e1c34d26c9efd.md), line 178:
+
+```
+`python3 scripts/ci_red_history.py --check --strict` passes at final head `e4e4588b8c37f099ebd2997a7b29e67968bc5acc`. Its remaining wording is explicit: there is one unobserved tail commit, and it changes only the record of runs; no commit records its own run. Final-head run `48022881658` was created after the push, remained unfinished at report time, and is therefore outside the committed observation. That is disclosed ledger scope, not green evidence.
+```
+
+- Run 48022881658 on `e4e4588b8c37` (`hillclimb/w24-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names. Observation [`def38c4fb22f`](objects/def38c4fb22f76a10774edc431d251aa8129262897caebee9712965c7d9a5bf7.json), taken 2026-12-08T09:47:34Z.
+
+**wave 24 integration report** [`c8b6ddeb765a`](objects/c8b6ddeb765a2c2bed043870f18054dd343dde70c9eefbe31d9e1c34d26c9efd.md), line 196:
+
+```
+3. Final-head run `48022881658` was unfinished at report time. It must be observed and ledgered later if red; no committed file can yet speak for it.
+```
+
+- Run 48022881658 on `e4e4588b8c37` (`hillclimb/w24-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names. Observation [`def38c4fb22f`](objects/def38c4fb22f76a10774edc431d251aa8129262897caebee9712965c7d9a5bf7.json), taken 2026-12-08T09:47:34Z.
 
 **wave 5 integration report** [`b73bede91b49`](objects/b73bede91b497c1fde4230bf4a4517dee6dbc8ee1d3362171f069f6a22cac841.md), line 8:
 
@@ -2075,6 +2158,353 @@ as served 2026-12-08T05:56:53Z).
 24763: 2026-12-07T09:36:55.0578878Z make: *** [Makefile:77: test] Error 1
 ```
 
+Run 47998147248 on `75390920f216`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 251 lines and 20790 bytes (SHA-256 `13726390ec55b8cbf4b9cbe0c3d1692321d27c20591dbd44db29f8b754c9f2e1`,
+as served 2026-12-08T09:46:48Z).
+
+```
+```
+
+Run 47998147248 on `75390920f216`, job `validate`: the 32 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 24699 lines and 1942508 bytes (SHA-256 `abbe1141680fb52c81d9b1c7b6a0a1ec54e2aafd12b2ce5b0ff347a226f1723a`,
+as served 2026-12-08T09:46:48Z).
+
+```
+13214: 2026-12-08T06:30:24.2718954Z FAILED tests/test_boundary_adoption_package.py::test_the_record_is_of_this_gate_these_candidates_these_reports_and_these_lists - AssertionError: run `make registered-boundary-adoption`
+13219: 2026-12-08T06:30:24.2719727Z FAILED tests/test_boundary_adoption_package.py::test_the_options_counts_add_up - AssertionError: assert 1888 == ((1781 + 96) + 28)
+13221: 2026-12-08T06:30:24.2720748Z FAILED tests/test_boundary_adoption_package.py::test_the_provenance_record_is_the_committed_entry_beside_the_current_record - AssertionError: retake the adoption record, not only its provenance
+13248: 2026-12-08T06:30:24.2723218Z FAILED tests/test_boundary_adoption_package.py::test_the_provenance_control_surfaces_input_and_wording_drift_in_scratch - AssertionError: assert {'differs', 'matches'} == {'matches'}
+13258: 2026-12-08T06:30:24.2724065Z FAILED tests/test_check_release_metadata.py::test_repository_passes - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+13269: 2026-12-08T06:30:24.2726205Z FAILED tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed - AssertionError: assert ([{'archived': False, 'cited_as': '.git/objects/info/alternates', 'role': 'independent-verifier-report', 'state': 'neit...neither', ...}, {'archived': False, 'cited_as': 'validate.log', 'role': 'integration-report', 'state': 'neither', ...}] and False)
+13271: 2026-12-08T06:30:24.2726782Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history - assert False
+13273: 2026-12-08T06:30:24.2727396Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state - assert ([] == []
+13278: 2026-12-08T06:30:24.2728268Z FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_row_uses_d246_provenance_not_verbatim_history - assert False is True
+13279: 2026-12-08T06:30:24.2728575Z FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_provenance_control_fires_on_staleness_and_input_drift - assert True is False
+13280: 2026-12-08T06:30:24.2729854Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_corpus_has_no_missing_or_extra_mutant_keys - AssertionError: the baseline comparison is missing 154 mutant key(s) from the current corpus; first: [('control:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.all_ok', 'control'), ('dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run', 'dated-foreign'), ('dated-foreign:docs/AVAILABILITY.json:added.held', 'dated-foreign')]; rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+13917: 2026-12-08T06:30:24.2787111Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_rules_1_22_corpus_has_no_missing_or_extra_mutant_keys - AssertionError: the rules-1-22 comparison is missing 154 mutant key(s) from the current corpus; first: [('control:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.all_ok', 'control'), ('dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run', 'dated-foreign'), ('dated-foreign:docs/AVAILABILITY.json:added.held', 'dated-foreign')]; rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+14554: 2026-12-08T06:30:24.2843847Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_is_the_same_corpus_against_an_earlier_gate - AssertionError: rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+22248: 2026-12-08T06:30:24.3499204Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_page_reads_each_survivor_the_way_the_main_report_does - KeyError: 'dated-foreign:docs/AVAILABILITY.json:closes_the_held_run'
+22249: 2026-12-08T06:30:24.3499691Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it - AssertionError: assert '332de56d00de...d1b7f0bcc016b' == '89541b1af8ac...0e54d77d6ef4b'
+22253: 2026-12-08T06:30:24.3500429Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against - assert ['record:data...on_rate', ...] == ['record:data...on_rate', ...]
+24496: 2026-12-08T06:30:24.4004064Z FAILED tests/test_held_run_report_wording.py::test_the_committed_truth_is_the_openly_pinned_one - AssertionError: assert {'release': (...draw': (0, 4)} == {'release': (...draw': (0, 4)}
+24520: 2026-12-08T06:30:24.4005781Z FAILED tests/test_held_run_report_wording.py::test_zero_exits_under_retain_are_not_closed_states_not_passes - AssertionError: assert 2 == 3
+24522: 2026-12-08T06:30:24.4006265Z FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+24533: 2026-12-08T06:30:24.4007870Z FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+24536: 2026-12-08T06:30:24.4008686Z FAILED tests/test_history_waiver_followup.py::test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands - AssertionError: run `make waiver-followup-rehearse`
+24541: 2026-12-08T06:30:24.4009520Z FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history - AssertionError: run `make waiver-followup-rehearse`
+24551: 2026-12-08T06:30:24.4010361Z FAILED tests/test_history_waiver_owner.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+24554: 2026-12-08T06:30:24.4011006Z FAILED tests/test_history_waiver_owner.py::test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now - AssertionError: run `make waiver-runbook-rehearse`
+24559: 2026-12-08T06:30:24.4012390Z FAILED tests/test_postdelete_negative_evidence.py::test_the_negative_run_is_visible_in_the_older_rule_comparison_without_changing_its_negative_result - assert 'preserved wave-19 and first wave-21 records' in "a rehearsal's record is committed as the record only when it holds, so the committed records are not a sample of rehe...tion logs are preserved beside their records, and this comparison reads only the rule-decision shape, deciding nothing"
+24560: 2026-12-08T06:30:24.4012755Z FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+24571: 2026-12-08T06:30:24.4014513Z FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+24582: 2026-12-08T06:30:24.4016210Z FAILED tests/test_validation_log_hosted_artifact.py::test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_rewritten - AssertionError: assert ['47569991540...0021766', ...] == ['47569991540...0021766', ...]
+24597: 2026-12-08T06:30:24.4017391Z FAILED tests/test_w20_integration_audit.py::test_the_boundary_digest_and_corpus_debt_is_derived_not_asserted - AssertionError: assert ['docs/bounda...ECISION.json'] == []
+24606: 2026-12-08T06:30:24.4018821Z FAILED tests/test_w20_integration_audit.py::test_open_items_are_exactly_the_machine_derived_residual_debt - AssertionError: assert 'B2:registered-boundary-downstream-evidence-stale' not in ['B2:registered-boundary-downstream-evidence-stale', 'B4:red-tail-and-operational-cascade-incomplete']
+24607: 2026-12-08T06:30:24.4019006Z =========== 30 failed, 4049 passed, 9 skipped in 1907.15s (0:31:47) ============
+24608: 2026-12-08T06:30:25.1449063Z make: *** [Makefile:77: test] Error 1
+```
+
+Run 47998399789 on `8125d58ebb86`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 253 lines and 21073 bytes (SHA-256 `a1cc8424d52f7145329eb85ad6a022147e00acdde3adce2f4aa55594910a863c`,
+as served 2026-12-08T09:46:53Z).
+
+```
+```
+
+Run 47998399789 on `8125d58ebb86`, job `validate`: the 32 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 24835 lines and 1950376 bytes (SHA-256 `4867469bb665b23575ffd1de5c90b3628db2b3bc1cb141b1a2e1cfe023cc8e3a`,
+as served 2026-12-08T09:46:53Z).
+
+```
+13276: 2026-12-08T06:42:57.6165969Z FAILED tests/test_boundary_adoption_package.py::test_the_record_is_of_this_gate_these_candidates_these_reports_and_these_lists - AssertionError: run `make registered-boundary-adoption`
+13281: 2026-12-08T06:42:57.6166963Z FAILED tests/test_boundary_adoption_package.py::test_the_options_counts_add_up - AssertionError: assert 1888 == ((1781 + 96) + 28)
+13283: 2026-12-08T06:42:57.6168268Z FAILED tests/test_boundary_adoption_package.py::test_the_provenance_record_is_the_committed_entry_beside_the_current_record - AssertionError: retake the adoption record, not only its provenance
+13310: 2026-12-08T06:42:57.6171587Z FAILED tests/test_boundary_adoption_package.py::test_the_provenance_control_surfaces_input_and_wording_drift_in_scratch - AssertionError: assert {'differs', 'matches'} == {'matches'}
+13320: 2026-12-08T06:42:57.6172757Z FAILED tests/test_check_release_metadata.py::test_repository_passes - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+13331: 2026-12-08T06:42:57.6175676Z FAILED tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed - AssertionError: assert ([{'archived': False, 'cited_as': '.git/objects/info/alternates', 'role': 'independent-verifier-report', 'state': 'neit...neither', ...}, {'archived': False, 'cited_as': 'validate.log', 'role': 'integration-report', 'state': 'neither', ...}] and False)
+13333: 2026-12-08T06:42:57.6176495Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history - assert False
+13335: 2026-12-08T06:42:57.6177311Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state - assert ([] == []
+13340: 2026-12-08T06:42:57.6178484Z FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_row_uses_d246_provenance_not_verbatim_history - assert False is True
+13341: 2026-12-08T06:42:57.6178894Z FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_provenance_control_fires_on_staleness_and_input_drift - assert True is False
+13342: 2026-12-08T06:42:57.6180550Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_corpus_has_no_missing_or_extra_mutant_keys - AssertionError: the baseline comparison is missing 154 mutant key(s) from the current corpus; first: [('control:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.all_ok', 'control'), ('dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run', 'dated-foreign'), ('dated-foreign:docs/AVAILABILITY.json:added.held', 'dated-foreign')]; rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+13979: 2026-12-08T06:42:57.6256518Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_rules_1_22_corpus_has_no_missing_or_extra_mutant_keys - AssertionError: the rules-1-22 comparison is missing 154 mutant key(s) from the current corpus; first: [('control:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.all_ok', 'control'), ('dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run', 'dated-foreign'), ('dated-foreign:docs/AVAILABILITY.json:added.held', 'dated-foreign')]; rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+14616: 2026-12-08T06:42:57.6331199Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_is_the_same_corpus_against_an_earlier_gate - AssertionError: rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+22310: 2026-12-08T06:42:57.7209633Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_page_reads_each_survivor_the_way_the_main_report_does - KeyError: 'dated-foreign:docs/AVAILABILITY.json:closes_the_held_run'
+22311: 2026-12-08T06:42:57.7210298Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it - AssertionError: assert '332de56d00de...d1b7f0bcc016b' == '89541b1af8ac...0e54d77d6ef4b'
+22315: 2026-12-08T06:42:57.7211433Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against - assert ['record:data...on_rate', ...] == ['record:data...on_rate', ...]
+24558: 2026-12-08T06:42:57.7629266Z FAILED tests/test_held_run_report_wording.py::test_the_committed_truth_is_the_openly_pinned_one - AssertionError: assert {'release': (...draw': (0, 4)} == {'release': (...draw': (0, 4)}
+24582: 2026-12-08T06:42:57.7631635Z FAILED tests/test_held_run_report_wording.py::test_zero_exits_under_retain_are_not_closed_states_not_passes - AssertionError: assert 2 == 3
+24584: 2026-12-08T06:42:57.7632363Z FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+24595: 2026-12-08T06:42:57.7634491Z FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+24598: 2026-12-08T06:42:57.7635451Z FAILED tests/test_history_waiver_followup.py::test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands - AssertionError: run `make waiver-followup-rehearse`
+24603: 2026-12-08T06:42:57.7636597Z FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history - AssertionError: run `make waiver-followup-rehearse`
+24613: 2026-12-08T06:42:57.7637742Z FAILED tests/test_history_waiver_owner.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+24616: 2026-12-08T06:42:57.7639062Z FAILED tests/test_history_waiver_owner.py::test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now - AssertionError: run `make waiver-runbook-rehearse`
+24621: 2026-12-08T06:42:57.7640940Z FAILED tests/test_registered_boundaries.py::test_no_dated_record_gains_a_one_word_boolean_key - AssertionError: assert {'docs/AVAILA...loaded'}, ...} == {'docs/AVAILA...loaded'}, ...}
+24696: 2026-12-08T06:42:57.7653943Z FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+24707: 2026-12-08T06:42:57.7657978Z FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+24718: 2026-12-08T06:42:57.7661373Z FAILED tests/test_validation_log_hosted_artifact.py::test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_rewritten - AssertionError: assert ['47569991540...0021766', ...] == ['47569991540...0021766', ...]
+24733: 2026-12-08T06:42:57.7663001Z FAILED tests/test_w20_integration_audit.py::test_the_boundary_digest_and_corpus_debt_is_derived_not_asserted - AssertionError: assert ['docs/bounda...ECISION.json'] == []
+24742: 2026-12-08T06:42:57.7665380Z FAILED tests/test_w20_integration_audit.py::test_open_items_are_exactly_the_machine_derived_residual_debt - AssertionError: assert 'B2:registered-boundary-downstream-evidence-stale' not in ['B2:registered-boundary-downstream-evidence-stale', 'B4:red-tail-and-operational-cascade-incomplete']
+24743: 2026-12-08T06:42:57.7665577Z =========== 30 failed, 4049 passed, 9 skipped in 2523.14s (0:42:03) ============
+24744: 2026-12-08T06:42:58.8431369Z make: *** [Makefile:77: test] Error 1
+```
+
+Run 47998486827 on `274c1de5424b`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 252 lines and 20951 bytes (SHA-256 `72099b1ba4bc8645f05543c03c2738c5b4638c515d8f66ed61a032633aebe2f8`,
+as served 2026-12-08T09:46:58Z).
+
+```
+```
+
+Run 47998486827 on `274c1de5424b`, job `validate`: the 32 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 24814 lines and 1950225 bytes (SHA-256 `54e49c00f80fdc9350aba96400e512ad9b8c0a1e33d103fae1e549623ff81fe6`,
+as served 2026-12-08T09:46:58Z).
+
+```
+13267: 2026-12-08T06:28:58.6009365Z FAILED tests/test_boundary_adoption_package.py::test_the_record_is_of_this_gate_these_candidates_these_reports_and_these_lists - AssertionError: run `make registered-boundary-adoption`
+13272: 2026-12-08T06:28:58.6009969Z FAILED tests/test_boundary_adoption_package.py::test_the_options_counts_add_up - AssertionError: assert 1888 == ((1781 + 96) + 28)
+13274: 2026-12-08T06:28:58.6010648Z FAILED tests/test_boundary_adoption_package.py::test_the_provenance_record_is_the_committed_entry_beside_the_current_record - AssertionError: retake the adoption record, not only its provenance
+13301: 2026-12-08T06:28:58.6012350Z FAILED tests/test_boundary_adoption_package.py::test_the_provenance_control_surfaces_input_and_wording_drift_in_scratch - AssertionError: assert {'differs', 'matches'} == {'matches'}
+13311: 2026-12-08T06:28:58.6012993Z FAILED tests/test_check_release_metadata.py::test_repository_passes - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+13322: 2026-12-08T06:28:58.6014542Z FAILED tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed - AssertionError: assert ([{'archived': False, 'cited_as': '.git/objects/info/alternates', 'role': 'independent-verifier-report', 'state': 'neit...neither', ...}, {'archived': False, 'cited_as': 'validate.log', 'role': 'integration-report', 'state': 'neither', ...}] and False)
+13324: 2026-12-08T06:28:58.6014971Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history - assert False
+13326: 2026-12-08T06:28:58.6015468Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state - assert ([] == []
+13331: 2026-12-08T06:28:58.6016028Z FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_row_uses_d246_provenance_not_verbatim_history - assert False is True
+13332: 2026-12-08T06:28:58.6016256Z FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_provenance_control_fires_on_staleness_and_input_drift - assert True is False
+13333: 2026-12-08T06:28:58.6017162Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_corpus_has_no_missing_or_extra_mutant_keys - AssertionError: the baseline comparison is missing 154 mutant key(s) from the current corpus; first: [('control:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.all_ok', 'control'), ('dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run', 'dated-foreign'), ('dated-foreign:docs/AVAILABILITY.json:added.held', 'dated-foreign')]; rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+13970: 2026-12-08T06:28:58.6062835Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_rules_1_22_corpus_has_no_missing_or_extra_mutant_keys - AssertionError: the rules-1-22 comparison is missing 154 mutant key(s) from the current corpus; first: [('control:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.all_ok', 'control'), ('dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run', 'dated-foreign'), ('dated-foreign:docs/AVAILABILITY.json:added.held', 'dated-foreign')]; rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+14607: 2026-12-08T06:28:58.6102776Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_is_the_same_corpus_against_an_earlier_gate - AssertionError: rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+22301: 2026-12-08T06:28:58.6581877Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_page_reads_each_survivor_the_way_the_main_report_does - KeyError: 'dated-foreign:docs/AVAILABILITY.json:closes_the_held_run'
+22302: 2026-12-08T06:28:58.6582239Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it - AssertionError: assert '332de56d00de...d1b7f0bcc016b' == '89541b1af8ac...0e54d77d6ef4b'
+22306: 2026-12-08T06:28:58.6582849Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against - assert ['record:data...on_rate', ...] == ['record:data...on_rate', ...]
+24549: 2026-12-08T06:28:58.6815011Z FAILED tests/test_held_run_report_wording.py::test_the_committed_truth_is_the_openly_pinned_one - AssertionError: assert {'release': (...draw': (0, 4)} == {'release': (...draw': (0, 4)}
+24573: 2026-12-08T06:28:58.6816258Z FAILED tests/test_held_run_report_wording.py::test_zero_exits_under_retain_are_not_closed_states_not_passes - AssertionError: assert 2 == 3
+24575: 2026-12-08T06:28:58.6816610Z FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+24586: 2026-12-08T06:28:58.6817736Z FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+24589: 2026-12-08T06:28:58.6818280Z FAILED tests/test_history_waiver_followup.py::test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands - AssertionError: run `make waiver-followup-rehearse`
+24594: 2026-12-08T06:28:58.6818889Z FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history - AssertionError: run `make waiver-followup-rehearse`
+24606: 2026-12-08T06:28:58.6819963Z FAILED tests/test_history_waiver_owner.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+24609: 2026-12-08T06:28:58.6820678Z FAILED tests/test_history_waiver_owner.py::test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now - AssertionError: run `make waiver-runbook-rehearse`
+24614: 2026-12-08T06:28:58.6822300Z FAILED tests/test_postdelete_negative_evidence.py::test_the_negative_run_is_visible_in_the_older_rule_comparison_without_changing_its_negative_result - assert 'preserved wave-19 and first wave-21 records' in "a rehearsal's record is committed as the record only when it holds, so the committed records are not a sample of rehe...tion logs are preserved beside their records, and this comparison reads only the rule-decision shape, deciding nothing"
+24615: 2026-12-08T06:28:58.6822898Z FAILED tests/test_registered_boundaries.py::test_no_dated_record_gains_a_one_word_boolean_key - AssertionError: assert {'docs/AVAILA...loaded'}, ...} == {'docs/AVAILA...loaded'}, ...}
+24690: 2026-12-08T06:28:58.6829202Z FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+24701: 2026-12-08T06:28:58.6831530Z FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+24712: 2026-12-08T06:28:58.6833427Z FAILED tests/test_w20_integration_audit.py::test_the_boundary_digest_and_corpus_debt_is_derived_not_asserted - AssertionError: assert ['docs/bounda...ECISION.json'] == []
+24721: 2026-12-08T06:28:58.6834992Z FAILED tests/test_w20_integration_audit.py::test_open_items_are_exactly_the_machine_derived_residual_debt - AssertionError: assert 'B2:registered-boundary-downstream-evidence-stale' not in ['B2:registered-boundary-downstream-evidence-stale', 'B4:red-tail-and-operational-cascade-incomplete']
+24722: 2026-12-08T06:28:58.6835138Z =========== 30 failed, 4049 passed, 9 skipped in 1668.99s (0:27:48) ============
+24723: 2026-12-08T06:28:59.9574568Z make: *** [Makefile:77: test] Error 1
+```
+
+Run 47999168547 on `a24787f460af`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 254 lines and 21069 bytes (SHA-256 `b4b5c5528079ede2f7019db2b854008a9af7c8751d773b45e12b44e1bd72068e`,
+as served 2026-12-08T09:47:03Z).
+
+```
+```
+
+Run 47999168547 on `a24787f460af`, job `validate`: the 31 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 24796 lines and 1948997 bytes (SHA-256 `bb9a1067ebc44dc80dad6d35d945b20e9b785928ce2f41a90c9e3029deb66685`,
+as served 2026-12-08T09:47:03Z).
+
+```
+13260: 2026-12-08T06:38:10.2372913Z FAILED tests/test_boundary_adoption_package.py::test_the_record_is_of_this_gate_these_candidates_these_reports_and_these_lists - AssertionError: run `make registered-boundary-adoption`
+13265: 2026-12-08T06:38:10.2373515Z FAILED tests/test_boundary_adoption_package.py::test_the_options_counts_add_up - AssertionError: assert 1888 == ((1781 + 96) + 28)
+13267: 2026-12-08T06:38:10.2374272Z FAILED tests/test_boundary_adoption_package.py::test_the_provenance_record_is_the_committed_entry_beside_the_current_record - AssertionError: retake the adoption record, not only its provenance
+13294: 2026-12-08T06:38:10.2376179Z FAILED tests/test_boundary_adoption_package.py::test_the_provenance_control_surfaces_input_and_wording_drift_in_scratch - AssertionError: assert {'differs', 'matches'} == {'matches'}
+13304: 2026-12-08T06:38:10.2376826Z FAILED tests/test_check_release_metadata.py::test_repository_passes - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+13315: 2026-12-08T06:38:10.2378728Z FAILED tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed - AssertionError: assert ([{'archived': False, 'cited_as': '.git/objects/info/alternates', 'role': 'independent-verifier-report', 'state': 'neit...neither', ...}, {'archived': False, 'cited_as': 'validate.log', 'role': 'integration-report', 'state': 'neither', ...}] and False)
+13317: 2026-12-08T06:38:10.2379207Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history - assert False
+13319: 2026-12-08T06:38:10.2379687Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state - assert ([] == []
+13324: 2026-12-08T06:38:10.2380312Z FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_row_uses_d246_provenance_not_verbatim_history - assert False is True
+13325: 2026-12-08T06:38:10.2380651Z FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_provenance_control_fires_on_staleness_and_input_drift - assert True is False
+13326: 2026-12-08T06:38:10.2381649Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_corpus_has_no_missing_or_extra_mutant_keys - AssertionError: the baseline comparison is missing 154 mutant key(s) from the current corpus; first: [('control:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.all_ok', 'control'), ('dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run', 'dated-foreign'), ('dated-foreign:docs/AVAILABILITY.json:added.held', 'dated-foreign')]; rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+13963: 2026-12-08T06:38:10.2427867Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_rules_1_22_corpus_has_no_missing_or_extra_mutant_keys - AssertionError: the rules-1-22 comparison is missing 154 mutant key(s) from the current corpus; first: [('control:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.all_ok', 'control'), ('dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run', 'dated-foreign'), ('dated-foreign:docs/AVAILABILITY.json:added.held', 'dated-foreign')]; rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+14600: 2026-12-08T06:38:10.2477371Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_is_the_same_corpus_against_an_earlier_gate - AssertionError: rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+22294: 2026-12-08T06:38:10.3024909Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_page_reads_each_survivor_the_way_the_main_report_does - KeyError: 'dated-foreign:docs/AVAILABILITY.json:closes_the_held_run'
+22295: 2026-12-08T06:38:10.3025316Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it - AssertionError: assert '332de56d00de...d1b7f0bcc016b' == '89541b1af8ac...0e54d77d6ef4b'
+22299: 2026-12-08T06:38:10.3025915Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against - assert ['record:data...on_rate', ...] == ['record:data...on_rate', ...]
+24542: 2026-12-08T06:38:10.3282421Z FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+24553: 2026-12-08T06:38:10.3283693Z FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+24556: 2026-12-08T06:38:10.3284234Z FAILED tests/test_history_waiver_followup.py::test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands - AssertionError: run `make waiver-followup-rehearse`
+24561: 2026-12-08T06:38:10.3284982Z FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history - AssertionError: run `make waiver-followup-rehearse`
+24573: 2026-12-08T06:38:10.3285757Z FAILED tests/test_history_waiver_owner.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+24576: 2026-12-08T06:38:10.3286285Z FAILED tests/test_history_waiver_owner.py::test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now - AssertionError: run `make waiver-runbook-rehearse`
+24581: 2026-12-08T06:38:10.3288284Z FAILED tests/test_postdelete_negative_evidence.py::test_the_negative_run_is_visible_in_the_older_rule_comparison_without_changing_its_negative_result - assert 'preserved wave-19 and first wave-21 records' in "a rehearsal's record is committed as the record only when it holds, so the committed records are not a sample of rehe...tion logs are preserved beside their records, and this comparison reads only the rule-decision shape, deciding nothing"
+24582: 2026-12-08T06:38:10.3288775Z FAILED tests/test_registered_boundaries.py::test_no_dated_record_gains_a_one_word_boolean_key - AssertionError: assert {'docs/AVAILA...loaded'}, ...} == {'docs/AVAILA...loaded'}, ...}
+24657: 2026-12-08T06:38:10.3300157Z FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+24668: 2026-12-08T06:38:10.3302397Z FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+24679: 2026-12-08T06:38:10.3304882Z FAILED tests/test_validation_log_hosted_artifact.py::test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_rewritten - AssertionError: assert ['47569991540...0021766', ...] == ['47569991540...0021766', ...]
+24694: 2026-12-08T06:38:10.3306006Z FAILED tests/test_w20_integration_audit.py::test_the_boundary_digest_and_corpus_debt_is_derived_not_asserted - AssertionError: assert ['docs/bounda...ECISION.json'] == []
+24703: 2026-12-08T06:38:10.3307162Z FAILED tests/test_w20_integration_audit.py::test_open_items_are_exactly_the_machine_derived_residual_debt - AssertionError: assert 'B2:registered-boundary-downstream-evidence-stale' not in ['B2:registered-boundary-downstream-evidence-stale', 'B4:red-tail-and-operational-cascade-incomplete']
+24704: 2026-12-08T06:38:10.3307275Z =========== 29 failed, 4050 passed, 9 skipped in 1905.92s (0:31:45) ============
+24705: 2026-12-08T06:38:12.0993083Z make: *** [Makefile:77: test] Error 1
+```
+
+Run 48000225734 on `1c0bcc8430ca`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 252 lines and 20902 bytes (SHA-256 `2dbe33b5820bbf44ea7159d945e7f7b1d43421b51208a4aad9d55ebf4c52a205`,
+as served 2026-12-08T09:47:08Z).
+
+```
+```
+
+Run 48000225734 on `1c0bcc8430ca`, job `validate`: the 2 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 1326 lines and 161550 bytes (SHA-256 `2ac50c37af856a12d970054630f4a955fa986275d136905da96e828e95408c50`,
+as served 2026-12-08T09:47:08Z).
+
+```
+1232: 2026-12-08T06:14:20.7067893Z ERROR tests/test_runbook_closeorder_conditional.py
+1235: 2026-12-08T06:14:20.9804341Z make: *** [Makefile:77: test] Error 2
+```
+
+Run 48001500699 on `34f034c4f329`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 253 lines and 20993 bytes (SHA-256 `0ecf016d0fa4a646af1e8a0036fd41420011b0d90160006a167e4607ac226ddf`,
+as served 2026-12-08T09:47:12Z).
+
+```
+```
+
+Run 48001500699 on `34f034c4f329`, job `validate`: the 33 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 24687 lines and 1945130 bytes (SHA-256 `8f8e2652d6ee0240e49a44faeb89666b0bae95889cfbf38548ed00925105b1b3`,
+as served 2026-12-08T09:47:12Z).
+
+```
+13207: 2026-12-08T06:54:28.9947667Z FAILED tests/test_boundary_adoption_package.py::test_the_record_is_of_this_gate_these_candidates_these_reports_and_these_lists - AssertionError: run `make registered-boundary-adoption`
+13212: 2026-12-08T06:54:28.9948411Z FAILED tests/test_boundary_adoption_package.py::test_the_options_counts_add_up - AssertionError: assert 1888 == ((1781 + 96) + 28)
+13214: 2026-12-08T06:54:28.9949327Z FAILED tests/test_boundary_adoption_package.py::test_the_provenance_record_is_the_committed_entry_beside_the_current_record - AssertionError: retake the adoption record, not only its provenance
+13241: 2026-12-08T06:54:28.9951707Z FAILED tests/test_boundary_adoption_package.py::test_the_provenance_control_surfaces_input_and_wording_drift_in_scratch - AssertionError: assert {'differs', 'matches'} == {'matches'}
+13251: 2026-12-08T06:54:28.9952532Z FAILED tests/test_check_release_metadata.py::test_repository_passes - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+13262: 2026-12-08T06:54:28.9954724Z FAILED tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed - AssertionError: assert ([{'archived': False, 'cited_as': '.git/objects/info/alternates', 'role': 'independent-verifier-report', 'state': 'neit...neither', ...}, {'archived': False, 'cited_as': 'validate.log', 'role': 'integration-report', 'state': 'neither', ...}] and False)
+13264: 2026-12-08T06:54:28.9955313Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history - assert False
+13266: 2026-12-08T06:54:28.9955901Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state - assert ([] == []
+13271: 2026-12-08T06:54:28.9956685Z FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_row_uses_d246_provenance_not_verbatim_history - assert False is True
+13272: 2026-12-08T06:54:28.9957098Z FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_provenance_control_fires_on_staleness_and_input_drift - assert True is False
+13273: 2026-12-08T06:54:28.9958308Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_corpus_has_no_missing_or_extra_mutant_keys - AssertionError: the baseline comparison is missing 154 mutant key(s) from the current corpus; first: [('control:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.all_ok', 'control'), ('dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run', 'dated-foreign'), ('dated-foreign:docs/AVAILABILITY.json:added.held', 'dated-foreign')]; rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+13910: 2026-12-08T06:54:29.0016267Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_rules_1_22_corpus_has_no_missing_or_extra_mutant_keys - AssertionError: the rules-1-22 comparison is missing 154 mutant key(s) from the current corpus; first: [('control:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.all_ok', 'control'), ('dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run', 'dated-foreign'), ('dated-foreign:docs/AVAILABILITY.json:added.held', 'dated-foreign')]; rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+14547: 2026-12-08T06:54:29.0073217Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_is_the_same_corpus_against_an_earlier_gate - AssertionError: rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+22241: 2026-12-08T06:54:29.0911907Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_page_reads_each_survivor_the_way_the_main_report_does - KeyError: 'dated-foreign:docs/AVAILABILITY.json:closes_the_held_run'
+22242: 2026-12-08T06:54:29.0912441Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it - AssertionError: assert '332de56d00de...d1b7f0bcc016b' == '89541b1af8ac...0e54d77d6ef4b'
+22246: 2026-12-08T06:54:29.0913172Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against - assert ['record:data...on_rate', ...] == ['record:data...on_rate', ...]
+24489: 2026-12-08T06:54:29.1234570Z FAILED tests/test_heldrun_rehearsal_execution_readiness.py::test_committed_generated_files_are_current - assert '{\n "authori...dossier"\n}\n' == '{\n "authori...dossier"\n}\n'
+24496: 2026-12-08T06:54:29.1235823Z FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+24507: 2026-12-08T06:54:29.1237940Z FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+24510: 2026-12-08T06:54:29.1238745Z FAILED tests/test_history_waiver_followup.py::test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands - AssertionError: run `make waiver-followup-rehearse`
+24515: 2026-12-08T06:54:29.1239765Z FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history - AssertionError: run `make waiver-followup-rehearse`
+24527: 2026-12-08T06:54:29.1241226Z FAILED tests/test_history_waiver_owner.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+24530: 2026-12-08T06:54:29.1242022Z FAILED tests/test_history_waiver_owner.py::test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now - AssertionError: run `make waiver-runbook-rehearse`
+24535: 2026-12-08T06:54:29.1243003Z FAILED tests/test_owner_publication_cascade.py::test_every_artifact_is_current_here - AssertionError: assert ['postdelete-...rator writes'] == []
+24549: 2026-12-08T06:54:29.1245641Z FAILED tests/test_owner_publication_cascade.py::test_the_rootcause_account_is_commit_scoped_and_current_here - assert 1 == 0
+24550: 2026-12-08T06:54:29.1246463Z FAILED tests/test_owner_publication_cascade.py::test_a_retake_due_verdict_names_exact_commits - assert 'Makefile' in ('docs/WAIVER-OWNER-D149-D211.json', 'docs/WAIVER-OWNER-D149-D211.md', 'docs/HISTORY-WAIVER-FOLLOWUP.json', 'docs/HISTORY-WAIVER-OWNER-CHECK.json', 'scripts/postdelete_execution_readiness.py', 'scripts/postdelete_readiness_inputs.py', ...)
+24553: 2026-12-08T06:54:29.1249545Z FAILED tests/test_owner_publication_cascade.py::test_retake_is_byte_identical_on_a_current_tree - AssertionError: postdelete-execution-readiness moved on a current tree: a fixed point is not one
+24563: 2026-12-08T06:54:29.1250903Z FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+24574: 2026-12-08T06:54:29.1253025Z FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+24585: 2026-12-08T06:54:29.1255190Z FAILED tests/test_w20_integration_audit.py::test_the_boundary_digest_and_corpus_debt_is_derived_not_asserted - AssertionError: assert ['docs/bounda...ECISION.json'] == []
+24594: 2026-12-08T06:54:29.1257431Z FAILED tests/test_w20_integration_audit.py::test_open_items_are_exactly_the_machine_derived_residual_debt - AssertionError: assert 'B2:registered-boundary-downstream-evidence-stale' not in ['B2:registered-boundary-downstream-evidence-stale', 'B4:red-tail-and-operational-cascade-incomplete']
+24595: 2026-12-08T06:54:29.1257708Z =========== 31 failed, 4056 passed, 10 skipped in 1862.03s (0:31:02) ===========
+24596: 2026-12-08T06:54:29.9321304Z make: *** [Makefile:77: test] Error 1
+```
+
+Run 48001894233 on `add3d51128ef`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 253 lines and 20999 bytes (SHA-256 `43cc2590b5ede621f7f0f4b0c9038f87c5906244afa81f5e0e88596f331ea737`,
+as served 2026-12-08T09:47:17Z).
+
+```
+```
+
+Run 48001894233 on `add3d51128ef`, job `validate`: the 39 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 25081 lines and 1976530 bytes (SHA-256 `5dc6375c71fdf602e4aaa370fe9265e21f6bd92077fe137734c9383313ab82a4`,
+as served 2026-12-08T09:47:17Z).
+
+```
+13456: 2026-12-08T07:05:12.5812629Z FAILED tests/test_boundary_adoption_package.py::test_the_record_is_of_this_gate_these_candidates_these_reports_and_these_lists - AssertionError: run `make registered-boundary-adoption`
+13461: 2026-12-08T07:05:12.5813441Z FAILED tests/test_boundary_adoption_package.py::test_the_options_counts_add_up - AssertionError: assert 1888 == ((1781 + 96) + 28)
+13463: 2026-12-08T07:05:12.5814467Z FAILED tests/test_boundary_adoption_package.py::test_the_provenance_record_is_the_committed_entry_beside_the_current_record - AssertionError: retake the adoption record, not only its provenance
+13490: 2026-12-08T07:05:12.5817208Z FAILED tests/test_boundary_adoption_package.py::test_the_provenance_control_surfaces_input_and_wording_drift_in_scratch - AssertionError: assert {'differs', 'matches'} == {'matches'}
+13500: 2026-12-08T07:05:12.5818124Z FAILED tests/test_check_release_metadata.py::test_repository_passes - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+13511: 2026-12-08T07:05:12.5820139Z FAILED tests/test_ci_held_owner_packet.py::test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole - AssertionError: assert ['docs/observ...-in-history`'] == []
+13524: 2026-12-08T07:05:12.5822328Z FAILED tests/test_ci_held_owner_packet.py::test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held - AssertionError: assert ['docs/observ...-in-history`'] == []
+13537: 2026-12-08T07:05:12.5825170Z FAILED tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed - AssertionError: assert ([{'archived': False, 'cited_as': '.git/objects/info/alternates', 'role': 'independent-verifier-report', 'state': 'neit...neither', ...}, {'archived': False, 'cited_as': 'validate.log', 'role': 'integration-report', 'state': 'neither', ...}] and False)
+13539: 2026-12-08T07:05:12.5825820Z FAILED tests/test_ci_held_owner_packet.py::test_nothing_was_decided_and_nothing_knows_the_packet - AssertionError: assert 1 == 0
+13542: 2026-12-08T07:05:12.5826457Z FAILED tests/test_ci_held_owner_packet.py::test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing - AssertionError: assert (['docs/observ...-in-history`'] == []
+13555: 2026-12-08T07:05:12.5828644Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history - assert False
+13557: 2026-12-08T07:05:12.5829347Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state - assert ([] == []
+13562: 2026-12-08T07:05:12.5830434Z FAILED tests/test_ci_held_owner_packet.py::test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused - AssertionError: assert ['docs/observ...-in-history`'] == []
+13575: 2026-12-08T07:05:12.5832610Z FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_row_uses_d246_provenance_not_verbatim_history - assert False is True
+13576: 2026-12-08T07:05:12.5832949Z FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_provenance_control_fires_on_staleness_and_input_drift - assert True is False
+13577: 2026-12-08T07:05:12.5834315Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_corpus_has_no_missing_or_extra_mutant_keys - AssertionError: the baseline comparison is missing 154 mutant key(s) from the current corpus; first: [('control:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.all_ok', 'control'), ('dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run', 'dated-foreign'), ('dated-foreign:docs/AVAILABILITY.json:added.held', 'dated-foreign')]; rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+14214: 2026-12-08T07:05:12.5897789Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_rules_1_22_corpus_has_no_missing_or_extra_mutant_keys - AssertionError: the rules-1-22 comparison is missing 154 mutant key(s) from the current corpus; first: [('control:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.all_ok', 'control'), ('dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run', 'dated-foreign'), ('dated-foreign:docs/AVAILABILITY.json:added.held', 'dated-foreign')]; rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+14851: 2026-12-08T07:05:12.5964063Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_is_the_same_corpus_against_an_earlier_gate - AssertionError: rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+22545: 2026-12-08T07:05:12.6698777Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_baseline_page_reads_each_survivor_the_way_the_main_report_does - KeyError: 'dated-foreign:docs/AVAILABILITY.json:closes_the_held_run'
+22546: 2026-12-08T07:05:12.6699331Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it - AssertionError: assert '332de56d00de...d1b7f0bcc016b' == '89541b1af8ac...0e54d77d6ef4b'
+22550: 2026-12-08T07:05:12.6700133Z FAILED tests/test_fuzz_registered_boundaries.py::test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against - assert ['record:data...on_rate', ...] == ['record:data...on_rate', ...]
+24793: 2026-12-08T07:05:12.7047606Z FAILED tests/test_held_run_report_wording.py::test_the_committed_truth_is_the_openly_pinned_one - AssertionError: assert {'release': (...draw': (0, 4)} == {'release': (...draw': (0, 4)}
+24817: 2026-12-08T07:05:12.7049795Z FAILED tests/test_held_run_report_wording.py::test_zero_exits_under_retain_are_not_closed_states_not_passes - AssertionError: assert 2 == 3
+24819: 2026-12-08T07:05:12.7050422Z FAILED tests/test_heldrun_rehearsal_execution_readiness.py::test_committed_generated_files_are_current - assert '{\n "authori...dossier"\n}\n' == '{\n "authori...dossier"\n}\n'
+24826: 2026-12-08T07:05:12.7051563Z FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+24837: 2026-12-08T07:05:12.7053294Z FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+24840: 2026-12-08T07:05:12.7054035Z FAILED tests/test_history_waiver_followup.py::test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands - AssertionError: run `make waiver-followup-rehearse`
+24845: 2026-12-08T07:05:12.7054960Z FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history - AssertionError: run `make waiver-followup-rehearse`
+24857: 2026-12-08T07:05:12.7056144Z FAILED tests/test_history_waiver_owner.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+24860: 2026-12-08T07:05:12.7057056Z FAILED tests/test_history_waiver_owner.py::test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now - AssertionError: run `make waiver-runbook-rehearse`
+24865: 2026-12-08T07:05:12.7058705Z FAILED tests/test_postdelete_negative_evidence.py::test_the_negative_run_is_visible_in_the_older_rule_comparison_without_changing_its_negative_result - assert 'preserved wave-19 and first wave-21 records' in "a rehearsal's record is committed as the record only when it holds, so the committed records are not a sample of rehe...tion logs are preserved beside their records, and this comparison reads only the rule-decision shape, deciding nothing"
+24866: 2026-12-08T07:05:12.7059134Z FAILED tests/test_registered_boundaries.py::test_no_dated_record_gains_a_one_word_boolean_key - AssertionError: assert {'docs/AVAILA...loaded'}, ...} == {'docs/AVAILA...loaded'}, ...}
+24941: 2026-12-08T07:05:12.7065586Z FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+24952: 2026-12-08T07:05:12.7067429Z FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+24963: 2026-12-08T07:05:12.7069585Z FAILED tests/test_validation_log_hosted_artifact.py::test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_rewritten - AssertionError: assert ['47569991540...0021766', ...] == ['47569991540...0021766', ...]
+24979: 2026-12-08T07:05:12.7071111Z FAILED tests/test_w20_integration_audit.py::test_the_boundary_digest_and_corpus_debt_is_derived_not_asserted - AssertionError: assert ['docs/bounda...ECISION.json'] == []
+24988: 2026-12-08T07:05:12.7072535Z FAILED tests/test_w20_integration_audit.py::test_open_items_are_exactly_the_machine_derived_residual_debt - AssertionError: assert 'B2:registered-boundary-downstream-evidence-stale' not in ['B2:registered-boundary-downstream-evidence-stale', 'B4:red-tail-and-operational-cascade-incomplete']
+24989: 2026-12-08T07:05:12.7072676Z =========== 37 failed, 4042 passed, 9 skipped in 2327.89s (0:38:47) ============
+24990: 2026-12-08T07:05:14.7638892Z make: *** [Makefile:77: test] Error 1
+```
+
+Run 48005127732 on `ad60a7672fb0`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 252 lines and 20951 bytes (SHA-256 `a7badb97cc0948039b784106fe64e23ea91e311f050d2dc176123591c78e4fee`,
+as served 2026-12-08T09:47:26Z).
+
+```
+```
+
+Run 48016553768 on `ea24883a2c5f`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 254 lines and 20845 bytes (SHA-256 `eb34563e593ab4f904538e89a649c61e8a01e65defd08495e9ba71063b77e7b5`,
+as served 2026-12-08T09:47:30Z).
+
+```
+```
+
+Run 48016553768 on `ea24883a2c5f`, job `validate`: the 20 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 2100 lines and 238736 bytes (SHA-256 `9427747ebc6165a28b25726e713094a8a917316844dea2a509b05f1fdc4b1201`,
+as served 2026-12-08T09:47:30Z).
+
+```
+1834: 2026-12-08T08:39:56.6961160Z FAILED tests/test_check_release_metadata.py::test_repository_passes - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+1845: 2026-12-08T08:39:56.6963792Z FAILED tests/test_ci_held_owner_packet.py::test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole - AssertionError: assert ['docs/observ...-in-history`'] == []
+1858: 2026-12-08T08:39:56.6967053Z FAILED tests/test_ci_held_owner_packet.py::test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held - AssertionError: assert ['docs/observ...-in-history`'] == []
+1871: 2026-12-08T08:39:56.6970686Z FAILED tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed - AssertionError: assert ([{'archived': False, 'cited_as': '.git/objects/info/alternates', 'role': 'independent-verifier-report', 'state': 'neit...neither', ...}, {'archived': False, 'cited_as': 'validate.log', 'role': 'integration-report', 'state': 'neither', ...}] and False)
+1873: 2026-12-08T08:39:56.6971997Z FAILED tests/test_ci_held_owner_packet.py::test_nothing_was_decided_and_nothing_knows_the_packet - AssertionError: assert 1 == 0
+1876: 2026-12-08T08:39:56.6972876Z FAILED tests/test_ci_held_owner_packet.py::test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing - AssertionError: assert (['docs/observ...-in-history`'] == []
+1889: 2026-12-08T08:39:56.6975922Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history - assert False
+1891: 2026-12-08T08:39:56.6977017Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state - assert ([] == []
+1896: 2026-12-08T08:39:56.6978322Z FAILED tests/test_ci_held_owner_packet.py::test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused - AssertionError: assert ['docs/observ...-in-history`'] == []
+1909: 2026-12-08T08:39:56.6981599Z FAILED tests/test_heldrun_rehearsal_execution_readiness.py::test_committed_generated_files_are_current - assert '{\n "authori...dossier"\n}\n' == '{\n "authori...dossier"\n}\n'
+1949: 2026-12-08T08:39:56.6988464Z FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+1960: 2026-12-08T08:39:56.6991080Z FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+1963: 2026-12-08T08:39:56.6992199Z FAILED tests/test_history_waiver_followup.py::test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands - AssertionError: run `make waiver-followup-rehearse`
+1968: 2026-12-08T08:39:56.6993629Z FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history - AssertionError: run `make waiver-followup-rehearse`
+1978: 2026-12-08T08:39:56.6995122Z FAILED tests/test_history_waiver_owner.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+1981: 2026-12-08T08:39:56.6996148Z FAILED tests/test_history_waiver_owner.py::test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now - AssertionError: run `make waiver-runbook-rehearse`
+1986: 2026-12-08T08:39:56.6997702Z FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+1997: 2026-12-08T08:39:56.7000410Z FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+2008: 2026-12-08T08:39:56.7013501Z =========== 18 failed, 4075 passed, 9 skipped in 1806.39s (0:30:06) ============
+2009: 2026-12-08T08:39:58.7995534Z make: *** [Makefile:77: test] Error 1
+```
+
+Run 48022881658 on `e4e4588b8c37`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 251 lines and 20608 bytes (SHA-256 `db25fb701821fd4ab3eb04a1db7f7b7d2e7c7867a37824ca29eabddf9ed0af55`,
+as served 2026-12-08T09:47:34Z).
+
+```
+```
+
 ## Artifacts the observed runs uploaded
 
 Names and digests as GitHub listed them. The files are not copied here: a run's reports, when
@@ -2183,3 +2613,23 @@ committed, are under `docs/observations/ci-runs/` and held by `make check-ci-obs
 | 47742503708 | `validation-log-186e405d145f3f3b142ad2335094414f607b0d23` | 2088 | `sha256:99dcc2275642b6c9b4fba63140662b9be87c5877b5db174019b0c0911c182519` | 2027-03-07T03:27:24Z |
 | 47786159957 | `ci-provenance-3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312` | 8220 | `sha256:13e184955958c8e3b6ac1898c183bf071c3469f7951fc7821bd3b28e84e72a3b` | 2027-03-07T09:03:38Z |
 | 47786159957 | `validation-log-3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312` | 109131 | `sha256:48f6644e560f5c2330375dc26f1e66400f7dae6a57b8e2ed18e34b62c6d035e0` | 2027-03-07T09:03:38Z |
+| 47998147248 | `ci-provenance-75390920f216ac822690d7f4a9a3133166616bf1` | 8208 | `sha256:c92e5a640e45cf1b7f8e77c3f5d5fa3c26c648778c96c01123680b94edebcd0a` | 2027-03-08T05:56:22Z |
+| 47998147248 | `validation-log-75390920f216ac822690d7f4a9a3133166616bf1` | 108127 | `sha256:688e1a24aa50add7cf5f6dfb01a119eb03071049717039ddf2a93dcf12628616` | 2027-03-08T05:56:22Z |
+| 47998399789 | `ci-provenance-8125d58ebb869bb35af5230a350b518f95529a67` | 8233 | `sha256:6066e6f73b8a3d540e50ee58f83bb881b229a75fd1dacd7597afccd9e13af3c6` | 2027-03-08T05:58:24Z |
+| 47998399789 | `validation-log-8125d58ebb869bb35af5230a350b518f95529a67` | 108525 | `sha256:7547e206fb1284d9143fe1ae5145a6cbf0212ff06a583aaae09123c09dfd60c0` | 2027-03-08T05:58:24Z |
+| 47998486827 | `ci-provenance-274c1de5424bdf209168c3d712ba61f039836384` | 8220 | `sha256:5e4a087556412af2207614f770d36bc3d26c5d35ac73b294b35d73507ad12581` | 2027-03-08T05:59:07Z |
+| 47998486827 | `validation-log-274c1de5424bdf209168c3d712ba61f039836384` | 108516 | `sha256:a3bdd12434229166fb67534642bcab83b4ca89fe0c760490e4669eaf40f0653d` | 2027-03-08T05:59:07Z |
+| 47999168547 | `ci-provenance-a24787f460af0340ce3971d81b88b389fb43c195` | 8219 | `sha256:fb008cd889a84dcee03a6b27e6b18adc293207432c1e8437ae02602202d32ced` | 2027-03-08T06:04:09Z |
+| 47999168547 | `validation-log-a24787f460af0340ce3971d81b88b389fb43c195` | 108426 | `sha256:66bf4927cbacd674133bd74048cd9943b1e83f47f60f562d32be994464593325` | 2027-03-08T06:04:09Z |
+| 48000225734 | `ci-provenance-1c0bcc8430ca5cc874e62eb260955eb6a4c95491` | 8207 | `sha256:d01a5544d1dc6444090c6d87827e1f1638c6640e13411f90928aa9256d3488fb` | 2027-03-08T06:11:51Z |
+| 48000225734 | `validation-log-1c0bcc8430ca5cc874e62eb260955eb6a4c95491` | 3877 | `sha256:1f1249501e43a53ca0200addaa05f22034fd52cc39f1bd3ec070c42264310ee5` | 2027-03-08T06:11:51Z |
+| 48001500699 | `ci-provenance-34f034c4f329aa912fcf20057046cda048fb6b44` | 8253 | `sha256:f42a8cb47c2c93baf3bbe744b365b1c4c28d74fc7e4079e7b07c051371aa01c2` | 2027-03-08T06:21:06Z |
+| 48001500699 | `validation-log-34f034c4f329aa912fcf20057046cda048fb6b44` | 107992 | `sha256:0156328384a5a706d06134e3c16fecff4438c8c31b6f32e6c6219586a0623294` | 2027-03-08T06:21:06Z |
+| 48001894233 | `ci-provenance-add3d51128ef73c78b2ccc921837ebf45b2d3217` | 8219 | `sha256:611e76fd02114de58aba803d16a3dfe1fc842c8304836661a35b1fe5ef7435b3` | 2027-03-08T06:23:54Z |
+| 48001894233 | `validation-log-add3d51128ef73c78b2ccc921837ebf45b2d3217` | 111712 | `sha256:cb9e6e9aed5afec7d37a4edddf6253dec994449ea76e79de35e7b58fa2d9e8f4` | 2027-03-08T06:23:54Z |
+| 48005127732 | `ci-provenance-ad60a7672fb06db74c27c0c7ea6c02fa6c32a94b` | 8260 | `sha256:df9c48f2a4a13678839105cec4ff2fad3c5ef129dca760073d958a7849b9ae47` | 2027-03-08T06:47:27Z |
+| 48005127732 | `validation-log-ad60a7672fb06db74c27c0c7ea6c02fa6c32a94b` | 5294 | `sha256:0245f3dd54ecb444ed94737c74701a1c1dd197eabe9ef3fc51ccbb2a83ff919f` | 2027-03-08T06:47:27Z |
+| 48016553768 | `ci-provenance-ea24883a2c5fe17b4dea75d368e1c04d4a1830b3` | 8218 | `sha256:ac69548f14d22dd90037d014ec825dde9a6cd339933bd9d6ee7cb63b5a29f701` | 2027-03-08T08:07:03Z |
+| 48016553768 | `validation-log-ea24883a2c5fe17b4dea75d368e1c04d4a1830b3` | 12151 | `sha256:f3ee70ce0c1d49cbae8e1fc2e10fee825e408fcc7a3170765e68d4268bfb2436` | 2027-03-08T08:07:03Z |
+| 48022881658 | `ci-provenance-e4e4588b8c37f099ebd2997a7b29e67968bc5acc` | 8219 | `sha256:80b9b2635d009ae77c04189b4950e29c9a4a2f262dd3b6dad87b1a173a211d0b` | 2027-03-08T08:47:06Z |
+| 48022881658 | `validation-log-e4e4588b8c37f099ebd2997a7b29e67968bc5acc` | 5297 | `sha256:e8db17de678b97a3eea5fbc96f411c911bef678589848298f5664dd59da858c2` | 2027-03-08T08:47:06Z |
