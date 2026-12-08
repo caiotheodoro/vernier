@@ -26,6 +26,7 @@ import json
 import re
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 from typing import Any, cast
 
@@ -42,33 +43,43 @@ OUT_MD = Path("docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.md")
 SCHEMA = "vernier.heavyweight-environment-contract/1"
 CI_INSTALL_COMMAND = 'pip install -e ".[dev,data,stats,probes,judges,cloud]" -c constraints.txt'
 
-# The modules directly imported by scripts/check_dinov2_reextraction.py:environment().  The
-# heavyweight part of the contract is torch/transformers; the rest are named because the same
-# replay cannot start without them either.  `import_name` is the Python module spelling and
-# `distribution` is the packaging spelling pinned by constraints.txt.
+# The modules directly imported by scripts/check_dinov2_reextraction.py:environment(), plus
+# the cloud-only modules that the exact strict-typecheck target must resolve because it includes
+# cloud/.  The heavyweight part of the contract is torch/transformers; aiohttp/modal are not
+# heavyweight, but their absence still makes strict typecheck environmentally unexecutable.  In
+# either case a missing module is provisioning evidence only.  `import_name` is the Python module
+# spelling and `distribution` is the packaging spelling pinned by constraints.txt.
 MODULE_CONTRACT: dict[str, dict[str, Any]] = {
     "numpy": {
         "import_name": "numpy",
         "distribution": "numpy",
         "heavyweight": False,
+        "extra": "probes",
+        "contract_group": "dinov2-replay-and-typecheck",
         "required_for": ["the DINOv2 replay/re-extraction environment report", "the probe replay arithmetic"],
     },
     "pillow": {
         "import_name": "PIL",
         "distribution": "pillow",
         "heavyweight": False,
+        "extra": "probes",
+        "contract_group": "dinov2-replay-and-typecheck",
         "required_for": ["frame decoding and preprocessing behind DINOv2 feature extraction"],
     },
     "scikit-learn": {
         "import_name": "sklearn",
         "distribution": "scikit-learn",
         "heavyweight": False,
+        "extra": "probes",
+        "contract_group": "dinov2-replay-and-typecheck",
         "required_for": ["the committed linear probe behind the DINOv2 prediction replay"],
     },
     "torch": {
         "import_name": "torch",
         "distribution": "torch",
         "heavyweight": True,
+        "extra": "probes",
+        "contract_group": "dinov2-replay-and-typecheck",
         "required_for": [
             "DINOv2 feature extraction",
             "the DINOv2 prediction replay's environment report",
@@ -79,19 +90,45 @@ MODULE_CONTRACT: dict[str, dict[str, Any]] = {
         "import_name": "transformers",
         "distribution": "transformers",
         "heavyweight": True,
+        "extra": "probes",
+        "contract_group": "dinov2-replay-and-typecheck",
         "required_for": [
             "loading the DINOv2 backbone",
             "the DINOv2 prediction replay's environment report",
             "strict typechecking of scripts that import transformers",
         ],
     },
+    "aiohttp": {
+        "import_name": "aiohttp",
+        "distribution": "aiohttp",
+        "heavyweight": False,
+        "extra": "cloud",
+        "contract_group": "strict-typecheck-cloud",
+        "required_for": [
+            "strict typechecking of cloud/modal_qwen3vl.py",
+            "the cloud smoke-test client's HTTP session",
+        ],
+    },
+    "modal": {
+        "import_name": "modal",
+        "distribution": "modal",
+        "heavyweight": False,
+        "extra": "cloud",
+        "contract_group": "strict-typecheck-cloud",
+        "required_for": [
+            "strict typechecking of cloud/modal_qwen3vl.py",
+            "deploying the OpenAI-compatible Qwen3-VL server",
+        ],
+    },
 }
 HEAVYWEIGHT_MODULES = tuple(key for key, row in MODULE_CONTRACT.items() if row["heavyweight"])
+TYPECHECK_CLOUD_MODULES = tuple(key for key, row in MODULE_CONTRACT.items() if row["contract_group"] == "strict-typecheck-cloud")
+TYPECHECK_COMMAND = "python3 -m mypy src/vernier tests scripts cloud"
 DINOV2_TEST = "tests/test_dinov2_reextraction.py"
 W20_AUDIT_TEST = "tests/test_w20_integration_audit.py"
 EXPECTED_SNAPSHOT_TARGETS = {"check-hf-publish", "check-release-metadata"}
 
-_MYPY_ERROR = re.compile(r"^(scripts/[^\s:]+):(\d+): error: (.+?) \[([A-Za-z0-9_-]+)\]\s*$", re.M)
+_MYPY_ERROR = re.compile(r"^((?:src|tests|scripts|cloud)/[^\s:]+):(\d+): error: (.+?) \[([A-Za-z0-9_-]+)\]\s*$", re.M)
 _MODULE_NOT_FOUND = re.compile(r"ModuleNotFoundError: No module named '([^']+)'")
 _FAILED_TEST_FILE = re.compile(r"^FAILED (tests/[\w.]+\.py)::", re.M)
 
@@ -113,9 +150,16 @@ def _constraint_pin(root: Path, distribution: str) -> str | None:
     return None
 
 
+def _declared_in_extra(root: Path, distribution: str, extra: str) -> bool:
+    """Whether pyproject names this exact distribution in the named optional-dependencies extra."""
+    parsed = tomllib.loads((root / "pyproject.toml").read_text())
+    requirements = parsed.get("project", {}).get("optional-dependencies", {}).get(extra, [])
+    prefix = distribution.lower()
+    return any(str(requirement).lower().startswith(prefix) for requirement in requirements)
+
+
 def contract_surface(root: Path) -> dict[str, Any]:
     """The declared contract, tied to the files that declare it rather than typed from memory."""
-    pyproject = (root / "pyproject.toml").read_text()
     workflow = (root / ".github/workflows/ci.yml").read_text()
     rows = []
     for key, spec in MODULE_CONTRACT.items():
@@ -126,8 +170,13 @@ def contract_surface(root: Path) -> dict[str, Any]:
                 "import_name": spec["import_name"],
                 "distribution": distribution,
                 "heavyweight": spec["heavyweight"],
+                "contract_group": spec["contract_group"],
+                "declaring_extra": spec["extra"],
                 "required_for": list(spec["required_for"]),
-                "declared_in_probes_extra": f'"{distribution}>=' in pyproject,
+                # Kept under its wave-22 name because the registered-boundary boolean inventory
+                # already admits it. It remains a literal fact about the probes extra;
+                # `declaring_extra` says where the module's contract declaration belongs.
+                "declared_in_probes_extra": _declared_in_extra(root, distribution, "probes"),
                 "constraint_pin": _constraint_pin(root, distribution),
             }
         )
@@ -135,8 +184,18 @@ def contract_surface(root: Path) -> dict[str, Any]:
         "install_command": CI_INSTALL_COMMAND,
         "ci_workflow_carries_install_command": CI_INSTALL_COMMAND in workflow,
         "modules": rows,
+        "strict_typecheck": {
+            "command": TYPECHECK_COMMAND,
+            "command_surfaces": ["src/vernier", "tests", "scripts", "cloud"],
+            "cloud_modules": list(TYPECHECK_CLOUD_MODULES),
+            "heavyweight_modules": list(HEAVYWEIGHT_MODULES),
+            "truthful_boundary": (
+                "If this command cannot resolve aiohttp, modal, torch or another contract module, the execution is an "
+                "environment-provisioning defect: it establishes neither strict-type cleanliness nor a strict-type regression"
+            ),
+        },
         "reading": (
-            "Full validation requires the project environment CI installs, including the probes extra; "
+            "Full validation requires the project environment CI installs, including the probes and cloud extras; "
             "a missing declared module is an environment-provisioning defect before it is any scientific or content result"
         ),
     }
@@ -174,6 +233,8 @@ def environment_probe(root: Path = ROOT) -> dict[str, Any]:
                 "import_name": import_name,
                 "distribution": distribution,
                 "heavyweight": spec["heavyweight"],
+                "contract_group": spec["contract_group"],
+                "declaring_extra": spec["extra"],
                 "present": present,
                 "distribution_version": version,
                 "constraint_pin": constraint_pin,
@@ -234,6 +295,32 @@ def _source_line(root: Path, rel: str, line_number: int, source_revision: str | 
         return ""
 
 
+def _contract_module_key(module: str | None) -> str | None:
+    if module is None:
+        return None
+    for key, spec in MODULE_CONTRACT.items():
+        import_name = cast(str, spec["import_name"])
+        if module == import_name or module.startswith(import_name + "."):
+            return key
+    return None
+
+
+def _contract_module_in_source(source_line: str) -> str | None:
+    for key, spec in MODULE_CONTRACT.items():
+        if cast(str, spec["import_name"]) in source_line:
+            return key
+    return None
+
+
+def _missing_module_classification(key: str, cascade: bool = False) -> str:
+    prefix = "cascade of a missing declared" if cascade else "missing declared"
+    if key in HEAVYWEIGHT_MODULES:
+        return f"{prefix} heavyweight module"
+    if key in TYPECHECK_CLOUD_MODULES:
+        return f"{prefix} strict-typecheck cloud module"
+    return f"{prefix} contract module"
+
+
 def analyze_mypy(root: Path, log_text: str, source_revision: str | None = None) -> dict[str, Any]:
     """Classify the typecheck output in a validation log.
 
@@ -255,10 +342,12 @@ def analyze_mypy(root: Path, log_text: str, source_revision: str | None = None) 
         module_match = re.search(r'module named "([^"]+)"', message)
         module = module_match.group(1) if module_match else None
         source_line = _source_line(root, path, line_number, source_revision)
-        if code == "import-not-found" and module in HEAVYWEIGHT_MODULES:
-            classification = "missing declared heavyweight module"
-        elif code == "unused-ignore" and any(name in source_line for name in HEAVYWEIGHT_MODULES):
-            classification = "cascade of a missing declared heavyweight module"
+        module_key = _contract_module_key(module)
+        cascade_key = _contract_module_in_source(source_line)
+        if code == "import-not-found" and module_key is not None:
+            classification = _missing_module_classification(module_key)
+        elif code == "unused-ignore" and cascade_key is not None:
+            classification = _missing_module_classification(cascade_key, cascade=True)
         else:
             classification = "content/type defect"
             content_errors.append(f"{path}:{line_number}")
@@ -275,7 +364,7 @@ def analyze_mypy(root: Path, log_text: str, source_revision: str | None = None) 
         )
     if errors and not content_errors:
         classification = "environment provisioning defect"
-        basis = "every observed mypy error is a missing declared torch/transformers import or its source-line cascade"
+        basis = "every observed mypy error is a missing declared contract-module import or its source-line cascade"
     elif errors:
         classification = "mixed environment/content failure"
         basis = "at least one observed mypy error is not explained by the declared dependency contract"
@@ -408,6 +497,8 @@ def build(root: Path) -> dict[str, Any]:
             "the same negative rehearsal independently carries post-removal file/cascade shape failures and the wave-20 audit failure; those are not environmental and are not excused",
             "provisioning the dependencies would make the rows executable evidence; it would not by itself make the rehearsal hold",
             "a future heavyweight validation started without this contract is a provisioning refusal, not a completed negative rehearsal",
+            "the exact strict-typecheck target includes cloud/, so lightweight cloud-only aiohttp/modal are part of its executable environment even though they are not heavyweight scientific-replay dependencies",
+            "a strict-typecheck run stopped by missing aiohttp, modal, torch or another contract module is evidence neither of type cleanliness nor of a type regression; scoped mypy over other files remains scoped evidence only",
         ],
     }
 
@@ -430,12 +521,12 @@ def render(record: dict[str, Any]) -> str:
         "",
         f"Full validation's dependency contract is the CI install command `{contract['install_command']}`. The workflow carries that command: `{str(contract['ci_workflow_carries_install_command']).lower()}`.",
         "",
-        "| module | import name | heavyweight | constraint pin | required for |",
-        "|---|---|---:|---|---|",
+        "| module | import name | contract group | declaring extra | heavyweight | constraint pin | required for |",
+        "|---|---|---|---|---:|---|---|",
     ]
     for row in contract["modules"]:
         lines.append(
-            f"| `{row['name']}` | `{row['import_name']}` | {str(row['heavyweight']).lower()} | `{row['constraint_pin']}` | {'; '.join(row['required_for'])} |"
+            f"| `{row['name']}` | `{row['import_name']}` | `{row['contract_group']}` | `{row['declaring_extra']}` | {str(row['heavyweight']).lower()} | `{row['constraint_pin']}` | {'; '.join(row['required_for'])} |"
         )
     lines.extend(
         [
@@ -443,6 +534,12 @@ def render(record: dict[str, Any]) -> str:
             contract["reading"] + ".",
             "",
             "The machine-readable probe is `python3 scripts/heavyweight_environment_contract.py --probe`. It writes nothing. A nonzero probe means the current Python cannot produce full-validation evidence until provisioned; it is not itself a negative validation result.",
+            "",
+            "## Strict-typecheck environment boundary",
+            "",
+            f"The exact Makefile command is `{contract['strict_typecheck']['command']}`. Because its surfaces are {', '.join(f'`{surface}`' for surface in contract['strict_typecheck']['command_surfaces'])}, the cloud modules {_rows(contract['strict_typecheck']['cloud_modules'])} are part of strict typecheck's executable environment even though they are lightweight deployment/client modules. The heavyweight modules are {_rows(contract['strict_typecheck']['heavyweight_modules'])}.",
+            "",
+            contract["strict_typecheck"]["truthful_boundary"] + ".",
             "",
             "## Preserved wave-22 negative evidence read through the contract",
             "",
@@ -510,9 +607,21 @@ def check(root: Path) -> list[str]:
     contract = record["dependency_contract"]
     if not contract["ci_workflow_carries_install_command"]:
         problems.append("the CI workflow does not carry the install command the contract names")
+    makefile = (root / "Makefile").read_text()
+    pyproject = (root / "pyproject.toml").read_text()
+    if contract["strict_typecheck"]["command"] not in makefile:
+        problems.append("the Makefile typecheck target is not the exact strict-typecheck command the contract names")
+    if not re.search(r"(?ms)^\[tool\.mypy\].*?^strict = true$", pyproject):
+        problems.append("pyproject.toml no longer declares strict mypy")
+    if "neither strict-type cleanliness nor a strict-type regression" not in contract["strict_typecheck"]["truthful_boundary"]:
+        problems.append("the strict-typecheck boundary no longer refuses both cleanliness and regression readings of an environment failure")
     for row in contract["modules"]:
-        if not row["declared_in_probes_extra"] or row["constraint_pin"] is None:
-            problems.append(f"dependency `{row['name']}` is not both declared in the probes extra and pinned in constraints.txt")
+        if row["constraint_pin"] is None:
+            problems.append(f"dependency `{row['name']}` is not pinned in constraints.txt")
+        if not _declared_in_extra(root, row["distribution"], row["declaring_extra"]):
+            problems.append(f"dependency `{row['name']}` is not declared in the `{row['declaring_extra']}` extra")
+        if row["declaring_extra"] == "probes" and row["declared_in_probes_extra"] is not True:
+            problems.append(f"dependency `{row['name']}` belongs to the probes extra but is not declared there")
     w22 = record["wave22_negative_rehearsal"]
     if w22["validate_log_sha256_in_record"] != w22["validate_log_sha256_of_preserved_bytes"]:
         problems.append("the preserved validation log is not the bytes the negative record pins")
