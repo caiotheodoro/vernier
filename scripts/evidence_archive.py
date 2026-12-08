@@ -273,7 +273,7 @@ _HYPOTHETICAL_RUN_ID = re.compile(r"\bhypothetical\s+run\s+(?<![\da-f.])(\d{11})
 # GitHub artifact ids and workflow-run ids are both eleven-digit decimal identifiers, but they
 # are different namespaces. A report that explicitly calls one an artifact is not claiming that
 # number as hosted-run evidence, and asking the runs API for it can only produce a spurious 404.
-_ARTIFACT_ID = re.compile(r"\bartifact\s+`?(?<![\da-f.])(\d{11})(?![\da-f.])`?", re.IGNORECASE)
+_ARTIFACT_ID = re.compile(r"\bartifact(?:\s+is)?\s+`?(?<![\da-f.])(\d{11})(?![\da-f.])`?", re.IGNORECASE)
 # Words by which a report says a run it names had not ended when the report was written.
 _UNFINISHED = re.compile(
     r"in[ _-]progress|not (?:yet )?(?:finished|concluded|completed)|unfinished|still running|queued|no conclusion|unobserved|read to completion",
