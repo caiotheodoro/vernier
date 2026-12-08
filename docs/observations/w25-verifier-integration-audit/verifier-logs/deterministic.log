@@ -1,0 +1,30 @@
+python3 scripts/check_deterministic_artifacts.py 
+deterministic-artifacts: DRIFT v2-manifests: generator exited 1:   File "/home/ubuntu/repos/w25-shared-work/vernier-verifier/scripts/build_v2_r2_manifests.py", line 59, in <module> |     from vernier.models import FrameRef | ModuleNotFoundError: No module named 'vernier'
+deterministic-artifacts: fixtures: regenerates byte for byte
+deterministic-artifacts: agreement: regenerates byte for byte
+deterministic-artifacts: margin: regenerates byte for byte
+deterministic-artifacts: cluster-posthoc: regenerates byte for byte
+deterministic-artifacts: net-overcall: regenerates byte for byte
+deterministic-artifacts: rater-review-sensitivity: regenerates byte for byte
+deterministic-artifacts: judge-error-dependence: regenerates byte for byte
+deterministic-artifacts: deff-jackknife-coverage: regenerates byte for byte
+deterministic-artifacts: ppi-coverage: regenerates byte for byte
+deterministic-artifacts: ppi-coverage-profile: regenerates byte for byte
+deterministic-artifacts: ppi-coverage-surface: regenerates byte for byte
+deterministic-artifacts: coverage-caveat: regenerates byte for byte
+deterministic-artifacts: h6-diagnostics: regenerates byte for byte
+deterministic-artifacts: uncertainty: regenerates byte for byte
+deterministic-artifacts: h6-all-labels: regenerates byte for byte
+deterministic-artifacts: card: regenerates byte for byte
+deterministic-artifacts: posthoc-companion: regenerates byte for byte
+deterministic-artifacts: paper-tables: regenerates byte for byte
+deterministic-artifacts: space-stats: regenerates byte for byte
+deterministic-artifacts: registered-boundaries: regenerates byte for byte
+h6-predictions-replay: h6_a8_predictions.holdout: 150 frames, 0 class change(s), 150 confidence(s) bit-identical, max abs confidence diff 0.000e+00 (tolerance 1e-09)
+h6-predictions-replay: h6_a8_predictions.gold: 93 frames, 0 class change(s), 93 confidence(s) bit-identical, max abs confidence diff 0.000e+00 (tolerance 1e-09)
+h6-predictions-replay: h6_all_labels_predictions.gold: 153 frames, 0 class change(s), 153 confidence(s) bit-identical, max abs confidence diff 0.000e+00 (tolerance 1e-09)
+h6-predictions-replay: the committed predictions are the committed probe's on the committed features.
+deterministic-artifacts: REFUSING, 1 of 21 generator(s) drifted and 0 of 1 numeric check(s) disagreed.
+deterministic-artifacts: h6-predictions-replay: agrees within its stated tolerances
+deterministic-artifacts: not run: ['h2-replay-S10k-U', 'h2-replay-S10k-S', 'dinov2-reextraction']
+make: *** [Makefile:965: check-deterministic] Error 1

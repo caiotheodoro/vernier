@@ -1,0 +1,333 @@
+{
+  "accepted_lane_heads": [
+    {
+      "branch": "hillclimb/w25/vernier-space-publishplan-bytepin-environmentdrift-repair",
+      "head": "7906d4cf7afa4b841c2326dcf03462b9e67e65c9"
+    },
+    {
+      "branch": "hillclimb/w25/vernier-wave24-redtest-18failure-triage-repair",
+      "head": "39bcbc5bd2dd98da1b6a827f9ec09a29ffcff86d"
+    },
+    {
+      "branch": "hillclimb/w25/vernier-redartifact-48016553768-archive-accretion",
+      "head": "20ec376972bcc84fa7bdb5a83a9f1ff847f21e88"
+    },
+    {
+      "branch": "hillclimb/w25/vernier-finalrun-48022881658-completion-ledger-endgame",
+      "head": "6c674290a6cb04ef2e648abfc667c1bb8544b875"
+    },
+    {
+      "branch": "hillclimb/w25/vernier-HEAVY_ALLOWED-postdelete-rehearsal-currentcontent-retake",
+      "head": "92fecd7e9fa0bb78ec2ff220124dabfe87054e49"
+    },
+    {
+      "branch": "hillclimb/w25/vernier-runbook-rehearsal-closeorder-conditional",
+      "head": "e3e5208ea2fe79ae72e479df11ffa128ced922a7"
+    },
+    {
+      "branch": "hillclimb/w25/vernier-heldrun-ownerpacket-inhistory-rehearsal-repair",
+      "head": "e237ba03060509d9f0d541050f1ea085d8db3d63"
+    },
+    {
+      "branch": "hillclimb/w25/vernier-focusedcommand-mirror-alternates-hygiene",
+      "head": "334afba861576c075c28f6a1382c86b7d77a2257"
+    },
+    {
+      "branch": "hillclimb/w25/vernier-adversarial-w24-verifier-integration-audit",
+      "head": "a6cf8803c6a9da504cdd21dfd5940e441fe3202e"
+    }
+  ],
+  "audited_integration_head": "b4f11d827b61c192adc3b5fddb030d969a6268ed",
+  "base_commit": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+  "blocking_findings": [
+    {
+      "id": "B1",
+      "summary": "no green exact-head validation exists or can exist for the integrated lineage"
+    },
+    {
+      "id": "B2",
+      "summary": "close execution remains correctly stopped, with ordered rehearsal/snapshot debt"
+    }
+  ],
+  "close_order_facts": {
+    "close_audit_open_item": "B2:held-run-history-rehearsal-stale",
+    "close_chain": {
+      "phases": 25,
+      "records": 17,
+      "refused_orders": 27
+    },
+    "next_required_phase": "post-delete-rehearsal"
+  },
+  "independent_checks": {
+    "archive_citations_wave24": {
+      "artifact_member_backings": 2,
+      "neither_held_nor_declared_not_held": 0,
+      "scratch_citations": 1
+    },
+    "changed_test_surface": {
+      "failed": 0,
+      "files": 17,
+      "passed": 377,
+      "seconds": 84.49
+    },
+    "deterministic": {
+      "excluded_not_run": [
+        "h2-replay-S10k-U",
+        "h2-replay-S10k-S",
+        "dinov2-reextraction"
+      ],
+      "generators": 21,
+      "h6_gold_confidences": 153,
+      "h6_max_abs_diff": 0.0,
+      "result": "passed_at_final_head"
+    },
+    "full_typecheck": "environmentally unverified in both directions",
+    "scoped_mypy_files": [
+      "scripts/evidence_archive.py",
+      "scripts/ci_red_history.py",
+      "scripts/w24_verifier_integration_audit.py",
+      "scripts/focused_pytest_command_manifest.py"
+    ],
+    "scoped_mypy_result": "no issues",
+    "strict_red_ledger": {
+      "observed_at": "2026-12-08T11:25:04Z",
+      "red_runs_kept": 331,
+      "runs_on_history": 396,
+      "runs_read": 436,
+      "taken_at_commit": "5bb533a1e6c07fd7989c8138c5f49911b746cf02",
+      "unobserved_tail_commits": 1
+    }
+  },
+  "integration_report": {
+    "authority": "wave-25 integration report audited by the verifier",
+    "bytes": 16310,
+    "path": "/home/ubuntu/repos/hillclimb-notes/w25-reports/vernier-integration.md",
+    "sha256": "f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff"
+  },
+  "integration_report_claims": {
+    "eighteen_node_reproduction": {
+      "failed": 16,
+      "passed": 2
+    },
+    "evidence_archive_focused_batches": {
+      "passed": 72
+    },
+    "export_space_data_tests": {
+      "passed": 33
+    },
+    "focused_composed_pytest": {
+      "exact_selection_or_argv_recorded": false,
+      "passed": 410,
+      "seconds": 105.41
+    },
+    "full_typecheck_environmental_failure": {
+      "exact_command_output_or_environment_manifest_recorded": false,
+      "missing_distributions": [
+        "aiohttp",
+        "modal",
+        "torch"
+      ]
+    },
+    "scoped_mypy_changed_control_surface": {
+      "exact_file_selection_recorded": false,
+      "passed": true
+    }
+  },
+  "nonblocking_findings": [
+    {
+      "id": "N1",
+      "summary": "the integration composed 410-test batch still lacks a pinned executable command"
+    },
+    {
+      "id": "N2",
+      "summary": "full strict typecheck remains environmentally unverified in both directions"
+    },
+    {
+      "id": "N3",
+      "summary": "heavyweight scientific replay scope remains outside the offline pass"
+    },
+    {
+      "id": "N4",
+      "summary": "the first deterministic failure was verifier-environment noise"
+    },
+    {
+      "id": "N5",
+      "summary": "positive fixed points must not be cited as validation-green evidence"
+    }
+  ],
+  "range_facts": {
+    "commits": 33,
+    "deletions": 365,
+    "files_changed": 95,
+    "insertions": 12345,
+    "merge_commits": 8
+  },
+  "rejected_lane_heads": [
+    {
+      "branch": "hillclimb/w25/vernier-snapshot-ownerpacket-orderboundary-repair",
+      "head": "0dffb94f62c63ab809cf1daab8844ccc7126145c"
+    }
+  ],
+  "rejection_shape": {
+    "reported_reason": "conflicting duplicate implementation of one logical close-order slot, not false observations",
+    "verifier_reported_shared_files": [
+      "docs/CLOSE-CHAIN.md",
+      "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json",
+      "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.md",
+      "docs/POSTDELETE-EXECUTION-READINESS.json",
+      "docs/POSTDELETE-EXECUTION-READINESS.md"
+    ]
+  },
+  "schema": "vernier.w25-verifier-integration-audit-input/1",
+  "source": {
+    "authority": "wave-25 independent verifier report; authoritative input",
+    "bytes": 21351,
+    "path": "/home/ubuntu/repos/hillclimb-notes/w25-reports/vernier-verifier.md",
+    "sha256": "01d057edefdfe2d92dd39539ea9378a88ad85e0552e322b991a3919beb6e6c71"
+  },
+  "verdict": "needs-fix",
+  "verifier_omissions_or_limits": [
+    {
+      "id": "W25-V1",
+      "kind": "omission",
+      "summary": "the verifier reconstructed and ran the 17-file changed-test surface but did not pin its literal argv in an executable manifest"
+    },
+    {
+      "id": "W25-V2",
+      "kind": "limit",
+      "summary": "the verifier could not run full strict typecheck because its fresh environment lacked aiohttp, modal and torch; this is disclosed environmental non-evidence in both directions"
+    },
+    {
+      "id": "W25-V3",
+      "kind": "limit",
+      "summary": "the deterministic gate excludes h2 raw-corpus replay and DINOv2 re-extraction"
+    },
+    {
+      "id": "W25-V4",
+      "kind": "limit",
+      "summary": "the verifier correctly records the first deterministic failure as environment noise rather than branch evidence"
+    },
+    {
+      "id": "W25-V5",
+      "kind": "omission",
+      "summary": "the verifier frozen-path enumeration does not name docs/PREREG-V2.md.sha256 even though project rules treat it as frozen; the direct frozen diff itself was clean"
+    },
+    {
+      "id": "W25-V6",
+      "kind": "omission-repaired-forward",
+      "summary": "the verifier left its check logs only under volatile /tmp/w25-verifier-checks; this lane preserves those bytes noncanonically without treating them as archive closure"
+    }
+  ],
+  "wave25_worker_runs": [
+    {
+      "branch": "hillclimb/w25/vernier-space-publishplan-bytepin-environmentdrift-repair",
+      "conclusion": "cancelled",
+      "head": "7906d4cf7afa4b841c2326dcf03462b9e67e65c9",
+      "jobs": {
+        "history": "success",
+        "space": "success",
+        "validate": "cancelled"
+      },
+      "run_id": 48032364451
+    },
+    {
+      "branch": "hillclimb/w25/vernier-redartifact-48016553768-archive-accretion",
+      "conclusion": "failure",
+      "head": "20ec376972bcc84fa7bdb5a83a9f1ff847f21e88",
+      "jobs": {
+        "history": "success",
+        "space": "failure",
+        "validate": "failure"
+      },
+      "run_id": 48032109432
+    },
+    {
+      "branch": "hillclimb/w25/vernier-finalrun-48022881658-completion-ledger-endgame",
+      "conclusion": "failure",
+      "head": "6c674290a6cb04ef2e648abfc667c1bb8544b875",
+      "jobs": {
+        "history": "success",
+        "space": "failure",
+        "validate": "failure"
+      },
+      "run_id": 48034662097
+    },
+    {
+      "branch": "hillclimb/w25/vernier-HEAVY_ALLOWED-postdelete-rehearsal-currentcontent-retake",
+      "conclusion": "failure",
+      "head": "92fecd7e9fa0bb78ec2ff220124dabfe87054e49",
+      "jobs": {
+        "history": "success",
+        "space": "failure",
+        "validate": "failure"
+      },
+      "run_id": 48033924029
+    },
+    {
+      "branch": "hillclimb/w25/vernier-runbook-rehearsal-closeorder-conditional",
+      "conclusion": "failure",
+      "head": "e3e5208ea2fe79ae72e479df11ffa128ced922a7",
+      "jobs": {
+        "history": "success",
+        "space": "failure",
+        "validate": "failure"
+      },
+      "run_id": 48029939878
+    },
+    {
+      "branch": "hillclimb/w25/vernier-heldrun-ownerpacket-inhistory-rehearsal-repair",
+      "conclusion": "failure",
+      "head": "e237ba03060509d9f0d541050f1ea085d8db3d63",
+      "jobs": {
+        "history": "success",
+        "space": "failure",
+        "validate": "cancelled"
+      },
+      "run_id": 48038376107
+    },
+    {
+      "branch": "hillclimb/w25/vernier-focusedcommand-mirror-alternates-hygiene",
+      "conclusion": "failure",
+      "head": "61991278a2383cff1cf3d6da0c9f460b9593c962",
+      "jobs": {
+        "history": "success",
+        "space": "failure",
+        "validate": "failure"
+      },
+      "run_id": 48033828604
+    },
+    {
+      "branch": "hillclimb/w25/vernier-focusedcommand-mirror-alternates-hygiene",
+      "conclusion": "failure",
+      "head": "334afba861576c075c28f6a1382c86b7d77a2257",
+      "jobs": {
+        "history": "success",
+        "space": "failure",
+        "validate": "cancelled"
+      },
+      "run_id": 48034135756
+    },
+    {
+      "branch": "hillclimb/w25/vernier-adversarial-w24-verifier-integration-audit",
+      "conclusion": "failure",
+      "head": "a6cf8803c6a9da504cdd21dfd5940e441fe3202e",
+      "jobs": {
+        "history": "success",
+        "space": "failure",
+        "validate": "failure"
+      },
+      "run_id": 48035060925
+    },
+    {
+      "branch": "hillclimb/w25/vernier-wave24-redtest-18failure-triage-repair",
+      "conclusion": "failure",
+      "head": "39bcbc5bd2dd98da1b6a827f9ec09a29ffcff86d",
+      "jobs": {
+        "history": "success",
+        "space": "failure",
+        "validate": "cancelled"
+      },
+      "run_id": 48035780718
+    }
+  ]
+}

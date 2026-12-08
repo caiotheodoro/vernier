@@ -35,8 +35,8 @@ _ROOT = Path(__file__).resolve().parent.parent
 INPUT = "docs/observations/focused-pytest-commands/batches.input.json"
 OUT_JSON = "docs/observations/focused-pytest-commands/manifest.json"
 OUT_MD = "docs/observations/focused-pytest-commands/manifest.md"
-INPUT_SCHEMA = "vernier.focused-pytest-command-batches-input/1"
-SCHEMA = "vernier.focused-pytest-command-manifest/1"
+INPUT_SCHEMA = "vernier.focused-pytest-command-batches-input/2"
+SCHEMA = "vernier.focused-pytest-command-manifest/2"
 W24_VERIFIER_SHA256 = "f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6"
 W24_VERIFIER_BYTES = 25552
 REQUIRED_BATCH_IDS = {
@@ -45,6 +45,8 @@ REQUIRED_BATCH_IDS = {
     "w25-clone-mirror-provenance",
     "w25-mirror-ref-repair",
     "w25-w23-verifier-integration-audit",
+    "w25-verifier-changed-test-surface-forward",
+    "w25-integration-composed-410-forward",
 }
 
 
@@ -148,6 +150,12 @@ def input_problems(found: dict[str, Any]) -> list[str]:
             problems.append(f"{batch_id}: evidence_source does not name a pinned source document")
         if not isinstance(row.get("purpose"), str) or len(str(row.get("purpose"))) < 20:
             problems.append(f"{batch_id}: purpose is absent or too vague")
+        selection_provenance = row.get("selection_provenance")
+        if selection_provenance is not None:
+            if not isinstance(selection_provenance, str) or "not the historical" not in selection_provenance or "no historical" not in selection_provenance:
+                problems.append(f"{batch_id}: selection_provenance does not refuse historical-invocation and historical-result overclaims")
+        elif batch_id in {"w25-verifier-changed-test-surface-forward", "w25-integration-composed-410-forward"}:
+            problems.append(f"{batch_id}: forward reconstruction lacks explicit selection provenance")
         result = row.get("result_observation")
         if result is not None:
             if not isinstance(result, dict):
@@ -173,8 +181,8 @@ def input_problems(found: dict[str, Any]) -> list[str]:
             elif isinstance(row, dict):
                 problems.append("an unreconstructed historical row has no integer claimed_passed total")
         totals = sorted(raw_totals)
-        if totals != [157, 298]:
-            problems.append("the unreconstructed historical totals are not the verifier's 157 and 298")
+        if totals != [157, 298, 410]:
+            problems.append("the unreconstructed historical totals are not the verifier-audited 157, 298 and 410")
         for row in historical:
             if not isinstance(row, dict) or "exact test selection" not in str(row.get("reason")):
                 problems.append("an unreconstructed historical row does not name the missing exact test selection")
@@ -220,6 +228,7 @@ def build(root: Path) -> dict[str, Any]:
             "purpose": row["purpose"],
             "evidence_source": row["evidence_source"],
             "evidence_excerpt": row["evidence_excerpt"],
+            "selection_provenance": row.get("selection_provenance"),
             "command": {
                 "working_directory": "repository root",
                 "argv": argv,
@@ -242,7 +251,7 @@ def build(root: Path) -> dict[str, Any]:
         "source_documents": found["source_documents"],
         "batches": batches,
         "unreconstructed_historical_claims": found["unreconstructed_historical_claims"],
-        "historical_boundary": "the wave-24 integration report's 157-passed and 298-passed totals remain non-executable historical claims because their exact selections were not recorded; this manifest does not invent those selections",
+        "historical_boundary": "the wave-24 integration report's 157-passed and 298-passed totals and the wave-25 integration report's 410-passed total remain non-executable historical claims because their exact selections were not recorded; forward reconstruction commands are labelled non-historical and this manifest does not invent those selections",
     }
     return record
 
@@ -272,6 +281,8 @@ def render_md(record: dict[str, Any]) -> str:
             "",
             f"Working directory: {batch['command']['working_directory']}. Static test-function count in the pinned files: {batch['static_test_function_count']}.",
         ]
+        if batch.get("selection_provenance"):
+            lines += ["", f"Selection provenance: {batch['selection_provenance']}."]
         result = batch["result_observation"]
         if result is None:
             lines.append("No execution result is recorded in this manifest for this batch; running the command is still required before any pass claim.")

@@ -151,8 +151,10 @@ def test_lane_accounting_fixed_point_mirror_and_frozen_surfaces_are_derived(repo
     assert focused["wave24_static_test_function_count"] == 66
     assert focused["wave24_recorded_pass_count"] == 66
     assert focused["wave24_command_not_literal_verifier_shell_claim"] is True
-    assert focused["lane_batches_are_single_file_commands_without_result_claims"] is True
-    assert focused["unreconstructed_historical_totals"] == [157, 298]
+    assert focused["lane_batches_are_single_file_commands_without_result_claims"] is False
+    assert focused["original_w25_lane_batches_are_single_file_commands_without_result_claims"] is True
+    assert focused["w25_forward_batches_are_executable_commands_without_result_claims"] is True
+    assert focused["unreconstructed_historical_totals"] == [157, 298, 410]
     assert focused["unreconstructed_historical_totals_visible"] is True
     assert "repaired forward" in focused["classification"]
 

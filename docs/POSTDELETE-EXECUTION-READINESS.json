@@ -2,7 +2,7 @@
   "authority_inputs": [
     {
       "path": "Makefile",
-      "sha256": "6fcaf338d13670d6407665a172f18f9fb29b830dc209a308da8a3b6feb47f9f3"
+      "sha256": "b83bbc0e0ca779ebe9482bb3b12aefbde615405fa2c83032a08d20973f553dd2"
     },
     {
       "path": "docs/observations/waiver-rehearsal/d178-full-run.json",
@@ -66,7 +66,7 @@
     },
     {
       "path": "scripts/close_chain.py",
-      "sha256": "d0c6d828d682efb5f7c89087f37e7f892f4466ca64fa96790750295cb9e9f1c5"
+      "sha256": "105601e52a41067987c0131c47dc562445dc2ed858be74a2672a24c247e29863"
     },
     {
       "path": "scripts/history_waiver_followup.py",

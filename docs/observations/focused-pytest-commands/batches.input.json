@@ -1,93 +1,191 @@
 {
-  "schema": "vernier.focused-pytest-command-batches-input/1",
-  "source_documents": {
-    "w24-independent-verifier": {
-      "path": "/home/ubuntu/repos/hillclimb-notes/w24-reports/vernier-verifier.md",
-      "sha256": "f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6",
-      "bytes": 25552,
-      "authority": "wave-24 independent verifier report"
-    },
-    "w25-lane-control": {
-      "path": "this repository's wave-25 focusedcommand/mirror/alternates hygiene lane",
-      "sha256": null,
-      "bytes": null,
-      "authority": "lane-local control definitions; no historical execution claim"
-    }
-  },
   "batches": [
     {
-      "id": "w24-independent-verifier-repair-boundary",
-      "purpose": "Executable reconstruction of the five-file focused repair/boundary pytest selection the wave-24 independent verifier explicitly names.",
+      "evidence_excerpt": "focused pytest batch `tests/test_w23_verifier_integration_audit.py tests/test_validation_log_hosted_artifact.py tests/test_postdelete_negative_evidence.py tests/test_held_run_report_wording.py tests/test_boundary_adoption_package.py` \u2014 **66 passed** in 8.00s",
       "evidence_source": "w24-independent-verifier",
-      "evidence_excerpt": "focused pytest batch `tests/test_w23_verifier_integration_audit.py tests/test_validation_log_hosted_artifact.py tests/test_postdelete_negative_evidence.py tests/test_held_run_report_wording.py tests/test_boundary_adoption_package.py` — **66 passed** in 8.00s",
+      "id": "w24-independent-verifier-repair-boundary",
       "interpreter": "python3.11",
-      "pytest_args": ["-q"],
+      "purpose": "Executable reconstruction of the five-file focused repair/boundary pytest selection the wave-24 independent verifier explicitly names.",
+      "pytest_args": [
+        "-q"
+      ],
+      "result_observation": {
+        "failed": 0,
+        "passed": 66,
+        "scope": "completed independent verifier batch at the wave-24 integration head",
+        "source": "w24-independent-verifier",
+        "status": "passed"
+      },
       "test_files": [
         "tests/test_w23_verifier_integration_audit.py",
         "tests/test_validation_log_hosted_artifact.py",
         "tests/test_postdelete_negative_evidence.py",
         "tests/test_held_run_report_wording.py",
         "tests/test_boundary_adoption_package.py"
-      ],
-      "result_observation": {
-        "status": "passed",
-        "passed": 66,
-        "failed": 0,
-        "source": "w24-independent-verifier",
-        "scope": "completed independent verifier batch at the wave-24 integration head"
-      }
+      ]
     },
     {
+      "evidence_excerpt": "lane-local focused control surface; no historical execution claim",
+      "evidence_source": "w25-lane-control",
       "id": "w25-focused-pytest-command-manifest",
+      "interpreter": "python3.11",
       "purpose": "Focused single-file test command for the machine-generated command-manifest control implemented in this wave-25 lane.",
-      "evidence_source": "w25-lane-control",
-      "evidence_excerpt": "lane-local focused control surface; no historical execution claim",
-      "interpreter": "python3.11",
-      "pytest_args": ["-q"],
-      "test_files": ["tests/test_focused_pytest_command_manifest.py"],
-      "result_observation": null
+      "pytest_args": [
+        "-q"
+      ],
+      "result_observation": null,
+      "test_files": [
+        "tests/test_focused_pytest_command_manifest.py"
+      ]
     },
     {
+      "evidence_excerpt": "lane-local focused control surface; no historical execution claim",
+      "evidence_source": "w25-lane-control",
       "id": "w25-clone-mirror-provenance",
+      "interpreter": "python3.11",
       "purpose": "Focused single-file test command for the existing clone/mirror provenance control and its wave-25 hardening rows.",
-      "evidence_source": "w25-lane-control",
-      "evidence_excerpt": "lane-local focused control surface; no historical execution claim",
-      "interpreter": "python3.11",
-      "pytest_args": ["-q"],
-      "test_files": ["tests/test_clone_mirror_provenance.py"],
-      "result_observation": null
+      "pytest_args": [
+        "-q"
+      ],
+      "result_observation": null,
+      "test_files": [
+        "tests/test_clone_mirror_provenance.py"
+      ]
     },
     {
+      "evidence_excerpt": "lane-local focused control surface; no historical execution claim",
+      "evidence_source": "w25-lane-control",
       "id": "w25-mirror-ref-repair",
-      "purpose": "Focused single-file test command for the exact-ref mirror repair control implemented in this wave-25 lane.",
-      "evidence_source": "w25-lane-control",
-      "evidence_excerpt": "lane-local focused control surface; no historical execution claim",
       "interpreter": "python3.11",
-      "pytest_args": ["-q"],
-      "test_files": ["tests/test_mirror_ref_repair.py"],
-      "result_observation": null
+      "purpose": "Focused single-file test command for the exact-ref mirror repair control implemented in this wave-25 lane.",
+      "pytest_args": [
+        "-q"
+      ],
+      "result_observation": null,
+      "test_files": [
+        "tests/test_mirror_ref_repair.py"
+      ]
     },
     {
-      "id": "w25-w23-verifier-integration-audit",
-      "purpose": "Focused single-file test command for the wave-23 verifier/integration audit fixed point after its wave-25 N1/N2 reconciliation.",
-      "evidence_source": "w25-lane-control",
       "evidence_excerpt": "lane-local focused control surface; no historical execution claim",
+      "evidence_source": "w25-lane-control",
+      "id": "w25-w23-verifier-integration-audit",
       "interpreter": "python3.11",
-      "pytest_args": ["-q"],
-      "test_files": ["tests/test_w23_verifier_integration_audit.py"],
-      "result_observation": null
+      "purpose": "Focused single-file test command for the wave-23 verifier/integration audit fixed point after its wave-25 N1/N2 reconciliation.",
+      "pytest_args": [
+        "-q"
+      ],
+      "result_observation": null,
+      "test_files": [
+        "tests/test_w23_verifier_integration_audit.py"
+      ]
+    },
+    {
+      "evidence_excerpt": "the verifier reconstructed the complete changed test surface as 377 passed with zero failures but did not pin an executable command or literal file list",
+      "evidence_source": "w25-independent-verifier",
+      "id": "w25-verifier-changed-test-surface-forward",
+      "interpreter": "python3.11",
+      "purpose": "Forward executable command over the seventeen test files that constitute the wave-25 integration changed-test surface at its base-to-final diff; it is not presented as the verifier historical invocation.",
+      "pytest_args": [
+        "-q"
+      ],
+      "result_observation": null,
+      "selection_provenance": "canonical forward reconstruction derived from the base-to-final git diff; not the historical verifier invocation, not byte-provenance for its run, and no historical 377-passed result is attached",
+      "test_files": [
+        "tests/test_clone_mirror_provenance.py",
+        "tests/test_close_automation.py",
+        "tests/test_close_chain.py",
+        "tests/test_close_integration_checklist.py",
+        "tests/test_close_restart.py",
+        "tests/test_close_verifier_adversarial_audit.py",
+        "tests/test_evidence_archive.py",
+        "tests/test_evidence_archive_completeness.py",
+        "tests/test_finalrun_48022881658_completion_ledger.py",
+        "tests/test_focused_pytest_command_manifest.py",
+        "tests/test_heldrun_rehearsal_execution_readiness.py",
+        "tests/test_mirror_ref_repair.py",
+        "tests/test_postdelete_execution_readiness.py",
+        "tests/test_runbook_closeorder_conditional.py",
+        "tests/test_validation_log_hosted_artifact.py",
+        "tests/test_w23_verifier_integration_audit.py",
+        "tests/test_w24_verifier_integration_audit.py"
+      ]
+    },
+    {
+      "evidence_excerpt": "the integration report says a focused composed pytest batch passed 410, and separately says tests/test_export_space_data.py passed 33, but never pinned the composed file selection or argv",
+      "evidence_source": "w25-integration-report",
+      "id": "w25-integration-composed-410-forward",
+      "interpreter": "python3.11",
+      "purpose": "Forward executable command over the seventeen wave-25 changed test files plus tests/test_export_space_data.py, one explicit eighteen-file hypothesis consistent with the numerical gap and with the report separately naming that file as 33 passed; it is not presented as the historical composed invocation.",
+      "pytest_args": [
+        "-q"
+      ],
+      "result_observation": null,
+      "selection_provenance": "canonical forward reconstruction using the locally derived numerical reconciliation 377 plus 33 equals 410; not the historical integration invocation, not byte-provenance for its run, and no historical 410-passed result is attached",
+      "test_files": [
+        "tests/test_clone_mirror_provenance.py",
+        "tests/test_close_automation.py",
+        "tests/test_close_chain.py",
+        "tests/test_close_integration_checklist.py",
+        "tests/test_close_restart.py",
+        "tests/test_close_verifier_adversarial_audit.py",
+        "tests/test_evidence_archive.py",
+        "tests/test_evidence_archive_completeness.py",
+        "tests/test_export_space_data.py",
+        "tests/test_finalrun_48022881658_completion_ledger.py",
+        "tests/test_focused_pytest_command_manifest.py",
+        "tests/test_heldrun_rehearsal_execution_readiness.py",
+        "tests/test_mirror_ref_repair.py",
+        "tests/test_postdelete_execution_readiness.py",
+        "tests/test_runbook_closeorder_conditional.py",
+        "tests/test_validation_log_hosted_artifact.py",
+        "tests/test_w23_verifier_integration_audit.py",
+        "tests/test_w24_verifier_integration_audit.py"
+      ]
     }
   ],
+  "schema": "vernier.focused-pytest-command-batches-input/2",
+  "source_documents": {
+    "w24-independent-verifier": {
+      "authority": "wave-24 independent verifier report",
+      "bytes": 25552,
+      "path": "/home/ubuntu/repos/hillclimb-notes/w24-reports/vernier-verifier.md",
+      "sha256": "f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6"
+    },
+    "w25-independent-verifier": {
+      "authority": "wave-25 independent verifier report",
+      "bytes": 21351,
+      "path": "/home/ubuntu/repos/hillclimb-notes/w25-reports/vernier-verifier.md",
+      "sha256": "01d057edefdfe2d92dd39539ea9378a88ad85e0552e322b991a3919beb6e6c71"
+    },
+    "w25-integration-report": {
+      "authority": "wave-25 integration report",
+      "bytes": 16310,
+      "path": "/home/ubuntu/repos/hillclimb-notes/w25-reports/vernier-integration.md",
+      "sha256": "f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff"
+    },
+    "w25-lane-control": {
+      "authority": "lane-local control definitions; no historical execution claim",
+      "bytes": null,
+      "path": "this repository's wave-25 focusedcommand/mirror/alternates hygiene lane",
+      "sha256": null
+    }
+  },
   "unreconstructed_historical_claims": [
     {
-      "source": "wave-24 integration report, as audited by the wave-24 independent verifier",
       "claimed_passed": 157,
-      "reason": "the report gave a pass total and surface names but no exact test selection or executable command manifest; reconstructing one now would invent evidence"
+      "reason": "the report gave a pass total and surface names but no exact test selection or executable command manifest; reconstructing one now would invent evidence",
+      "source": "wave-24 integration report, as audited by the wave-24 independent verifier"
     },
     {
-      "source": "wave-24 integration report, as audited by the wave-24 independent verifier",
       "claimed_passed": 298,
-      "reason": "the report gave a pass total and surface names but no exact test selection or executable command manifest; reconstructing one now would invent evidence"
+      "reason": "the report gave a pass total and surface names but no exact test selection or executable command manifest; reconstructing one now would invent evidence",
+      "source": "wave-24 integration report, as audited by the wave-24 independent verifier"
+    },
+    {
+      "claimed_passed": 410,
+      "reason": "the report gave a pass total but no exact test selection or executable command manifest; the forward commands above are explicit non-historical reconstructions and reconstructing the historical invocation now would invent evidence",
+      "source": "wave-25 integration report, as audited by the wave-25 independent verifier"
     }
   ]
 }

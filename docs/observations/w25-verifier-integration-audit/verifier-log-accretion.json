@@ -1,0 +1,125 @@
+{
+  "boundary": "noncanonical preservation of verifier check output for hostile audit provenance only; not evidence-archive closure, not validation-green evidence, and not a claim that the first environment-noise deterministic failure was branch redness",
+  "file_count": 23,
+  "files": [
+    {
+      "bytes": 236,
+      "file": "citations24.log",
+      "sha256": "4e1ab7031f920d624111765b30dc8e7296ead136aefed341f36c72b8a40878c6"
+    },
+    {
+      "bytes": 200,
+      "file": "ciwf.log",
+      "sha256": "2f522733dc66bce6fd94268667590d375c16210901329eaeea46d833a3b3f835"
+    },
+    {
+      "bytes": 112,
+      "file": "closeaudit.log",
+      "sha256": "f96b39231490eb1c90fa4b517d694183f40c9e3b268be52de8011cacb6eecae9"
+    },
+    {
+      "bytes": 111,
+      "file": "closechain.log",
+      "sha256": "19d4d5cf47bb9988454236ebad013ad673b07a9ae923a110f398943b58b697e4"
+    },
+    {
+      "bytes": 511,
+      "file": "composed-pytest.log",
+      "sha256": "cc2eac43be845ca2cbbd58730d29a08d977991f465eeee5c19f103a86a84c034"
+    },
+    {
+      "bytes": 2610,
+      "file": "deterministic.log",
+      "sha256": "f8b813991e4a824ce9a02d0d29ee366f078e580e81146d23587fb6beff6034ab"
+    },
+    {
+      "bytes": 2344,
+      "file": "deterministic2.log",
+      "sha256": "0e9c30caf50389ddfc6e7d374f83bc0c2af5a922997365a91a2f0207f5c253f6"
+    },
+    {
+      "bytes": 9079,
+      "file": "evidence-archive.log",
+      "sha256": "8dd8a5b4b83ff7d602ce858f5169b81d82d284d2584624316eddcc133663c951"
+    },
+    {
+      "bytes": 195,
+      "file": "frozen.log",
+      "sha256": "767a3c6c8fd7f88d05e84a82518e85306c2a181da1247e7779abb3fc68754ffe"
+    },
+    {
+      "bytes": 63,
+      "file": "heldrun.log",
+      "sha256": "366897d475140d37734492cac658e303a85645369a76c9775a25c611259a46b4"
+    },
+    {
+      "bytes": 237,
+      "file": "hfcheck.log",
+      "sha256": "069bf5ae90f0a145e7843f84ed0fdce5aad6002dc33d87880a56771fcff5add7"
+    },
+    {
+      "bytes": 174,
+      "file": "hygiene.log",
+      "sha256": "7609c87cabc499a848f47c1138d8bc0ae0ecc0820b2c2d9b73bb9cd6b97bd029"
+    },
+    {
+      "bytes": 41,
+      "file": "manifest.log",
+      "sha256": "e60408fa0465c9336c3d659a6244a5a2d18f427b617dc3563218fadc75c4a5cd"
+    },
+    {
+      "bytes": 66,
+      "file": "postdelete.log",
+      "sha256": "c1fba1b74dbe3a7e33b55dad37925d4383a84251e9ca46a19daa5b3bf74bf216"
+    },
+    {
+      "bytes": 237,
+      "file": "privacy.log",
+      "sha256": "3bd2bbc38e9d46266c6ac432b504d736b548305f82834905fd1aba36066f0764"
+    },
+    {
+      "bytes": 169,
+      "file": "prosefigures.log",
+      "sha256": "a4f9b4339a8368fab8679930ffab49ebb04c0678dd05762956ef4c32400dd0bd"
+    },
+    {
+      "bytes": 1371,
+      "file": "red-ledger.log",
+      "sha256": "4abf053a1e1e87369996074852d1db9892fc2f2d7a820b063d044d7d363da39e"
+    },
+    {
+      "bytes": 492,
+      "file": "regbound.log",
+      "sha256": "38240f9e3fc982e3b4bf3ad9291284a19568848bf05b25f273d7ba35a674f8e8"
+    },
+    {
+      "bytes": 89,
+      "file": "runbook.log",
+      "sha256": "108c69786c46dabc3b7879e32244acc3c3ec5977de78f3157fc1db8dd3814071"
+    },
+    {
+      "bytes": 142,
+      "file": "secret.log",
+      "sha256": "17708589885ece1de019a86072256aba83d1fc65ca186938cae47a74ac58f889"
+    },
+    {
+      "bytes": 50,
+      "file": "staleprose.log",
+      "sha256": "59401f3f927a32f1186ede858f2913064c90b11635bca1dc963a3bd72bcd18f2"
+    },
+    {
+      "bytes": 40,
+      "file": "w23audit.log",
+      "sha256": "97412dc93771a7abbb6d009600011c829aafc9b7737e0f4e3640fe212a10da97"
+    },
+    {
+      "bytes": 40,
+      "file": "w24audit.log",
+      "sha256": "f145b7bb6e10a4509c539788c8b497d49dc65643cff9f7387a847830b300b621"
+    }
+  ],
+  "generated_by": "wave-26 adversarial audit lane byte-for-byte copy of /tmp/w25-verifier-checks/*.log plus digest manifest",
+  "schema": "vernier.w25-verifier-log-accretion/1",
+  "source_authority": "wave-25 independent verifier report line: verifier logs are under /tmp/w25-verifier-checks/",
+  "source_directory": "/tmp/w25-verifier-checks/"
+}

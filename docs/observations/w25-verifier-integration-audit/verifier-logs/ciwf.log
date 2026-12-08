@@ -1,0 +1,1 @@
+check-ci-workflow: .github/workflows/ci.yml triggers on push, pull_request, workflow_dispatch; 11 named branches start a run on push; 16 required steps present, in order, none skippable or non-fatal.
