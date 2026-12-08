@@ -34,7 +34,9 @@ The pinned verifier input is `docs/observations/w23-verifier-integration-audit/w
 - `N4:evidence-preserving-whitespace-noise-remains-scoped-not-cleaned`
 - `N5:positive-static-fixed-points-are-not-validation-green-evidence`
 
-## Verifier omissions or limits
+## Verifier omissions or limits at the pinned input time
+
+These bullets are historical properties of the pinned verifier/input evidence. Later repair-forward controls do not rewrite them; in particular, the absence of exact historical command selections cannot be retroactively cured, and mutable mirror state still cannot be proved by tree bytes alone.
 
 - the exact focused-batch command and file manifest are absent, so the 211-pass/7-failure claim is not independently reproducible as written
 - the wave-23 hosted validation-log artifact was inspected by the verifier but is not yet committed evidence, so the detailed 31-failure taxonomy is not reproducible from repository bytes

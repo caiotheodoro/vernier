@@ -705,7 +705,9 @@ def render_md(record: dict[str, Any]) -> str:
     lines.extend(f"- `{item}`" for item in record["open_items"])
     lines += [
         "",
-        "## Verifier omissions or limits",
+        "## Verifier omissions or limits at the pinned input time",
+        "",
+        "These bullets are historical properties of the pinned verifier/input evidence. Later repair-forward controls do not rewrite them; in particular, the absence of exact historical command selections cannot be retroactively cured, and mutable mirror state still cannot be proved by tree bytes alone.",
         "",
     ]
     lines.extend(f"- {item}" for item in record["verifier_omissions_or_limits"])
