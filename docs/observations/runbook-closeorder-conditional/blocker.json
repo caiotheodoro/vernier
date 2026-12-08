@@ -115,7 +115,7 @@
   "generator_input_digests": [
     {
       "path": "scripts/runbook_closeorder_conditional.py",
-      "sha256": "a65807b01b77b5179d51eabe213115e3f43f714b5d5ac92a49210d9a99fc0daa"
+      "sha256": "e6b5371291bbe5ecbb0194252a85a902b4864aee66e757aa121e3b911aee020e"
     },
     {
       "path": "scripts/history_waiver_cleanup.py",

@@ -379,7 +379,7 @@ def control_pin_surface(root: Path, found: dict[str, Any]) -> dict[str, Any]:
     waiver_rule = _load_json(root, "docs/WAIVER-RULE-DECISION.json")
     survivorship = waiver_rule["summary"]["survivorship"]
 
-    states = {
+    states: dict[str, dict[str, Any]] = {
         "C1": {
             "archive_has_wave22_run": 47742503708 in hosted_runs,
             "archive_has_wave23_run": 47786159957 in hosted_runs,

@@ -98,7 +98,8 @@ def patch_digest_from_texts(texts: dict[str, str]) -> str:
 
 
 def next_decision_entry(decisions: str) -> str:
-    return f"D{max(int(n) for n in re.findall(r'^## D(\d{3}) ', decisions, re.M)) + 1:03d}"
+    highest = max(int(n) for n in re.findall(r"^## D(\d{3}) ", decisions, re.M))
+    return f"D{highest + 1:03d}"
 
 
 def postdelete_problems(

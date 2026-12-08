@@ -22,11 +22,9 @@
     "what": "The input pins a draft report. A true intermediate claim is not a final-head claim; completed later evidence can supersede an honestly time-bound in-progress sentence without making the original report dishonest."
   },
   "evidence_archive": {
-    "archive_correctness_supports_verifier": false,
-    "existing_archive_check_finding_count": 1,
-    "existing_archive_check_findings": [
-      "this tree is of the integration of wave 24 (hillclimb/w24-integrated-vernier: the branch checked out) and the record of wave 23 is not closed in docs/archive/ (no report of it is in the archive). An integration does not close on an unarchived predecessor: `make evidence-archive-close WAVE=23 REPORTS=<dir holding vernier-integration.md and vernier-verifier.md>` (network, read-only)"
-    ],
+    "archive_correctness_supports_verifier": true,
+    "existing_archive_check_finding_count": 0,
+    "existing_archive_check_findings": [],
     "wave20_archive_closed": true,
     "wave20_closure_state": "closed",
     "wave20_object_count": 2,
