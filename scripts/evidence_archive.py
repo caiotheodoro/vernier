@@ -187,7 +187,11 @@ yet, for the reason above: the integration that merges this writes it).
 `citations` (offline) derives, for one wave, every scratch file or work directory a report
 names in backticks (`SCRATCH_CITATION`), and says of each whether it is held, declared not
 held, or neither. It exits 1 on a "neither". It is not part of `--check`: which backticked
-word is a file is a guess from its spelling, and a guess does not fail a gate.
+word is a file is a guess from its spelling, and a guess does not fail a gate. Two narrow
+mention forms are not evidence citations at all: a sentence saying the file was absent, and
+the citation inventory quoting its own unresolved words. A bare `validate.log` is held when
+the same line identifies exactly one archived hosted validation-log artifact whose zip contains
+that member; an unidentified or ambiguous member mention remains a scratch citation to resolve.
 
     python3 scripts/evidence_archive.py declare-not-held --cited-by <report> --cited-as <words> --reason <key>
     python3 scripts/evidence_archive.py citations [--wave <n>]   # offline; default: the newest wave
@@ -323,6 +327,9 @@ NOT_HELD_REASONS = {
 # A backticked word of a report that is spelled like a scratch file or a work directory: a path
 # under .git/, a directory of files written beside the reports, or a bare *.log / *.summary name.
 SCRATCH_CITATION = re.compile(r"`((?![^`]*\.\.\.)(?:\.git/[\w./{},-]+)|(?![^`]*\.\.\.)(?:[\w./{},-]*-files/[\w./{},-]*)|(?![^`]*\.\.\.)(?:(?:/[\w./{},-]+|[\w.{},-]+)\.(?:log|summary)))(?::\d+(?:-\d+)?)?`")
+# An abbreviated object digest as the reports write one: at least eight lowercase hex digits
+# followed by an ellipsis inside backticks, optionally after a sha256: label.
+_ABBREVIATED_DIGEST = re.compile(r"`(?:sha256:)?([0-9a-f]{8,63})\.\.\.`")
 _INTEGRATED_BRANCH = re.compile(rf"hillclimb/w(\d+)-integrated-{PROJECT}")
 SETTLED_BY_RUN = "run"
 SETTLED_BY_LOG_LINE = "log-line"
@@ -1025,11 +1032,73 @@ def declare_not_held(root: Path, *, cited_by: str, cited_as: str, reason: str, n
     return declaration
 
 
+def _non_evidentiary_scratch_mention(line: str, words: str) -> bool:
+    """True when a spelling-shaped backticked path is a mention, not a file the claim rests on.
+
+    The inventory itself may quote a citation while saying it is unaccounted for; archiving or
+    declaring that quoted mention would only make the inventory recursively self-contradictory.
+    Likewise, a sentence saying a file was absent is evidence *of absence*: there is no file
+    byte-string to archive, and inventing an absence reason would be false precision.
+    """
+    quoted = re.escape(words)
+    if "citation inventory" in line and "neither held nor declared not held" in line:
+        return True
+    return bool(
+        re.search(rf"\bhas no\s+`{quoted}`", line)
+        or re.search(rf"\bno\s+`{quoted}`\s+exists\b", line)
+        or re.search(rf"`{quoted}`\s+is absent\b", line)
+    )
+
+
+def scratch_citation_lines(text: str) -> dict[str, list[str]]:
+    """Evidentiary scratch citations in *text*, mapped to the lines carrying them.
+
+    This is still spelling-based and deliberately narrow. It does not try to parse prose; it
+    only declines the two mention forms `_non_evidentiary_scratch_mention` names explicitly.
+    Every evidentiary line is kept: two artifact members with the same file name each need their
+    own backing rather than the first one standing in for the rest.
+    """
+    found: dict[str, list[str]] = {}
+    for line in text.splitlines():
+        for match in SCRATCH_CITATION.finditer(line):
+            words = str(match.group(1))
+            if not _non_evidentiary_scratch_mention(line, words) and line not in found.setdefault(words, []):
+                found[words].append(line)
+    return found
+
+
+def hosted_validation_log_backing(line: str, manifest: dict[str, Any]) -> list[str]:
+    """Archived hosted-validation artifact objects a report line identifies exactly enough.
+
+    A bare `validate.log` inside such an artifact is not a local scratch file. It is backed
+    when the same line names the artifact id GitHub assigned, the artifact zip's full digest,
+    or the report's unambiguous abbreviated zip digest. If the identifiers on one line resolve
+    to different artifacts, there is no backing: the line is ambiguous or inconsistent rather
+    than loosely matched.
+    """
+    entries = [e for e in manifest["objects"] if e.get("kind") == HOSTED_VALIDATION_LOG]
+    abbreviated = set(_ABBREVIATED_DIGEST.findall(line))
+    matched: set[str] = set()
+    for entry in entries:
+        obj = str(entry.get("object"))
+        artifact_id = str((entry.get("artifact") or {}).get("id") or "")
+        zip_sha = str(entry.get("sha256") or "")
+        if artifact_id and re.search(rf"(?<!\d){re.escape(artifact_id)}(?!\d)", line):
+            matched.add(obj)
+        if zip_sha and zip_sha in line:
+            matched.add(obj)
+        elif zip_sha and any(zip_sha.startswith(prefix) for prefix in abbreviated):
+            matched.add(obj)
+    return sorted(matched) if len(matched) == 1 else []
+
+
 def citation_coverage(root: Path, manifest: dict[str, Any], wave: int | None = None) -> list[dict[str, Any]]:
     """For one wave (default: the newest), every scratch file or directory its reports name, and what the archive says of it.
 
-    `state` is `held` (a cited file is filed under those words, or under a directory they are in,
-    or has that name), `declared not held`, or `neither`. Derived from spelling; see the docstring.
+    `state` is `held` (a cited file is filed under those words, under a directory they are in,
+    or has that name; or the words are the `validate.log` member of a hosted artifact the same
+    line identifies), `declared not held`, or `neither`. Derived from spelling; see the docstring.
+    Absence statements and inventory self-references are mentions, not evidentiary citations.
     """
     reports = [e for e in manifest["objects"] if e.get("kind") == REPORT and (root / e["object"]).is_file()]
     if not reports:
@@ -1039,7 +1108,8 @@ def citation_coverage(root: Path, manifest: dict[str, Any], wave: int | None = N
     for report in sorted((e for e in reports if int(e["wave"]) == wave), key=lambda e: str(e.get("role"))):
         cited = [e for e in manifest["objects"] if e.get("kind") == CITED and report["object"] in _cited_reports(e)]
         declared = {str(d.get("cited_as")): str(d.get("reason")) for d in manifest.get("not_held") or [] if d.get("cited_by") == report["object"]}
-        for words in sorted(set(SCRATCH_CITATION.findall((root / report["object"]).read_text()))):
+        mentions = scratch_citation_lines((root / report["object"]).read_text())
+        for words in sorted(mentions):
             objects = sorted(
                 str(e["object"])
                 for e in cited
@@ -1049,9 +1119,23 @@ def citation_coverage(root: Path, manifest: dict[str, Any], wave: int | None = N
                     for citation_report, spelling, file_name in _citation_rows(e)
                 )
             )
+            artifact_rows = [hosted_validation_log_backing(line, manifest) for line in mentions[words]] if words == VALIDATION_LOG_MEMBER else []
+            artifact_objects = sorted({obj for row in artifact_rows for obj in row})
+            artifact_complete = bool(artifact_rows) and all(artifact_rows)
             covering = next((d for d in declared if d == words or (d.endswith("/") and words.startswith(d))), None)
-            state = "held" if objects else "declared not held" if covering is not None else "neither"
-            out.append({"wave": wave, "role": str(report.get("role")), "report": report["object"], "cited_as": words, "state": state, "objects": objects, "reason": declared.get(covering) if covering is not None and not objects else None})
+            state = "held" if objects or artifact_complete else "declared not held" if covering is not None else "neither"
+            out.append(
+                {
+                    "wave": wave,
+                    "role": str(report.get("role")),
+                    "report": report["object"],
+                    "cited_as": words,
+                    "state": state,
+                    "objects": objects,
+                    "artifact_objects": artifact_objects,
+                    "reason": declared.get(covering) if covering is not None and not objects and not artifact_complete else None,
+                }
+            )
     return out
 
 
@@ -2298,7 +2382,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "citations":
         coverage = citation_coverage(root, load_manifest(root), args.wave)
         for c in coverage:
-            detail = f" ({len(c['objects'])} object(s))" if c["objects"] else f": {NOT_HELD_REASONS.get(str(c['reason']), c['reason'])}" if c["reason"] else ""
+            if c["objects"]:
+                detail = f" ({len(c['objects'])} object(s))"
+            elif c.get("artifact_objects"):
+                detail = f" (artifact member in {len(c['artifact_objects'])} hosted validation-log artifact(s))"
+            else:
+                detail = f": {NOT_HELD_REASONS.get(str(c['reason']), c['reason'])}" if c["reason"] else ""
             print(f"evidence-archive: wave {c['wave']} {c['role'].replace('-', ' ')} names `{c['cited_as']}`: {c['state']}{detail}")
         neither = [c for c in coverage if c["state"] == "neither"]
         print(f"evidence-archive: {len(coverage)} scratch citation(s) read from spelling; {len(neither)} neither held nor declared not held.")
