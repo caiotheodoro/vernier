@@ -1512,6 +1512,23 @@
     },
     {
       "archived": {
+        "at_commit": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+        "utc": "2026-12-08T09:41:41Z"
+      },
+      "bytes": 0,
+      "cited_as": "/tmp/boundary-adoption-w23.log",
+      "cited_by": "docs/archive/objects/a5a78bf21bb99793de740f7a859a8967e682a25bd5fe6543f604c450a780a901.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": {
+        "file_name": "boundary-adoption-w23.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "boundary-adoption-w23.log, cited by the wave 23 independent verifier report"
+    },
+    {
+      "archived": {
         "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
         "utc": "2026-12-05T12:07:01Z"
       },

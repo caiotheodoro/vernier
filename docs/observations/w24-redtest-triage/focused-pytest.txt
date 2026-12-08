@@ -1,0 +1,21 @@
+# Exact focused reproduction of the eighteen FAILED nodeids in hosted run 48016553768's validation-log artifact.
+# Run from the repository root in the declared Python 3.11 test environment.
+.venv/bin/python -m pytest -q \
+  tests/test_check_release_metadata.py::test_repository_passes \
+  tests/test_ci_held_owner_packet.py::test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole \
+  tests/test_ci_held_owner_packet.py::test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held \
+  tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed \
+  tests/test_ci_held_owner_packet.py::test_nothing_was_decided_and_nothing_knows_the_packet \
+  tests/test_ci_held_owner_packet.py::test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing \
+  tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history \
+  tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state \
+  tests/test_ci_held_owner_packet.py::test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused \
+  tests/test_heldrun_rehearsal_execution_readiness.py::test_committed_generated_files_are_current \
+  tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree \
+  tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes \
+  tests/test_history_waiver_followup.py::test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands \
+  tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history \
+  tests/test_history_waiver_owner.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes \
+  tests/test_history_waiver_owner.py::test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now \
+  tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree \
+  tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages

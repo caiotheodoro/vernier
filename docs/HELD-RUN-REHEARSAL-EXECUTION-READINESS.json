@@ -34,7 +34,7 @@
   },
   {
    "path": "scripts/evidence_archive.py",
-   "sha256": "abaa3fef3700f3cdf246154a1686ed692a64cc48fefe0d9cf3312ceb79d76f91"
+   "sha256": "e7783a1b657dae261d4e3d17940aaac41b45f3c8a7c827f1e71e168737a1ac33"
   },
   {
    "path": "scripts/check_dinov2_reextraction.py",

@@ -250,6 +250,35 @@ def test_control_a_kept_line_moved_in_the_observation_is_refused(whole: tuple[Pa
 # --- rule 13 and the derived coverage ---
 
 
+def test_spelling_coverage_distinguishes_evidence_from_absence_and_inventory_mentions() -> None:
+    text = (
+        "The clone has no `.git/objects/info/alternates`; its absence is the observation.\n"
+        "A later clone reports that no `.git/objects/info/alternates` exists.\n"
+        "The report says `.git/objects/info/alternates` is absent.\n"
+        "- `.git/objects/info/alternates` and `validate.log` citation inventory remains neither held nor declared not held.\n"
+        "The interrupted retake wrote `/tmp/boundary-adoption-w23.log`.\n"
+    )
+    assert ea.scratch_citation_lines(text) == {"/tmp/boundary-adoption-w23.log": ["The interrupted retake wrote `/tmp/boundary-adoption-w23.log`."]}
+
+
+def test_hosted_validation_log_member_backing_requires_an_unambiguous_artifact_identifier() -> None:
+    zip_one = "1" * 64
+    zip_two = "2" * 64
+    object_one = f"{ea.OBJECTS}/{zip_one}.zip"
+    object_two = f"{ea.OBJECTS}/{zip_two}.zip"
+    manifest = {
+        "objects": [
+            {"kind": ea.HOSTED_VALIDATION_LOG, "object": object_one, "sha256": zip_one, "artifact": {"id": 16000000001}},
+            {"kind": ea.HOSTED_VALIDATION_LOG, "object": object_two, "sha256": zip_two, "artifact": {"id": 16000000002}},
+        ]
+    }
+    assert ea.hosted_validation_log_backing("The validation-log artifact is `16000000001`; the extracted `validate.log` is canonical.", manifest) == [object_one]
+    assert ea.hosted_validation_log_backing(f"GitHub reports artifact digest `sha256:{zip_two}`. The extracted `validate.log` is canonical.", manifest) == [object_two]
+    assert ea.hosted_validation_log_backing(f"The zip (`{zip_one[:8]}...`) contains only a `validate.log`.", manifest) == [object_one]
+    assert ea.hosted_validation_log_backing("The extracted `validate.log` is canonical.", manifest) == []
+    assert ea.hosted_validation_log_backing(f"Artifact `16000000001` is not digest `sha256:{zip_two}`; the extracted `validate.log` is ambiguous.", manifest) == []
+
+
 def _states(root: Path) -> dict[str, str]:
     return {c["cited_as"]: c["state"] for c in ea.citation_coverage(root, _manifest(root), 1)}
 
@@ -387,6 +416,25 @@ def test_wave_sixteen_scratch_logs_are_one_object_filed_under_both_reports() -> 
         ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
         "postdelete-wrapper.log",
     ) in ea._citation_rows(rehearsed)
+
+
+def test_wave_twenty_three_citation_inventory_is_evidence_not_recursive_mentions() -> None:
+    """The w24 red-run residue was a classification defect plus one unarchived zero-byte log, not invented absence reasons."""
+    manifest = ea.load_manifest(_REPO)
+    coverage = ea.citation_coverage(_REPO, manifest, 23)
+    by_name = {c["cited_as"]: c for c in coverage}
+    assert ".git/objects/info/alternates" not in by_name
+    boundary = by_name["/tmp/boundary-adoption-w23.log"]
+    assert boundary["state"] == "held" and len(boundary["objects"]) == 1
+    archived = _REPO / boundary["objects"][0]
+    assert archived.is_file() and archived.read_bytes() == b""
+    validation = by_name["validate.log"]
+    assert validation["state"] == "held" and validation["objects"] == []
+    assert validation["artifact_objects"] == [
+        "docs/archive/objects/48f6644e560f5c2330375dc26f1e66400f7dae6a57b8e2ed18e34b62c6d035e0.zip",
+        "docs/archive/objects/99dcc2275642b6c9b4fba63140662b9be87c5877b5db174019b0c0911c182519.zip",
+    ]
+    assert all(c["state"] != "neither" for c in coverage)
 
 
 def test_removing_a_wave_thirteen_object_from_a_copy_of_this_archive_is_refused(tmp_path: Path) -> None:
