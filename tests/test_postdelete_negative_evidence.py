@@ -200,5 +200,11 @@ def test_the_negative_run_is_visible_in_the_older_rule_comparison_without_changi
     assert w21["floor-and-counterfactual"]["reading"] == "does not hold"
     assert w21["the_two_rules"] == "agree"
     assert wrd.W21_NEGATIVE in {e["path"] for e in record["evidence_files"]}
-    assert "preserved wave-19 and first wave-21 records" in record["summary"]["survivorship"]
+    survivorship = record["summary"]["survivorship"]
+    assert "preserved wave-19, first wave-21, wave-22 and wave-23 records" in survivorship
+    assert wrd.W22_NEGATIVE in survivorship and wrd.W23_NEGATIVE in survivorship
+    assert "these four wave-19/wave-21/wave-22/wave-23 records are read here as observations" in survivorship
+    assert "The first two are classified in docs/POSTDELETE-NEGATIVE-EVIDENCE.md" in survivorship
+    assert "the wave-22 and wave-23 retakes' detailed validation logs are preserved beside their records" in survivorship
+    assert "deciding nothing" in survivorship
     assert record["summary"]["full_runs_that_hold_under_floor_and_counterfactual"] == 0
