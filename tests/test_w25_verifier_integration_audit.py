@@ -73,15 +73,25 @@ def test_red_hosted_posture_and_horizon_skew_are_not_inverted(report: dict[str, 
     assert red["all_ten_worker_runs_faithfully_red"] is True
     assert red["any_worker_run_green"] is False
     assert red["matches_verifier_strict_red_facts"] is True
-    assert red["latest_observation"]["runs_read"] == 436
-    assert red["latest_observation"]["runs_on_this_history"] == 396
+    assert red["verifier_horizon_observation_preserved_in_ledger"] is True
+    assert red["strict_red_horizon_advanced_since_verifier"] is True
+    assert red["post_horizon_added_run_ids"] == [48050750295]
+    assert red["post_horizon_additions_all_red"] is True
+    assert red["latest_observation"]["runs_read"] == 438
+    assert red["latest_observation"]["runs_on_this_history"] == 397
     assert red["latest_observation"]["unfinished"] == []
     superseded = {row["run_id"]: row for row in red["dated_ci_record_rows_superseded_by_later_red_ledger"]}
-    assert set(superseded) == {48029939878, 48032109432}
-    assert all(row["status"] == "in_progress" for row in superseded.values())
-    assert all(row["later_red_ledger_conclusion"] == "failure" for row in superseded.values())
+    assert set(superseded) == set()
+    assert red["dated_ci_record_wave25_rows_present"] == 9
+    assert red["dated_ci_record_wave25_rows_completed_consistent_with_ledger"] is True
+    assert red["wave25_worker_runs_absent_from_dated_record"] == [48033828604]
+    completion = {row["run_id"]: row for row in red["dated_ci_record_wave25_completion_rows"]}
+    assert completion[48029939878]["status"] == "completed"
+    assert completion[48029939878]["conclusion"] == completion[48029939878]["ledger_conclusion"] == "failure"
+    assert completion[48032109432]["conclusion"] == completion[48032109432]["ledger_conclusion"] == "failure"
     assert "horizon skew" in red["classification"]
     assert "not close-order run-record completion" in red["classification"]
+    assert "resolved by accretion" in red["classification"]
 
 
 def test_wave24_accretion_is_sufficient_but_never_green(report: dict[str, Any]) -> None:
@@ -94,10 +104,15 @@ def test_wave24_accretion_is_sufficient_but_never_green(report: dict[str, Any]) 
     assert accretion["wave24_citations_neither_held_nor_declared_not_held"] == 0
     assert accretion["wave24_validate_log_artifact_backings"] == 2
     assert accretion["complete_enough_for_wave24_accounting"] is True
-    assert accretion["wave25_integration_report_archived"] is False
-    assert accretion["wave25_verifier_report_archived"] is False
+    assert accretion["wave25_integration_report_archived"] is True
+    assert accretion["wave25_verifier_report_archived"] is True
+    assert accretion["wave25_report_objects_accreted_since_audit"] is True
+    assert accretion["wave25_report_object_digests_equal_filenames"] is True
     assert accretion["wave25_report_accretion_due_now"] is False
+    assert accretion["wave25_validate_log_citations_neither_held_nor_declared_not_held"] == 2
+    assert accretion["wave25_canonical_archive_closure_still_open"] is True
     assert "not green validation" in accretion["classification"]
+    assert "remaining close debt" in accretion["classification"]
 
 
 def test_close_order_and_rejection_evidence_are_dependency_bounded(report: dict[str, Any]) -> None:
@@ -113,7 +128,11 @@ def test_close_order_and_rejection_evidence_are_dependency_bounded(report: dict[
     assert close["held_run_before_pre_push_audit"] is True
     assert close["owner_dossier_retaken_with_rehearsal"] is True
     assert close["owner_dossier_also_has_post_snapshot_phase"] is True
-    assert close["close_audit_open_items"] == ["B2:held-run-history-rehearsal-stale"]
+    assert close["close_audit_open_items"] == ["B2:held-run-history-rehearsal-stale", "B3:registered-boundary-retake-incomplete"]
+    assert close["close_audit_open_item_at_verifier_horizon"] == "B2:held-run-history-rehearsal-stale"
+    assert close["close_audit_horizon_item_still_open"] is True
+    assert close["close_audit_items_accreted_since_horizon"] == ["B3:registered-boundary-retake-incomplete"]
+    assert close["matches_verifier_close_facts"] is True
     assert close["rehearsal_executed_by_this_audit"] is False
 
     rejection = report["conflicting_lane_rejection"]
@@ -205,7 +224,7 @@ def test_open_items_and_corrections_keep_negative_results_visible(report: dict[s
     assert "B2:close-execution-remains-stopped-before-post-delete-rehearsal-with-rehearsal-snapshot-debt" in open_items
     assert "W25-B3-REGRESSION:wave24-red-evidence-accretion-no-longer-complete-under-archive-rules" not in open_items
     assert "W25-R1:wave25-worker-red-runs-not-faithfully-ledgered" not in open_items
-    assert "W25-A2:older-ci-runs-in-progress-rows-are-horizon-skew-not-current-green-or-close-record-completion" in open_items
+    assert "W25-A2:dated-ci-runs-rows-are-now-completion-consistent-with-the-red-ledger-which-is-still-not-close-order-run-record-completion" in open_items
     assert "N1:wave25-410-and-verifier-377-historical-invocations-remain-unreconstructed-though-forward-commands-are-pinned" in open_items
     assert "N2:full-strict-typecheck-remains-environmentally-unverified-in-both-directions" in open_items
     assert "W25-A4:integration-scoped-mypy-file-selection-and-environmental-output-are-not-machine-pinned" in open_items

@@ -319,11 +319,61 @@ def hosted_red_posture(root: Path, found: dict[str, Any]) -> dict[str, Any]:
                     }
                 )
     superseded = []
+    completion_rows = []
     by_id = {int(row["run_id"]): row for row in rows}
     for row in remote_rows:
         ledger_row = by_id.get(int(row["run_id"]))
         if ledger_row and (row.get("status") != "completed" or row.get("conclusion") != ledger_row["ledger_conclusion"]):
             superseded.append({**row, "later_red_ledger_conclusion": ledger_row["ledger_conclusion"]})
+        if ledger_row:
+            completion_rows.append(
+                {
+                    **row,
+                    "ledger_conclusion": ledger_row["ledger_conclusion"],
+                    "completed_consistent_with_ledger": bool(
+                        row.get("status") == "completed" and row.get("conclusion") == ledger_row["ledger_conclusion"]
+                    ),
+                }
+            )
+    absent_from_dated = sorted(int(row["run_id"]) for row in rows if int(row["run_id"]) not in {int(r["run_id"]) for r in remote_rows})
+    if superseded:
+        skew_note = "two in-progress rows in the older dated CI-runs record are horizon skew superseded by that ledger, not contradictory current status and not close-order run-record completion"
+    else:
+        skew_note = (
+            "the in-progress horizon skew the verifier saw in the older dated CI-runs record has since been resolved by accretion: the record now carries the worker runs as completed with the same failure/cancelled conclusions as the strict ledger, which is evidence accretion rather than horizon skew, not contradictory current status and not close-order run-record completion"
+        )
+    observations = ledger.get("observations") or []
+    horizon = next(
+        (
+            row
+            for row in observations
+            if row.get("observed_at") == "2026-12-08T11:25:04Z" and row.get("taken_at_commit") == CONTENT_HEAD
+        ),
+        None,
+    )
+    horizon_index = observations.index(horizon) if horizon in observations else -1
+    post_horizon = observations[horizon_index + 1 :] if horizon_index >= 0 else []
+    post_horizon_added = sorted({int(run) for row in post_horizon for run in (row.get("red_runs_added") or [])})
+    post_horizon_conclusions = {run: (red_rows.get(run) or {}).get("conclusion") for run in post_horizon_added}
+    horizon_preserved = bool(
+        horizon
+        and (horizon.get("listing") or {}).get("runs_read") == 436
+        and horizon.get("runs_on_this_history") == 396
+        and horizon.get("unfinished") == []
+    )
+    horizon_advanced = bool(post_horizon)
+    additions_all_red = bool(post_horizon_added) and all(
+        conclusion in {"failure", "cancelled", "timed_out", "action_required", "startup_failure"}
+        for conclusion in post_horizon_conclusions.values()
+    )
+    if horizon_advanced:
+        horizon_note = (
+            "; the strict-ledger horizon has since lawfully advanced by red-only accretion (runs "
+            + ", ".join(str(run) for run in post_horizon_added)
+            + " added with non-green conclusions), which is further red evidence preserved rather than a contradiction of the verifier horizon"
+        )
+    else:
+        horizon_note = "; the verifier-horizon observation is still the latest strict-ledger observation"
     return {
         "runs": rows,
         "all_ten_worker_runs_in_red_ledger": all(row["in_red_ledger"] for row in rows),
@@ -337,18 +387,23 @@ def hosted_red_posture(root: Path, found: dict[str, Any]) -> dict[str, Any]:
             "red_runs_added": latest.get("red_runs_added"),
             "unfinished": latest.get("unfinished"),
         },
-        "matches_verifier_strict_red_facts": (
-            latest.get("observed_at") == "2026-12-08T11:25:04Z"
-            and latest.get("taken_at_commit") == CONTENT_HEAD
-            and (latest.get("listing") or {}).get("runs_read") == 436
-            and latest.get("runs_on_this_history") == 396
-            and len(red_rows) == 331
-            and latest.get("unfinished") == []
-        ),
+        "matches_verifier_strict_red_facts": horizon_preserved,
+        "verifier_horizon_observation_preserved_in_ledger": horizon_preserved,
+        "strict_red_horizon_advanced_since_verifier": horizon_advanced,
+        "post_horizon_added_run_ids": post_horizon_added,
+        "post_horizon_additions_all_red": additions_all_red if post_horizon_added else True,
         "ci_runs_record_observed_at": ci_runs.get("observed_at"),
         "dated_ci_record_rows_superseded_by_later_red_ledger": sorted(superseded, key=lambda row: int(row["run_id"])),
+        "dated_ci_record_wave25_completion_rows": sorted(completion_rows, key=lambda row: int(row["run_id"])),
+        "dated_ci_record_wave25_rows_present": len(completion_rows),
+        "dated_ci_record_wave25_rows_completed_consistent_with_ledger": bool(completion_rows) and all(
+            row["completed_consistent_with_ledger"] for row in completion_rows
+        ),
+        "wave25_worker_runs_absent_from_dated_record": absent_from_dated,
         "integrated_final_head_run_present_in_ledger": any(row.get("head_sha") == AUDITED_HEAD for row in red_rows.values()),
-        "classification": "all ten named wave-25 worker validations are red or cancelled in the later strict ledger, so none is hosted-green evidence; two in-progress rows in the older dated CI-runs record are horizon skew superseded by that ledger, not contradictory current status and not close-order run-record completion",
+        "classification": "all ten named wave-25 worker validations are red or cancelled in the later strict ledger, so none is hosted-green evidence; "
+        + skew_note
+        + horizon_note,
     }
 
 
@@ -363,6 +418,8 @@ def evidence_accretion_surface(root: Path, found: dict[str, Any]) -> dict[str, A
     scratch = [row for row in citation_rows if row.get("cited_as")]
     verifier_object = root / "docs/archive/objects" / f"{found['source']['sha256']}.md"
     integration_object = root / "docs/archive/objects" / f"{found['integration_report']['sha256']}.md"
+    wave25_citations = evidence_archive.citation_coverage(root, manifest, 25)
+    wave25_neither = [row for row in wave25_citations if row.get("state") == "neither"]
     complete = bool(
         artifact_path.is_file()
         and _sha256(artifact_bytes) == PRELEDGER_ARTIFACT
@@ -381,9 +438,23 @@ def evidence_accretion_surface(root: Path, found: dict[str, Any]) -> dict[str, A
         "wave24_validate_log_artifact_backings": len((scratch[0].get("artifact_objects") if scratch else []) or []),
         "wave25_integration_report_archived": integration_object.is_file(),
         "wave25_verifier_report_archived": verifier_object.is_file(),
-        "wave25_report_accretion_due_now": False,
+        "wave25_report_objects_accreted_since_audit": integration_object.is_file() and verifier_object.is_file(),
+        "wave25_report_object_digests_equal_filenames": bool(
+            integration_object.is_file()
+            and verifier_object.is_file()
+            and _sha256(integration_object.read_bytes()) == found["integration_report"]["sha256"]
+            and _sha256(verifier_object.read_bytes()) == found["source"]["sha256"]
+        ),
+        "wave25_validate_log_citations_neither_held_nor_declared_not_held": len(wave25_neither),
+        "wave25_canonical_archive_closure_still_open": bool(wave25_neither),
+        "wave25_report_accretion_due_now": not (integration_object.is_file() and verifier_object.is_file()),
         "complete_enough_for_wave24_accounting": complete,
-        "classification": "wave-24 accretion is sufficient under the archive's rules because the served pre-ledger zip is byte-exact, the final noncanonical log is refused rather than laundered, and wave-24 citations resolve; it remains internal evidence accounting, not green validation, and wave-25 report/log accretion is future close debt rather than a wave-25 integration defect",
+        "classification": "wave-24 accretion is sufficient under the archive's rules because the served pre-ledger zip is byte-exact, the final noncanonical log is refused rather than laundered, and wave-24 citations resolve; it remains internal evidence accounting, not green validation"
+        + (
+            "; the wave-25 integration and verifier report objects have since been accreted into the archive byte-for-byte, while canonical wave-25 closure stays open because validate-log citations are neither held nor declared not held — remaining close debt, not a wave-25 integration defect"
+            if integration_object.is_file() and verifier_object.is_file()
+            else "; wave-25 report/log accretion is future close debt rather than a wave-25 integration defect"
+        ),
     }
 
 
@@ -397,6 +468,18 @@ def close_order_surface(root: Path, found: dict[str, Any]) -> dict[str, Any]:
     push_errors = close_chain.push_gate_table_errors()
     upstream = tuple(str(key) for key in (held.requires if held else ()))
     upstream_positions = {key: positions.get(key) for key in upstream}
+    horizon_item = str(found["close_order_facts"]["close_audit_open_item"])
+    open_now = list(close_audit.get("open_items") or [])
+    accreted_items = [item for item in open_now if item != horizon_item]
+    horizon_item_still_open = horizon_item in open_now
+    if accreted_items:
+        accretion_note = (
+            "; the close audit now also carries "
+            + ", ".join(accreted_items)
+            + " in addition to the verifier-horizon item — debt visibility accreted since the horizon, not a contradiction of the verifier's close facts and not rehearsal execution"
+        )
+    else:
+        accretion_note = "; the close audit's open items are unchanged since the verifier horizon"
     return {
         "positions": {key: positions.get(key) for key in ("post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "held-run-history-rehearsal", "close-verifier-adversarial-audit", "owner-decision-dossier", "ci-runs-record", "ci-red-ledger")},
         "pure_order_violations": pure_violations,
@@ -407,12 +490,16 @@ def close_order_surface(root: Path, found: dict[str, Any]) -> dict[str, Any]:
         "owner_dossier_retaken_with_rehearsal": bool(held and "owner-decision-dossier" in held.retakes),
         "owner_dossier_also_has_post_snapshot_phase": positions.get("owner-decision-dossier") == 13,
         "close_audit_open_items": close_audit.get("open_items"),
+        "close_audit_open_item_at_verifier_horizon": horizon_item,
+        "close_audit_horizon_item_still_open": horizon_item_still_open,
+        "close_audit_items_accreted_since_horizon": accreted_items,
         "input_next_required_phase": found["close_order_facts"]["next_required_phase"],
         "postdelete_no_execution_boundary_present": any("does not execute the heavyweight rehearsals itself" in str(row) for row in postdelete.get("non_claims") or []),
         "heldrun_no_retake_claim_boundary_present": any("not evidence that the rehearsal has been retaken" in str(row) for row in heldreadiness.get("non_claims") or []),
         "rehearsal_executed_by_this_audit": False,
-        "matches_verifier_close_facts": not pure_violations and not push_errors and close_audit.get("open_items") == ["B2:held-run-history-rehearsal-stale"],
-        "classification": "the accepted order is dependency-correct as a pure model: the held-run retake is after all three upstream waiver/owner records and before the audit that reads it, while the owner dossier is deliberately rebound once with the rehearsal and again after dated snapshots; this procedural evidence does not execute the stale rehearsal or advance close execution",
+        "matches_verifier_close_facts": not pure_violations and not push_errors and horizon_item_still_open,
+        "classification": "the accepted order is dependency-correct as a pure model: the held-run retake is after all three upstream waiver/owner records and before the audit that reads it, while the owner dossier is deliberately rebound once with the rehearsal and again after dated snapshots; this procedural evidence does not execute the stale rehearsal or advance close execution"
+        + accretion_note,
     }
 
 
@@ -619,7 +706,11 @@ def build(root: Path) -> dict[str, Any]:
         "B1:no-green-exact-head-validation-exists-or-can-exist-for-the-integrated-lineage",
         "B2:close-execution-remains-stopped-before-post-delete-rehearsal-with-rehearsal-snapshot-debt",
         "W25-A1:wave24-archive-completeness-is-internal-evidence-accounting-not-validation-green",
-        "W25-A2:older-ci-runs-in-progress-rows-are-horizon-skew-not-current-green-or-close-record-completion",
+        (
+            "W25-A2:older-ci-runs-in-progress-rows-are-horizon-skew-not-current-green-or-close-record-completion"
+            if record["hosted_red_validation_posture"]["dated_ci_record_rows_superseded_by_later_red_ledger"]
+            else "W25-A2:dated-ci-runs-rows-are-now-completion-consistent-with-the-red-ledger-which-is-still-not-close-order-run-record-completion"
+        ),
         "W25-A3:wave25-report-and-run-evidence-are-not-yet-canonically-archive-closed",
         "N1:wave25-410-and-verifier-377-historical-invocations-remain-unreconstructed-though-forward-commands-are-pinned",
         "N2:full-strict-typecheck-remains-environmentally-unverified-in-both-directions",
@@ -689,7 +780,7 @@ def render_md(record: dict[str, Any]) -> str:
         "",
         "## Red hosted validation posture",
         "",
-        f"All ten named wave-25 worker runs are faithfully carried in the red ledger as failure/cancelled rows: **{_yesno(red['all_ten_worker_runs_faithfully_red'])}**; none is green. The strict ledger facts match the verifier: **{_yesno(red['matches_verifier_strict_red_facts'])}**.",
+        f"All ten named wave-25 worker runs are faithfully carried in the red ledger as failure/cancelled rows: **{_yesno(red['all_ten_worker_runs_faithfully_red'])}**; none is green. The verifier-horizon strict-ledger observation is still preserved in the append-only ledger: **{_yesno(red['verifier_horizon_observation_preserved_in_ledger'])}**. The horizon has since advanced by red-only accretion: **{_yesno(red['strict_red_horizon_advanced_since_verifier'] and red['post_horizon_additions_all_red'])}** (added runs: {', '.join(str(run) for run in red['post_horizon_added_run_ids']) or 'none'}).",
         "",
     ]
     superseded = red["dated_ci_record_rows_superseded_by_later_red_ledger"]
@@ -697,16 +788,18 @@ def render_md(record: dict[str, Any]) -> str:
         lines.append("The older dated CI-runs record still has point-in-time rows superseded by the later red ledger; this is horizon skew, not a current contradiction or close-order completion:")
         lines.extend(f"- run `{row['run_id']}` on `{row['branch']}`: dated record `{row['status']}`, later ledger `{row['later_red_ledger_conclusion']}`" for row in superseded)
     else:
-        lines.append("No in-progress wave-25 worker rows remain in the dated CI-runs record for the named runs.")
+        lines.append(
+            f"No in-progress wave-25 worker rows remain in the dated CI-runs record for the named runs: the horizon skew the verifier saw is resolved by accretion, with {red['dated_ci_record_wave25_rows_present']} dated rows now completed consistently with the ledger **{_yesno(red['dated_ci_record_wave25_rows_completed_consistent_with_ledger'])}** (absent from the dated record: {', '.join(str(run) for run in red['wave25_worker_runs_absent_from_dated_record']) or 'none'})."
+        )
     lines += [
         "",
         "## Evidence accretion sufficiency",
         "",
-        f"The wave-24 pre-ledger artifact is byte-identical to its content-addressed name: **{_yesno(accretion['preledger_artifact_digest_equals_filename'])}**. The final run's noncanonical log remains outside the archive under `{accretion['final_run_artifact_outcome']}`. Wave-24 citations neither held nor declared absent: **{accretion['wave24_citations_neither_held_nor_declared_not_held']}**. This is sufficient internal evidence accounting, never green validation. Wave-25 canonical archive closure remains future debt: integration report archived **{_yesno(accretion['wave25_integration_report_archived'])}**, verifier report archived **{_yesno(accretion['wave25_verifier_report_archived'])}**.",
+        f"The wave-24 pre-ledger artifact is byte-identical to its content-addressed name: **{_yesno(accretion['preledger_artifact_digest_equals_filename'])}**. The final run's noncanonical log remains outside the archive under `{accretion['final_run_artifact_outcome']}`. Wave-24 citations neither held nor declared absent: **{accretion['wave24_citations_neither_held_nor_declared_not_held']}**. This is sufficient internal evidence accounting, never green validation. Wave-25 report objects are now accreted byte-for-byte: integration report archived **{_yesno(accretion['wave25_integration_report_archived'])}**, verifier report archived **{_yesno(accretion['wave25_verifier_report_archived'])}**, digests equal their content-addressed filenames **{_yesno(accretion['wave25_report_object_digests_equal_filenames'])}**; canonical wave-25 closure remains open close debt because **{accretion['wave25_validate_log_citations_neither_held_nor_declared_not_held']}** validate-log citations are neither held nor declared not held.",
         "",
         "## Close-order dependency correctness",
         "",
-        f"The pure close-order model has {len(close['pure_order_violations'])} violations and {len(close['push_gate_table_errors'])} push-table errors. The held-run rehearsal is after every declared upstream record **{_yesno(close['held_run_after_every_declared_upstream'])}** and before the pre-push audit **{_yesno(close['held_run_before_pre_push_audit'])}**. The owner dossier is rebound with the rehearsal and again after snapshots; no rehearsal is executed or claimed by this audit.",
+        f"The pure close-order model has {len(close['pure_order_violations'])} violations and {len(close['push_gate_table_errors'])} push-table errors. The held-run rehearsal is after every declared upstream record **{_yesno(close['held_run_after_every_declared_upstream'])}** and before the pre-push audit **{_yesno(close['held_run_before_pre_push_audit'])}**. The owner dossier is rebound with the rehearsal and again after snapshots; no rehearsal is executed or claimed by this audit. The verifier-horizon close-audit item `{close['close_audit_open_item_at_verifier_horizon']}` remains open; items accreted since the horizon: {', '.join(close['close_audit_items_accreted_since_horizon']) or 'none'}.",
         "",
         "## Conflicting lane rejection",
         "",
