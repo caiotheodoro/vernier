@@ -34,8 +34,14 @@ def test_the_contract_is_tied_to_ci_pyproject_and_constraints(artifact: dict[str
     assert rows["transformers"]["heavyweight"] is True
     assert rows["torch"]["import_name"] == "torch"
     assert rows["transformers"]["import_name"] == "transformers"
+    assert rows["aiohttp"]["contract_group"] == "strict-typecheck-cloud"
+    assert rows["modal"]["contract_group"] == "strict-typecheck-cloud"
+    assert rows["aiohttp"]["declaring_extra"] == "cloud"
+    assert rows["modal"]["declaring_extra"] == "cloud"
+    assert rows["aiohttp"]["heavyweight"] is False
+    assert rows["modal"]["heavyweight"] is False
     for row in rows.values():
-        assert row["declared_in_probes_extra"] is True
+        assert row["declared_in_probes_extra"] is (row["declaring_extra"] == "probes")
         assert row["constraint_pin"] is not None
 
 
@@ -93,6 +99,29 @@ def test_mypy_classification_leaves_real_type_errors_as_content_defects(tmp_path
     assert analysis["classification"] == "mixed environment/content failure"
     assert analysis["content_errors"] == ["scripts/example.py:1"]
     assert analysis["errors"][0]["classification"] == "content/type defect"
+
+
+def test_cloud_missing_modules_are_environmental_not_type_evidence(tmp_path: Path) -> None:
+    cloud = tmp_path / "cloud"
+    cloud.mkdir()
+    (cloud / "example.py").write_text("import modal\n")
+    log = (
+        "python3 -m mypy src/vernier tests scripts cloud\n"
+        'cloud/example.py:1: error: Cannot find implementation or library stub for module named "modal"  [import-not-found]\n'
+    )
+    analysis = hec.analyze_mypy(tmp_path, log)
+    assert analysis["classification"] == "environment provisioning defect"
+    assert analysis["content_errors"] == []
+    assert analysis["errors"][0]["classification"] == "missing declared strict-typecheck cloud module"
+
+
+def test_the_strict_typecheck_boundary_refuses_cleanliness_and_regression_readings(artifact: dict[str, Any]) -> None:
+    boundary = artifact["dependency_contract"]["strict_typecheck"]
+    assert boundary["command"] == "python3 -m mypy src/vernier tests scripts cloud"
+    assert boundary["command_surfaces"] == ["src/vernier", "tests", "scripts", "cloud"]
+    assert boundary["cloud_modules"] == ["aiohttp", "modal"]
+    assert "neither strict-type cleanliness nor a strict-type regression" in boundary["truthful_boundary"]
+    assert any("evidence neither of type cleanliness nor of a type regression" in row for row in artifact["boundary"])
 
 
 def test_missing_module_evidence_does_not_bleed_across_pytest_failure_blocks() -> None:

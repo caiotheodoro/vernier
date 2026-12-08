@@ -11,6 +11,8 @@
         "import_name": "numpy",
         "distribution": "numpy",
         "heavyweight": false,
+        "contract_group": "dinov2-replay-and-typecheck",
+        "declaring_extra": "probes",
         "required_for": [
           "the DINOv2 replay/re-extraction environment report",
           "the probe replay arithmetic"
@@ -23,6 +25,8 @@
         "import_name": "PIL",
         "distribution": "pillow",
         "heavyweight": false,
+        "contract_group": "dinov2-replay-and-typecheck",
+        "declaring_extra": "probes",
         "required_for": [
           "frame decoding and preprocessing behind DINOv2 feature extraction"
         ],
@@ -34,6 +38,8 @@
         "import_name": "sklearn",
         "distribution": "scikit-learn",
         "heavyweight": false,
+        "contract_group": "dinov2-replay-and-typecheck",
+        "declaring_extra": "probes",
         "required_for": [
           "the committed linear probe behind the DINOv2 prediction replay"
         ],
@@ -45,6 +51,8 @@
         "import_name": "torch",
         "distribution": "torch",
         "heavyweight": true,
+        "contract_group": "dinov2-replay-and-typecheck",
+        "declaring_extra": "probes",
         "required_for": [
           "DINOv2 feature extraction",
           "the DINOv2 prediction replay's environment report",
@@ -58,6 +66,8 @@
         "import_name": "transformers",
         "distribution": "transformers",
         "heavyweight": true,
+        "contract_group": "dinov2-replay-and-typecheck",
+        "declaring_extra": "probes",
         "required_for": [
           "loading the DINOv2 backbone",
           "the DINOv2 prediction replay's environment report",
@@ -65,9 +75,55 @@
         ],
         "declared_in_probes_extra": true,
         "constraint_pin": "5.16.1"
+      },
+      {
+        "name": "aiohttp",
+        "import_name": "aiohttp",
+        "distribution": "aiohttp",
+        "heavyweight": false,
+        "contract_group": "strict-typecheck-cloud",
+        "declaring_extra": "cloud",
+        "required_for": [
+          "strict typechecking of cloud/modal_qwen3vl.py",
+          "the cloud smoke-test client's HTTP session"
+        ],
+        "declared_in_probes_extra": false,
+        "constraint_pin": "3.14.3"
+      },
+      {
+        "name": "modal",
+        "import_name": "modal",
+        "distribution": "modal",
+        "heavyweight": false,
+        "contract_group": "strict-typecheck-cloud",
+        "declaring_extra": "cloud",
+        "required_for": [
+          "strict typechecking of cloud/modal_qwen3vl.py",
+          "deploying the OpenAI-compatible Qwen3-VL server"
+        ],
+        "declared_in_probes_extra": false,
+        "constraint_pin": "1.5.5"
       }
     ],
-    "reading": "Full validation requires the project environment CI installs, including the probes extra; a missing declared module is an environment-provisioning defect before it is any scientific or content result"
+    "strict_typecheck": {
+      "command": "python3 -m mypy src/vernier tests scripts cloud",
+      "command_surfaces": [
+        "src/vernier",
+        "tests",
+        "scripts",
+        "cloud"
+      ],
+      "cloud_modules": [
+        "aiohttp",
+        "modal"
+      ],
+      "heavyweight_modules": [
+        "torch",
+        "transformers"
+      ],
+      "truthful_boundary": "If this command cannot resolve aiohttp, modal, torch or another contract module, the execution is an environment-provisioning defect: it establishes neither strict-type cleanliness nor a strict-type regression"
+    },
+    "reading": "Full validation requires the project environment CI installs, including the probes and cloud extras; a missing declared module is an environment-provisioning defect before it is any scientific or content result"
   },
   "wave22_negative_rehearsal": {
     "evidence_files": [
@@ -129,7 +185,7 @@
       {
         "item": "typecheck",
         "kind": "environment provisioning defect",
-        "basis": "every observed mypy error is a missing declared torch/transformers import or its source-line cascade"
+        "basis": "every observed mypy error is a missing declared contract-module import or its source-line cascade"
       }
     ],
     "test_file_rows": [
@@ -219,7 +275,7 @@
         }
       ],
       "classification": "environment provisioning defect",
-      "basis": "every observed mypy error is a missing declared torch/transformers import or its source-line cascade",
+      "basis": "every observed mypy error is a missing declared contract-module import or its source-line cascade",
       "content_errors": []
     },
     "dinov2_analysis": {
@@ -245,6 +301,8 @@
     "the torch/transformers absence explains only the rows whose observed error is that absence or its direct typecheck cascade",
     "the same negative rehearsal independently carries post-removal file/cascade shape failures and the wave-20 audit failure; those are not environmental and are not excused",
     "provisioning the dependencies would make the rows executable evidence; it would not by itself make the rehearsal hold",
-    "a future heavyweight validation started without this contract is a provisioning refusal, not a completed negative rehearsal"
+    "a future heavyweight validation started without this contract is a provisioning refusal, not a completed negative rehearsal",
+    "the exact strict-typecheck target includes cloud/, so lightweight cloud-only aiohttp/modal are part of its executable environment even though they are not heavyweight scientific-replay dependencies",
+    "a strict-typecheck run stopped by missing aiohttp, modal, torch or another contract module is evidence neither of type cleanliness nor of a type regression; scoped mypy over other files remains scoped evidence only"
   ]
 }

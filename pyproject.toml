@@ -82,6 +82,9 @@ cloud = [
     # D042). AWS, the credits-exhausted fallback, needs no new Python dependency here -- it's
     # a different deployment target for the same vLLM server, not a different client library.
     "modal>=1.0",
+    # cloud/modal_qwen3vl.py imports aiohttp directly for its smoke-test client; name the
+    # direct dependency rather than relying on Modal's transitive dependency tree.
+    "aiohttp>=3.14",
 ]
 
 [build-system]
