@@ -168,19 +168,22 @@ def _validation_evidence(rehearsal: dict[str, Any]) -> tuple[dict[str, Any], boo
 
 def _parse_full_run(rehearsal: dict[str, Any]) -> dict[str, Any]:
     evidence, carried_forward = _validation_evidence(rehearsal)
-    step = wrd._validate_step(evidence)
+    # Read the validate row actually present in this record. In a composite record that row is a
+    # byte-exact copy; reading it here (rather than only the embedded source) keeps hypothetical
+    # copies and corrupted carries visible to the rule readers.
+    step = wrd._validate_step(rehearsal)
     if step is None:
         raise PackageError("a full run holds no validate step")
-    validate_index = next(i for i, candidate in enumerate(evidence.get("steps") or []) if candidate is step)
-    failed_steps = [str(s.get("step")) for s in evidence.get("steps") or [] if not s.get("ok")]
+    validate_index = next(i for i, candidate in enumerate(rehearsal.get("steps") or []) if candidate is step)
+    failed_steps = [str(s.get("step")) for s in rehearsal.get("steps") or [] if not s.get("ok")]
     return {
         "rehearsed_commit": evidence["head_commit"],
         "said_then": HOLDS if step["ok"] else REFUSES,
-        "carried_baseline": _carried_baseline(evidence),
-        "all_ok": bool(evidence.get("all_ok")),
+        "carried_baseline": _carried_baseline(rehearsal),
+        "all_ok": bool(rehearsal.get("all_ok")),
         "validation_carried_forward": "yes" if carried_forward else "no",
         "failed_steps": failed_steps,
-        "failed_steps_before_validate": [str(s.get("step")) for i, s in enumerate(evidence.get("steps") or []) if i < validate_index and not s.get("ok")],
+        "failed_steps_before_validate": [str(s.get("step")) for i, s in enumerate(rehearsal.get("steps") or []) if i < validate_index and not s.get("ok")],
         **wrd._case_from_step(step),
     }
 

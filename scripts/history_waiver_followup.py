@@ -863,7 +863,13 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
             label = f"{s['step']} (carried forward; not run here)" if s["step"] in carried_names else s["step"]
             w(f"| {label} | {s['expect']} | `{json.dumps(s['observed'])}` | {_yes(s['ok'])} |")
         w("")
-        w(f"Every step as expected: {_yes(reh['all_ok'])}.\n")
+        if carried:
+            w(
+                f"Every step row as expected: {_yes(reh['all_ok'])}. For rows marked carried forward, 'as expected' "
+                "is a fact about the embedded source rehearsal named below, not about this mechanics-only retake.\n"
+            )
+        else:
+            w(f"Every step as expected: {_yes(reh['all_ok'])}.\n")
         if not reh["validate_ran"]:
             w("`make validate` was not part of this run.\n")
             if carried:

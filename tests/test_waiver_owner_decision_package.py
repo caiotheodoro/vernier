@@ -86,6 +86,14 @@ def test_the_fourteenth_close_and_the_current_committed_record_read_as_the_packa
         assert wodp.FOURTH not in row["test_files_failed"]
     assert w14_close["rehearsed_commit"].startswith("b98baf3")
     assert live["rehearsed_commit"] != w14_close["rehearsed_commit"]
+    live_rehearsal = json.loads((_REPO / wodp.LIVE_RECORD).read_text())["removal_rehearsal"]
+    if not live_rehearsal["validate_ran"]:
+        carried = hwf.carried_validation(live_rehearsal)
+        assert carried is not None
+        assert live["validation_carried_forward"] == "yes"
+        assert live["rehearsed_commit"] == carried["source_head_commit"]
+        assert live["rehearsed_commit"] != live_rehearsal["head_commit"]
+        assert "not validation of that record's head" in live["what"]
 
 
 def test_the_implementation_check_is_the_checkouts_own_code(record: dict[str, Any]) -> None:
