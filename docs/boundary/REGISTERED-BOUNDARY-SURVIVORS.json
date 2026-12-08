@@ -52,7 +52,7 @@
   "decision": "D186",
   "families": {
     "control": {
-      "n": 71,
+      "n": 72,
       "refused_by": {
         "prose-argument-closed": 8,
         "prose-clause-closed": 10,
@@ -164,9 +164,9 @@
       "refused_by_the_gate": 5
     }
   },
-  "fuzz_report_sha256": "8736b44e746b559d371c286f5119ac69aea08e58c466c0659822e5d9d0b214d2",
+  "fuzz_report_sha256": "c0fe17f9d5188e38bdac3f0709d17c8cbeab614abbb0dd69509639ec9257eae7",
   "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
-  "gate_sha256": "332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b",
+  "gate_sha256": "a6df745ad7a365e89e066cebfa238b1984df907b24cd4f82fffe857902768644",
   "heldout_3": {
     "lists": "scripts/registered_boundary_heldout_3.py",
     "lists_commit": "6b6c5a32795ffbaabf79c64d95fea47102969764",
@@ -1134,6 +1134,12 @@
       "id": "control:docs/DINOV2-OWNER-DECISION.json:added.admitted_only",
       "refused_by": [],
       "what": "docs/DINOV2-OWNER-DECISION.json: boolean `added.admitted_only` = true, a key listed for this record"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/DINOV2-SPREADROOTCAUSE.json:added.amx_tile",
+      "refused_by": [],
+      "what": "docs/DINOV2-SPREADROOTCAUSE.json: boolean `added.amx_tile` = true, a key listed for this record"
     },
     {
       "family": "control",

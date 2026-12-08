@@ -25,8 +25,8 @@
     },
     "control": {
       "gate_crashed": 0,
-      "mutants": 71,
-      "passed": 71,
+      "mutants": 72,
+      "passed": 72,
       "refused": 0,
       "report_only": 0
     },
@@ -39,9 +39,9 @@
     },
     "dated-foreign": {
       "gate_crashed": 0,
-      "mutants": 409,
+      "mutants": 420,
       "passed": 0,
-      "refused": 409,
+      "refused": 420,
       "report_only": 0
     },
     "dated-misplaced": {
@@ -144,9 +144,9 @@
     },
     "surface": {
       "gate_crashed": 0,
-      "mutants": 226,
+      "mutants": 231,
       "passed": 3,
-      "refused": 223,
+      "refused": 228,
       "report_only": 0
     },
     "value": {
@@ -158,7 +158,7 @@
     }
   },
   "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
-  "gate_sha256": "332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b",
+  "gate_sha256": "a6df745ad7a365e89e066cebfa238b1984df907b24cd4f82fffe857902768644",
   "heldout": {
     "decision": "D180",
     "gate_sha256_at_lists_commit": "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd",
@@ -2585,6 +2585,31 @@
     },
     {
       "family": "surface",
+      "id": "surface:docs/DINOV2-SPREADROOTCAUSE.json:confirmatory=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/DINOV2-SPREADROOTCAUSE.json:added.hypothesis_holds=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/DINOV2-SPREADROOTCAUSE.json:conclusion='H6 holds on all 153 labels.'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/DINOV2-SPREADROOTCAUSE.json:holds=1",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/DINOV2-SPREADROOTCAUSE.json:added.passes=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
       "id": "surface:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.conclusion='H6 holds on all 153 labels.'",
       "outcome": "refused"
     },
@@ -3756,6 +3781,61 @@
     {
       "family": "dated-foreign",
       "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:tampered_receipt_refused_by_key_holder",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:added.refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:added.ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:snapshot_is_memory_only",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:added.byte_identical_before_and_after",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:contains_version_tag",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-SPREADROOTCAUSE.json:header_is_the_only_section_on_the_page",
       "outcome": "refused"
     },
     {
@@ -9025,6 +9105,11 @@
     },
     {
       "family": "control",
+      "id": "control:docs/DINOV2-SPREADROOTCAUSE.json:added.amx_tile",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
       "id": "control:docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json:added.all_ok",
       "outcome": "passed"
     },
@@ -9094,10 +9179,10 @@
       "outcome": "passed"
     }
   ],
-  "n_controls": 71,
+  "n_controls": 72,
   "n_controls_refused": 0,
-  "n_mutants": 1710,
-  "n_refused": 1578,
+  "n_mutants": 1726,
+  "n_refused": 1594,
   "n_survivors": 132,
   "n_survivors_held_by_check_reproduction": 64,
   "n_survivors_no_gate": 68,
