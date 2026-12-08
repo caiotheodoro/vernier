@@ -446,8 +446,19 @@ def focused_pytest_manifest_surface(root: Path) -> dict[str, Any]:
     result = wave24.get("result_observation") or {}
     lane_batches = [row for row in record.get("batches", []) if str(row.get("id")).startswith("w25-")]
     historical = record.get("unreconstructed_historical_claims") or []
+    integration_historical = record.get("unreconstructed_integration_composed_claims") or []
     exact_wave24_command = command.get("argv") == ["python3.11", "-m", "pytest", "-q", *expected_files]
     historical_visible = sorted(row.get("claimed_passed") for row in historical) == [157, 298] and all("exact test selection" in str(row.get("reason")) for row in historical)
+    integration_historical_visible = sorted(row.get("claimed_passed") for row in integration_historical) == [410] and all("exact test selection" in str(row.get("reason")) and "invent evidence" in str(row.get("reason")) for row in integration_historical)
+    composed = batches.get(focused_manifest.INTEGRATION_COMPOSED_RECONSTRUCTION_ID, {})
+    composed_result = composed.get("result_observation") or {}
+    composed_visible = (
+        (composed.get("integration_composition") or {}).get("selection_verified_against_git_diff") is True
+        and (composed.get("integration_composition") or {}).get("current_files_match_composed_head_bytes") is True
+        and composed_result.get("passed") == 377
+        and composed_result.get("failed") == 0
+        and "not the integration's unrecorded historical 410-test invocation" in str(composed_result.get("command_provenance"))
+    )
     current = (
         not problems
         and exact_wave24_command
@@ -458,6 +469,8 @@ def focused_pytest_manifest_surface(root: Path) -> dict[str, Any]:
         and all(len(row.get("test_files") or []) == 1 for row in lane_batches)
         and all(row.get("result_observation") is None for row in lane_batches)
         and historical_visible
+        and integration_historical_visible
+        and composed_visible
     )
     return {
         "generator_present": (root / "scripts/focused_pytest_command_manifest.py").is_file(),
@@ -473,9 +486,13 @@ def focused_pytest_manifest_surface(root: Path) -> dict[str, Any]:
         "lane_batches_are_single_file_commands_without_result_claims": len(lane_batches) == 4 and all(len(row.get("test_files") or []) == 1 and row.get("result_observation") is None for row in lane_batches),
         "unreconstructed_historical_totals": sorted(row.get("claimed_passed") for row in historical),
         "unreconstructed_historical_totals_visible": historical_visible,
+        "integration_composed_reconstruction_visible": composed_visible,
+        "integration_composed_recorded_pass_count": composed_result.get("passed"),
+        "unreconstructed_integration_composed_totals": sorted(row.get("claimed_passed") for row in integration_historical),
+        "unreconstructed_integration_composed_totals_visible": integration_historical_visible,
         "machine_generated_executable_manifests_current": current,
         "classification": (
-            "N1 is repaired forward by generated executable command manifests; the 157/298-passed historical integration-report totals remain explicitly non-executable because their exact selections were never recorded"
+            "N1 is repaired forward by generated executable command manifests; the independent 377-passed changed-surface reconstruction is pinned without being confused with the integration's unrecorded 410-passed invocation, and the 157/298/410-passed historical totals remain explicitly non-executable because their exact selections were never recorded"
             if current else
             "focused pytest command manifests are absent, stale or still permit an unexecutable historical claim to be silently reused"
         ),
@@ -691,7 +708,7 @@ def render_md(record: dict[str, Any]) -> str:
         f"- Boundary adoption: retake incomplete: {_yesno(boundary['retake_incomplete'])}; all input digests match: {_yesno(boundary['input_digests_all_match'])}; stale adoption artifact(s): {', '.join(f'`{x}`' for x in boundary['w20_stale_gate_digest_artifacts'])}.",
         f"- Negative rehearsals: " + "; ".join(f"{row['wave']} is `{row['reading']}` with failed steps {row['failed_steps']}" for row in negative["records"]) + ". Provisioning classification never becomes success evidence.",
         f"- Accepted/reconciled lanes: first eight accepted heads all ancestors: {_yesno(lanes['all_eight_accepted_heads_are_ancestors'])}; manual ninth-lane reconciliation disclosed: {_yesno(lanes['manual_reconciliation_disclosed_in_d310'])}.",
-        f"- Focused command manifests: machine-generated executable manifests current: {_yesno(focused['machine_generated_executable_manifests_current'])}; unreconstructable historical totals still visible: {_yesno(focused['unreconstructed_historical_totals_visible'])}. {focused['classification']}",
+        f"- Focused command manifests: machine-generated executable manifests current: {_yesno(focused['machine_generated_executable_manifests_current'])}; unreconstructable historical totals still visible: {_yesno(focused['unreconstructed_historical_totals_visible'])}; integration-composed reconstruction visible: {_yesno(focused['integration_composed_reconstruction_visible'])}; unreconstructed integration-composed totals visible: {_yesno(focused['unreconstructed_integration_composed_totals_visible'])}. {focused['classification']}",
         f"- Mirror/alternates hygiene: exact wave-23/wave-24 ref repair receipt valid: {_yesno(mirror['repair_receipt_valid_nonforce_exact_ref_evidence'])}; hardened controls present: {_yesno(mirror['mirror_alternates_controls_hardened'])}. {mirror['classification']}",
         "",
         "## Mechanical control pins",

@@ -175,23 +175,188 @@
           "static_test_function_count": 9
         }
       ]
+    },
+    {
+      "command": {
+        "argv": [
+          "python3.11",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_clone_mirror_provenance.py",
+          "tests/test_close_automation.py",
+          "tests/test_close_chain.py",
+          "tests/test_close_integration_checklist.py",
+          "tests/test_close_restart.py",
+          "tests/test_close_verifier_adversarial_audit.py",
+          "tests/test_evidence_archive.py",
+          "tests/test_evidence_archive_completeness.py",
+          "tests/test_finalrun_48022881658_completion_ledger.py",
+          "tests/test_focused_pytest_command_manifest.py",
+          "tests/test_heldrun_rehearsal_execution_readiness.py",
+          "tests/test_mirror_ref_repair.py",
+          "tests/test_postdelete_execution_readiness.py",
+          "tests/test_runbook_closeorder_conditional.py",
+          "tests/test_validation_log_hosted_artifact.py",
+          "tests/test_w23_verifier_integration_audit.py",
+          "tests/test_w24_verifier_integration_audit.py"
+        ],
+        "shell": "python3.11 -m pytest -q tests/test_clone_mirror_provenance.py tests/test_close_automation.py tests/test_close_chain.py tests/test_close_integration_checklist.py tests/test_close_restart.py tests/test_close_verifier_adversarial_audit.py tests/test_evidence_archive.py tests/test_evidence_archive_completeness.py tests/test_finalrun_48022881658_completion_ledger.py tests/test_focused_pytest_command_manifest.py tests/test_heldrun_rehearsal_execution_readiness.py tests/test_mirror_ref_repair.py tests/test_postdelete_execution_readiness.py tests/test_runbook_closeorder_conditional.py tests/test_validation_log_hosted_artifact.py tests/test_w23_verifier_integration_audit.py tests/test_w24_verifier_integration_audit.py",
+        "working_directory": "repository root"
+      },
+      "evidence_excerpt": "composed pytest batch over exactly the 17 changed test files (the complete changed test surface): **377 passed in 84.49s, zero failed** \u2014 including `test_evidence_archive_completeness.py`, `test_finalrun_48022881658_completion_ledger.py`, `test_focused_pytest_command_manifest.py`, `test_clone_mirror_provenance.py`, `test_mirror_ref_repair.py`, both audit test files, and the close-order suite. The integration's claimed 410-passed composed batch uses a somewhat wider composition I could not reconstruct exactly (see N1), but every test I can attribute to the integration passes",
+      "evidence_source": "w25-independent-verifier",
+      "execution_boundary": "an executable command manifest only; no pass is claimed unless result_observation names an authoritative recorded execution",
+      "id": "integration-composed-w25-changed-test-surface-reconstruction",
+      "integration_composition": {
+        "base_commit": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+        "changed_test_file_count": 17,
+        "current_files_match_composed_head_bytes": true,
+        "head_commit": "b4f11d827b61c192adc3b5fddb030d969a6268ed",
+        "observation_byte_boundary": "the recorded observation is carried only while every selected test file is byte-identical to the pinned composed head",
+        "provenance_boundary": "the independent verifier states the changed-test-surface criterion and passed count, but not its literal shell line; this canonical command is not the integration's unrecorded historical invocation",
+        "selection_rule": "git diff --name-only BASE HEAD -- tests/test_*.py",
+        "selection_verified_against_git_diff": true,
+        "type": "changed-test-surface"
+      },
+      "purpose": "Executable canonical reconstruction of the wave-25 independent verifier's composed pytest selection over exactly the complete changed test surface; this is not the integration's unrecorded 410-test invocation.",
+      "result_observation": {
+        "command_provenance": "the composition criterion is explicit in the authoritative report and the exact file list and bytes are mechanically verified against git; the argv is a canonical reconstruction, not a claim about the verifier's literal shell line, and not the integration's unrecorded historical 410-test invocation",
+        "failed": 0,
+        "passed": 377,
+        "passed_equals_static_test_function_count": false,
+        "scope": "independent verifier reconstruction over the complete wave-25 changed test surface at the wave-25 integration head",
+        "source": "w25-independent-verifier",
+        "status": "passed"
+      },
+      "static_test_function_count": 304,
+      "test_files": [
+        {
+          "bytes": 14742,
+          "path": "tests/test_clone_mirror_provenance.py",
+          "sha256": "7a0546a89238af19894d46393f4556f234c7c6721481e363a21b9cb32924b3e6",
+          "static_test_function_count": 24
+        },
+        {
+          "bytes": 23670,
+          "path": "tests/test_close_automation.py",
+          "sha256": "ae104b58ebc5be4357817d93dd68d75e11507cfd1f4ad3c0b95ce48c67a3a07c",
+          "static_test_function_count": 19
+        },
+        {
+          "bytes": 35652,
+          "path": "tests/test_close_chain.py",
+          "sha256": "bd1a4f294d7a2b7ca54b350a7b0715d7e03cac3a039414f0756e3bd707aa21c6",
+          "static_test_function_count": 31
+        },
+        {
+          "bytes": 9566,
+          "path": "tests/test_close_integration_checklist.py",
+          "sha256": "9e3787bf4fb8c559df42f0c6d507f19f237378e91aa1de1573c124e60027ccf5",
+          "static_test_function_count": 18
+        },
+        {
+          "bytes": 6485,
+          "path": "tests/test_close_restart.py",
+          "sha256": "4755e3e2d105add3013a10e443ad41faeed3a2d8a56c3f7554b8888ed695be90",
+          "static_test_function_count": 10
+        },
+        {
+          "bytes": 19629,
+          "path": "tests/test_close_verifier_adversarial_audit.py",
+          "sha256": "3e707b42fcf8660f312ca9445df879fe867d72c3cb320c0466d56a1189c76d4f",
+          "static_test_function_count": 19
+        },
+        {
+          "bytes": 66038,
+          "path": "tests/test_evidence_archive.py",
+          "sha256": "d842576a36760c337bb456af064608f55b7b51fc2b7fce2ba275f5bdf5551984",
+          "static_test_function_count": 50
+        },
+        {
+          "bytes": 26151,
+          "path": "tests/test_evidence_archive_completeness.py",
+          "sha256": "ec2edd5b5460308caf451f66cf2d6fc7b9fe351b8216aa758a6e147336b168ee",
+          "static_test_function_count": 22
+        },
+        {
+          "bytes": 6332,
+          "path": "tests/test_finalrun_48022881658_completion_ledger.py",
+          "sha256": "e5ce2aadbc13133ba9f87ca8235d5a97f2ae4165d70f0735ec9eddd9cca1722b",
+          "static_test_function_count": 14
+        },
+        {
+          "bytes": 6795,
+          "path": "tests/test_focused_pytest_command_manifest.py",
+          "sha256": "2f587bc2e16acf2e26237ee208b85ff344b5375cbaf4f631e94eef4d87c6482e",
+          "static_test_function_count": 9
+        },
+        {
+          "bytes": 11388,
+          "path": "tests/test_heldrun_rehearsal_execution_readiness.py",
+          "sha256": "2a30db1d579e80de8a9f94e1a568fd5c33546a91dc1f0ad88465400209aca533",
+          "static_test_function_count": 15
+        },
+        {
+          "bytes": 9759,
+          "path": "tests/test_mirror_ref_repair.py",
+          "sha256": "a24335a83a89f6fc3f7e2a2b30243a97f68337279c832707301b8dd9abb8bbb4",
+          "static_test_function_count": 9
+        },
+        {
+          "bytes": 29055,
+          "path": "tests/test_postdelete_execution_readiness.py",
+          "sha256": "c51cf4fbacf8e7871848cd3e37fb50eabc6d0acb499cf9bcff86bd4b98bb9fae",
+          "static_test_function_count": 34
+        },
+        {
+          "bytes": 3333,
+          "path": "tests/test_runbook_closeorder_conditional.py",
+          "sha256": "16acbf71ae05ba58190d086d17f503b76557e8127328bf6383127db73c3121db",
+          "static_test_function_count": 5
+        },
+        {
+          "bytes": 12642,
+          "path": "tests/test_validation_log_hosted_artifact.py",
+          "sha256": "c7fbfc68af28507852108a42823af2b4e1699fd63c08ffffce517cef9bda99b8",
+          "static_test_function_count": 7
+        },
+        {
+          "bytes": 11361,
+          "path": "tests/test_w23_verifier_integration_audit.py",
+          "sha256": "0fbd463783d666e6363c44455286d570878a8e7f7a76d124fe75c74485def616",
+          "static_test_function_count": 9
+        },
+        {
+          "bytes": 12024,
+          "path": "tests/test_w24_verifier_integration_audit.py",
+          "sha256": "beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e",
+          "static_test_function_count": 9
+        }
+      ]
     }
   ],
   "decides": "nothing. These are executable focused-test commands and provenance boundaries, not validation-green evidence",
   "generated_by": "python3 scripts/focused_pytest_command_manifest.py --write",
-  "historical_boundary": "the wave-24 integration report's 157-passed and 298-passed totals remain non-executable historical claims because their exact selections were not recorded; this manifest does not invent those selections",
+  "historical_boundary": "the wave-24 integration report's 157-passed and 298-passed totals and the wave-25 integration entry's 410-passed composed total remain non-executable historical claims because their exact selections were not recorded; this manifest does not invent those selections",
   "input": {
     "path": "docs/observations/focused-pytest-commands/batches.input.json",
-    "sha256": "6e0db83e0ff42750b6e134ac2da2dc3869a920f50890f97e7b6972e7684b5734"
+    "sha256": "51a1e44520da5e329d43eaee6543c65e4ff9a71957efb7226fc943906d26b347"
   },
   "interpreter_contract": "argv[0] is python3.11; provisioning that interpreter and dependencies is required but is never itself test-success evidence",
-  "schema": "vernier.focused-pytest-command-manifest/1",
+  "schema": "vernier.focused-pytest-command-manifest/2",
   "source_documents": {
     "w24-independent-verifier": {
       "authority": "wave-24 independent verifier report",
       "bytes": 25552,
       "path": "/home/ubuntu/repos/hillclimb-notes/w24-reports/vernier-verifier.md",
       "sha256": "f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6"
+    },
+    "w25-independent-verifier": {
+      "authority": "wave-25 independent verifier report",
+      "bytes": 21351,
+      "path": "/home/ubuntu/repos/hillclimb-notes/w25-reports/vernier-verifier.md",
+      "sha256": "01d057edefdfe2d92dd39539ea9378a88ad85e0552e322b991a3919beb6e6c71"
     },
     "w25-lane-control": {
       "authority": "lane-local control definitions; no historical execution claim",
@@ -210,6 +375,13 @@
       "claimed_passed": 298,
       "reason": "the report gave a pass total and surface names but no exact test selection or executable command manifest; reconstructing one now would invent evidence",
       "source": "wave-24 integration report, as audited by the wave-24 independent verifier"
+    }
+  ],
+  "unreconstructed_integration_composed_claims": [
+    {
+      "claimed_passed": 410,
+      "reason": "the integration entry gave a composed pass total but no exact test selection or executable command manifest; the independent 377-test reconstruction is a different explicitly bounded surface, and reconstructing the 410-test selection now would invent evidence",
+      "source": "wave-25 integration decision D323, as audited by the wave-25 independent verifier"
     }
   ]
 }

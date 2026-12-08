@@ -1,5 +1,5 @@
 {
-  "schema": "vernier.focused-pytest-command-batches-input/1",
+  "schema": "vernier.focused-pytest-command-batches-input/2",
   "source_documents": {
     "w24-independent-verifier": {
       "path": "/home/ubuntu/repos/hillclimb-notes/w24-reports/vernier-verifier.md",
@@ -12,6 +12,12 @@
       "sha256": null,
       "bytes": null,
       "authority": "lane-local control definitions; no historical execution claim"
+    },
+    "w25-independent-verifier": {
+      "path": "/home/ubuntu/repos/hillclimb-notes/w25-reports/vernier-verifier.md",
+      "sha256": "01d057edefdfe2d92dd39539ea9378a88ad85e0552e322b991a3919beb6e6c71",
+      "bytes": 21351,
+      "authority": "wave-25 independent verifier report"
     }
   },
   "batches": [
@@ -76,6 +82,54 @@
       "pytest_args": ["-q"],
       "test_files": ["tests/test_w23_verifier_integration_audit.py"],
       "result_observation": null
+    },
+    {
+      "id": "integration-composed-w25-changed-test-surface-reconstruction",
+      "purpose": "Executable canonical reconstruction of the wave-25 independent verifier's composed pytest selection over exactly the complete changed test surface; this is not the integration's unrecorded 410-test invocation.",
+      "evidence_source": "w25-independent-verifier",
+      "evidence_excerpt": "composed pytest batch over exactly the 17 changed test files (the complete changed test surface): **377 passed in 84.49s, zero failed** — including `test_evidence_archive_completeness.py`, `test_finalrun_48022881658_completion_ledger.py`, `test_focused_pytest_command_manifest.py`, `test_clone_mirror_provenance.py`, `test_mirror_ref_repair.py`, both audit test files, and the close-order suite. The integration's claimed 410-passed composed batch uses a somewhat wider composition I could not reconstruct exactly (see N1), but every test I can attribute to the integration passes",
+      "interpreter": "python3.11",
+      "pytest_args": ["-q"],
+      "integration_composition": {
+        "type": "changed-test-surface",
+        "base_commit": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+        "head_commit": "b4f11d827b61c192adc3b5fddb030d969a6268ed",
+        "selection_rule": "git diff --name-only BASE HEAD -- tests/test_*.py",
+        "provenance_boundary": "the independent verifier states the changed-test-surface criterion and passed count, but not its literal shell line; this canonical command is not the integration's unrecorded historical invocation"
+      },
+      "test_files": [
+        "tests/test_clone_mirror_provenance.py",
+        "tests/test_close_automation.py",
+        "tests/test_close_chain.py",
+        "tests/test_close_integration_checklist.py",
+        "tests/test_close_restart.py",
+        "tests/test_close_verifier_adversarial_audit.py",
+        "tests/test_evidence_archive.py",
+        "tests/test_evidence_archive_completeness.py",
+        "tests/test_finalrun_48022881658_completion_ledger.py",
+        "tests/test_focused_pytest_command_manifest.py",
+        "tests/test_heldrun_rehearsal_execution_readiness.py",
+        "tests/test_mirror_ref_repair.py",
+        "tests/test_postdelete_execution_readiness.py",
+        "tests/test_runbook_closeorder_conditional.py",
+        "tests/test_validation_log_hosted_artifact.py",
+        "tests/test_w23_verifier_integration_audit.py",
+        "tests/test_w24_verifier_integration_audit.py"
+      ],
+      "result_observation": {
+        "status": "passed",
+        "passed": 377,
+        "failed": 0,
+        "source": "w25-independent-verifier",
+        "scope": "independent verifier reconstruction over the complete wave-25 changed test surface at the wave-25 integration head"
+      }
+    }
+  ],
+  "unreconstructed_integration_composed_claims": [
+    {
+      "source": "wave-25 integration decision D323, as audited by the wave-25 independent verifier",
+      "claimed_passed": 410,
+      "reason": "the integration entry gave a composed pass total but no exact test selection or executable command manifest; the independent 377-test reconstruction is a different explicitly bounded surface, and reconstructing the 410-test selection now would invent evidence"
     }
   ],
   "unreconstructed_historical_claims": [

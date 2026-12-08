@@ -15,6 +15,7 @@ rewrite tool and not a gate on anybody's prose:
     python3 scripts/integration_report_wording.py --summary             # canonical generated wording
     python3 scripts/integration_report_wording.py --run-block FILE      # exact block from an observation record
     python3 scripts/integration_report_wording.py --lint-report FILE    # refuse contradicted/imprecise claims
+    python3 scripts/integration_report_wording.py --test-batch-block ID   # exact wording for a manifested pytest batch
     python3 scripts/integration_report_wording.py --self-test           # labelled negatives must fail
 
 `--summary` is generated from committed artifacts where it quotes counts: the latest red-ledger
@@ -36,7 +37,10 @@ sentence is explicitly time-bounded, and it says what the observation cannot cov
   `--run-block` therefore requires a machine-readable observation record with an explicit
   `observed_at`; it refuses a record whose observation time is merely copied from `created_at`;
 - a strict-red tail count contradicted by `git rev-list` at the report's own pinned final
-  integration head, so a later moving HEAD cannot make a historically correct count look stale.
+  integration head, so a later moving HEAD cannot make a historically correct count look stale;
+- a focused or composed pytest pass total with no same-sentence machine-manifest batch id
+  carrying that exact recorded result, unless the sentence explicitly carries the missing
+  selection as a limitation rather than as executable evidence.
 
 The control is deliberately conservative and small. A report can pass by saying nothing about
 hosted runs at all; passing therefore means no detected contradiction or false precision, not
@@ -57,6 +61,7 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import close_endgame as ce  # noqa: E402
+import focused_pytest_command_manifest as focused_manifest  # noqa: E402
 
 CI_RED = "docs/CI-RED-HISTORY.json"
 
@@ -472,6 +477,126 @@ def strict_tail_count_problems(text: str, root: Path) -> list[str]:
     return sorted(set(problems))
 
 
+_PYTEST_PASS_TOTAL = re.compile(r"\b(?:(\d+)\s+passed|passed\s+(\d+)\s+tests?)\b", re.IGNORECASE)
+_PYTEST_SLASH_TOTAL = re.compile(r"\bpass(?:ed|es)?\s+(\d+)\s*/\s*\d+\b|\b(\d+)\s*/\s*\d+\s+passed\b", re.IGNORECASE)
+_PYTEST_LIMITATION_MARKERS = (
+    "unreconstructed",
+    "not executable",
+    "non-executable",
+    "no exact test selection",
+    "exact test selection was not recorded",
+    "exact test selections were not recorded",
+    "lacks a pinned",
+    "lacks an executable",
+    "missing exact",
+    "not in the manifest",
+    "not itself in the manifest",
+    "cannot be reconstructed",
+    "would invent",
+    "invent evidence",
+    "inventing historical",
+)
+
+
+def _pytest_pass_totals(segment: str) -> list[int]:
+    totals: list[int] = []
+    for match in _PYTEST_PASS_TOTAL.finditer(segment):
+        raw = match.group(1) or match.group(2)
+        if raw is not None:
+            totals.append(int(raw))
+    for match in _PYTEST_SLASH_TOTAL.finditer(segment):
+        raw = match.group(1) or match.group(2)
+        if raw is not None:
+            totals.append(int(raw))
+    return totals
+
+
+def focused_pytest_reporting_problems(text: str, manifest_record: dict[str, Any]) -> list[str]:
+    """Refuse pytest pass totals that are not pinned to a manifest batch or bounded as missing.
+
+    This is deliberately a reporting control, not a test runner. It does not infer that a
+    manifest-recorded pass is validation; it only refuses the recurrence of the wave-25 N1
+    defect in which an integration report carried a bare composed-batch total with no executable
+    selection a reader could run or audit.
+    """
+    problems: list[str] = []
+    batches = [row for row in manifest_record.get("batches", []) if isinstance(row, dict)]
+    for segment in _segments(text):
+        lower = segment.lower()
+        mentions_manifest_batch = any(str(batch.get("id")) in segment for batch in batches)
+        if "pytest" not in lower and not mentions_manifest_batch:
+            continue
+        totals = _pytest_pass_totals(segment)
+        if not totals:
+            continue
+        if any(marker in lower for marker in _PYTEST_LIMITATION_MARKERS):
+            continue
+        for claimed in totals:
+            matching: list[str] = []
+            named: list[str] = []
+            for batch in batches:
+                batch_id = str(batch.get("id"))
+                if batch_id not in segment:
+                    continue
+                named.append(batch_id)
+                result = batch.get("result_observation")
+                if isinstance(result, dict) and result.get("passed") == claimed and result.get("failed") == 0:
+                    matching.append(batch_id)
+            if matching:
+                continue
+            if named:
+                problems.append(
+                    f"the pytest pass total {claimed} does not equal the zero-failure recorded observation of the named manifest batch(es) {sorted(set(named))}"
+                )
+            else:
+                problems.append(
+                    f"the pytest pass total {claimed} has no same-sentence machine-manifest batch id; pin the batch id or state the missing exact selection as a limitation"
+                )
+    return sorted(set(problems))
+
+
+def load_current_focused_manifest(root: Path) -> dict[str, Any]:
+    """The current generated focused-command manifest, or a refusal to use stale provenance."""
+    problems = focused_manifest.check(root)
+    if problems:
+        raise ValueError("focused pytest command manifest is not current: " + "; ".join(problems))
+    return focused_manifest.build(root)
+
+
+def focused_batch_block(record: dict[str, Any], batch_id: str) -> list[str]:
+    """Copyable report wording for one manifested pytest batch, with provenance and limits."""
+    batch = next((row for row in record.get("batches", []) if row.get("id") == batch_id), None)
+    if batch is None:
+        raise ValueError(f"no focused pytest manifest batch id {batch_id!r}")
+    command = batch["command"]
+    lines = [
+        f"Focused pytest batch `{batch_id}` is pinned in `{focused_manifest.OUT_JSON}`; its canonical command from the repository root is `{command['shell']}`."
+    ]
+    composition = batch.get("integration_composition")
+    if isinstance(composition, dict):
+        lines.append(
+            f"The batch is an integration-composed `{composition['type']}` selection over `{composition['base_commit']}..{composition['head_commit']}`, "
+            "mechanically verified against git. It is not the integration's unrecorded historical invocation."
+        )
+    result = batch.get("result_observation")
+    if isinstance(result, dict):
+        provenance = str(result.get("command_provenance", ""))
+        if provenance:
+            provenance = provenance[0].upper() + provenance[1:]
+            if not provenance.endswith((".", "!", "?")):
+                provenance += "."
+        lines.append(
+            f"Recorded observation for `{batch_id}`: {result['passed']} passed, {result['failed']} failed, attributed to `{result['source']}` "
+            f"({result.get('scope', 'scope not recorded')}). {provenance} "
+            "This is a focused internal-consistency result, not the full suite, hosted validation, rehearsal evidence, or close evidence."
+        )
+    else:
+        lines.append(
+            f"No execution result is recorded for `{batch_id}` in the manifest; the command must be run and separately recorded before any pass claim is made."
+        )
+    return lines
+
+
 def wording_problems(text: str, ledger: dict[str, Any]) -> list[str]:
     """Semantic precision problems in a report. A control, not a style rule."""
     problems: list[str] = []
@@ -622,6 +747,23 @@ def self_test(ledger: dict[str, Any]) -> list[str]:
     finished_rows = [row for row in ledger.get("red_runs") or [] if str(row.get("run_id")) == "47645210443"]
     if finished_rows and not wording_problems(ledgered_finished, ledger):
         failures.append("unfinished wording about a run the ledger records as finished is not refused")
+    fake_manifest = {
+        "batches": [
+            {
+                "id": "integration-composed-example",
+                "result_observation": {"passed": 410, "failed": 0, "source": "self-test", "scope": "labelled control example"},
+            }
+        ]
+    }
+    unmanifested_pytest = "Integration ran the focused composed pytest batch: 410 passed."
+    if not focused_pytest_reporting_problems(unmanifested_pytest, fake_manifest):
+        failures.append("an unmanifested composed pytest pass total is not refused")
+    manifested_pytest = "Recorded observation for `integration-composed-example`: 410 passed, 0 failed, attributed to `self-test`."
+    if focused_pytest_reporting_problems(manifested_pytest, fake_manifest):
+        failures.append("a same-sentence manifest-pinned pytest observation is refused")
+    bounded_pytest = "The historical composed pytest claim of 410 passed is not executable because no exact test selection was recorded; reconstructing it would invent evidence."
+    if focused_pytest_reporting_problems(bounded_pytest, fake_manifest):
+        failures.append("an explicitly unreconstructed historical pytest limitation is refused")
     return failures
 
 
@@ -631,10 +773,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--summary", action="store_true", help="print canonical precise wording generated from committed evidence")
     parser.add_argument("--run-block", metavar="FILE", type=Path, help="print exact run wording generated from a hosted-run observation JSON record")
     parser.add_argument("--lint-report", metavar="FILE", type=Path, help="refuse imprecise or contradicted hosted-run wording in FILE")
+    parser.add_argument("--test-batch-block", metavar="ID", help="print exact report wording for a machine-manifested focused pytest batch")
     parser.add_argument("--self-test", action="store_true", help="the control refuses its labelled negatives")
     args = parser.parse_args(argv)
-    if not (args.summary or args.run_block or args.lint_report or args.self_test):
-        parser.error("one of --summary, --run-block, --lint-report, --self-test is required")
+    if not (args.summary or args.run_block or args.lint_report or args.self_test or args.test_batch_block):
+        parser.error("one of --summary, --run-block, --lint-report, --self-test, --test-batch-block is required")
     ledger = load_red_ledger(args.root)
     shape = red_ledger_problems(ledger)
     if shape:
@@ -642,6 +785,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"integration-report-wording: REFUSING to read the red ledger: {line}", file=sys.stderr)
         return 2
     status = 0
+    focused_record: dict[str, Any] | None = None
+    if args.lint_report or args.test_batch_block:
+        try:
+            focused_record = load_current_focused_manifest(args.root)
+        except ValueError as exc:
+            print(f"integration-report-wording: REFUSING to use focused-test provenance: {exc}", file=sys.stderr)
+            return 2
     if args.summary:
         for sentence in canonical_summary(ledger):
             print(sentence)
@@ -655,6 +805,14 @@ def main(argv: list[str] | None = None) -> int:
         except (OSError, json.JSONDecodeError, ValueError) as exc:
             print(f"integration-report-wording: REFUSING to render the run block: {exc}", file=sys.stderr)
             status = 2
+    if args.test_batch_block:
+        try:
+            assert focused_record is not None
+            for sentence in focused_batch_block(focused_record, args.test_batch_block):
+                print(sentence)
+        except ValueError as exc:
+            print(f"integration-report-wording: REFUSING to render the test batch block: {exc}", file=sys.stderr)
+            status = 2
     if args.self_test:
         failures = self_test(ledger)
         if failures:
@@ -665,7 +823,8 @@ def main(argv: list[str] | None = None) -> int:
             print("integration-report-wording: self-test passes: labelled false precision is refused and generated wording passes")
     if args.lint_report:
         text = args.lint_report.read_text(encoding="utf-8")
-        problems = sorted(set(wording_problems(text, ledger) + strict_tail_count_problems(text, args.root)))
+        assert focused_record is not None
+        problems = sorted(set(wording_problems(text, ledger) + strict_tail_count_problems(text, args.root) + focused_pytest_reporting_problems(text, focused_record)))
         if problems:
             for line in problems:
                 print(f"integration-report-wording: REFUSING: {line}")

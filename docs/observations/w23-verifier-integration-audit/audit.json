@@ -199,6 +199,7 @@
   "decides": "nothing. This is procedural audit evidence; it decides no owner, waiver, held-run, publication or close question",
   "focused_pytest_command_manifests": {
     "batch_ids": [
+      "integration-composed-w25-changed-test-surface-reconstruction",
       "w24-independent-verifier-repair-boundary",
       "w25-clone-mirror-provenance",
       "w25-focused-pytest-command-manifest",
@@ -206,9 +207,11 @@
       "w25-w23-verifier-integration-audit"
     ],
     "check_problems": [],
-    "classification": "N1 is repaired forward by generated executable command manifests; the 157/298-passed historical integration-report totals remain explicitly non-executable because their exact selections were never recorded",
+    "classification": "N1 is repaired forward by generated executable command manifests; the independent 377-passed changed-surface reconstruction is pinned without being confused with the integration's unrecorded 410-passed invocation, and the 157/298/410-passed historical totals remain explicitly non-executable because their exact selections were never recorded",
     "generator_present": true,
     "input_present": true,
+    "integration_composed_reconstruction_visible": true,
+    "integration_composed_recorded_pass_count": 377,
     "lane_batches_are_single_file_commands_without_result_claims": true,
     "machine_generated_executable_manifests_current": true,
     "manifest_json_present": true,
@@ -218,6 +221,10 @@
       298
     ],
     "unreconstructed_historical_totals_visible": true,
+    "unreconstructed_integration_composed_totals": [
+      410
+    ],
+    "unreconstructed_integration_composed_totals_visible": true,
     "wave24_command_not_literal_verifier_shell_claim": true,
     "wave24_exact_command_is_executable_reconstruction": true,
     "wave24_recorded_pass_count": 66,

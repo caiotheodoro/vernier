@@ -83,10 +83,46 @@ Files:
 
 - `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `0fbd463783d666e6363c44455286d570878a8e7f7a76d124fe75c74485def616`)
 
+### `integration-composed-w25-changed-test-surface-reconstruction`
+
+Executable canonical reconstruction of the wave-25 independent verifier's composed pytest selection over exactly the complete changed test surface; this is not the integration's unrecorded 410-test invocation.
+
+Integration-composed selection `e4e4588b8c37f099ebd2997a7b29e67968bc5acc..b4f11d827b61c192adc3b5fddb030d969a6268ed` using `git diff --name-only BASE HEAD -- tests/test_*.py`; 17 files are mechanically verified and byte-identical to the composed head.
+
+This pins the independent verifier's reconstruction surface only. It is not the integration's unrecorded historical 410-test invocation and does not make that historical total executable.
+
+```sh
+python3.11 -m pytest -q tests/test_clone_mirror_provenance.py tests/test_close_automation.py tests/test_close_chain.py tests/test_close_integration_checklist.py tests/test_close_restart.py tests/test_close_verifier_adversarial_audit.py tests/test_evidence_archive.py tests/test_evidence_archive_completeness.py tests/test_finalrun_48022881658_completion_ledger.py tests/test_focused_pytest_command_manifest.py tests/test_heldrun_rehearsal_execution_readiness.py tests/test_mirror_ref_repair.py tests/test_postdelete_execution_readiness.py tests/test_runbook_closeorder_conditional.py tests/test_validation_log_hosted_artifact.py tests/test_w23_verifier_integration_audit.py tests/test_w24_verifier_integration_audit.py
+```
+
+Working directory: repository root. Static test-function count in the pinned files: 304.
+Recorded observation: 377 passed, 0 failed, attributed to `w25-independent-verifier`. The selection criterion is authoritative and the exact files are mechanically verified; the argv is a canonical reconstruction, not the verifier's literal shell line and not the integration's unrecorded historical 410-test invocation.
+
+Files:
+
+- `tests/test_clone_mirror_provenance.py` (`24` static test functions, sha256 `7a0546a89238af19894d46393f4556f234c7c6721481e363a21b9cb32924b3e6`)
+- `tests/test_close_automation.py` (`19` static test functions, sha256 `ae104b58ebc5be4357817d93dd68d75e11507cfd1f4ad3c0b95ce48c67a3a07c`)
+- `tests/test_close_chain.py` (`31` static test functions, sha256 `bd1a4f294d7a2b7ca54b350a7b0715d7e03cac3a039414f0756e3bd707aa21c6`)
+- `tests/test_close_integration_checklist.py` (`18` static test functions, sha256 `9e3787bf4fb8c559df42f0c6d507f19f237378e91aa1de1573c124e60027ccf5`)
+- `tests/test_close_restart.py` (`10` static test functions, sha256 `4755e3e2d105add3013a10e443ad41faeed3a2d8a56c3f7554b8888ed695be90`)
+- `tests/test_close_verifier_adversarial_audit.py` (`19` static test functions, sha256 `3e707b42fcf8660f312ca9445df879fe867d72c3cb320c0466d56a1189c76d4f`)
+- `tests/test_evidence_archive.py` (`50` static test functions, sha256 `d842576a36760c337bb456af064608f55b7b51fc2b7fce2ba275f5bdf5551984`)
+- `tests/test_evidence_archive_completeness.py` (`22` static test functions, sha256 `ec2edd5b5460308caf451f66cf2d6fc7b9fe351b8216aa758a6e147336b168ee`)
+- `tests/test_finalrun_48022881658_completion_ledger.py` (`14` static test functions, sha256 `e5ce2aadbc13133ba9f87ca8235d5a97f2ae4165d70f0735ec9eddd9cca1722b`)
+- `tests/test_focused_pytest_command_manifest.py` (`9` static test functions, sha256 `2f587bc2e16acf2e26237ee208b85ff344b5375cbaf4f631e94eef4d87c6482e`)
+- `tests/test_heldrun_rehearsal_execution_readiness.py` (`15` static test functions, sha256 `2a30db1d579e80de8a9f94e1a568fd5c33546a91dc1f0ad88465400209aca533`)
+- `tests/test_mirror_ref_repair.py` (`9` static test functions, sha256 `a24335a83a89f6fc3f7e2a2b30243a97f68337279c832707301b8dd9abb8bbb4`)
+- `tests/test_postdelete_execution_readiness.py` (`34` static test functions, sha256 `c51cf4fbacf8e7871848cd3e37fb50eabc6d0acb499cf9bcff86bd4b98bb9fae`)
+- `tests/test_runbook_closeorder_conditional.py` (`5` static test functions, sha256 `16acbf71ae05ba58190d086d17f503b76557e8127328bf6383127db73c3121db`)
+- `tests/test_validation_log_hosted_artifact.py` (`7` static test functions, sha256 `c7fbfc68af28507852108a42823af2b4e1699fd63c08ffffce517cef9bda99b8`)
+- `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `0fbd463783d666e6363c44455286d570878a8e7f7a76d124fe75c74485def616`)
+- `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e`)
+
 ## Historical claims deliberately not reconstructed
 
 - wave-24 integration report, as audited by the wave-24 independent verifier: 157 passed is not executable here because the report gave a pass total and surface names but no exact test selection or executable command manifest; reconstructing one now would invent evidence
 - wave-24 integration report, as audited by the wave-24 independent verifier: 298 passed is not executable here because the report gave a pass total and surface names but no exact test selection or executable command manifest; reconstructing one now would invent evidence
+- wave-25 integration decision D323, as audited by the wave-25 independent verifier: integration-composed claim of 410 passed is not executable here because the integration entry gave a composed pass total but no exact test selection or executable command manifest; the independent 377-test reconstruction is a different explicitly bounded surface, and reconstructing the 410-test selection now would invent evidence
 
 ## Boundary
 
