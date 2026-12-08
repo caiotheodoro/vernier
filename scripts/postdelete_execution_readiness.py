@@ -31,7 +31,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import close_chain as cc  # noqa: E402
 import history_waiver_followup as hwf  # noqa: E402
 import post_delete_cascade as pdc  # noqa: E402
-import postdelete_readiness_inputs as inputs  # noqa: E402
+import postdelete_readiness_inputs  # noqa: E402
+
+# Tests inspect the input module through this package. A plain assignment is an explicit
+# export under strict mypy; `import ... as inputs` is only a private alias there.
+inputs = postdelete_readiness_inputs
 import secret_scan  # noqa: E402
 import w21_interruption_evidence as w21ie  # noqa: E402
 import waiver_interruption_evidence as wie  # noqa: E402
