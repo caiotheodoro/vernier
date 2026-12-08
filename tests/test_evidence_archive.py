@@ -711,13 +711,25 @@ def test_the_run_the_fifth_integration_report_left_open_is_concluded_by_an_obser
 
 def test_the_narrowed_run_id_pattern_reads_every_archived_report_run_reference_except_marked_synthetic_controls() -> None:
     former = re.compile(r"(?<![\d.])\d{11}(?![\d.])")  # D151's pattern, before D159
+
+    def former_run_reference_ids(text: str) -> list[str]:
+        """The old digit-only matches, apart from digit runs embedded in a hexadecimal digest."""
+        ids = []
+        for match in former.finditer(text):
+            before = text[match.start() - 1] if match.start() else ""
+            after = text[match.end()] if match.end() < len(text) else ""
+            if before.lower() in "abcdef" or after.lower() in "abcdef":
+                continue  # e.g. a digit run inside the wave-24 publish-plan sha256 pin is not a run reference
+            ids.append(match.group())
+        return sorted(set(ids))
+
     reports = [e for e in _manifest(_REPO)["objects"] if e["kind"] == ea.REPORT]
     assert reports
     for report in reports:
         text = (_REPO / report["object"]).read_text()
         hypothetical = set(ea._HYPOTHETICAL_RUN_ID.findall(text))
         artifacts = set(ea._ARTIFACT_ID.findall(text))
-        assert ea._run_ids(text) == sorted(set(former.findall(text)) - hypothetical - artifacts), report["title"]
+        assert ea._run_ids(text) == sorted(set(former_run_reference_ids(text)) - hypothetical - artifacts), report["title"]
 
 
 def test_the_sixth_wave_s_reports_are_held_and_the_integration_report_s_status_is_answered_from_objects() -> None:
