@@ -2,22 +2,22 @@
 
 <!-- Rendered by scripts/runbook_closeorder_conditional.py from blocker.json. Do not edit. -->
 
-Evaluated content: `b4f11d827b61c192adc3b5fddb030d969a6268ed` (the wave-25 integrated head this worker branch was cut from).
+Evaluated content: `408fc4f6f8317791549c630a36b35492d2ce1251` (the wave-26 integrated head this worker branch was cut from).
 
 **Conditional gate:** Execute the runbook rehearsal, then the waiver-owner package cascade and the held-run in-history rehearsal/owner-packet cascade in their encoded close order if and only if the post-delete rehearsal holds at correct current content; otherwise renew the exact blocker.
 
-**Gate result:** the post-delete rehearsal does **not** hold at correct content: the removal edit changed since it was rehearsed; removal rehearsal: it appended D262, and the next free entry in docs/DECISIONS.md is now D324; run `make waiver-followup-rehearse`.
+**Gate result:** the post-delete rehearsal does **not** hold at correct content: the removal edit changed since it was rehearsed; removal rehearsal: it appended D262, and the next free entry in docs/DECISIONS.md is now D330; run `make waiver-followup-rehearse`.
 
 The machine-checkable comparisons are:
 
 - rehearsed removal-input digest `f372e2c1989180aebaa47ca7e5e496db81e06b3dd1299dc8cdc55f7a9ab0b9a1`;
 - removal-input digest at the evaluated content `93b818efcfa4ec1f50ae94037e3dba5ea4bce975743b5153276826004aebbf67`;
 - entry/entries the rehearsal appended: `D262`;
-- next free decision entry at the evaluated content: `D324`.
+- next free decision entry at the evaluated content: `D330`.
 
 Because the gate is false, this lane executed none of the following: post-delete rehearsal, runbook rehearsal, waiver-owner package cascade, held-run in-history rehearsal, or held-run owner-packet cascade. It wrote no owner decision and changed no owner, waiver, held-run, publication, deposit, tag, pull-request, arXiv or close state; each remains NOT DECIDED by this lane.
 
-No `docs/DECISIONS.md` entry is added in this worker lane: writing D324 here would itself move the next-free-entry blocker and further invalidate the rehearsal being evaluated. This generated artifact is the lane checkpoint; any ordinary integration decision entry belongs to later final content.
+No `docs/DECISIONS.md` entry is added in this worker lane: writing D330 here would itself move the next-free-entry blocker and further invalidate the rehearsal being evaluated. This generated artifact is the lane checkpoint; any ordinary integration decision entry belongs to later final content.
 
 ## Encoded recovery order
 

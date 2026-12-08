@@ -1,4 +1,4 @@
-"""Focused controls for the wave-26 conditional close-order blocker evidence."""
+"""Focused controls for the wave-27 conditional close-order blocker evidence."""
 
 from __future__ import annotations
 
@@ -29,10 +29,10 @@ def test_conditional_gate_is_false_for_the_exact_recorded_reasons() -> None:
     assert post["holds_at_correct_content"] is False
     assert post["removal_inputs_sha256"] != post["evaluated_removal_inputs_sha256"]
     assert post["appended_entries"] == ["D262"]
-    assert post["evaluated_next_free_entry"] == "D324"
+    assert post["evaluated_next_free_entry"] == "D330"
     assert post["problems"] == [
         "the removal edit changed since it was rehearsed",
-        "removal rehearsal: it appended D262, and the next free entry in docs/DECISIONS.md is now D324; run `make waiver-followup-rehearse`",
+        "removal rehearsal: it appended D262, and the next free entry in docs/DECISIONS.md is now D330; run `make waiver-followup-rehearse`",
     ]
     assert report["exact_blocker"] == "; ".join(post["problems"])
 

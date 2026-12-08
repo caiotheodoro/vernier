@@ -1,4 +1,4 @@
-"""Wave-26 conditional close-order lane evidence: evaluate the gate, do not improvise the close.
+"""Wave-27 conditional close-order lane evidence: evaluate the gate, do not improvise the close.
 
     python3 scripts/runbook_closeorder_conditional.py --write   # write the blocker evidence
     python3 scripts/runbook_closeorder_conditional.py --check   # byte-for-byte fixed-point check
@@ -6,7 +6,7 @@
 The lane contract is conditional: execute the runbook rehearsal, the waiver-owner package cascade,
 and the held-run in-history rehearsal/owner-packet cascade in encoded close order **if and only
 if** the post-delete rehearsal holds at the correct content; otherwise report the exact blocker.
-That gate is evaluated against the immutable wave-25 integration commit this worker branch was cut
+That gate is evaluated against the immutable wave-26 integration commit this worker branch was cut
 from, not against whatever later integration content a merge may create. The evaluation is offline
 and lightweight: it reads committed blobs with `git show`, compares the rehearsal's recorded
 removal-input digest and decision-entry number, and uses the close-order and owner rehearsal
@@ -36,7 +36,7 @@ import history_waiver_followup as hwf  # noqa: E402
 import history_waiver_owner as hwo  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
-INTEGRATION_HEAD = "b4f11d827b61c192adc3b5fddb030d969a6268ed"
+INTEGRATION_HEAD = "408fc4f6f8317791549c630a36b35492d2ce1251"
 OUT_DIR = Path("docs/observations/runbook-closeorder-conditional")
 JSON_PATH = OUT_DIR / "blocker.json"
 MD_PATH = OUT_DIR / "blocker.md"
@@ -264,7 +264,7 @@ def render(report: dict[str, Any]) -> str:
         "",
         "<!-- Rendered by scripts/runbook_closeorder_conditional.py from blocker.json. Do not edit. -->",
         "",
-        f"Evaluated content: `{report['evaluated_commit']}` (the wave-25 integrated head this worker branch was cut from).",
+        f"Evaluated content: `{report['evaluated_commit']}` (the wave-26 integrated head this worker branch was cut from).",
         "",
         f"**Conditional gate:** {report['conditional_rule']}",
         "",
