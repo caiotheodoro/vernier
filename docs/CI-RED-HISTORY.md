@@ -4,7 +4,7 @@
      `make check-ci-red-history` fails if this file is not the rendering of that one. -->
 
 **The history of this repository is not a linear chain of green commits, and a green run at the head of a branch does not make it one.**
-This page keeps 320 hosted run(s) of `.github/workflows/ci.yml`, on 220 branch(es), that finished with a conclusion other than
+This page keeps 321 hosted run(s) of `.github/workflows/ci.yml`, on 220 branch(es), that finished with a conclusion other than
 `success`, and 1 commit(s) that a decision entry says were made while a gate refused them. Each run
 ran on a commit that was pushed; a checkout of an intermediate commit, a bisect or a reading of the
 Actions tab can land on any of them. `docs/CI-RUNS.md` is the dated record of what GitHub ran; this
@@ -1266,10 +1266,11 @@ when this page is not the rendering of the ledger.
 
 ### `hillclimb/w24-integrated-vernier`
 
-1 run(s). Newest first.
+2 run(s). Newest first.
 
 | Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
 |---|---|---|---|---|---|---|---|
+| [48022881658](https://github.com/caiotheodoro/vernier/actions/runs/48022881658) | `e4e4588b8c37` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `cancelled` | 2026-12-08T08:47:06Z | 2026-12-08T09:46:28Z |
 | [48016553768](https://github.com/caiotheodoro/vernier/actions/runs/48016553768) | `ea24883a2c5f` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-08T08:07:02Z | 2026-12-08T08:45:44Z |
 
 ### `hillclimb/w24/vernier-adversarial-w23-verifier-integration-audit`
@@ -1951,6 +1952,7 @@ under `success` are not listed anywhere on this page.
 | 2026-12-08T06:09:36Z | `f7ab494008d3` | 412 of 412 | 376 | 65 | 311 | none | 1 | 310 |
 | 2026-12-08T06:19:01Z | `bc58cbcb6673` | 413 of 413 | 376 | 65 | 311 | none | 0 | 311 |
 | 2026-12-08T08:45:44Z | `69f57fc94ce4` | 423 of 423 | 385 | 65 | 320 | none | 9 | 311 |
+| 2026-12-08T09:46:28Z | `84a974f9e974` | 428 of 428 | 386 | 65 | 321 | none | 1 | 320 |
 
 ### Earlier attempts the observation of 2026-12-04T02:00:33Z asked for
 
@@ -2024,6 +2026,10 @@ No finished run on this history was listed as `success` under a second or later 
 
 No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
 
+### Earlier attempts the observation of 2026-12-08T09:46:28Z asked for
+
+No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
+
 ### Observations that read the latest attempt alone, and what a later one found
 
 An observation is never rewritten. One that asks for earlier attempts also writes, for each observation
@@ -2050,6 +2056,7 @@ GitHub's listing, and whether it was red and run again can no longer be asked by
 | 2026-12-03T07:30:09Z | 2026-12-08T06:09:36Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T07:30:09Z | 2026-12-08T06:19:01Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T07:30:09Z | 2026-12-08T08:45:44Z | 207 | 207 | 0 | every run it read on its history is listed now |
+| 2026-12-03T07:30:09Z | 2026-12-08T09:46:28Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-04T10:32:54Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T11:41:08Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T12:39:05Z | 217 | 217 | 0 | every run it read on its history is listed now |
@@ -2066,6 +2073,7 @@ GitHub's listing, and whether it was red and run again can no longer be asked by
 | 2026-12-03T13:29:45Z | 2026-12-08T06:09:36Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-08T06:19:01Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-08T08:45:44Z | 217 | 217 | 0 | every run it read on its history is listed now |
+| 2026-12-03T13:29:45Z | 2026-12-08T09:46:28Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-04T10:32:54Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T11:41:08Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T12:39:05Z | 218 | 218 | 0 | every run it read on its history is listed now |
@@ -2082,6 +2090,7 @@ GitHub's listing, and whether it was red and run again can no longer be asked by
 | 2026-12-03T14:13:56Z | 2026-12-08T06:09:36Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-08T06:19:01Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-08T08:45:44Z | 218 | 218 | 0 | every run it read on its history is listed now |
+| 2026-12-03T14:13:56Z | 2026-12-08T09:46:28Z | 218 | 218 | 0 | every run it read on its history is listed now |
 
 No run is recorded as having ended without `success` before one of these observations while the ledger it wrote did not hold it.
 
@@ -2424,3 +2433,13 @@ No run is recorded as having ended without `success` before one of these observa
 | 47998486827 | `274c1de5424b` | `hillclimb/w24/vernier-validationlog-artifact-accretion-control-repair` | 1 | `failure` |
 | 47998399789 | `8125d58ebb86` | `hillclimb/w24/vernier-negativeevidence-survivorship-wording-controls-repair` | 1 | `failure` |
 | 47998147248 | `75390920f216` | `hillclimb/w24/vernier-heavyweight-boolean-pin-table-repair` | 1 | `failure` |
+
+### What the observation of 2026-12-08T09:46:28Z found after `69f57fc94ce4`
+
+3 commit(s) lie between the commit the observation of 2026-12-08T08:45:44Z was taken at and
+`84a974f9e974`. None of their runs could be in the ledger those commits carried. GitHub listed
+1 run(s) on them:
+
+| Run | Commit | Branch | Attempt | How it stood |
+|---|---|---|---|---|
+| 48022881658 | `e4e4588b8c37` | `hillclimb/w24-integrated-vernier` | 1 | `failure` |
