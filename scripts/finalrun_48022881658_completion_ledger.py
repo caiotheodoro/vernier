@@ -508,6 +508,18 @@ def plan_text() -> str:
     return "\n".join(lines)
 
 
+def _own_commit_completed(repo: Path, start_head: str, writes: Sequence[str], message: str) -> bool:
+    """Whether interruption happened after this controller's exact commit but before state write."""
+    if _changed(repo):
+        return False
+    if _git(repo, "rev-list", "--count", f"{start_head}..HEAD") != "1":
+        return False
+    if _git(repo, "log", "-1", "--format=%B", "HEAD").strip() != message.strip():
+        return False
+    changed = set(filter(None, _git(repo, "diff", "--name-only", start_head, "HEAD", "--").splitlines()))
+    return bool(changed) and all(_covered(path, writes) for path in changed)
+
+
 class CompletionLedger:
     """Small resumable executor. It refuses ambiguity rather than cleaning up unrelated work."""
 
@@ -516,14 +528,22 @@ class CompletionLedger:
         self.runner = runner
         self.say = say
 
-    def _prepare(self, step: Step, state: dict[str, Any], *, resume_interrupted: bool) -> None:
+    def _prepare(self, step: Step, state: dict[str, Any], *, resume_interrupted: bool) -> bool:
+        """Resolve an interrupted step; true only when its exact commit is already present."""
         progress = state.get("in_progress")
         if not progress or progress.get("step") != step.key:
-            return
+            return False
         start_head = str(progress.get("head"))
-        if _git(self.repo, "rev-parse", "HEAD") != start_head:
-            raise Refusal([f"{step.key} was interrupted at {start_head[:12]}, but HEAD moved; inspect the interruption deliberately"])
+        if step.commit_message and _own_commit_completed(self.repo, start_head, step.writes, step.commit_message):
+            self.say(f"{step.key}: interrupted after its exact commit; accepting the commit and continuing")
+            return True
         changed = _changed(self.repo)
+        if not changed:
+            state.pop("in_progress", None)
+            self.say(f"{step.key}: interrupted before any tracked evidence write; retrying from the current committed tree")
+            return False
+        if _git(self.repo, "rev-parse", "HEAD") != start_head:
+            raise Refusal([f"{step.key} was interrupted at {start_head[:12]}, but HEAD moved with uncommitted writes; inspect the interruption deliberately"])
         unexpected = sorted(path for path in changed if not _covered(path, step.writes))
         if unexpected:
             raise Refusal([f"{step.key} was interrupted with unrelated changes ({', '.join(unexpected[:5])}); not removing them"])
@@ -532,6 +552,7 @@ class CompletionLedger:
         _restore_writes(self.repo, start_head, step.writes)
         state.setdefault("interruption_recoveries", []).append({"step": step.key, "head": start_head, "restored": list(step.writes)})
         self.say(f"{step.key}: restored only declared writes after interruption; retrying")
+        return False
 
     def run(self, *, resume_interrupted: bool = False) -> dict[str, Any]:
         state = load_state(self.repo)
@@ -542,7 +563,14 @@ class CompletionLedger:
             if row.get("done") is True:
                 self.say(f"{step.key}: already done; skipped")
                 continue
-            self._prepare(step, state, resume_interrupted=resume_interrupted)
+            already_committed = self._prepare(step, state, resume_interrupted=resume_interrupted)
+            if already_committed:
+                state.setdefault("steps", {})[step.key] = {"done": True, "head": _git(self.repo, "rev-parse", "HEAD"), "completed_utc": utc_now()}
+                state.pop("in_progress", None)
+                state.pop("last_error", None)
+                save_state(self.repo, state)
+                self.say(f"{step.key}: done")
+                continue
             head = _git(self.repo, "rev-parse", "HEAD")
             state["in_progress"] = {"step": step.key, "head": head, "writes": list(step.writes)}
             save_state(self.repo, state)
