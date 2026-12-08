@@ -117,11 +117,13 @@
         "current_state": {
           "archive_has_wave22_run": true,
           "archive_has_wave23_run": true,
-          "archive_hosted_log_count": 9,
+          "archive_has_wave24_preledger_run": true,
+          "archive_hosted_log_count": 10,
           "corrected": true,
-          "test_holds_nine_entries": true,
+          "test_holds_ten_entries": true,
           "test_names_wave22_run": true,
-          "test_names_wave23_run": true
+          "test_names_wave23_run": true,
+          "test_names_wave24_preledger_run": true
         },
         "current_status": "corrected-in-this-lane",
         "file": "tests/test_validation_log_hosted_artifact.py",
