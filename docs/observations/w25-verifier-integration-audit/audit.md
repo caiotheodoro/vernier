@@ -18,7 +18,7 @@ The wave-24 pre-ledger artifact is byte-identical to its content-addressed name:
 
 ## Close-order dependency correctness
 
-The pure close-order model has 0 violations and 0 push-table errors. The held-run rehearsal is after every declared upstream record **yes** and before the pre-push audit **yes**. The owner dossier is rebound with the rehearsal and again after snapshots; no rehearsal is executed or claimed by this audit. The verifier-horizon close-audit item `B2:held-run-history-rehearsal-stale` remains open; items accreted since the horizon: B3:registered-boundary-retake-incomplete.
+The pure close-order model has 0 violations and 0 push-table errors. The held-run rehearsal is after every declared upstream record **yes** and before the pre-push audit **yes**. The owner dossier is rebound with the rehearsal and again after snapshots; no rehearsal is executed or claimed by this audit. The verifier-horizon close-audit item `B2:held-run-history-rehearsal-stale` remains open; items accreted since the horizon: none.
 
 ## Conflicting lane rejection
 

@@ -8,7 +8,7 @@ The pinned verifier input is `docs/observations/w21-integration-audit/w21-verifi
 
 ## Hostile findings and corrections
 
-- Fixture defect: declared-surface repair present: yes. The verifier's entry-point diagnosis was right but incomplete; the then-existing omitted non-script contract surface is `docs/observations/waiver-rehearsal/d178-full-run.json`, `docs/observations/waiver-rehearsal/w20-interrupted-run.json`, `docs/observations/waiver-rehearsal/w20-interrupted-waiver-followup-rehearse.log`. This lane later extends that surface with interruption harvest inputs.
+- Fixture defect: declared-surface repair present: yes. The verifier's entry-point diagnosis was right but incomplete; the then-existing omitted non-script contract surface is `docs/observations/waiver-rehearsal/d178-full-run.json`, `docs/observations/waiver-rehearsal/w20-interrupted-run.json`, `docs/observations/waiver-rehearsal/w20-interrupted-waiver-followup-rehearse.log`, `docs/observations/waiver-rehearsal/w24-interrupted-run.json`, `docs/observations/waiver-rehearsal/w24-interrupted-harvest.json`, `docs/observations/waiver-rehearsal/w24-interrupted-status-before-heavy.out`. This lane later extends that surface with interruption harvest inputs.
 - Interrupted second rehearsal: `interrupted_before_completion`; stdout empty: yes; keep-log absent: yes; negative completion: `False`.
 - Wave-21 negative evidence composed into owner/close dependencies: yes. It remains negative evidence, never success evidence.
 - Red ledger: runs not faithfully carried: []. A completed red hosted run is immutable evidence debt until the mutable run record, append-only red ledger and content-addressed evidence archive all carry it. A later repair cannot make the red run green.

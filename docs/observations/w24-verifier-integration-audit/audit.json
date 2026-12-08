@@ -2,23 +2,21 @@
   "boundary_adoption_sufficiency": {
     "baseline_mutant_rows": 1798,
     "baseline_same_corpus_in_order": true,
-    "classification": "the downstream retake remains incomplete or input-stale procedural debt, so it is not sufficient even as procedural consistency evidence; the visible comparisons are not new scientific evidence, a rehearsal, validation-green evidence or close readiness",
+    "classification": "the downstream retake is sufficient as procedural consistency evidence: inputs match, comparisons use the same corpus in order, and the smaller inversion decodes losslessly; it is not new scientific evidence, a rehearsal, validation-green evidence or close readiness",
     "close_audit_open_items": [
-      "B2:held-run-history-rehearsal-stale",
-      "B3:registered-boundary-retake-incomplete"
+      "B2:held-run-history-rehearsal-stale"
     ],
-    "input_digests_all_match": false,
-    "retake_incomplete": true,
+    "input_digests_all_match": true,
+    "retake_incomplete": false,
     "rules_1_22_same_corpus_in_order": true,
     "rules_mutant_rows": 1798,
-    "same_mutant_id_sequence_after_lossless_decode": false,
+    "same_mutant_id_sequence_after_lossless_decode": true,
     "standing_findings_decode_to_sorted_unique_rows": true
   },
   "close_order_semantics": {
     "classification": "the tree deliberately carries integration-time red-evidence accounting while close execution remains upstream at post-delete rehearsal; those rows are evidence accretion only, not completion of the later ci-runs-record or ci-red-ledger close phases, and treating them as phase completion would invert the close-order semantics",
     "close_audit_open_items": [
-      "B2:held-run-history-rehearsal-stale",
-      "B3:registered-boundary-retake-incomplete"
+      "B2:held-run-history-rehearsal-stale"
     ],
     "close_order_positions": {
       "ci-red-ledger": 15,
@@ -205,7 +203,7 @@
   ],
   "positive_evidence_boundaries": {
     "all_eight_accepted_lane_heads_are_ancestors": true,
-    "boundary_retake_procedurally_complete": false,
+    "boundary_retake_procedurally_complete": true,
     "frozen_inputs_unchanged_in_integration_range": true,
     "object_presence_not_laundered_into_rejected_lane_proof": true,
     "these_are_not_hosted_validation_green": true

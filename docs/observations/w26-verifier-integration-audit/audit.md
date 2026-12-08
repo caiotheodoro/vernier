@@ -39,7 +39,7 @@ Typecheck 411 files: **yes**; deterministic 21 generators plus one numeric check
 
 ## Close-order and structural debt
 
-the pure close order remains dependency-correct, but execution is stopped at the audited head: archive closure, held-run rehearsal, red-ledger horizon, availability snapshot and registered-boundary retake debt are historical verifier facts reproduced in the preserved logs. Wave-27 lanes repair some of that debt forward; current open items are derived separately and no repair is read as close execution The pure close-order model has 0 violations and 0 push-table errors; close audit open items are `B2:held-run-history-rehearsal-stale, B3:registered-boundary-retake-incomplete`. No rehearsal, snapshot or ledger retake is executed here.
+the pure close order remains dependency-correct, but execution is stopped at the audited head: archive closure, held-run rehearsal, red-ledger horizon, availability snapshot and registered-boundary retake debt are historical verifier facts reproduced in the preserved logs. Wave-27 lanes repair some of that debt forward; current open items are derived separately and no repair is read as close execution The pure close-order model has 0 violations and 0 push-table errors; close audit open items are `B2:held-run-history-rehearsal-stale`. No rehearsal, snapshot or ledger retake is executed here.
 
 ## Evidence preservation
 

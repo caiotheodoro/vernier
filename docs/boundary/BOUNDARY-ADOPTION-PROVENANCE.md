@@ -16,7 +16,7 @@ disclosed here; it is not repaired by rewriting the old entry.
 
 The mutant-count delta, current less historical, is 149.
 The decision entry (`## D205 — Nothing is adopted; the owner's package on D186's candidate refusals is finished: the gate each choice would make is built by program, run on every mutant, written into a scratch repository, stopped half way, and reverted; the record of that run is committed; nothing is adopted and no gate is moved (2026-12-03 UTC)`) has SHA-256 `caa06411a7a67e983ac0b90ea96ccb8ba45d91274a2a9882d92151a2fac1fc34`;
-the adoption surface has JSON SHA-256 `95dcd0ab7a54587a37c19d4f0bfe3f1e500a0c746678ea3b1f0c39ac2161ecc9` and Markdown SHA-256 `4ee026532bc65ccf7b94130c785bfb034bf00daa00b275a71c16b1a116bfcf8c`.
+the adoption surface has JSON SHA-256 `0d578c2b1bb84daa4b6979f4ecbaccff0b44693030120d9c3f577594afde7803` and Markdown SHA-256 `1d9cb18948fd01929a2935a79388b3edd8b47920cd74704192ac741ef2682593`.
 Every input digest named in the adoption record matches this tree.
 
 | Adoption input | Path | Digest relation |

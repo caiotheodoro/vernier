@@ -15,10 +15,10 @@
         "worktree_sha256": "a28074ebc2ab1deddc58b93e10142ba6069d4fa150354f2309b08ca5f892a4af"
       },
       "fuzz_report": {
-        "committed_report_sha256": "c0fe17f9d5188e38bdac3f0709d17c8cbeab614abbb0dd69509639ec9257eae7",
+        "committed_report_sha256": "56d60e56009c54b3eb532a495c33f64efcdc1917615cc870a2adae4d0294037a",
         "path": "docs/REGISTERED-BOUNDARY-FUZZ.json",
         "relation": "matches",
-        "worktree_sha256": "c0fe17f9d5188e38bdac3f0709d17c8cbeab614abbb0dd69509639ec9257eae7"
+        "worktree_sha256": "56d60e56009c54b3eb532a495c33f64efcdc1917615cc870a2adae4d0294037a"
       },
       "fuzzer": {
         "committed_report_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
@@ -27,22 +27,22 @@
         "worktree_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32"
       },
       "gate": {
-        "committed_report_sha256": "a6df745ad7a365e89e066cebfa238b1984df907b24cd4f82fffe857902768644",
+        "committed_report_sha256": "d20c9581ab913f4ae37fad4008b6e38a044fbd88a778ad6d385847d0dc39242b",
         "path": "scripts/check_registered_boundaries.py",
         "relation": "matches",
-        "worktree_sha256": "a6df745ad7a365e89e066cebfa238b1984df907b24cd4f82fffe857902768644"
+        "worktree_sha256": "d20c9581ab913f4ae37fad4008b6e38a044fbd88a778ad6d385847d0dc39242b"
       },
       "survivors_report": {
-        "committed_report_sha256": "cd97213d6dc521b3730f853389af02e10a7aa90180733e5c2d55713c4cba118d",
+        "committed_report_sha256": "551be97ab525598e1bfdc37a449d30b80641395195cfc0897f74cb93ef072d1b",
         "path": "docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.json",
         "relation": "matches",
-        "worktree_sha256": "cd97213d6dc521b3730f853389af02e10a7aa90180733e5c2d55713c4cba118d"
+        "worktree_sha256": "551be97ab525598e1bfdc37a449d30b80641395195cfc0897f74cb93ef072d1b"
       }
     },
     "json": "docs/boundary/BOUNDARY-ADOPTION-DECISION.json",
-    "json_sha256": "95dcd0ab7a54587a37c19d4f0bfe3f1e500a0c746678ea3b1f0c39ac2161ecc9",
+    "json_sha256": "0d578c2b1bb84daa4b6979f4ecbaccff0b44693030120d9c3f577594afde7803",
     "markdown": "docs/boundary/BOUNDARY-ADOPTION-DECISION.md",
-    "markdown_sha256": "4ee026532bc65ccf7b94130c785bfb034bf00daa00b275a71c16b1a116bfcf8c"
+    "markdown_sha256": "1d9cb18948fd01929a2935a79388b3edd8b47920cd74704192ac741ef2682593"
   },
   "current_figures": {
     "mutants_run": 1922,

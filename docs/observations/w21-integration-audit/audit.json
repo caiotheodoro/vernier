@@ -53,7 +53,10 @@
     "contract_surface_the_entrypoint_only_diagnosis_omitted": [
       "docs/observations/waiver-rehearsal/d178-full-run.json",
       "docs/observations/waiver-rehearsal/w20-interrupted-run.json",
-      "docs/observations/waiver-rehearsal/w20-interrupted-waiver-followup-rehearse.log"
+      "docs/observations/waiver-rehearsal/w20-interrupted-waiver-followup-rehearse.log",
+      "docs/observations/waiver-rehearsal/w24-interrupted-run.json",
+      "docs/observations/waiver-rehearsal/w24-interrupted-harvest.json",
+      "docs/observations/waiver-rehearsal/w24-interrupted-status-before-heavy.out"
     ],
     "entrypoint_is_declared": true,
     "fixture_correction_present": true,
@@ -67,7 +70,10 @@
       "docs/observations/waiver-rehearsal/w21-second-interrupted-run.json",
       "docs/observations/waiver-rehearsal/w21-second-interrupted-harvest.json",
       "docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out",
-      "docs/observations/waiver-rehearsal/w21-second-interrupted-preflight.out"
+      "docs/observations/waiver-rehearsal/w21-second-interrupted-preflight.out",
+      "docs/observations/waiver-rehearsal/w24-interrupted-run.json",
+      "docs/observations/waiver-rehearsal/w24-interrupted-harvest.json",
+      "docs/observations/waiver-rehearsal/w24-interrupted-status-before-heavy.out"
     ],
     "script_entrypoints": [
       "scripts/postdelete_execution_readiness.py",
