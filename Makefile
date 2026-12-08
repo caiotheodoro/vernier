@@ -508,16 +508,19 @@ waiver-rehearsal-order:  ## Offline, writes nothing: which of the two rehearsals
 waiver-owner-check:  ## Offline, writes nothing: the owner-check page is the rendering of its record, no recorded step failed, and the rehearsal is of the runbook as it prints now.
 	python3 scripts/history_waiver_owner.py check
 
-# The wave-20 terminated post-delete attempt and the second wave-21 interrupted final-head
-# attempt, preserved as interruption evidence. These targets only write or check the
-# classifications from committed bytes; neither harvests `/tmp` again nor starts or reruns a rehearsal.
+# The wave-20 terminated post-delete attempt, the second wave-21 interrupted final-head
+# attempt and the wave-24 interrupted worker attempt, preserved as interruption evidence.
+# These targets only write or check the classifications from committed bytes; none harvests
+# `/tmp` again or starts or reruns a rehearsal.
 waiver-interruption-evidence:  ## Offline: rewrite the interruption classifications from the committed wrapper, harvest and preserved copy bytes.
 	python3 scripts/waiver_interruption_evidence.py --write
 	python3 scripts/waiver_second_interruption_evidence.py --write
+	python3 scripts/w24_postdelete_interruption_evidence.py --write
 
-check-waiver-interruption-evidence:  ## Offline, writes nothing: the interrupted attempts are byte-preserved and neither is read as a completed positive or negative rehearsal.
+check-waiver-interruption-evidence:  ## Offline, writes nothing: the interrupted attempts are byte-preserved and none is read as a completed positive or negative rehearsal.
 	python3 scripts/waiver_interruption_evidence.py --check
 	python3 scripts/waiver_second_interruption_evidence.py --check
+	python3 scripts/w24_postdelete_interruption_evidence.py --check
 
 w21-waiver-interruption-evidence:  ## Offline: rewrite docs/observations/waiver-rehearsal/w21-interrupted-run.json from the committed harvest; never reruns the attempt.
 	python3 scripts/w21_interruption_evidence.py --write

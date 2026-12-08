@@ -1,0 +1,71 @@
+{
+  "classification": "interrupted_before_completion",
+  "evidence_files": {
+    "status_before_copy": {
+      "bytes": 0,
+      "origin": "/tmp/postdelete-status-before-heavy",
+      "path": "docs/observations/waiver-rehearsal/w24-interrupted-status-before-heavy.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "generated_by": "python3 scripts/w24_postdelete_interruption_evidence.py --write",
+  "harvest_file": {
+    "bytes": 9392,
+    "origin": "harvested from /tmp/vernier-waiver-removal-ynau7lk2 and /tmp/postdelete-status-before-heavy before any retake in this lane",
+    "path": "docs/observations/waiver-rehearsal/w24-interrupted-harvest.json",
+    "sha256": "7f4b46105cbd97c5b9fe19fb1e6805e8544b5d0e4ec892ca687e5350532bd270"
+  },
+  "harvested_at_utc": "2026-12-08T09:36:59Z",
+  "interruption_stage": "every scratch ref reaching the waived blob was deleted; no completed removal edit, scratch post-removal commit, validation record, or rewritten integration followup record is evidenced",
+  "parse": {
+    "attempt_head": "3488200532c19464e22a365defb7c198c6b9d693",
+    "condition_count": 15,
+    "conditions": {
+      "harvest_schema_is_exact": true,
+      "harvested_by_declared_generator": true,
+      "integration_followup_record_json_was_not_rewritten": true,
+      "integration_followup_record_md_was_not_rewritten": true,
+      "no_active_rehearsal_process_at_harvest": true,
+      "scratch_has_no_post_removal_commit": true,
+      "scratch_head_is_the_worker_attempt_head": true,
+      "scratch_remote_under_test_is_the_worker_attempt_head": true,
+      "scratch_remote_was_populated": true,
+      "scratch_was_present": true,
+      "scratch_worktree_was_clean_at_harvest": true,
+      "status_before_copy_is_byte_exact": true,
+      "status_before_is_empty": true,
+      "waived_blob_reachable_from_no_scratch_remote_ref": true,
+      "waived_blob_reachable_from_no_scratch_work_ref": true
+    },
+    "scratch_path": "/tmp/vernier-waiver-removal-ynau7lk2",
+    "waived_blob": "6369911b794d47a14b1fc47b3594b9a0767d5f87",
+    "worker_branch": "hillclimb/w24/vernier-HEAVY_ALLOWED-postdelete-rehearsal-retake-afterrepairs"
+  },
+  "preservation_rule": "Keep the harvest and empty pre-heavy status copy as interruption evidence; never count this attempt as a completed DOES-NOT-HOLD run, a passed rehearsal, or a rehearsal outcome under either owner rule",
+  "reading": {
+    "completed_record_written": false,
+    "count_as_a_run_under_d149_or_d211": false,
+    "current_content_rehearsal": false,
+    "evidence_kind": "interruption",
+    "negative_completion": false,
+    "positive_completion": false
+  },
+  "retake_consequence": "A future full post-delete rehearsal remains required in close order at the then-current content head; this interruption neither excuses nor negatively completes that retake",
+  "schema": "vernier.w24_postdelete_interrupted_rehearsal_evidence/1",
+  "what_the_evidence_does_not_show": [
+    "a finished positive post-delete rehearsal",
+    "a finished negative post-delete rehearsal",
+    "validation output or a validation-log-v2 record",
+    "whether the rehearsal would have held or not held had it completed",
+    "a rehearsal of the wave-25 current content head; the attempt head is wave-24 worker content",
+    "the state of the now-absent wave-24 worker checkout outside the committed worker head and abandoned scratch tree"
+  ],
+  "what_the_evidence_shows": [
+    "the zero-byte pre-heavy status file found beside the wave-24 scratch evidence is byte-preserved",
+    "no exact rehearsal command or non-helper process working inside the scratch tree existed at harvest time; the only scratch-cwd rows harvested were passive git inspection helpers",
+    "the abandoned scratch work tree was clean at the wave-24 worker attempt head, with no scratch post-removal commit in its recent log",
+    "the scratch remote was populated and its under-test head was the wave-24 worker attempt head",
+    "neither the scratch remote nor the scratch work clone had a ref from which the waived blob was reachable at harvest time",
+    "the harvesting integration tree's two followup-record files byte-matched HEAD at harvest time; this is a clean-tree fact, not independent evidence about the now-absent wave-24 worker checkout"
+  ]
+}
