@@ -885,6 +885,13 @@ w23-verifier-integration-audit:  ## Offline, seconds: regenerate the hostile wav
 check-w23-verifier-integration-audit:  ## Offline, seconds: the hostile wave-23 integration/verifier audit is current. Also held by tests/test_w23_verifier_integration_audit.py inside make test.
 	python3 scripts/w23_verifier_integration_audit.py --check
 
+.PHONY: w24-verifier-integration-audit check-w24-verifier-integration-audit
+w24-verifier-integration-audit:  ## Offline, seconds: regenerate the hostile wave-24 integration/verifier audit twice and refuse unless the second write moves no byte. Procedural evidence only; decides, archives, ledgers and closes nothing.
+	python3 scripts/w24_verifier_integration_audit.py --write
+
+check-w24-verifier-integration-audit:  ## Offline, seconds: the hostile wave-24 integration/verifier audit is current. Also held by tests/test_w24_verifier_integration_audit.py inside make test.
+	python3 scripts/w24_verifier_integration_audit.py --check
+
 close-runs-page:  ## Offline: rewrite docs/CLOSE-RUNS.md from the tables.
 	python3 scripts/close_runs.py render --write
 

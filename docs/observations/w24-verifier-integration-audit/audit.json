@@ -1,0 +1,313 @@
+{
+  "boundary_adoption_sufficiency": {
+    "baseline_mutant_rows": 1781,
+    "baseline_same_corpus_in_order": true,
+    "classification": "the downstream retake is sufficient as procedural consistency evidence: inputs match, comparisons use the same corpus in order, and the smaller inversion decodes losslessly; it is not new scientific evidence, a rehearsal, validation-green evidence or close readiness",
+    "close_audit_open_items": [
+      "B2:held-run-history-rehearsal-stale"
+    ],
+    "input_digests_all_match": true,
+    "retake_incomplete": false,
+    "rules_1_22_same_corpus_in_order": true,
+    "rules_mutant_rows": 1781,
+    "same_mutant_id_sequence_after_lossless_decode": true,
+    "standing_findings_decode_to_sorted_unique_rows": true
+  },
+  "close_order_semantics": {
+    "classification": "the tree deliberately carries integration-time red-evidence accounting while close execution remains upstream at post-delete rehearsal; those rows are evidence accretion only, not completion of the later ci-runs-record or ci-red-ledger close phases, and treating them as phase completion would invert the close-order semantics",
+    "close_audit_open_items": [
+      "B2:held-run-history-rehearsal-stale"
+    ],
+    "close_order_positions": {
+      "ci-red-ledger": 14,
+      "ci-runs-record": 13,
+      "post-delete-rehearsal": 5,
+      "privacy-absence": 18
+    },
+    "close_order_positions_have_rehearsal_before_record_before_ledger": true,
+    "input_next_required_phase": "post-delete-rehearsal",
+    "integration_time_red_accounting_is_close_phase_completion": false,
+    "wave24_red_rows_present_before_close_reaches_record_or_ledger_phase": true
+  },
+  "decides": "nothing. This is procedural audit evidence; it decides no owner, waiver, held-run, publication or close question",
+  "final_head_validation_impossibility": {
+    "cannot_become_green_exact_head_validation": true,
+    "classification": "even though validate was still in progress at the verifier horizon, the completed failed Space job already makes a green all-job validation outcome impossible for the exact final head in that run",
+    "consequence": "cannot become a green exact-head validation even if validate eventually passes",
+    "head": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+    "id": 48022881658,
+    "in_red_ledger_when_verified": false,
+    "in_run_record_when_verified": false,
+    "jobs": {
+      "history": "success",
+      "space": "failure",
+      "validate": "in_progress"
+    },
+    "observed_at": "2026-12-08T09:10Z",
+    "space_failure_same_byte_pin_and_environment_mismatch": true,
+    "space_job_completed_failure_at_horizon": true,
+    "status": "in_progress"
+  },
+  "frozen_inputs": {
+    "changed_between_wave20_base_and_audited_head": [],
+    "frozen_inputs_unchanged_in_integration_range": true,
+    "paths_checked": [
+      "docs/PRE-REGISTRATION.md",
+      "docs/PREREG-V2.md",
+      "docs/PREREG-V2.md.sha256",
+      "docs/RUBRIC.md",
+      "data/membership",
+      "data/labels",
+      "release/FROZEN-INPUTS.sha256"
+    ],
+    "what": "a negative git-diff control over the named frozen surfaces, not a rerun of make check-frozen"
+  },
+  "generated_by": "python3 scripts/w24_verifier_integration_audit.py --write",
+  "hosted_validate_failure": {
+    "artifact_archived": false,
+    "artifact_digest": "f3ee70ce0c1d49cbae8e1fc2e10fee825e408fcc7a3170765e68d4268bfb2436",
+    "classification": "the only completed wave-24 integration validation in the pinned input is red exact-head evidence; until its artifact is archived the detailed 18-failure taxonomy is verifier-backed input rather than independently reproducible repository bytes",
+    "counts_by_file": {
+      "tests/test_check_release_metadata.py": 1,
+      "tests/test_ci_held_owner_packet.py": 8,
+      "tests/test_heldrun_rehearsal_execution_readiness.py": 1,
+      "tests/test_hf_publish.py": 1,
+      "tests/test_history_waiver_followup.py": 3,
+      "tests/test_history_waiver_owner.py": 2,
+      "tests/test_snapshot_freshness.py": 2
+    },
+    "detailed_taxonomy_reproducible_from_committed_bytes": false,
+    "failure_count_sum": 18,
+    "summary": {
+      "failed": 18,
+      "passed": 4075,
+      "seconds": 1806.39,
+      "skipped": 9
+    }
+  },
+  "input": {
+    "audited_integration_head": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+    "base_commit": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+    "path": "docs/observations/w24-verifier-integration-audit/w24-verifier-input.json",
+    "sha256": "bcc358f5ac29e330d97862d0e497caabfeef1cd4a147bc43b7255697bda3b1c2",
+    "source_sha256": "f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6",
+    "verdict": "needs-fix",
+    "verified_at_utc": "2026-12-08T09:10Z"
+  },
+  "integration_range": {
+    "accepted_lanes": [
+      {
+        "ancestor_of_audited_head": true,
+        "head": "75390920f216ac822690d7f4a9a3133166616bf1",
+        "lane": "heavyweight Boolean pin repair"
+      },
+      {
+        "ancestor_of_audited_head": true,
+        "head": "8125d58ebb869bb35af5230a350b518f95529a67",
+        "lane": "negative-evidence survivorship wording repair"
+      },
+      {
+        "ancestor_of_audited_head": true,
+        "head": "274c1de5424bdf209168c3d712ba61f039836384",
+        "lane": "validation-log accretion control repair"
+      },
+      {
+        "ancestor_of_audited_head": true,
+        "head": "a24787f460af0340ce3971d81b88b389fb43c195",
+        "lane": "held-run wording/count-pin repair"
+      },
+      {
+        "ancestor_of_audited_head": true,
+        "head": "1c0bcc8430ca5cc874e62eb260955eb6a4c95491",
+        "lane": "runbook close-order conditional evidence"
+      },
+      {
+        "ancestor_of_audited_head": true,
+        "head": "34f034c4f329aa912fcf20057046cda048fb6b44",
+        "lane": "hostile wave-23 verifier/integration audit"
+      },
+      {
+        "ancestor_of_audited_head": true,
+        "head": "add3d51128ef73c78b2ccc921837ebf45b2d3217",
+        "lane": "wave-23 red-run ledger/close-chain lane"
+      },
+      {
+        "ancestor_of_audited_head": true,
+        "head": "ad60a7672fb06db74c27c0c7ea6c02fa6c32a94b",
+        "lane": "registered-boundary downstream retake"
+      }
+    ],
+    "all_eight_accepted_heads_are_ancestors": true,
+    "commit_count": 25,
+    "deletions": 5648,
+    "files_changed": 50,
+    "insertions": 12235,
+    "matches_input_range_facts": true,
+    "merge_commit_count": 7,
+    "rejected_head_nonancestry": "verifier-reported and integration-disclosed, but not treated as tree-independent here: an alternates-free clone of the integrated head need not contain the rejected objects, and object absence itself is not evidence",
+    "rejected_object_dependence_avoided": true
+  },
+  "mirror_and_object_provenance": {
+    "classification": "the verifier's mirror/alternates finding is environmental provenance debt: fixed-point hardening can stop incidental clone objects from being laundered into evidence, but no committed tree can prove the sibling mirror or alternates file is synchronized",
+    "mirror_hygiene_debt_solved_by_tree": false,
+    "object_present_absent_regression_present": true,
+    "this_audit_rejected_object_dependence_avoided": true,
+    "w21_audit_uses_pinned_derivation": true
+  },
+  "offline_gate_scope": {
+    "classification": "the plain deterministic pass is strong offline evidence over 21 byte generators plus the h6 numeric replay, but it does not run either h2 raw-corpus replay or DINOv2 re-extraction; no offline pass may be quoted as covering those slow scientific halves",
+    "matches_verifier_exclusions": true,
+    "matches_verifier_generator_count": true,
+    "non_slow_generator_count": 21,
+    "non_slow_generator_names": [
+      "fixtures",
+      "v2-manifests",
+      "agreement",
+      "margin",
+      "cluster-posthoc",
+      "net-overcall",
+      "rater-review-sensitivity",
+      "judge-error-dependence",
+      "deff-jackknife-coverage",
+      "ppi-coverage",
+      "ppi-coverage-profile",
+      "ppi-coverage-surface",
+      "coverage-caveat",
+      "h6-diagnostics",
+      "uncertainty",
+      "h6-all-labels",
+      "card",
+      "posthoc-companion",
+      "paper-tables",
+      "space-stats",
+      "registered-boundaries"
+    ],
+    "offline_numeric_checks": [
+      "h6-predictions-replay"
+    ],
+    "slow_or_network_checks_not_in_plain_gate": [
+      "h2-replay-S10k-U",
+      "h2-replay-S10k-S",
+      "dinov2-reextraction"
+    ]
+  },
+  "open_items": [
+    "B1:no-green-exact-head-validation-exists-and-final-head-run-cannot-be-green",
+    "B2:close-order-execution-still-stopped-before-post-delete-rehearsal",
+    "B3:wave24-red-evidence-accretion-incomplete",
+    "W24-A1:archive-pass-is-internal-consistency-not-wave24-evidence-completeness",
+    "W24-A2:integration-time-red-rows-are-not-close-record-or-ledger-phase-completion",
+    "N1:integration-report-focused-pytest-command-manifests-absent",
+    "N2:mirror-alternates-hygiene-remains-environmental-debt",
+    "N3:offline-reproduction-excludes-h2-and-dinov2-heavyweight-scope",
+    "N4:evidence-preserving-whitespace-noise-remains-scoped-not-cleaned",
+    "N5:positive-static-fixed-points-are-not-validation-green-evidence",
+    "W24-A3:preledger-validation-log-artifact-not-yet-committed-so-18-failure-taxonomy-is-input-backed-not-tree-backed",
+    "W24-A4:wave24-integration-and-verifier-reports-not-yet-archived"
+  ],
+  "positive_evidence_boundaries": {
+    "all_eight_accepted_lane_heads_are_ancestors": true,
+    "boundary_retake_procedurally_complete": true,
+    "frozen_inputs_unchanged_in_integration_range": true,
+    "object_presence_not_laundered_into_rejected_lane_proof": true,
+    "these_are_not_hosted_validation_green": true
+  },
+  "postdelete_rejection_non_evidence": {
+    "classification": "the postdelete rejection is a non-evidence classification, not a negative rehearsal result: no completed outcome, wrapper exit or validation log is being reinterpreted; because rejected objects need not exist in an integrated clone, this audit pins the verifier/input and disclosure instead of laundering object absence into proof",
+    "independent_rejected_object_audit_required_for_fixed_point": false,
+    "postdelete_rejection_classification_tree_disclosed": true,
+    "rows": [
+      {
+        "evidence_class": "conflicting duplicate representation, not concealed scientific evidence",
+        "head": "283aca131e5b0f15dfd01d939de76e4cdb4e7dd3",
+        "integration_disclosure_phrases_present": true,
+        "lane": "baseline/rules consistency repair",
+        "verifier_classification": "plausible and honest rejection as a conflicting duplicate representation; the accepted smaller reason-to-paths inversion is lossless"
+      },
+      {
+        "evidence_class": "interrupted non-evidence, not a failed or passed rehearsal",
+        "head": "3488200532c19464e22a365defb7c198c6b9d693",
+        "integration_disclosure_phrases_present": true,
+        "lane": "heavyweight post-delete rehearsal retake",
+        "verifier_classification": "correctly rejected as non-evidence because it carries no committed completed rehearsal outcome, wrapper exit or validation log for a new post-delete rehearsal"
+      }
+    ]
+  },
+  "readiness_package_currency": {
+    "all_makefile_authority_pins_current": true,
+    "all_non_execution_boundaries_present": true,
+    "classification": "the readiness packages are current dependency-closed procedure evidence only; their retake after the Makefile wiring changed is not a post-delete or held-run rehearsal and does not advance close execution",
+    "rows": [
+      {
+        "makefile_authority_pin_matches_current": true,
+        "name": "postdelete",
+        "not_a_rehearsal_or_retake_claim_present": true,
+        "path": "docs/POSTDELETE-EXECUTION-READINESS.json"
+      },
+      {
+        "makefile_authority_pin_matches_current": true,
+        "name": "held-run",
+        "not_a_rehearsal_or_retake_claim_present": true,
+        "path": "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json"
+      }
+    ]
+  },
+  "schema": "vernier.w24-verifier-integration-audit/1",
+  "smallest_corrections_implemented_in_this_lane": {
+    "command_manifest_executed_in_this_lane": false,
+    "command_manifest_is_literal_verifier_invocation": false,
+    "exact_command_for_verifier_focused_file_surface": "python -m pytest -q tests/test_w23_verifier_integration_audit.py tests/test_validation_log_hosted_artifact.py tests/test_postdelete_negative_evidence.py tests/test_held_run_report_wording.py tests/test_boundary_adoption_package.py",
+    "implemented": [
+      "machine-pinned an exact command for the verifier's five-file 66-test batch surface; this is a reproducible manifest, not proof of the verifier's literal invocation",
+      "machine-separated integration-time red-evidence accretion from close-order phase completion",
+      "machine-separated archive internal consistency from wave-24 evidence completeness",
+      "machine-derived the plain deterministic gate's slow/network exclusions rather than quoting it as full scientific reproduction",
+      "retook the two execution-readiness packages after Makefile wiring moved their authority pin, explicitly without running either rehearsal"
+    ],
+    "not_attempted": [
+      "wave-24 hosted artifact observation or evidence-archive mutation",
+      "CI run-record or red-ledger mutation",
+      "post-delete, runbook or held-run rehearsal",
+      "network snapshot, publish-plan retake or Space build",
+      "broad validation, mutation fuzz, multi-clone reproduction or heavyweight torch work",
+      "the integration report's still-unmanifested 157-passed and 298-passed batch totals"
+    ]
+  },
+  "space_job_classification": {
+    "audited_head_plan_stats_sha256": "14242789a1dcce743eedceed1b876f62f27969285257d91cbaf8362dfd5263fd",
+    "audited_head_stats_sha256": "c1d79a16ab19853f7f2699d2ba099ee71571de2fa2f91c2481df0e97ea1ab63a",
+    "built_hash_matches_audited_committed_stats": true,
+    "classification": "publish-plan byte-pin drift after the Space build, not evidence of a TypeScript compile failure; the runner/plan toolchain difference is real environmental drift but is reported rather than used as the byte comparison",
+    "failing_step": "the built Space is the bytes the publish plan names",
+    "plan_hash_matches_input": true,
+    "runner_toolchain_differs_from_plan": true,
+    "stats_differs_from_publish_plan": true,
+    "toolchain_is_reported_not_compared": true,
+    "verifier_observed_built_stats_sha256": "c1d79a16ab19853f7f2699d2ba099ee71571de2fa2f91c2481df0e97ea1ab63a"
+  },
+  "verifier_omissions_or_limits": [
+    "the integration report's 157-passed and 298-passed batch totals still lack exact executable command manifests",
+    "the final-head run was observed only while validate remained in progress; its already failed Space job is nonetheless enough to deny green exact-head validation",
+    "the verifier did not literally rerun make check-reproduction, although the deterministic pass covered every named reproduction step and the card exit-code behavior was checked directly",
+    "the deterministic offline pass excludes both h2 raw-corpus replays and DINOv2 re-extraction",
+    "mirror/alternates hygiene is environmental debt that this repository tree cannot settle by itself",
+    "positive static, typecheck, prose, archive and deterministic fixed points are not hosted validation-green evidence"
+  ],
+  "wave24_red_evidence_accretion": {
+    "archive_check_passed_in_verifier_input": true,
+    "classification": "the archive gate can pass as an internal-consistency and scoped-closure check while wave-24 accretion is incomplete; the wave-24 reports, pre-ledger artifact and final-run evidence are not all archived, and the committed handoff openly says the archive predates this integration, so the pass must not be read as evidence completeness",
+    "final_artifact_in_manifest_by_run": false,
+    "final_in_ci_runs": false,
+    "final_in_red_ledger": false,
+    "final_run_id": 48022881658,
+    "handoff_archive_predates_integration_visible": true,
+    "preledger_artifact_in_manifest_by_digest": false,
+    "preledger_artifact_in_manifest_by_run": false,
+    "preledger_artifact_object_bytes_present": false,
+    "preledger_in_ci_runs": false,
+    "preledger_in_red_ledger": true,
+    "preledger_run_id": 48016553768,
+    "wave24_integration_report_object_bytes_present": false,
+    "wave24_verifier_report_object_bytes_present": false
+  }
+}

@@ -149,7 +149,7 @@ The procedure pins these files byte for byte. A change in one regenerates this p
 
 | path | SHA-256 |
 |---|---|
-| `Makefile` | `d61bfaee40daff827ec350a8cadeb431432877dda00691caf08de3747c3f088b` |
+| `Makefile` | `5416089042c3ed82aa8ac4d1357b9fb3d5d6fa1a25d2c53acc3185ea2810dca5` |
 | `scripts/heldrun_rehearsal_execution_readiness.py` | `39efb83ea3bcba3d35c209da207a843d6b9c6431f00bf840ab2ce186704de1ea` |
 | `scripts/ci_held_owner_packet.py` | `e5e550ee0140234d4f40b6bdbd64698597f77712909575151c9c7ee584e651a4` |
 | `scripts/owner_decision_dossier.py` | `e5ef1f3331911ef2a990b6f574cb6e988f2e993281c7d69466ac2247bf294d9b` |
