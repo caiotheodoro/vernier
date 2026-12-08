@@ -1,7 +1,7 @@
 {
   "schema": "vernier.runbook-closeorder-conditional/1",
   "lane": "runbook-rehearsal-closeorder-conditional",
-  "evaluated_commit": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+  "evaluated_commit": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
   "conditional_rule": "Execute the runbook rehearsal and then the encoded owner package/cascade order if and only if the post-delete rehearsal holds at correct content; otherwise report the exact blocker.",
   "postdelete_rehearsal": {
     "holds_at_correct_content": false,
@@ -11,12 +11,12 @@
     "appended_entries": [
       "D262"
     ],
-    "evaluated_next_free_entry": "D311",
+    "evaluated_next_free_entry": "D317",
     "validate_ran": true,
     "all_ok": true,
     "problems": [
       "the removal edit changed since it was rehearsed",
-      "removal rehearsal: it appended D262, and the next free entry in docs/DECISIONS.md is now D311; run `make waiver-followup-rehearse`"
+      "removal rehearsal: it appended D262, and the next free entry in docs/DECISIONS.md is now D317; run `make waiver-followup-rehearse`"
     ]
   },
   "runbook_rehearsal": {
@@ -27,7 +27,7 @@
   "retake_order": {
     "post_delete_problems": [
       "the removal edit changed since it was rehearsed",
-      "removal rehearsal: it appended D262, and the next free entry in docs/DECISIONS.md is now D311; run `make waiver-followup-rehearse`"
+      "removal rehearsal: it appended D262, and the next free entry in docs/DECISIONS.md is now D317; run `make waiver-followup-rehearse`"
     ],
     "runbook_problems": [
       "the removal edit changed since it was rehearsed"
@@ -39,7 +39,7 @@
     "blocked": false,
     "why": "the runbook record exists and holds no failed step, which is all the suite asks of it on the tree the removal leaves"
   },
-  "exact_blocker": "the removal edit changed since it was rehearsed; removal rehearsal: it appended D262, and the next free entry in docs/DECISIONS.md is now D311; run `make waiver-followup-rehearse`",
+  "exact_blocker": "the removal edit changed since it was rehearsed; removal rehearsal: it appended D262, and the next free entry in docs/DECISIONS.md is now D317; run `make waiver-followup-rehearse`",
   "execution": {
     "postdelete_rehearsal_executed_by_this_lane": false,
     "runbook_rehearsal_executed_by_this_lane": false,
@@ -81,7 +81,7 @@
     "close"
   ],
   "negative_evidence_note": "The stale successful rehearsal remains committed evidence of its own rehearsal head; the later failed rehearsal records remain under docs/observations/waiver-rehearsal/. Neither is rewritten or treated as current success evidence.",
-  "decision_entry_policy": "No docs/DECISIONS.md entry is added in this worker lane: writing D311 here would itself move the next-free-entry blocker and further invalidate the rehearsal being evaluated. This generated blocker artifact is the lane checkpoint; any ordinary integration decision entry belongs to later final content.",
+  "decision_entry_policy": "No docs/DECISIONS.md entry is added in this worker lane: writing D317 here would itself move the next-free-entry blocker and further invalidate the rehearsal being evaluated. This generated blocker artifact is the lane checkpoint; any ordinary integration decision entry belongs to later final content.",
   "evaluated_input_digests": [
     {
       "path": "docs/HISTORY-WAIVER-FOLLOWUP.json",
@@ -97,7 +97,7 @@
     },
     {
       "path": "docs/DECISIONS.md",
-      "sha256": "9e9d46613561262b4e7f710e479cb7f4504b265228e8086b6e46ba79d675dc6b"
+      "sha256": "887a20c4077ea1c79fa0660988f0fbb9823164409a1fb4532800d2485a68fd31"
     },
     {
       "path": "scripts/secret_scan.py",
@@ -109,13 +109,13 @@
     },
     {
       "path": "docs/HANDOFF.md",
-      "sha256": "4b7b3583b9be5bb0d5aaaeb9141c62c21bb15a33783fa579525582bd550d5e1e"
+      "sha256": "3e265f2d80aecdf5bf0dbf65b0907ccd66483bcfc26c7b6b9914a9e43cb4a19a"
     }
   ],
   "generator_input_digests": [
     {
       "path": "scripts/runbook_closeorder_conditional.py",
-      "sha256": "e6b5371291bbe5ecbb0194252a85a902b4864aee66e757aa121e3b911aee020e"
+      "sha256": "2e4824c8fe9b5a381d88bc7642ca1c88c42c2017e55e4042f0c19dd2f0f0f636"
     },
     {
       "path": "scripts/history_waiver_cleanup.py",

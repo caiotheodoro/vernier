@@ -1,11 +1,11 @@
-"""Wave-24 conditional close-order lane evidence: evaluate the gate, do not improvise the close.
+"""Wave-25 conditional close-order lane evidence: evaluate the gate, do not improvise the close.
 
     python3 scripts/runbook_closeorder_conditional.py --write   # write the blocker evidence
     python3 scripts/runbook_closeorder_conditional.py --check   # byte-for-byte fixed-point check
 
 The lane contract is conditional: execute the runbook rehearsal and then the encoded owner
 package/cascade order **if and only if** the post-delete rehearsal holds at the correct content;
-otherwise report the exact blocker. That gate is evaluated against the immutable wave-23
+otherwise report the exact blocker. That gate is evaluated against the immutable wave-24
 integration commit this worker branch was cut from, not against whatever later integration
 content a merge may create. The evaluation is offline and lightweight: it reads committed blobs
 with `git show`, compares the rehearsal's recorded removal-input digest and decision-entry number,
@@ -33,7 +33,7 @@ import history_waiver_followup as hwf  # noqa: E402
 import history_waiver_owner as hwo  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
-INTEGRATION_HEAD = "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312"
+INTEGRATION_HEAD = "e4e4588b8c37f099ebd2997a7b29e67968bc5acc"
 OUT_DIR = Path("docs/observations/runbook-closeorder-conditional")
 JSON_PATH = OUT_DIR / "blocker.json"
 MD_PATH = OUT_DIR / "blocker.md"
@@ -204,7 +204,7 @@ def evaluate(root: Path) -> dict[str, Any]:
         "encoded_owner_cascade_after_a_current_postdelete_rehearsal": list(ENCODED_OWNER_CASCADE),
         "not_decided_by_this_lane": list(NOT_DECIDED),
         "negative_evidence_note": "The stale successful rehearsal remains committed evidence of its own rehearsal head; the later failed rehearsal records remain under docs/observations/waiver-rehearsal/. Neither is rewritten or treated as current success evidence.",
-        "decision_entry_policy": "No docs/DECISIONS.md entry is added in this worker lane: writing D311 here would itself move the next-free-entry blocker and further invalidate the rehearsal being evaluated. This generated blocker artifact is the lane checkpoint; any ordinary integration decision entry belongs to later final content.",
+        "decision_entry_policy": "No docs/DECISIONS.md entry is added in this worker lane: writing D317 here would itself move the next-free-entry blocker and further invalidate the rehearsal being evaluated. This generated blocker artifact is the lane checkpoint; any ordinary integration decision entry belongs to later final content.",
         "evaluated_input_digests": [{"path": rel, "sha256": sha256_text(texts[rel])} for rel in EVALUATED_INPUTS],
         "generator_input_digests": [
             {"path": rel, "sha256": hashlib.sha256((root / rel).read_bytes()).hexdigest()} for rel in GENERATOR_INPUTS
@@ -221,7 +221,7 @@ def render(report: dict[str, Any]) -> str:
         "",
         "<!-- Rendered by scripts/runbook_closeorder_conditional.py from blocker.json. Do not edit. -->",
         "",
-        f"Evaluated content: `{report['evaluated_commit']}` (the wave-23 integrated head this worker branch was cut from).",
+        f"Evaluated content: `{report['evaluated_commit']}` (the wave-24 integrated head this worker branch was cut from).",
         "",
         f"**Conditional gate:** {report['conditional_rule']}",
         "",
@@ -236,7 +236,7 @@ def render(report: dict[str, Any]) -> str:
         "",
         "Because the gate is false, this lane executed none of the following: post-delete rehearsal, runbook rehearsal, waiver-owner package, or encoded owner package cascade. It wrote no owner decision and changed no owner, waiver, held-run, publication, deposit, tag, pull-request, arXiv or close state; each remains NOT DECIDED by this lane.",
         "",
-        "No `docs/DECISIONS.md` entry is added in this worker lane: writing D311 here would itself move the next-free-entry blocker and further invalidate the rehearsal being evaluated. This generated artifact is the lane checkpoint; any ordinary integration decision entry belongs to later final content.",
+        "No `docs/DECISIONS.md` entry is added in this worker lane: writing D317 here would itself move the next-free-entry blocker and further invalidate the rehearsal being evaluated. This generated artifact is the lane checkpoint; any ordinary integration decision entry belongs to later final content.",
         "",
         "## Encoded recovery order",
         "",
