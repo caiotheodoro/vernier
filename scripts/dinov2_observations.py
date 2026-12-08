@@ -292,12 +292,21 @@ def describe(root: Path, observations: list[Observation] | None = None) -> list[
 
 
 def duplicates(root: Path) -> list[str]:
-    """Files under docs/observations/ with the same bytes as another: evidence is committed once."""
+    """Files under docs/observations/ with the same bytes as another: evidence is committed once.
+
+    Zero-byte files carry no bytes to duplicate (D324): two empty captures are two events that
+    produced no output, not one observation filed twice — what they evidence is the fact of
+    emptiness, which the record beside each pins by path, length and digest. Every empty file
+    has the empty file's digest, so reading them as duplicates refused every pair of unrelated
+    empty captures and nothing else. Files with content are byte-compared exactly as before."""
     base = root / OBSERVATIONS_DIR
     by_digest: dict[str, list[str]] = {}
     if base.is_dir():
         for path in sorted(p for p in base.rglob("*") if p.is_file()):
-            by_digest.setdefault(hashlib.sha256(path.read_bytes()).hexdigest(), []).append(path.relative_to(root).as_posix())
+            data = path.read_bytes()
+            if not data:
+                continue
+            by_digest.setdefault(hashlib.sha256(data).hexdigest(), []).append(path.relative_to(root).as_posix())
     return [
         f"{', '.join(paths)} are the same bytes: an observation is committed once, where its kind is filed"
         for paths in by_digest.values()
