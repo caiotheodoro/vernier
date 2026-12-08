@@ -227,6 +227,67 @@ def test_the_cli_lint_exit_codes(tmp_path: Path) -> None:
     assert result.returncode == 0
 
 
+def _pinned_red_batch_sentence(totals: str = "23 failed, 551 passed") -> str:
+    return (
+        "The final affected-surface pytest batch is pinned in "
+        "docs/observations/focused-pytest-commands/manifest.json as "
+        f"`w26-integration-affected-surface-recovered`; it ended {totals}, so the focused result is red evidence. "
+        "No validation success or close readiness is inferred."
+    )
+
+
+def test_a_focused_batch_result_without_a_manifest_batch_id_is_refused() -> None:
+    text = "The final affected-surface pytest batch ended 23 failed, 551 passed."
+    problems = wording.focused_batch_report_problems(text, _REPO)
+    assert any("without citing a committed manifest batch id" in problem for problem in problems)
+
+
+def test_a_focused_batch_result_exactly_citing_the_recovered_w26_manifest_passes() -> None:
+    assert wording.focused_batch_report_problems(_pinned_red_batch_sentence(), _REPO) == []
+
+
+def test_a_focused_batch_result_must_match_the_cited_manifest_observation() -> None:
+    problems = wording.focused_batch_report_problems(_pinned_red_batch_sentence("22 failed, 552 passed"), _REPO)
+    assert any("does not match the recorded observation" in problem for problem in problems)
+    incomplete_green_sounding = _pinned_red_batch_sentence("551 passed")
+    assert any("does not match the recorded observation" in problem for problem in wording.focused_batch_report_problems(incomplete_green_sounding, _REPO))
+
+
+def test_a_forward_command_without_an_execution_result_cannot_bear_a_reported_total() -> None:
+    text = (
+        "The focused pytest batch `w25-integration-composed-410-forward` in "
+        "docs/observations/focused-pytest-commands/manifest.json ended 410 passed."
+    )
+    problems = wording.focused_batch_report_problems(text, _REPO)
+    assert any("carries no recorded execution result" in problem for problem in problems)
+
+
+def test_a_surface_label_on_one_line_and_counts_on_the_next_is_still_a_batch_claim() -> None:
+    text = "Focused affected-surface pytest completed after the preservation push:\n\n23 failed, 551 passed in 263.11s\n"
+    problems = wording.focused_batch_report_problems(text, _REPO)
+    assert any("without citing a committed manifest batch id" in problem for problem in problems)
+
+
+def test_criticism_of_historically_unpinned_focused_totals_is_not_a_fresh_unpinned_claim() -> None:
+    text = (
+        "The wave-26 report's focused pytest batch was reproducible but not machine-pinned: "
+        "23 failed, 551 passed had no exact file list in the report itself."
+    )
+    assert wording.focused_batch_report_problems(text, _REPO) == []
+
+
+def test_the_cli_lint_includes_the_focused_batch_manifest_control(tmp_path: Path) -> None:
+    bad = tmp_path / "unpinned.md"
+    bad.write_text("The final affected-surface pytest batch ended 23 failed, 551 passed.\n", encoding="utf-8")
+    result = subprocess.run([PYTHON, str(_REPO / "scripts" / "integration_report_wording.py"), "--lint-report", str(bad)], capture_output=True, text=True)
+    assert result.returncode == 1
+    assert "without citing a committed manifest batch id" in result.stdout
+    good = tmp_path / "pinned.md"
+    good.write_text(_pinned_red_batch_sentence() + "\n", encoding="utf-8")
+    result = subprocess.run([PYTHON, str(_REPO / "scripts" / "integration_report_wording.py"), "--lint-report", str(good)], capture_output=True, text=True)
+    assert result.returncode == 0
+
+
 def test_the_make_target_is_discoverable_but_not_part_of_validate() -> None:
     makefile = (_REPO / "Makefile").read_text(encoding="utf-8")
     assert "integration-report-wording:" in makefile

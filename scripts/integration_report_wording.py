@@ -36,7 +36,11 @@ sentence is explicitly time-bounded, and it says what the observation cannot cov
   `--run-block` therefore requires a machine-readable observation record with an explicit
   `observed_at`; it refuses a record whose observation time is merely copied from `created_at`;
 - a strict-red tail count contradicted by `git rev-list` at the report's own pinned final
-  integration head, so a later moving HEAD cannot make a historically correct count look stale.
+  integration head, so a later moving HEAD cannot make a historically correct count look stale;
+- a focused or affected-surface pytest pass/fail total asserted without a committed command-manifest
+  batch id, or with totals that do not match the cited batch's recorded observation. The linter
+  cannot prove by itself that the row was committed before execution; that temporal provenance is
+  explicit in the schema-3 manifest row rather than inferred from prose.
 
 The control is deliberately conservative and small. A report can pass by saying nothing about
 hosted runs at all; passing therefore means no detected contradiction or false precision, not
@@ -57,6 +61,7 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import close_endgame as ce  # noqa: E402
+import focused_pytest_command_manifest as focused_manifest  # noqa: E402
 
 CI_RED = "docs/CI-RED-HISTORY.json"
 
@@ -436,6 +441,117 @@ def _rev_list_count(root: Path, base: str, head: str) -> int | None:
         return None
 
 
+def _focused_batch_claim(segment: str) -> tuple[int, int, int] | None:
+    """Return `(passed, failed, match_start)` for a focused/affected-surface pytest result claim.
+
+    The detector is deliberately narrow: it fires only when pytest and a batch/surface word are
+    present, so ordinary unit-test counts and hosted validate totals stay outside this control.
+    """
+    lower = segment.lower()
+    if "pytest" not in lower or not any(term in lower for term in ("focused", "affected-surface", "affected surface", "batch")):
+        return None
+    patterns = (
+        re.compile(r"(?P<failed>\d+)\s+failed(?:\s*,\s*|\s+and\s+)(?P<passed>\d+)\s+passed", re.IGNORECASE),
+        re.compile(r"(?P<passed>\d+)\s+passed(?:\s*,\s*|\s+and\s+)(?P<failed>\d+)\s+failed", re.IGNORECASE),
+    )
+    for pattern in patterns:
+        match = pattern.search(segment)
+        if match:
+            return int(match.group("passed")), int(match.group("failed")), match.start()
+    passed_only = re.search(r"(?P<passed>\d+)\s+passed\b", segment, re.IGNORECASE)
+    if passed_only is None:
+        return None
+    failed = 0
+    zero = re.search(r"\b(?:zero|no)\s+failures?\b", segment, re.IGNORECASE)
+    explicit = re.search(r"(?P<failed>\d+)\s+failed\b", segment, re.IGNORECASE)
+    if explicit and explicit.start() > passed_only.end():
+        failed = int(explicit.group("failed"))
+    elif zero:
+        failed = 0
+    return int(passed_only.group("passed")), failed, passed_only.start()
+
+
+def focused_batch_report_problems(text: str, root: Path) -> list[str]:
+    """Require result-bearing focused-pytest report claims to resolve to the committed manifest.
+
+    This is a report-integration control, not proof that a future integration really committed a
+    manifest row before executing it. The temporal half is represented explicitly in each
+    schema-3 batch row as execution-pinning provenance; the report half here refuses the older
+    failure mode in which a load-bearing total is typed with no batch id or with totals that do
+    not match the pinned command's recorded observation.
+    """
+    try:
+        record = focused_manifest.build(root)
+    except focused_manifest.ManifestError as exc:
+        return [f"cannot read the focused pytest command manifest needed to check report batch claims: {exc}"]
+    batches = {str(row["id"]): row for row in record.get("batches") or []}
+    cited_ids = [batch_id for batch_id in batches if batch_id in text]
+    artifact_ref = (
+        "docs/observations/focused-pytest-commands/manifest" in text
+        or "focused_pytest_command_manifest.py --print-command" in text
+        or "focused-pytest-command-manifest" in text
+    )
+    problems: list[str] = []
+    segments = _segments(text)
+    for index, segment in enumerate(segments):
+        claim = _focused_batch_claim(segment)
+        scan_segment = segment
+        if claim is None and index:
+            # Reports often put the surface label on one line and the counts on the next:
+            # "Focused affected-surface pytest completed:" followed by "23 failed, 551 passed".
+            # Treat that adjacent pair as one claim without merging distant parts of the report.
+            scan_segment = segments[index - 1] + " " + segment
+            claim = _focused_batch_claim(scan_segment)
+        if claim is None:
+            continue
+        segment = scan_segment
+        passed, failed, start = claim
+        lower = segment.lower()
+        critique_markers = (
+            "not machine-pinned",
+            "not pinned",
+            "unpinned",
+            "never pinned",
+            "no exact file list",
+            "no executable manifest",
+            "unreconstructed",
+            "invent evidence",
+            "missing exact test selection",
+        )
+        if _near_negation_or_criticism(segment, start) or any(marker in lower for marker in critique_markers):
+            continue
+        if not cited_ids:
+            problems.append(
+                f"focused pytest batch result {passed} passed/{failed} failed is asserted without citing a committed manifest batch id"
+            )
+            continue
+        if not artifact_ref:
+            problems.append(
+                "a focused pytest batch result cites no path or print-command control that resolves the batch id to the executable command manifest"
+            )
+        matches = []
+        cited_without_result = []
+        cited_with_other_result = []
+        for batch_id in cited_ids:
+            result = batches[batch_id].get("result_observation")
+            if not isinstance(result, dict):
+                cited_without_result.append(batch_id)
+            elif int(result.get("passed", -1)) == passed and int(result.get("failed", -1)) == failed:
+                matches.append(batch_id)
+            else:
+                cited_with_other_result.append(batch_id)
+        if not matches:
+            if cited_without_result:
+                problems.append(
+                    f"focused pytest batch result {passed} passed/{failed} failed cites {sorted(cited_without_result)}, which carries no recorded execution result"
+                )
+            elif cited_with_other_result:
+                problems.append(
+                    f"focused pytest batch result {passed} passed/{failed} failed does not match the recorded observation for the cited manifest batch id(s) {sorted(cited_with_other_result)}"
+                )
+    return sorted(set(problems))
+
+
 def strict_tail_count_problems(text: str, root: Path) -> list[str]:
     """Recompute a report's strict-ledger tail count at the report's own pinned final head.
 
@@ -665,7 +781,7 @@ def main(argv: list[str] | None = None) -> int:
             print("integration-report-wording: self-test passes: labelled false precision is refused and generated wording passes")
     if args.lint_report:
         text = args.lint_report.read_text(encoding="utf-8")
-        problems = sorted(set(wording_problems(text, ledger) + strict_tail_count_problems(text, args.root)))
+        problems = sorted(set(wording_problems(text, ledger) + strict_tail_count_problems(text, args.root) + focused_batch_report_problems(text, args.root)))
         if problems:
             for line in problems:
                 print(f"integration-report-wording: REFUSING: {line}")

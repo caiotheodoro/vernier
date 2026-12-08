@@ -150,12 +150,73 @@ Files:
 - `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `c9bf53c0e1d00bd3dee1c18f78da5475612c20af41a5282ec7d319836b30d427`)
 - `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e`)
 
+### `w26-integration-affected-surface-recovered`
+
+Executable canonical command over the exact 24-file wave-26 affected-surface composition recovered by the independent verifier from surviving machine-local residue; it preserves the historical red observation without claiming the integrator literal invocation or a pre-execution pin.
+
+```sh
+python3.11 -m pytest -q tests/test_ci_observations.py tests/test_close_automation.py tests/test_close_chain.py tests/test_close_integration_checklist.py tests/test_close_verifier_adversarial_audit.py tests/test_dinov2_spread_rootcause.py tests/test_focused_pytest_command_manifest.py tests/test_heavyweight_environment_contract.py tests/test_history_waiver_followup.py tests/test_replay_scope_provenance.py tests/test_runbook_closeorder_conditional.py tests/test_snapshot_claims.py tests/test_w23_verifier_integration_audit.py tests/test_w25_verifier_integration_audit.py tests/test_wave25run_48050750295_harvest.py tests/test_dinov2_tolerances.py tests/test_dinov2_owner_decision.py tests/test_owner_decision_dossier.py tests/test_owner_publication_cascade.py tests/test_ci_held_owner_packet.py tests/test_export_space_data.py tests/test_postdelete_execution_readiness.py tests/test_heldrun_rehearsal_execution_readiness.py tests/test_w24_verifier_integration_audit.py
+```
+
+Working directory: repository root. Static test-function count in the pinned files: 434.
+
+Selection provenance: exact file composition recovered by the wave-26 independent verifier from surviving volatile process residue; not the historical integrator invocation, not pinned before the original run, and no historical literal shell line or historical pre-execution pin is claimed.
+
+Recovered composition: newline-joined file list sha256 `0d0f778d2d81d8736023a338251fda7bd927944862e0e8a5be444e5828d4c53a` (946 bytes). Post-hoc verifier copy of the surviving volatile composition; the newline-joined test_files in this row must reproduce these bytes exactly
+
+Execution pinning: mode `post-hoc-composition-recovery`; pinned before execution: `false`. The composition survived only as volatile machine-local process residue when the independent verifier harvested it; this manifest row is a post-hoc pin of that recovered composition, not a pre-execution pin.
+
+Observed invocation residue (volatile post-hoc provenance, not a pre-execution pin):
+
+```sh
+python3 -m pytest -q -p no:cacheprovider $(cat /tmp/changedtests) tests/test_dinov2_tolerances.py tests/test_dinov2_owner_decision.py tests/test_owner_decision_dossier.py tests/test_owner_publication_cascade.py tests/test_ci_held_owner_packet.py tests/test_export_space_data.py tests/test_postdelete_execution_readiness.py tests/test_heldrun_rehearsal_execution_readiness.py tests/test_w24_verifier_integration_audit.py
+```
+
+Volatile process-display residue copied after the fact; not a pre-execution pin, not a committed integration-time invocation record, and not independent proof of the execution environment
+
+Recorded observation: 551 passed, 23 failed (574 collected pytest items), attributed to `w26-independent-verifier`. This is red execution evidence, not validation-green evidence. The file composition is post-hoc historical provenance recovered from volatile residue; the canonical argv is not presented as the original integrator invocation, whose only evidence is the separately pinned volatile residue line, and it is not a pre-execution pin.
+
+Result-head byte provenance: historical file bytes are pinned at `408fc4f6f8317791549c630a36b35492d2ce1251`; all current files equal those bytes: `true`. the historical result belongs to the file bytes at head_sha; the canonical command executes whatever bytes the current checkout contains, so a false equality flag means the current command is a modified-surface rerun rather than byte-identical historical reproduction
+
+Files:
+
+- `tests/test_ci_observations.py` (`37` static test functions, sha256 `114913676beefa20403d48fa75981662ea2043600c443e2df84d57e8447250a6`, result-head sha256 `114913676beefa20403d48fa75981662ea2043600c443e2df84d57e8447250a6`, current equals result head: `true`)
+- `tests/test_close_automation.py` (`19` static test functions, sha256 `f8f9e10ef4815bc7e254c66b70a840ec11842d78a4b89bf1a2b10148a028ed42`, result-head sha256 `f8f9e10ef4815bc7e254c66b70a840ec11842d78a4b89bf1a2b10148a028ed42`, current equals result head: `true`)
+- `tests/test_close_chain.py` (`31` static test functions, sha256 `e8a12575988871b784bd0a8a4dfc9420ba2110d58de3484a1121da3b4136ff51`, result-head sha256 `e8a12575988871b784bd0a8a4dfc9420ba2110d58de3484a1121da3b4136ff51`, current equals result head: `true`)
+- `tests/test_close_integration_checklist.py` (`18` static test functions, sha256 `ab3635c2ae11eb7a8055114175c83e7b1e5077a9b988f92485ba4d929f19b390`, result-head sha256 `ab3635c2ae11eb7a8055114175c83e7b1e5077a9b988f92485ba4d929f19b390`, current equals result head: `true`)
+- `tests/test_close_verifier_adversarial_audit.py` (`19` static test functions, sha256 `0e94c6385651313d7ce8e2c7563b745a28912727b471880b843df38ea8dd7abb`, result-head sha256 `0e94c6385651313d7ce8e2c7563b745a28912727b471880b843df38ea8dd7abb`, current equals result head: `true`)
+- `tests/test_dinov2_spread_rootcause.py` (`4` static test functions, sha256 `71a1878be937ff27357abf855dc8fe40a72754685266d7e212606e66010aa5e4`, result-head sha256 `71a1878be937ff27357abf855dc8fe40a72754685266d7e212606e66010aa5e4`, current equals result head: `true`)
+- `tests/test_focused_pytest_command_manifest.py` (`10` static test functions, sha256 `bd1e4d0619f3b466f95e6b7bac8495c05f4446ef98b3b57b6320e91c96ac92e5`, result-head sha256 `bd1e4d0619f3b466f95e6b7bac8495c05f4446ef98b3b57b6320e91c96ac92e5`, current equals result head: `true`)
+- `tests/test_heavyweight_environment_contract.py` (`14` static test functions, sha256 `6db7710c68036efcd0279ab9962b205fa3726f8be5819b8d43527a8e6e49f643`, result-head sha256 `6db7710c68036efcd0279ab9962b205fa3726f8be5819b8d43527a8e6e49f643`, current equals result head: `true`)
+- `tests/test_history_waiver_followup.py` (`28` static test functions, sha256 `adaf514fa6247ccbf08f67b4a1b1be59bc71f345a7f173b015543f7dbd006016`, result-head sha256 `adaf514fa6247ccbf08f67b4a1b1be59bc71f345a7f173b015543f7dbd006016`, current equals result head: `true`)
+- `tests/test_replay_scope_provenance.py` (`11` static test functions, sha256 `a193ef146967ec0e2c107823cd23adbc77fc385eadfca8fa2a5b2d953379a314`, result-head sha256 `a193ef146967ec0e2c107823cd23adbc77fc385eadfca8fa2a5b2d953379a314`, current equals result head: `true`)
+- `tests/test_runbook_closeorder_conditional.py` (`5` static test functions, sha256 `c1b350a3e6d0f5b9ee5e5182b64c29b652cda8af7d72c1f034628a7fa95450d5`, result-head sha256 `c1b350a3e6d0f5b9ee5e5182b64c29b652cda8af7d72c1f034628a7fa95450d5`, current equals result head: `true`)
+- `tests/test_snapshot_claims.py` (`20` static test functions, sha256 `63a9764f3b0557bc84272918b84fe2b986301fb899fdf1e11cb7f1170e769f26`, result-head sha256 `63a9764f3b0557bc84272918b84fe2b986301fb899fdf1e11cb7f1170e769f26`, current equals result head: `true`)
+- `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `c9bf53c0e1d00bd3dee1c18f78da5475612c20af41a5282ec7d319836b30d427`, result-head sha256 `c9bf53c0e1d00bd3dee1c18f78da5475612c20af41a5282ec7d319836b30d427`, current equals result head: `true`)
+- `tests/test_w25_verifier_integration_audit.py` (`11` static test functions, sha256 `08b1a1ef2480f92871723865ab6a81277b9d95a91a39e5a5ba6fc8b797a5b067`, result-head sha256 `08b1a1ef2480f92871723865ab6a81277b9d95a91a39e5a5ba6fc8b797a5b067`, current equals result head: `true`)
+- `tests/test_wave25run_48050750295_harvest.py` (`10` static test functions, sha256 `a85f79885c71359f7650ac53482bfd8b2e23277cd55220cdd2b13de9d9104e6f`, result-head sha256 `a85f79885c71359f7650ac53482bfd8b2e23277cd55220cdd2b13de9d9104e6f`, current equals result head: `true`)
+- `tests/test_dinov2_tolerances.py` (`25` static test functions, sha256 `825c63c7fff43af1a9a08c8b0610b384e0ca39723e3f4f915e91a7d934137136`, result-head sha256 `825c63c7fff43af1a9a08c8b0610b384e0ca39723e3f4f915e91a7d934137136`, current equals result head: `true`)
+- `tests/test_dinov2_owner_decision.py` (`19` static test functions, sha256 `928439cd146415d35e04222ad5f4fb45c632e8a64bae89edab9008da7b4df2a6`, result-head sha256 `928439cd146415d35e04222ad5f4fb45c632e8a64bae89edab9008da7b4df2a6`, current equals result head: `true`)
+- `tests/test_owner_decision_dossier.py` (`13` static test functions, sha256 `9198984727a19ae1e629aa77644121e68b0e5cac4b76c950aeb49143eee16b47`, result-head sha256 `9198984727a19ae1e629aa77644121e68b0e5cac4b76c950aeb49143eee16b47`, current equals result head: `true`)
+- `tests/test_owner_publication_cascade.py` (`14` static test functions, sha256 `722b5d4a339ff332b7fff075f6fe5651ba44b92c8f50e3f873dd2acc7b72e17e`, result-head sha256 `722b5d4a339ff332b7fff075f6fe5651ba44b92c8f50e3f873dd2acc7b72e17e`, current equals result head: `true`)
+- `tests/test_ci_held_owner_packet.py` (`26` static test functions, sha256 `f25ad0ce57b5552a213d0b1cb5b136aadf9456c2698459a5aa6833f697b51eec`, result-head sha256 `f25ad0ce57b5552a213d0b1cb5b136aadf9456c2698459a5aa6833f697b51eec`, current equals result head: `true`)
+- `tests/test_export_space_data.py` (`33` static test functions, sha256 `b5af5de5595a6660bcda353a51d11165e8c370610ddd17b4a6bb10c8346482c4`, result-head sha256 `b5af5de5595a6660bcda353a51d11165e8c370610ddd17b4a6bb10c8346482c4`, current equals result head: `true`)
+- `tests/test_postdelete_execution_readiness.py` (`34` static test functions, sha256 `c51cf4fbacf8e7871848cd3e37fb50eabc6d0acb499cf9bcff86bd4b98bb9fae`, result-head sha256 `c51cf4fbacf8e7871848cd3e37fb50eabc6d0acb499cf9bcff86bd4b98bb9fae`, current equals result head: `true`)
+- `tests/test_heldrun_rehearsal_execution_readiness.py` (`15` static test functions, sha256 `2a30db1d579e80de8a9f94e1a568fd5c33546a91dc1f0ad88465400209aca533`, result-head sha256 `2a30db1d579e80de8a9f94e1a568fd5c33546a91dc1f0ad88465400209aca533`, current equals result head: `true`)
+- `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e`, result-head sha256 `beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e`, current equals result head: `true`)
+
 ## Historical claims deliberately not reconstructed
 
 - wave-24 integration report, as audited by the wave-24 independent verifier: 157 passed is not executable here because the report gave a pass total and surface names but no exact test selection or executable command manifest; reconstructing one now would invent evidence
 - wave-24 integration report, as audited by the wave-24 independent verifier: 298 passed is not executable here because the report gave a pass total and surface names but no exact test selection or executable command manifest; reconstructing one now would invent evidence
 - wave-25 integration report, as audited by the wave-25 independent verifier: 410 passed is not executable here because the report gave a pass total but no exact test selection or executable command manifest; the forward commands above are explicit non-historical reconstructions and reconstructing the historical invocation now would invent evidence
 
+## Historical invocation boundaries
+
+- wave-26 integration final affected-surface run: the invocation was not committed or pinned before execution; the exact residual bash command is preserved only as post-hoc volatile process-display residue in observed_invocation_residue, so no pre-execution invocation provenance is claimed
+
 ## Boundary
 
 `python3.11` must resolve to the declared Python 3.11 test environment. Provisioning that environment is necessary to execute a command but is never itself evidence that tests passed. These focused commands are not the full test suite, hosted validation, a rehearsal, or close evidence.
+
+Future result-bearing batches: a future result-bearing batch must use a new batch id with execution_pinning.mode pre-execution-pin; the pin commit must contain the same executable selection with result_observation null before the result-bearing input is written, post-hoc composition recovery is reserved for the pinned wave-26 historical exception, and legacy forward rows cannot acquire results to evade the requirement.

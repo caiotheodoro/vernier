@@ -39,7 +39,7 @@
     "composed_forward_is_changed_surface_plus_export": true,
     "forward_batches_carry_no_historical_result": true,
     "forward_batches_refuse_historical_overclaim": true,
-    "manifest_schema": "vernier.focused-pytest-command-manifest/2",
+    "manifest_schema": "vernier.focused-pytest-command-manifest/3",
     "required_forward_batches_present": true,
     "unreconstructed_historical_totals": [
       157,
