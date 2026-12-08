@@ -54,9 +54,16 @@ only to api.github.com and is never written; a job's log needs one.
    it keeps the newest few runs of a branch and drops the rest at the next retake. A run that
    is in both must have the same commit and conclusion in both.
 4. **A run observation is of a finished run**, names the full commit it ran on, and is filed
-   under the report that names it. An observation of a run still in progress is refused: it
-   would be the false snapshot this archive exists to avoid. A run on a commit this clone does
-   not have (the head of a branch that was not merged) is printed, not refused.
+   under the report that names it when it backs a report's words. An observation of a run still
+   in progress is refused: it would be the false snapshot this archive exists to avoid. A run on
+   a commit this clone does not have (the head of a branch that was not merged) is printed, not
+   refused. One narrow second filing is explicit rather than a loosening of the first: a
+   *wave-completion* observation carries `closes_wave` and `closure_for`, is valid only when its
+   run is completed on exactly the commit and branch those reports describe, and names one
+   archived report of each role of that wave. It does not back any sentence of those reports —
+   they were written before the run finished and cannot name it — and the index continues to
+   list the run as unnamed by them. Without that ordering repair a wave whose final hosted run
+   finished after its two reports were written could never be closed at all.
 5. **The index is the rendering.** `docs/archive/README.md` equals `render()` of the manifest
    and the objects.
 6. **A citation resolves.** Any tracked text file that names `docs/archive/objects/<name>`
@@ -110,8 +117,11 @@ now make it one command and make forgetting it visible:
   `<dir>/vernier-verifier.md`, the branch is `hillclimb/w<n>-integrated-vernier`, and the
   commit is the one full commit id that every report given names and that HEAD descends from.
   With no such id, or more than one, it refuses and asks for `--describes-commit`; it never
-  picks. It then rewrites the handoff block and exits non-zero while the wave is open, naming
-  why. Run it again once a run has finished.
+  picks. After the runs the reports name, it makes one read-only listing of the workflow runs
+  of that branch and commit and archives every finished one not already observed as a
+  wave-completion observation under rule 4; unfinished ones are left for a later run of the
+  same command. It then rewrites the handoff block and exits non-zero while the wave is open,
+  naming why. Run it again once a run has finished.
 
 The words that mark a status line as unfinished now include `in_progress` (GitHub's own
 spelling, which the seventh integration report used and the pattern missed), "unobserved" and
@@ -233,6 +243,7 @@ import re
 import subprocess
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Callable
 from datetime import UTC, datetime
@@ -1279,7 +1290,7 @@ def excerpt(log: bytes, pattern: str) -> dict[str, Any]:
     }
 
 
-def observe_run(root: Path, run_id: int, *, log_lines: str | None, for_object: str | None) -> str:
+def observe_run(root: Path, run_id: int, *, log_lines: str | None, for_object: str | None, closes_wave: int | None = None) -> str:
     code, run = _get(f"{API}/repos/{REPO}/actions/runs/{run_id}")
     if code != 200 or not isinstance(run, dict):
         raise SystemExit(f"evidence-archive: GitHub answered {code} for run {run_id}; nothing written")
@@ -1299,17 +1310,78 @@ def observe_run(root: Path, run_id: int, *, log_lines: str | None, for_object: s
             if code_log != 200 or not isinstance(log, bytes):
                 raise SystemExit(f"evidence-archive: GitHub answered {code_log} for the log of job {job['id']} (a log needs GITHUB_TOKEN); nothing written")
             body["log_excerpts"].append({"job": job["name"], "job_id": job["id"], **excerpt(log, log_lines)})
-    return file_observation(root, body, for_object=for_object)
+    return file_observation(root, body, for_object=for_object, closes_wave=closes_wave)
 
 
-def file_observation(root: Path, body: dict[str, Any], *, for_object: str | None) -> str:
-    """Store one run observation and list it in the manifest, under the report that names the run."""
+def closure_filing_errors(manifest: dict[str, Any], entry: dict[str, Any], body: dict[str, Any]) -> list[str]:
+    """Errors in the explicit wave-completion filing of one run observation.
+
+    This is not a relaxation of report backing: `backs` still means the report names the run.
+    A completion filing answers a different, narrower question — whether a finished run exists
+    on exactly the commit and branch one wave's two reports describe. It is valid only with one
+    report of each role, named in `closure_for`, and with the run's own head fields exact.
+    """
+    errors: list[str] = []
+    wave = entry.get("closes_wave")
+    closure_for = entry.get("closure_for")
+    if not isinstance(wave, int) or isinstance(wave, bool):
+        errors.append("closes_wave is not one integer wave")
+    if not isinstance(closure_for, list) or not closure_for or len(set(closure_for)) != len(closure_for) or any(not isinstance(x, str) for x in closure_for):
+        errors.append("closure_for is not a non-empty list of distinct report objects")
+        closure_for = []
+    by_object = {str(e.get("object")): e for e in manifest.get("objects") or []}
+    reports = [by_object.get(str(rel)) for rel in closure_for or []]
+    if any(report is None for report in reports):
+        errors.append("closure_for names an object that is not in the manifest")
+    present = [report for report in reports if report is not None]
+    if any(report.get("kind") != REPORT or report.get("wave") != wave for report in present):
+        errors.append("closure_for names an object that is not a report of the wave it closes")
+    if len(present) != 2 or sorted(str(report.get("role")) for report in present) != sorted(ROLES):
+        errors.append("a wave-completion filing does not name one report of each role")
+    commits = sorted({str((report.get("describes") or {}).get("commit")) for report in present})
+    branches = sorted({str((report.get("describes") or {}).get("branch")) for report in present})
+    if len(commits) != 1 or len(branches) != 1:
+        errors.append("the closure reports are not about exactly one commit and one branch")
+    run = body.get("run") or {}
+    if len(commits) == 1 and str(run.get("head_sha")) != commits[0]:
+        errors.append(f"the run's head commit is not the wave commit {commits[0][:12]}")
+    if len(branches) == 1 and str(run.get("head_branch")) != branches[0]:
+        errors.append(f"the run's head branch is not the wave branch {branches[0]}")
+    if run.get("status") != "completed" or not run.get("conclusion"):
+        errors.append("the run is not completed with a conclusion")
+    return errors
+
+
+def _closure_entry_fields(root: Path, manifest: dict[str, Any], body: dict[str, Any], wave: int) -> dict[str, Any]:
+    """The deterministic closure filing for one body, or refuse with every reason it is not one."""
+    candidates = [e for e in manifest["objects"] if e["kind"] == REPORT and int(e["wave"]) == wave]
+    chosen = []
+    for role in ROLES:
+        named = sorted((e for e in candidates if e.get("role") == role), key=lambda e: str(e["object"]))
+        if named:
+            chosen.append(named[0])
+    fields: dict[str, Any] = {"closes_wave": wave, "closure_for": sorted(e["object"] for e in chosen)}
+    errors = closure_filing_errors(manifest, fields, body)
+    if errors:
+        raise SystemExit(f"evidence-archive: run {body['run']['id']} cannot close wave {wave}: " + "; ".join(errors))
+    return fields
+
+
+def file_observation(root: Path, body: dict[str, Any], *, for_object: str | None, closes_wave: int | None = None) -> str:
+    """Store one run observation.
+
+    When it backs words of a report it is filed under every archived report that names the run.
+    When the report cannot name it because the run finished after the report was written, an
+    explicit `closes_wave` filing is stored instead; the gate holds that filing to the wave's
+    exact commit, branch and two roles rather than accepting an unsupported report backing.
+    """
     manifest = load_manifest(root)
     run_id = str(body["run"]["id"])
     reports = [e for e in manifest["objects"] if e["kind"] == REPORT and run_id in _run_ids((root / e["object"]).read_text())]
     if for_object:
         reports = [e for e in reports if e["object"] == for_object or e["sha256"].startswith(for_object)]
-    if not reports:
+    closure_fields = _closure_entry_fields(root, manifest, body, closes_wave) if closes_wave is not None else {}
+    if not reports and (for_object or closes_wave is None):
         raise SystemExit(f"evidence-archive: no archived report names run {run_id}; an observation is filed under the report it backs")
     if run_id in _observations(root, manifest):
         raise SystemExit(f"evidence-archive: run {run_id} already has an observation in the archive; a second one would be a second answer")
@@ -1323,11 +1395,66 @@ def file_observation(root: Path, body: dict[str, Any], *, for_object: str | None
             "kind": RUN,
             "title": f"run {run_id}",
             "backs": sorted(e["object"] for e in reports),
+            **closure_fields,
             "source": {"api": f"{API}/repos/{REPO}/actions/runs/{run_id}", "retrieved_utc": body["retrieved_utc"]},
         }
     )
     _write_manifest(root, manifest)
     return rel
+
+
+def list_runs_on_commit(branch: str, commit: str, *, get: Callable[..., tuple[int, Any]] | None = None) -> list[dict[str, Any]]:
+    """NETWORK, read-only: every workflow-run summary GitHub lists for one branch and head commit."""
+    get = get or _get
+    page = 1
+    out: list[dict[str, Any]] = []
+    while True:
+        query = urllib.parse.urlencode({"branch": branch, "head_sha": commit, "per_page": 100, "page": page})
+        code, payload = get(f"{API}/repos/{REPO}/actions/runs?{query}")
+        if code != 200 or not isinstance(payload, dict) or not isinstance(payload.get("workflow_runs"), list):
+            raise SystemExit(f"evidence-archive: GitHub answered {code} for the runs of {branch} at {commit[:12]}; nothing written")
+        batch = [run for run in payload["workflow_runs"] if isinstance(run, dict)]
+        out.extend(batch)
+        total = payload.get("total_count")
+        if not batch or (isinstance(total, int) and len(out) >= total) or len(batch) < 100:
+            return out
+        page += 1
+
+
+def observe_completion_runs(
+    root: Path,
+    *,
+    wave: int,
+    branch: str,
+    commit: str,
+    log_lines: str | None,
+    list_runs: Callable[[str, str], list[dict[str, Any]]],
+    observe: Callable[[int], str] | None = None,
+) -> tuple[list[str], list[str]]:
+    """Archive every finished run of one wave's exact branch/commit not already observed."""
+    if observe is None:
+
+        def observe(run_id: int) -> str:
+            return observe_run(root, run_id, log_lines=log_lines, for_object=None, closes_wave=wave)
+
+    done: list[str] = []
+    missing: list[str] = []
+    try:
+        summaries = list_runs(branch, commit)
+    except SystemExit as refused:
+        return done, [str(refused)]
+    ids = sorted({int(run["id"]) for run in summaries if isinstance(run.get("id"), int)})
+    for run_id in ids:
+        summary = next(run for run in summaries if run.get("id") == run_id)
+        if summary.get("status") != "completed" or not summary.get("conclusion"):
+            continue
+        if str(run_id) in _observations(root, load_manifest(root)):
+            continue
+        try:
+            done.append(f"run {run_id} observed for wave-{wave} completion as {observe(run_id)}")
+        except SystemExit as refused:
+            missing.append(f"run {run_id}: {refused}")
+    return done, missing
 
 
 # --- what later evidence says of a report (D159) ---------------------------------------------
@@ -1734,6 +1861,8 @@ def close_wave(
     log_lines: str | None,
     observe: Callable[[int], str] | None = None,
     now: str | None = None,
+    completion_runs: Callable[[str, str], list[dict[str, Any]]] | None = None,
+    observe_completion: Callable[[int], str] | None = None,
 ) -> tuple[list[str], list[str]]:
     """`archive_wave` with the branch and commit derived, then the handoff block. Returns (done, why the wave is still open)."""
     absent = [str(source) for source, _ in files if not source.is_file()]
@@ -1743,6 +1872,19 @@ def close_wave(
     branch = branch or f"hillclimb/w{wave}-integrated-{PROJECT}"
     done, missing = archive_wave(root, wave=wave, branch=branch, commit=commit, files=files, log_lines=log_lines, observe=observe, now=now)
     done.append(f"wave {wave} is about {commit[:12]} of {branch}")
+    if completion_runs is not None:
+        completion_done, completion_missing = observe_completion_runs(
+            root,
+            wave=wave,
+            branch=branch,
+            commit=commit,
+            log_lines=log_lines,
+            list_runs=completion_runs,
+            observe=observe_completion,
+        )
+        done += completion_done
+        missing += completion_missing
+        (root / INDEX).write_text(render(root, load_manifest(root)))
     if (root / HANDOFF).is_file() and _split_handoff((root / HANDOFF).read_text()) is not None:
         write_status(root)
         done.append(f"rewrote the status block of {HANDOFF}")
@@ -2002,6 +2144,26 @@ def render(root: Path, manifest: dict[str, Any]) -> str:
                 f"| {report['title'] + ' ' + _short(report['object']) if report else '**no such report**'} | `{declaration.get('cited_as')}` | {_quoted_line(text, str(declaration.get('cited_as')))} "
                 f"| {NOT_HELD_REASONS.get(str(declaration.get('reason')), '**no such reason**')} | `{str(recorded.get('at_commit'))[:12]}` | {recorded.get('utc')} |"
             )
+    completion_observations = [(run_id, obs_entry, body) for run_id, (obs_entry, body) in sorted(observations.items()) if obs_entry.get("closes_wave") is not None]
+    if completion_observations:
+        lines += [
+            "",
+            "## Wave-completion observations",
+            "",
+            "These observations answer the wave-closure question only. The reports they are filed against were",
+            "written before the run finished and do not name it; `closure_for` is therefore not report backing,",
+            "and the run table below still leaves the report digest out of its Named-by column. The gate holds",
+            "each row to exactly the commit and branch one report of each role describes (rule 4).",
+            "",
+            "| Wave | Run | Commit | Branch | Conclusion | Closure reports | Observation |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for run_id, obs_entry, body in completion_observations:
+            run = body["run"]
+            lines.append(
+                f"| {obs_entry['closes_wave']} | {run_id} | `{str(run['head_sha'])[:12]}` | `{run['head_branch']}` | {run['status']} / {run['conclusion']} "
+                f"| {', '.join(_short(rel) for rel in obs_entry.get('closure_for') or [])} | {_short(obs_entry['object'])} |"
+            )
     lines += [
         "",
         "## Runs, as GitHub reported them once finished",
@@ -2194,8 +2356,14 @@ def check(root: Path) -> tuple[list[str], list[str]]:
         if entry.get("source", {}).get("retrieved_utc") != body.get("retrieved_utc"):
             findings.append(f"{rel}: the manifest's retrieval time is not the observation's")
         backs = entry.get("backs") or []
-        if not backs or any(run_id not in report_runs.get(report, set()) for report in backs):
+        has_closure_filing = entry.get("closes_wave") is not None or entry.get("closure_for") is not None
+        if backs and any(run_id not in report_runs.get(report, set()) for report in backs):
             findings.append(f"{rel}: run {run_id} is not named by the report(s) the manifest files it under")
+        if not backs and not has_closure_filing:
+            findings.append(f"{rel}: run {run_id} is not named by the report(s) the manifest files it under")
+        if has_closure_filing:
+            for error in closure_filing_errors(manifest, entry, body):
+                findings.append(f"{rel}: wave-completion filing is invalid: {error}")
         listed_run = ci_runs.get(run_id)
         if listed_run is not None and (listed_run["head_sha"] != run.get("head_sha") or listed_run["conclusion"] != run.get("conclusion")):
             findings.append(
@@ -2338,7 +2506,13 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit("evidence-archive: close-wave takes both reports: --reports-dir, or --integration and --verifier")
         log_lines = args.log_lines or (DEFAULT_LOG_LINES if os.environ.get("GITHUB_TOKEN") else None)
         done, still_open = close_wave(
-            root, wave=args.wave, files=[(integration, ROLES[0]), (verifier, ROLES[1])], branch=args.describes_branch, commit=args.describes_commit, log_lines=log_lines
+            root,
+            wave=args.wave,
+            files=[(integration, ROLES[0]), (verifier, ROLES[1])],
+            branch=args.describes_branch,
+            commit=args.describes_commit,
+            log_lines=log_lines,
+            completion_runs=list_runs_on_commit,
         )
         for line in done:
             print(f"evidence-archive: {line}")

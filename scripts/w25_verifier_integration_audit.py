@@ -427,6 +427,12 @@ def evidence_accretion_surface(root: Path, found: dict[str, Any]) -> dict[str, A
         and w24_audit.get("wave24_red_evidence_accretion", {}).get("complete_under_archive_rules") is True
         and not neither
     )
+    wave25_reports_archived = integration_object.is_file() and verifier_object.is_file()
+    wave25_posture = (
+        "wave-25 canonical report accretion is present as record completeness, not validation"
+        if wave25_reports_archived
+        else "wave-25 report/log accretion is future close debt rather than a wave-25 integration defect"
+    )
     return {
         "preledger_artifact_object_present": artifact_path.is_file(),
         "preledger_artifact_digest_equals_filename": bool(artifact_bytes) and _sha256(artifact_bytes) == PRELEDGER_ARTIFACT,
@@ -451,7 +457,7 @@ def evidence_accretion_surface(root: Path, found: dict[str, Any]) -> dict[str, A
         "complete_enough_for_wave24_accounting": complete,
         "classification": "wave-24 accretion is sufficient under the archive's rules because the served pre-ledger zip is byte-exact, the final noncanonical log is refused rather than laundered, and wave-24 citations resolve; it remains internal evidence accounting, not green validation"
         + (
-            "; the wave-25 integration and verifier report objects have since been accreted into the archive byte-for-byte, while canonical wave-25 closure stays open because validate-log citations are neither held nor declared not held — remaining close debt, not a wave-25 integration defect"
+            "; the wave-25 integration and verifier report objects have since been accreted into the archive byte-for-byte, while canonical wave-25 closure stays open because validate-log citations are neither held nor declared not held — record completeness, not validation; remaining close debt, not a wave-25 integration defect"
             if integration_object.is_file() and verifier_object.is_file()
             else "; wave-25 report/log accretion is future close debt rather than a wave-25 integration defect"
         ),
@@ -769,6 +775,11 @@ def render_md(record: dict[str, Any]) -> str:
     commands = record["command_manifest_completeness"]
     environment = record["environment_typecheck_boundary"]
     offline = record["offline_fixedpoint_scope"]
+    wave25_archive_line = (
+        "Wave-25 canonical report accretion is present as record completeness, not validation"
+        if accretion["wave25_integration_report_archived"] and accretion["wave25_verifier_report_archived"]
+        else "Wave-25 canonical archive closure remains future debt"
+    )
     lines = [
         "# Wave-25 integration/verifier hostile audit",
         "",

@@ -111,6 +111,7 @@ def test_wave24_accretion_is_sufficient_but_never_green(report: dict[str, Any]) 
     assert accretion["wave25_report_accretion_due_now"] is False
     assert accretion["wave25_validate_log_citations_neither_held_nor_declared_not_held"] == 2
     assert accretion["wave25_canonical_archive_closure_still_open"] is True
+    assert "record completeness, not validation" in accretion["classification"]
     assert "not green validation" in accretion["classification"]
     assert "remaining close debt" in accretion["classification"]
 

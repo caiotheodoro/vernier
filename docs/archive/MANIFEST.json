@@ -1589,6 +1589,38 @@
       "title": "run 48038376107"
     },
     {
+      "backs": [
+        "docs/archive/objects/0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8.md",
+        "docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md"
+      ],
+      "bytes": 8321,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/5fac90de60bd882f7625b3033b7eb1076c5017bf1465ed3642719e9d5e038473.json",
+      "sha256": "5fac90de60bd882f7625b3033b7eb1076c5017bf1465ed3642719e9d5e038473",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/48050750295",
+        "retrieved_utc": "2026-12-08T18:35:57Z"
+      },
+      "title": "run 48050750295"
+    },
+    {
+      "backs": [],
+      "bytes": 7929,
+      "closes_wave": 26,
+      "closure_for": [
+        "docs/archive/objects/0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8.md",
+        "docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md"
+      ],
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/d115a524a4a749499ff89d63ea0ab3a4b542535de807501f9eaa2d98b7147500.json",
+      "sha256": "d115a524a4a749499ff89d63ea0ab3a4b542535de807501f9eaa2d98b7147500",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/48100204170",
+        "retrieved_utc": "2026-12-08T18:49:17Z"
+      },
+      "title": "run 48100204170"
+    },
+    {
       "archived": {
         "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
         "utc": "2026-12-04T02:00:55Z"
@@ -2109,6 +2141,23 @@
         "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
       },
       "title": "closed-narrow-tests.log, cited by the wave 12 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "408fc4f6f8317791549c630a36b35492d2ce1251",
+        "utc": "2026-12-08T18:37:01Z"
+      },
+      "bytes": 1933,
+      "cited_as": "/home/ubuntu/.devin-files/devin-remote-0.37.179-overflows-1000/shell-71a666-9d30fc921576a712/content.txt",
+      "cited_by": "docs/archive/objects/0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/2553e7b889a34691255268164ad3c242cffd37ae91ddddef519ac640f0dddb19.txt",
+      "sha256": "2553e7b889a34691255268164ad3c242cffd37ae91ddddef519ac640f0dddb19",
+      "source": {
+        "file_name": "content.txt",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "content.txt, cited by the wave 26 independent verifier report"
     },
     {
       "archived": {
@@ -3042,6 +3091,23 @@
         "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
       },
       "title": "w20-waiver-followup-rehearse.log, cited by the wave 20 independent verifier report"
+    },
+    {
+      "archived": {
+        "at_commit": "408fc4f6f8317791549c630a36b35492d2ce1251",
+        "utc": "2026-12-08T18:37:00Z"
+      },
+      "bytes": 31188,
+      "cited_as": "/tmp/w26-final-focused-pytest.log",
+      "cited_by": "docs/archive/objects/0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log",
+      "sha256": "4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b",
+      "source": {
+        "file_name": "w26-final-focused-pytest.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "w26-final-focused-pytest.log, cited by the wave 26 independent verifier report"
     },
     {
       "artifact": {
@@ -4275,6 +4341,48 @@
       },
       "title": "wave 25 integration report",
       "wave": 25
+    },
+    {
+      "archived": {
+        "at_commit": "408fc4f6f8317791549c630a36b35492d2ce1251",
+        "utc": "2026-12-08T18:35:55Z"
+      },
+      "bytes": 25679,
+      "describes": {
+        "branch": "hillclimb/w26-integrated-vernier",
+        "commit": "408fc4f6f8317791549c630a36b35492d2ce1251"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8.md",
+      "role": "independent-verifier-report",
+      "sha256": "0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8",
+      "source": {
+        "file_name": "vernier-verifier.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 26 independent verifier report",
+      "wave": 26
+    },
+    {
+      "archived": {
+        "at_commit": "408fc4f6f8317791549c630a36b35492d2ce1251",
+        "utc": "2026-12-08T18:35:55Z"
+      },
+      "bytes": 13408,
+      "describes": {
+        "branch": "hillclimb/w26-integrated-vernier",
+        "commit": "408fc4f6f8317791549c630a36b35492d2ce1251"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md",
+      "role": "integration-report",
+      "sha256": "b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1",
+      "source": {
+        "file_name": "vernier-integration.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 26 integration report",
+      "wave": 26
     },
     {
       "archived": {

@@ -83,7 +83,8 @@ def test_archive_completeness_and_close_order_semantics_remain_hostilely_separat
     assert accretion["archive_check_passed_in_verifier_input"] is True
     assert accretion["wave24_verifier_report_object_bytes_present"] is True
     assert accretion["wave24_integration_report_object_bytes_present"] is True
-    assert accretion["handoff_archive_predates_integration_visible"] is True
+    assert accretion["handoff_archive_predates_integration_visible"] is False
+    assert "record completeness only" in accretion["classification"]
     assert "not be read as evidence completeness" in accretion["classification"]
     assert "green validation" in accretion["classification"]
 

@@ -400,6 +400,11 @@ def close_order_surface(root: Path, found: dict[str, Any], red_evidence: dict[st
 def evidence_archive_surface(root: Path, found: dict[str, Any], red_evidence: dict[str, Any]) -> dict[str, Any]:
     handoff = (root / "docs/HANDOFF.md").read_text()
     archive_predates = "**The archive predates an integration:**" in handoff
+    archive_posture = (
+        "the committed handoff openly says the archive predates this integration, so the pass must not be read as evidence completeness for the merged tree"
+        if archive_predates
+        else "the handoff carries no archive-predates warning because the archive record reaches this integration; that is record completeness only and must not be read as evidence completeness or green validation"
+    )
     verifier_digest = found["source"]["sha256"]
     integration_digest = found["integration_report"]["sha256"]
     return {
@@ -409,9 +414,9 @@ def evidence_archive_surface(root: Path, found: dict[str, Any], red_evidence: di
         "handoff_archive_predates_integration_visible": archive_predates,
         "archive_check_passed_in_verifier_input": found["close_order_facts"]["evidence_archive_check_passed_when_verified"],
         "classification": (
-            "wave-24 evidence accretion is complete under the archive's rules, but the archive gate remains internal-consistency evidence rather than green validation; the committed handoff openly says the archive predates this integration, so the pass must not be read as evidence completeness for the merged tree"
+            f"wave-24 evidence accretion is complete under the archive's rules, but the archive gate remains internal-consistency evidence rather than green validation; {archive_posture}"
             if red_evidence.get("complete_under_archive_rules")
-            else "the archive gate can pass as an internal-consistency and scoped-closure check while wave-24 accretion is incomplete; the wave-24 reports, pre-ledger artifact and final-run evidence are not all archived, and the committed handoff openly says the archive predates this integration, so the pass must not be read as evidence completeness"
+            else f"the archive gate can pass as an internal-consistency and scoped-closure check while wave-24 accretion is incomplete; the wave-24 reports, pre-ledger artifact and final-run evidence are not all archived, and {archive_posture}"
         ),
     }
 
@@ -425,6 +430,13 @@ def boundary_surface(root: Path) -> dict[str, Any]:
     rules_ids = [str(row["id"]) for row in rules.get("mutants") or []]
     baseline_standing = baseline.get("standing_findings") or []
     rules_standing = rules.get("standing_findings") or []
+    retake_incomplete = bool(registered["retake_incomplete"])
+    input_digests_all_match = bool(registered["adoption_figures"]["provenance"]["input_digests_all_match"])
+    classification = (
+        "the downstream retake is sufficient as procedural consistency evidence: inputs match, comparisons use the same corpus in order, and the smaller inversion decodes losslessly; it is not new scientific evidence, a rehearsal, validation-green evidence or close readiness"
+        if not retake_incomplete and input_digests_all_match
+        else "the downstream retake remains incomplete or input-stale procedural debt, so it is not sufficient even as procedural consistency evidence; the visible comparisons are not new scientific evidence, a rehearsal, validation-green evidence or close readiness"
+    )
     return {
         "retake_incomplete": registered["retake_incomplete"],
         "input_digests_all_match": registered["adoption_figures"]["provenance"]["input_digests_all_match"],
@@ -435,7 +447,7 @@ def boundary_surface(root: Path) -> dict[str, Any]:
         "rules_mutant_rows": len(rules_ids),
         "same_mutant_id_sequence_after_lossless_decode": baseline_ids == rules_ids,
         "standing_findings_decode_to_sorted_unique_rows": baseline_standing == sorted(set(baseline_standing)) and rules_standing == sorted(set(rules_standing)),
-        "classification": "the downstream retake is sufficient as procedural consistency evidence: inputs match, comparisons use the same corpus in order, and the smaller inversion decodes losslessly; it is not new scientific evidence, a rehearsal, validation-green evidence or close readiness",
+        "classification": classification,
     }
 
 
