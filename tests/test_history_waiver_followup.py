@@ -332,6 +332,32 @@ def test_the_wave23_retake_negative_record_and_validation_log_are_preserved_toge
     assert validate_step["observed"]["also_changed"] == []
 
 
+def test_the_wave26_retake_negative_record_and_validation_log_are_preserved_together() -> None:
+    base = _REPO / "docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z"
+    evidence = json.loads(base.with_suffix(".json").read_text())
+    rehearsal = evidence["removal_rehearsal"]
+    assert rehearsal["head_commit"].startswith("b4f11d827b61")
+    assert rehearsal["python"] == "3.11.18"
+    assert rehearsal["validate_ran"] is True
+    assert rehearsal["all_ok"] is False
+    validate_step = next(step for step in rehearsal["steps"] if step["step"].startswith("make -k validate"))
+    preserved_log = base.with_suffix(".validate.log")
+    assert hashlib.sha256(preserved_log.read_bytes()).hexdigest() == validate_step["observed"]["log_sha256"]
+    assert "validation-log-v2 rc=2 " in preserved_log.read_text()
+    assert "Every step as expected: **no**." in base.with_suffix(".md").read_text()
+    # Every removal-mechanics step held at this commit; only the validate step did not. The two
+    # rows the wave-22 record classified as environment-provisioning defects are absent here:
+    # with torch/transformers provisioned at their constraint pins, strict typecheck is not a
+    # failed target and the DINOv2 re-extraction test file is not a failed test file. The
+    # failures the validate step did show are the expected post-delete snapshot casualties and
+    # pre-existing integration-content debt, neither caused by the removal.
+    mechanics = [step for step in rehearsal["steps"] if not step["step"].startswith("make -k validate")]
+    assert mechanics and all(step["ok"] for step in mechanics)
+    assert "typecheck" not in validate_step["observed"]["targets_failed"]
+    assert "tests/test_dinov2_reextraction.py" not in validate_step["observed"]["test_files_failed"]
+    assert validate_step["observed"]["also_changed"] == ["docs/DINOV2-OWNER-DECISION.json", "docs/DINOV2-OWNER-DECISION.md"]
+
+
 def _record() -> dict[str, Any]:
     return hwf.load(_REPO)
 
