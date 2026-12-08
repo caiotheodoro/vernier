@@ -1,0 +1,133 @@
+{
+  "schema": "vernier.runbook-closeorder-conditional/1",
+  "lane": "runbook-rehearsal-closeorder-conditional",
+  "evaluated_commit": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+  "conditional_rule": "Execute the runbook rehearsal and then the encoded owner package/cascade order if and only if the post-delete rehearsal holds at correct content; otherwise report the exact blocker.",
+  "postdelete_rehearsal": {
+    "holds_at_correct_content": false,
+    "head_commit": "c498f335552b943fe97b364b6dc02b2142a90cbd",
+    "removal_inputs_sha256": "f372e2c1989180aebaa47ca7e5e496db81e06b3dd1299dc8cdc55f7a9ab0b9a1",
+    "evaluated_removal_inputs_sha256": "93b818efcfa4ec1f50ae94037e3dba5ea4bce975743b5153276826004aebbf67",
+    "appended_entries": [
+      "D262"
+    ],
+    "evaluated_next_free_entry": "D311",
+    "validate_ran": true,
+    "all_ok": true,
+    "problems": [
+      "the removal edit changed since it was rehearsed",
+      "removal rehearsal: it appended D262, and the next free entry in docs/DECISIONS.md is now D311; run `make waiver-followup-rehearse`"
+    ]
+  },
+  "runbook_rehearsal": {
+    "problems": [
+      "the removal edit changed since it was rehearsed"
+    ]
+  },
+  "retake_order": {
+    "post_delete_problems": [
+      "the removal edit changed since it was rehearsed",
+      "removal rehearsal: it appended D262, and the next free entry in docs/DECISIONS.md is now D311; run `make waiver-followup-rehearse`"
+    ],
+    "runbook_problems": [
+      "the removal edit changed since it was rehearsed"
+    ],
+    "order": [
+      "make waiver-followup-rehearse",
+      "make waiver-runbook-rehearse"
+    ],
+    "blocked": false,
+    "why": "the runbook record exists and holds no failed step, which is all the suite asks of it on the tree the removal leaves"
+  },
+  "exact_blocker": "the removal edit changed since it was rehearsed; removal rehearsal: it appended D262, and the next free entry in docs/DECISIONS.md is now D311; run `make waiver-followup-rehearse`",
+  "execution": {
+    "postdelete_rehearsal_executed_by_this_lane": false,
+    "runbook_rehearsal_executed_by_this_lane": false,
+    "waiver_owner_package_executed_by_this_lane": false,
+    "owner_package_cascade_executed_by_this_lane": false,
+    "reason": "the post-delete rehearsal does not hold at the evaluated content, so the conditional lane's execution branch is forbidden"
+  },
+  "required_order_before_execution_can_be_reconsidered": [
+    "make waiver-followup-rehearse",
+    "commit exactly docs/HISTORY-WAIVER-FOLLOWUP.json and docs/HISTORY-WAIVER-FOLLOWUP.md",
+    "make waiver-runbook-rehearse",
+    "make waiver-owner-check",
+    "commit exactly docs/HISTORY-WAIVER-OWNER-CHECK.json and docs/HISTORY-WAIVER-OWNER-CHECK.md",
+    "make waiver-owner-d149-d211",
+    "make check-waiver-owner-d149-d211",
+    "commit exactly docs/WAIVER-OWNER-D149-D211.json and docs/WAIVER-OWNER-D149-D211.md",
+    "python3 scripts/postdelete_execution_readiness.py --check",
+    "python3 scripts/close_chain.py status"
+  ],
+  "encoded_owner_cascade_after_a_current_postdelete_rehearsal": [
+    "make waiver-runbook-rehearse",
+    "make waiver-owner-check",
+    "commit exactly docs/HISTORY-WAIVER-OWNER-CHECK.json and docs/HISTORY-WAIVER-OWNER-CHECK.md",
+    "make waiver-owner-d149-d211",
+    "make check-waiver-owner-d149-d211",
+    "commit exactly docs/WAIVER-OWNER-D149-D211.json and docs/WAIVER-OWNER-D149-D211.md",
+    "python3 scripts/postdelete_execution_readiness.py --check",
+    "python3 scripts/close_chain.py status"
+  ],
+  "not_decided_by_this_lane": [
+    "owner",
+    "waiver",
+    "held-run",
+    "publication",
+    "deposit",
+    "tag",
+    "pull-request",
+    "arXiv",
+    "close"
+  ],
+  "negative_evidence_note": "The stale successful rehearsal remains committed evidence of its own rehearsal head; the later failed rehearsal records remain under docs/observations/waiver-rehearsal/. Neither is rewritten or treated as current success evidence.",
+  "decision_entry_policy": "No docs/DECISIONS.md entry is added in this worker lane: writing D311 here would itself move the next-free-entry blocker and further invalidate the rehearsal being evaluated. This generated blocker artifact is the lane checkpoint; any ordinary integration decision entry belongs to later final content.",
+  "evaluated_input_digests": [
+    {
+      "path": "docs/HISTORY-WAIVER-FOLLOWUP.json",
+      "sha256": "2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484"
+    },
+    {
+      "path": "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+      "sha256": "29c3d702f6c607362e156f9efe1badf9b05265d865aa50a45c53df2a3656bd3e"
+    },
+    {
+      "path": "docs/HISTORY-WAIVER-CLEANUP.md",
+      "sha256": "9b9d82c750b61c2632372c0882ce2fd0017ccec2865faba8e762480e10766efe"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "9e9d46613561262b4e7f710e479cb7f4504b265228e8086b6e46ba79d675dc6b"
+    },
+    {
+      "path": "scripts/secret_scan.py",
+      "sha256": "80a76e311afb644fa40b0925cf35a463f7f4a0d229eddaa488cd8d1911fa29dc"
+    },
+    {
+      "path": "docs/PRIVACY-CI.md",
+      "sha256": "d6f47beb059e468b8cf00b8376a3188bf6aad9a4cc34da672c3c433e7502eee3"
+    },
+    {
+      "path": "docs/HANDOFF.md",
+      "sha256": "4b7b3583b9be5bb0d5aaaeb9141c62c21bb15a33783fa579525582bd550d5e1e"
+    }
+  ],
+  "generator_input_digests": [
+    {
+      "path": "scripts/runbook_closeorder_conditional.py",
+      "sha256": "a65807b01b77b5179d51eabe213115e3f43f714b5d5ac92a49210d9a99fc0daa"
+    },
+    {
+      "path": "scripts/history_waiver_cleanup.py",
+      "sha256": "bcece4bce0e547e935eceef363bd07d4029c919281962e61d066a5a294c25d5e"
+    },
+    {
+      "path": "scripts/history_waiver_followup.py",
+      "sha256": "cfeb1275d6f5415ccdae35d35e2191f9da44b22a92c8cfcf4075845cdde8b73a"
+    },
+    {
+      "path": "scripts/history_waiver_owner.py",
+      "sha256": "8fbf80a381d5c9d0dbfad6f2f6747c89f6bc1c1f2c1f59056d19ebf1da03cdab"
+    }
+  ]
+}
