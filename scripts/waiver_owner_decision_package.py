@@ -67,6 +67,14 @@ def live_origin(rehearsal: dict[str, Any]) -> str:
     """Provenance of the committed rehearsal record, computed from that record."""
     commit = str(rehearsal.get("head_commit") or "unrecorded")
     observed = rehearsal.get("observed_at") or "an unrecorded time"
+    carried = hwf.carried_validation(rehearsal)
+    if carried and not rehearsal.get("validate_ran"):
+        source_commit = str(carried.get("source_head_commit") or "unrecorded")
+        source_observed = carried.get("source_observed_at") or "an unrecorded time"
+        return (
+            f"the committed record of the waiver rehearsal: a mechanics-only retake observed at {observed} on {commit[:7]}, "
+            f"carrying validation evidence observed at {source_observed} on {source_commit[:7]} without making it current"
+        )
     return f"the committed record of the waiver rehearsal: observed at {observed} on {commit[:7]} and read live"
 
 
@@ -146,19 +154,33 @@ def _carried_baseline(rehearsal: dict[str, Any]) -> list[str] | None:
     return hwf.baseline_failed_of(step.get("observed"))
 
 
+def _validation_evidence(rehearsal: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+    """The rehearsal a validate step is evidence of. A mechanics-only committed record may carry
+    such a step byte-for-byte from an earlier validation-bearing record; read the source, never
+    the mechanics record, as the run the validation describes."""
+    carried = hwf.carried_validation(rehearsal)
+    if carried and not rehearsal.get("validate_ran"):
+        source = carried.get("source_rehearsal")
+        if isinstance(source, dict) and source.get("validate_ran"):
+            return source, True
+    return rehearsal, False
+
+
 def _parse_full_run(rehearsal: dict[str, Any]) -> dict[str, Any]:
-    step = wrd._validate_step(rehearsal)
+    evidence, carried_forward = _validation_evidence(rehearsal)
+    step = wrd._validate_step(evidence)
     if step is None:
         raise PackageError("a full run holds no validate step")
-    validate_index = next(i for i, candidate in enumerate(rehearsal.get("steps") or []) if candidate is step)
-    failed_steps = [str(s.get("step")) for s in rehearsal.get("steps") or [] if not s.get("ok")]
+    validate_index = next(i for i, candidate in enumerate(evidence.get("steps") or []) if candidate is step)
+    failed_steps = [str(s.get("step")) for s in evidence.get("steps") or [] if not s.get("ok")]
     return {
-        "rehearsed_commit": rehearsal["head_commit"],
+        "rehearsed_commit": evidence["head_commit"],
         "said_then": HOLDS if step["ok"] else REFUSES,
-        "carried_baseline": _carried_baseline(rehearsal),
-        "all_ok": bool(rehearsal.get("all_ok")),
+        "carried_baseline": _carried_baseline(evidence),
+        "all_ok": bool(evidence.get("all_ok")),
+        "validation_carried_forward": "yes" if carried_forward else "no",
         "failed_steps": failed_steps,
-        "failed_steps_before_validate": [str(s.get("step")) for i, s in enumerate(rehearsal.get("steps") or []) if i < validate_index and not s.get("ok")],
+        "failed_steps_before_validate": [str(s.get("step")) for i, s in enumerate(evidence.get("steps") or []) if i < validate_index and not s.get("ok")],
         **wrd._case_from_step(step),
     }
 
@@ -194,7 +216,11 @@ def runs(root: Path) -> list[dict[str, Any]]:
     parsed = _parse_full_run(live)
     out.append({
         "id": f"committed-record-{parsed['rehearsed_commit'][:7]}",
-        "what": "the rehearsal whose record is the committed one today",
+        "what": (
+            "the validation evidence carried byte-for-byte by the committed mechanics-only record; not validation of that record's head"
+            if parsed["validation_carried_forward"] == "yes"
+            else "the rehearsal whose record is the committed one today"
+        ),
         "source": LIVE_RECORD,
         "narrowed": False,
         **parsed,
@@ -271,8 +297,11 @@ def implementation_check(root: Path) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for rel, ident in ((LIVE_RECORD, "the committed record"), (W14_RUN, "the fourteenth integration's first run"), (W19_FAILED, "the wave-19 integration's completed not-held run"), (W21_FAILED, "the first wave-21 integration's completed not-held run"), (W22_FAILED, "the wave-22 completed not-held retake"), (W23_FAILED, "the wave-23 completed not-held repaired retake"), (wera.W12_RECORD, "the twelfth close's record"), (wera.W13_RUNS[1], "the thirteenth integration's second run")):
         rehearsal = _load(root, rel)["removal_rehearsal"]
+        carried = hwf.carried_validation(rehearsal)
         out[ident] = {
             "file": rel,
+            "validate_ran": "yes" if rehearsal.get("validate_ran") else "no",
+            "carries_validation_forward": "yes" if carried else "no",
             "rule_problems_before_the_removal": hwf.rule_problems(rehearsal),
             "rule_problems_on_the_tree_the_removal_leaves": hwf.rule_problems_in_checkout(rehearsal, removal_made=True),
         }
@@ -327,24 +356,31 @@ def statements(rows: list[dict[str, Any]], impl: dict[str, Any], probe_rows: lis
         return {"statement": statement, "stands": wera._answer(stands), "read_from": read_from, "observed": seen}
 
     out = []
+    validation_of = "the validation evidence carried by the committed record" if live.get("validation_carried_forward") == "yes" else "the committed record"
     out.append(link(
-        "Under D149's typed equality of four the committed record does not hold: three files failed on the tree the removal left, not four.",
+        f"Under D149's typed equality of four {validation_of} does not hold: three files failed on the tree the removal left, not four.",
         live["readings"]["d149-equality"] == REFUSES,
         f"{LIVE_RECORD}, read by wrd.equality_reading",
-        {"reading": live["readings"]["d149-equality"], "files": live["test_files_failed"]},
+        {"reading": live["readings"]["d149-equality"], "files": live["test_files_failed"], "validation_carried_forward": live.get("validation_carried_forward")},
     ))
     out.append(link(
-        "Under D211's conditional-baseline rule the committed record holds, from its own carried baseline: nothing of the conditional file failed before the removal, and it did not fail after it.",
+        f"Under D211's conditional-baseline rule {validation_of} holds, from its own carried baseline: nothing of the conditional file failed before the removal, and it did not fail after it.",
         live["readings"]["d211-conditional-baseline"] == HOLDS,
         f"{LIVE_RECORD}, read by the rule with the record's own baseline step",
-        {"reading": live["readings"]["d211-conditional-baseline"], "baseline": live["baseline"], "files": live["test_files_failed"]},
+        {"reading": live["readings"]["d211-conditional-baseline"], "baseline": live["baseline"], "files": live["test_files_failed"], "validation_carried_forward": live.get("validation_carried_forward")},
     ))
-    problems = impl["the committed record"]["rule_problems_before_the_removal"]
+    committed_impl = impl["the committed record"]
+    problems = committed_impl["rule_problems_before_the_removal"]
+    mechanics_only = committed_impl.get("validate_ran") == "no" and committed_impl.get("carries_validation_forward") == "yes"
     out.append(link(
-        "The checkout's own `check` accepts the committed record on this tree: `rule_problems` returns nothing for it.",
+        (
+            "The checkout's own rule-consistency check returns no problem for the committed mechanics-only record; because `validate_ran` is no, this is the absence of a new validation claim to re-read, not validation of the current head."
+            if mechanics_only
+            else "The checkout's own `check` accepts the committed record on this tree: `rule_problems` returns nothing for it."
+        ),
         problems == [],
         "scripts/history_waiver_followup.py rule_problems, run on the committed record",
-        {"problems": problems},
+        {"problems": problems, "validate_ran": committed_impl.get("validate_ran"), "carries_validation_forward": committed_impl.get("carries_validation_forward")},
     ))
     restorable = ready["restore-d149"]["in_the_tree"]
     both_present = (
@@ -404,7 +440,7 @@ def options(record_rows: list[dict[str, Any]]) -> dict[str, Any]:
         "affirm-d211": {
             "what_it_is": "the owner writes a dated entry adopting the conditional-baseline rule D211 implemented: the three required files must fail, the fourth fails if and only if it failed on the commit itself, observed by the rehearsal's baseline step. No code changes: it is the rule the checkout already carries.",
             "exact_consequences": [
-                "the committed record stays accepted and the fourteenth close stands; nothing is retaken",
+                "the validation evidence carried by the committed record stays readable and the fourteenth close stands; a full validation retake of current content remains separate close-order work",
                 "D222's disclosed one-place loosening stands with it: on the tree the removal leaves, a record taken under D149's list is not refused for having no baseline, because it cannot be rehearsed again there",
                 "a failure of the conditional file that was already there before the removal is counted as expected and cannot be told from the removal's own work at file granularity: the rule reads files, not tests (the by-test variant of docs/WAIVER-EQUALITY-RULE-ANALYSIS.md is not adopted)",
                 "the baseline is observed by the rehearsal itself, in its own scratch clone, on the same machine: a baseline that did not end as a pytest run ends, or that left the clone changed, gives no expectation and the step does not hold",
@@ -420,7 +456,7 @@ def options(record_rows: list[dict[str, Any]]) -> dict[str, Any]:
         "restore-d149": {
             "what_it_is": "the owner writes a dated entry reversing D211, then reverts D211's code commit and D222's commit. `SNAPSHOT_TESTS` is again compared for equality with the typed four; the baseline step, the narrowed probe and the scratch walk go.",
             "exact_consequences": [
-                "the committed record — three files failing, no fourth — is refused by the restored equality: tests/test_history_waiver_followup.py and tests/test_history_waiver_owner.py fail again, the close of the fourteenth head unwinds, and the head is red as the thirteenth was",
+                "the validation evidence the committed record carries — three files failing, no fourth — is refused by the restored equality: tests/test_history_waiver_followup.py and tests/test_history_waiver_owner.py fail again, the close of the fourteenth head unwinds, and the head is red as the thirteenth was",
                 "no new rehearsal can hold on a tree where the fourth file passes before the removal and after it, which the probes say is every probed commit of this tree since 3f5878d: the close stays blocked until a wave moves a file the publish plan's derived half holds — a property of the wave, not of the removal, which is the impossibility D212 states",
                 "D222's loosening goes with D222: nothing is loosened, and nothing can hold either",
                 "the kept runs under docs/observations/waiver-rehearsal/ stay; they are observations",
@@ -485,6 +521,7 @@ def build(root: Path) -> dict[str, Any]:
             "that a rehearsal under a restored D149 can never hold again: only that it cannot on the trees probed, and that whether the fourth file fails is a property of the wave, not of the removal",
             "anything about the floor-and-counterfactual rule of the ninth and tenth waves or the other candidates of docs/WAIVER-EQUALITY-RULE-ANALYSIS.md: they are not the question the owner is asked, and those pages carry them",
             "that the narrowed probe is a rehearsal: it runs two gates and four files and cannot see a fifth file or another gate failing",
+            "that validation evidence carried forward by a mechanics-only committed record is validation of that record's head: the carried source commit and observation are named, and the full retake remains owed",
         ],
     })
     return record

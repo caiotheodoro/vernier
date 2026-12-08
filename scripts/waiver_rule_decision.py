@@ -1120,13 +1120,30 @@ def read_run(path: Path) -> dict[str, Any]:
     loaded = json.loads(path.read_text())
     rehearsal = loaded.get("removal_rehearsal") or loaded
     step = _validate_step(rehearsal)
-    if step is None or not rehearsal.get("validate_ran"):
+    evidence = rehearsal
+    carried = hwf.carried_validation(rehearsal)
+    composite = False
+    if step is not None and not rehearsal.get("validate_ran") and carried:
+        source = carried.get("source_rehearsal")
+        if isinstance(source, dict) and source.get("validate_ran"):
+            evidence = source
+            step = _validate_step(evidence) or step
+            composite = True
+    if step is None or not evidence.get("validate_ran"):
         raise PackageError(f"{path} holds no `make -k validate` step: not a full rehearsal")
     if rehearsal.get("validate_narrowed_to"):
         raise PackageError(f"{path} is a narrowed run: a probe, not a rehearsal")
-    earlier_failed = [s["step"] for s in rehearsal["steps"] if s is not step and not s["ok"]]
+    earlier_failed = [s["step"] for s in evidence["steps"] if s is not step and not s["ok"]]
     reading = read_case(_case_from_step(step))
-    return {"rehearsed_commit": rehearsal["head_commit"], "steps_before_validate_not_as_expected": earlier_failed, "record_says": HOLDS if rehearsal.get("all_ok") else REFUSES, **reading, "outcome": outcome_of(reading)}
+    out = {"rehearsed_commit": evidence["head_commit"], "steps_before_validate_not_as_expected": earlier_failed, "record_says": HOLDS if evidence.get("all_ok") else REFUSES, **reading, "outcome": outcome_of(reading)}
+    if composite:
+        out["validation_carried_forward"] = {
+            "source_head_commit": evidence["head_commit"],
+            "source_observed_at": evidence["observed_at"],
+            "mechanics_record_head_commit": rehearsal["head_commit"],
+            "not_a_full_rehearsal_of_the_mechanics_record_head": True,
+        }
+    return out
 
 
 def template(option: str) -> str:
