@@ -1,0 +1,515 @@
+{
+  "close_order_dependency_correctness": {
+    "classification": "the accepted order is dependency-correct as a pure model: the held-run retake is after all three upstream waiver/owner records and before the audit that reads it, while the owner dossier is deliberately rebound once with the rehearsal and again after dated snapshots; this procedural evidence does not execute the stale rehearsal or advance close execution",
+    "close_audit_open_items": [
+      "B2:held-run-history-rehearsal-stale"
+    ],
+    "held_run_after_every_declared_upstream": true,
+    "held_run_before_pre_push_audit": true,
+    "held_run_requires": [
+      "post-delete-rehearsal",
+      "runbook-rehearsal",
+      "waiver-owner-package"
+    ],
+    "heldrun_no_retake_claim_boundary_present": true,
+    "input_next_required_phase": "post-delete-rehearsal",
+    "matches_verifier_close_facts": true,
+    "owner_dossier_also_has_post_snapshot_phase": true,
+    "owner_dossier_retaken_with_rehearsal": true,
+    "positions": {
+      "ci-red-ledger": 15,
+      "ci-runs-record": 14,
+      "close-verifier-adversarial-audit": 9,
+      "held-run-history-rehearsal": 8,
+      "owner-decision-dossier": 13,
+      "post-delete-rehearsal": 5,
+      "runbook-rehearsal": 6,
+      "waiver-owner-package": 7
+    },
+    "postdelete_no_execution_boundary_present": true,
+    "pure_order_violations": [],
+    "push_gate_table_errors": [],
+    "rehearsal_executed_by_this_audit": false
+  },
+  "command_manifest_completeness": {
+    "410_remains_unreconstructed_historical_claim": true,
+    "classification": "N1 is corrected only as far as honesty permits: exact forward executable surfaces are pinned, while the historical 410/377 invocations remain unreconstructed rather than being invented after the fact.",
+    "composed_forward_file_count": 18,
+    "composed_forward_is_changed_surface_plus_export": true,
+    "forward_batches_carry_no_historical_result": true,
+    "forward_batches_refuse_historical_overclaim": true,
+    "manifest_schema": "vernier.focused-pytest-command-manifest/2",
+    "required_forward_batches_present": true,
+    "unreconstructed_historical_totals": [
+      157,
+      298,
+      410
+    ],
+    "verifier_surface_file_count": 17,
+    "verifier_surface_files_match_changed_test_files": true
+  },
+  "conflicting_lane_rejection": {
+    "accepted_and_rejected_keys_differ": true,
+    "all_reported_shared_files_changed_in_integration_range": true,
+    "both_insert_in_same_slot_recorded": true,
+    "classification": "the rejection is adequately evidenced as a conflicting representation of one logical close-order slot: both exact worker diffs touched the verifier-named files and inserted incompatible keys in the same position; rejection remains an ordering choice and says nothing false about the rejected lane's observations",
+    "d323_disclosure_phrases_present": true,
+    "overlap_count": 13,
+    "overlap_files": [
+      "docs/CLOSE-CHAIN.md",
+      "docs/CLOSE-ENDGAME.md",
+      "docs/CLOSE-RUNS.md",
+      "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json",
+      "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.md",
+      "docs/POSTDELETE-EXECUTION-READINESS.json",
+      "docs/POSTDELETE-EXECUTION-READINESS.md",
+      "docs/observations/close-integration-checklist/checklist.json",
+      "docs/observations/close-integration-checklist/checklist.md",
+      "docs/observations/close-verifier-adversarial-audit/audit.json",
+      "scripts/close_chain.py",
+      "tests/test_close_chain.py",
+      "tests/test_close_restart.py"
+    ],
+    "overlap_observation_heads_correct": true,
+    "overlap_observation_schema_correct": true,
+    "rejected_object_fixedpoint_dependence": "none: the overlap file is a committed lane observation; absence of the rejected object in a later integrated clone is never treated as proof",
+    "rejection_is_not_observation_falsification": true,
+    "verifier_reported_shared_files_are_in_observed_overlap": true
+  },
+  "decides": "nothing. This is procedural audit evidence; it decides no owner, waiver, held-run, publication or close question",
+  "environment_typecheck_boundary": {
+    "classification": "Full strict typecheck remains non-evidence in both directions; the integration's environmental explanation and scoped pass are plausible but its exact output/environment and scoped file selection are not machine-pinned, while the verifier's narrower four-file scope is explicit and is not broad type cleanliness",
+    "integration_full_typecheck_missing_distributions": [
+      "aiohttp",
+      "modal",
+      "torch"
+    ],
+    "integration_scoped_mypy_file_selection_pinned": false,
+    "integration_typecheck_output_or_environment_manifest_pinned": false,
+    "make_typecheck_covers_src_tests_scripts_cloud": true,
+    "mypy_strict_declared": true,
+    "repository_wide_typecheck_rerun_by_this_audit": false,
+    "verifier_full_typecheck_boundary": "environmentally unverified in both directions",
+    "verifier_scoped_files": [
+      "scripts/evidence_archive.py",
+      "scripts/ci_red_history.py",
+      "scripts/w24_verifier_integration_audit.py",
+      "scripts/focused_pytest_command_manifest.py"
+    ],
+    "verifier_scoped_files_exist": true
+  },
+  "frozen_inputs": {
+    "changed_between_base_and_audited_head": [],
+    "diff_check_clean": true,
+    "frozen_inputs_unchanged_in_integration_range": true,
+    "includes_prereg_v2_sha256_verifier_omitted_from_enumeration": true,
+    "paths_checked": [
+      "docs/PRE-REGISTRATION.md",
+      "docs/PREREG-V2.md",
+      "docs/PREREG-V2.md.sha256",
+      "docs/RUBRIC.md",
+      "docs/FROZEN.sha256",
+      "data/membership",
+      "data/labels",
+      "release/FROZEN-INPUTS.sha256"
+    ],
+    "what": "negative git controls over named frozen surfaces and whitespace, not a rerun of make check-frozen"
+  },
+  "generated_by": "python3 scripts/w25_verifier_integration_audit.py --write",
+  "hosted_red_validation_posture": {
+    "all_ten_worker_runs_faithfully_red": true,
+    "all_ten_worker_runs_in_red_ledger": true,
+    "any_worker_run_green": false,
+    "ci_runs_record_observed_at": "2026-12-08T09:39:51Z",
+    "classification": "all ten named wave-25 worker validations are red or cancelled in the later strict ledger, so none is hosted-green evidence; two in-progress rows in the older dated CI-runs record are horizon skew superseded by that ledger, not contradictory current status and not close-order run-record completion",
+    "dated_ci_record_rows_superseded_by_later_red_ledger": [
+      {
+        "branch": "hillclimb/w25/vernier-runbook-rehearsal-closeorder-conditional",
+        "conclusion": null,
+        "later_red_ledger_conclusion": "failure",
+        "run_id": 48029939878,
+        "status": "in_progress"
+      },
+      {
+        "branch": "hillclimb/w25/vernier-redartifact-48016553768-archive-accretion",
+        "conclusion": null,
+        "later_red_ledger_conclusion": "failure",
+        "run_id": 48032109432,
+        "status": "in_progress"
+      }
+    ],
+    "integrated_final_head_run_present_in_ledger": false,
+    "latest_observation": {
+      "observed_at": "2026-12-08T11:25:04Z",
+      "red_runs_added": [
+        48029939878,
+        48032109432,
+        48032364451,
+        48033828604,
+        48033924029,
+        48034135756,
+        48034662097,
+        48035060925,
+        48035780718,
+        48038376107
+      ],
+      "runs_on_this_history": 396,
+      "runs_read": 436,
+      "taken_at_commit": "5bb533a1e6c07fd7989c8138c5f49911b746cf02",
+      "unfinished": []
+    },
+    "matches_verifier_strict_red_facts": true,
+    "runs": [
+      {
+        "branch": "hillclimb/w25/vernier-space-publishplan-bytepin-environmentdrift-repair",
+        "faithfully_carried_red": true,
+        "head": "7906d4cf7afa4b841c2326dcf03462b9e67e65c9",
+        "in_red_ledger": true,
+        "job_conclusions": {
+          "history": "success",
+          "space": "success",
+          "validate": "cancelled"
+        },
+        "ledger_conclusion": "cancelled",
+        "ledger_head": "7906d4cf7afa4b841c2326dcf03462b9e67e65c9",
+        "run_id": 48032364451
+      },
+      {
+        "branch": "hillclimb/w25/vernier-redartifact-48016553768-archive-accretion",
+        "faithfully_carried_red": true,
+        "head": "20ec376972bcc84fa7bdb5a83a9f1ff847f21e88",
+        "in_red_ledger": true,
+        "job_conclusions": {
+          "history": "success",
+          "space": "failure",
+          "validate": "failure"
+        },
+        "ledger_conclusion": "failure",
+        "ledger_head": "20ec376972bcc84fa7bdb5a83a9f1ff847f21e88",
+        "run_id": 48032109432
+      },
+      {
+        "branch": "hillclimb/w25/vernier-finalrun-48022881658-completion-ledger-endgame",
+        "faithfully_carried_red": true,
+        "head": "6c674290a6cb04ef2e648abfc667c1bb8544b875",
+        "in_red_ledger": true,
+        "job_conclusions": {
+          "history": "success",
+          "space": "failure",
+          "validate": "failure"
+        },
+        "ledger_conclusion": "failure",
+        "ledger_head": "6c674290a6cb04ef2e648abfc667c1bb8544b875",
+        "run_id": 48034662097
+      },
+      {
+        "branch": "hillclimb/w25/vernier-HEAVY_ALLOWED-postdelete-rehearsal-currentcontent-retake",
+        "faithfully_carried_red": true,
+        "head": "92fecd7e9fa0bb78ec2ff220124dabfe87054e49",
+        "in_red_ledger": true,
+        "job_conclusions": {
+          "history": "success",
+          "space": "failure",
+          "validate": "failure"
+        },
+        "ledger_conclusion": "failure",
+        "ledger_head": "92fecd7e9fa0bb78ec2ff220124dabfe87054e49",
+        "run_id": 48033924029
+      },
+      {
+        "branch": "hillclimb/w25/vernier-runbook-rehearsal-closeorder-conditional",
+        "faithfully_carried_red": true,
+        "head": "e3e5208ea2fe79ae72e479df11ffa128ced922a7",
+        "in_red_ledger": true,
+        "job_conclusions": {
+          "history": "success",
+          "space": "failure",
+          "validate": "failure"
+        },
+        "ledger_conclusion": "failure",
+        "ledger_head": "e3e5208ea2fe79ae72e479df11ffa128ced922a7",
+        "run_id": 48029939878
+      },
+      {
+        "branch": "hillclimb/w25/vernier-heldrun-ownerpacket-inhistory-rehearsal-repair",
+        "faithfully_carried_red": true,
+        "head": "e237ba03060509d9f0d541050f1ea085d8db3d63",
+        "in_red_ledger": true,
+        "job_conclusions": {
+          "history": "success",
+          "space": "failure",
+          "validate": "cancelled"
+        },
+        "ledger_conclusion": "failure",
+        "ledger_head": "e237ba03060509d9f0d541050f1ea085d8db3d63",
+        "run_id": 48038376107
+      },
+      {
+        "branch": "hillclimb/w25/vernier-focusedcommand-mirror-alternates-hygiene",
+        "faithfully_carried_red": true,
+        "head": "61991278a2383cff1cf3d6da0c9f460b9593c962",
+        "in_red_ledger": true,
+        "job_conclusions": {
+          "history": "success",
+          "space": "failure",
+          "validate": "failure"
+        },
+        "ledger_conclusion": "failure",
+        "ledger_head": "61991278a2383cff1cf3d6da0c9f460b9593c962",
+        "run_id": 48033828604
+      },
+      {
+        "branch": "hillclimb/w25/vernier-focusedcommand-mirror-alternates-hygiene",
+        "faithfully_carried_red": true,
+        "head": "334afba861576c075c28f6a1382c86b7d77a2257",
+        "in_red_ledger": true,
+        "job_conclusions": {
+          "history": "success",
+          "space": "failure",
+          "validate": "cancelled"
+        },
+        "ledger_conclusion": "failure",
+        "ledger_head": "334afba861576c075c28f6a1382c86b7d77a2257",
+        "run_id": 48034135756
+      },
+      {
+        "branch": "hillclimb/w25/vernier-adversarial-w24-verifier-integration-audit",
+        "faithfully_carried_red": true,
+        "head": "a6cf8803c6a9da504cdd21dfd5940e441fe3202e",
+        "in_red_ledger": true,
+        "job_conclusions": {
+          "history": "success",
+          "space": "failure",
+          "validate": "failure"
+        },
+        "ledger_conclusion": "failure",
+        "ledger_head": "a6cf8803c6a9da504cdd21dfd5940e441fe3202e",
+        "run_id": 48035060925
+      },
+      {
+        "branch": "hillclimb/w25/vernier-wave24-redtest-18failure-triage-repair",
+        "faithfully_carried_red": true,
+        "head": "39bcbc5bd2dd98da1b6a827f9ec09a29ffcff86d",
+        "in_red_ledger": true,
+        "job_conclusions": {
+          "history": "success",
+          "space": "failure",
+          "validate": "cancelled"
+        },
+        "ledger_conclusion": "failure",
+        "ledger_head": "39bcbc5bd2dd98da1b6a827f9ec09a29ffcff86d",
+        "run_id": 48035780718
+      }
+    ]
+  },
+  "input": {
+    "audited_integration_head": "b4f11d827b61c192adc3b5fddb030d969a6268ed",
+    "base_commit": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+    "integration_report_sha256": "f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff",
+    "path": "docs/observations/w25-verifier-integration-audit/w25-verifier-input.json",
+    "sha256": "5efaf732af643337541649a007d75008610281d23fb0dba2ab04023b1f96c6cc",
+    "source_sha256": "01d057edefdfe2d92dd39539ea9378a88ad85e0552e322b991a3919beb6e6c71",
+    "verdict": "needs-fix"
+  },
+  "integration_range": {
+    "accepted_lanes": [
+      {
+        "ancestor_of_audited_head": true,
+        "branch": "hillclimb/w25/vernier-space-publishplan-bytepin-environmentdrift-repair",
+        "head": "7906d4cf7afa4b841c2326dcf03462b9e67e65c9"
+      },
+      {
+        "ancestor_of_audited_head": true,
+        "branch": "hillclimb/w25/vernier-wave24-redtest-18failure-triage-repair",
+        "head": "39bcbc5bd2dd98da1b6a827f9ec09a29ffcff86d"
+      },
+      {
+        "ancestor_of_audited_head": true,
+        "branch": "hillclimb/w25/vernier-redartifact-48016553768-archive-accretion",
+        "head": "20ec376972bcc84fa7bdb5a83a9f1ff847f21e88"
+      },
+      {
+        "ancestor_of_audited_head": true,
+        "branch": "hillclimb/w25/vernier-finalrun-48022881658-completion-ledger-endgame",
+        "head": "6c674290a6cb04ef2e648abfc667c1bb8544b875"
+      },
+      {
+        "ancestor_of_audited_head": true,
+        "branch": "hillclimb/w25/vernier-HEAVY_ALLOWED-postdelete-rehearsal-currentcontent-retake",
+        "head": "92fecd7e9fa0bb78ec2ff220124dabfe87054e49"
+      },
+      {
+        "ancestor_of_audited_head": true,
+        "branch": "hillclimb/w25/vernier-runbook-rehearsal-closeorder-conditional",
+        "head": "e3e5208ea2fe79ae72e479df11ffa128ced922a7"
+      },
+      {
+        "ancestor_of_audited_head": true,
+        "branch": "hillclimb/w25/vernier-heldrun-ownerpacket-inhistory-rehearsal-repair",
+        "head": "e237ba03060509d9f0d541050f1ea085d8db3d63"
+      },
+      {
+        "ancestor_of_audited_head": true,
+        "branch": "hillclimb/w25/vernier-focusedcommand-mirror-alternates-hygiene",
+        "head": "334afba861576c075c28f6a1382c86b7d77a2257"
+      },
+      {
+        "ancestor_of_audited_head": true,
+        "branch": "hillclimb/w25/vernier-adversarial-w24-verifier-integration-audit",
+        "head": "a6cf8803c6a9da504cdd21dfd5940e441fe3202e"
+      }
+    ],
+    "all_nine_accepted_heads_are_ancestors": true,
+    "changed_test_files": [
+      "tests/test_clone_mirror_provenance.py",
+      "tests/test_close_automation.py",
+      "tests/test_close_chain.py",
+      "tests/test_close_integration_checklist.py",
+      "tests/test_close_restart.py",
+      "tests/test_close_verifier_adversarial_audit.py",
+      "tests/test_evidence_archive.py",
+      "tests/test_evidence_archive_completeness.py",
+      "tests/test_finalrun_48022881658_completion_ledger.py",
+      "tests/test_focused_pytest_command_manifest.py",
+      "tests/test_heldrun_rehearsal_execution_readiness.py",
+      "tests/test_mirror_ref_repair.py",
+      "tests/test_postdelete_execution_readiness.py",
+      "tests/test_runbook_closeorder_conditional.py",
+      "tests/test_validation_log_hosted_artifact.py",
+      "tests/test_w23_verifier_integration_audit.py",
+      "tests/test_w24_verifier_integration_audit.py"
+    ],
+    "changed_test_files_match_verifier_surface_basis": true,
+    "commit_count": 33,
+    "deletions": 365,
+    "files_changed": 95,
+    "insertions": 12345,
+    "matches_input_range_facts": true,
+    "merge_commit_count": 8,
+    "rejected_head_nonancestry": "verifier-reported and integration-disclosed, but rejected-object absence in an integrated clone is not evidence and is not laundered into proof here",
+    "rejected_object_dependence_avoided": true
+  },
+  "offline_fixedpoint_scope": {
+    "classification": "The deterministic pass is strong byte-provenance evidence over 21 non-slow generators plus the offline h6 replay, but it does not run either h2 raw-corpus replay or DINOv2 re-extraction; no fixed point may be cited as validation-green evidence",
+    "final_head_pass_is_verifier_reported_not_rerun_here": true,
+    "matches_verifier_exclusions": true,
+    "matches_verifier_generator_count": true,
+    "non_slow_generator_count": 21,
+    "offline_numeric_checks": [
+      "h6-predictions-replay"
+    ],
+    "slow_or_network_checks_not_in_plain_gate": [
+      "h2-replay-S10k-U",
+      "h2-replay-S10k-S",
+      "dinov2-reextraction"
+    ]
+  },
+  "open_items": [
+    "B1:no-green-exact-head-validation-exists-or-can-exist-for-the-integrated-lineage",
+    "B2:close-execution-remains-stopped-before-post-delete-rehearsal-with-rehearsal-snapshot-debt",
+    "W25-A1:wave24-archive-completeness-is-internal-evidence-accounting-not-validation-green",
+    "W25-A2:older-ci-runs-in-progress-rows-are-horizon-skew-not-current-green-or-close-record-completion",
+    "W25-A3:wave25-report-and-run-evidence-are-not-yet-canonically-archive-closed",
+    "N1:wave25-410-and-verifier-377-historical-invocations-remain-unreconstructed-though-forward-commands-are-pinned",
+    "N2:full-strict-typecheck-remains-environmentally-unverified-in-both-directions",
+    "W25-A4:integration-scoped-mypy-file-selection-and-environmental-output-are-not-machine-pinned",
+    "N3:offline-reproduction-excludes-h2-and-dinov2-heavyweight-scope",
+    "N5:positive-static-fixed-points-are-not-validation-green-evidence"
+  ],
+  "positive_evidence_boundaries": {
+    "all_nine_accepted_lane_heads_are_ancestors": true,
+    "all_ten_wave25_worker_runs_red_or_cancelled": true,
+    "frozen_inputs_unchanged_in_integration_range": true,
+    "these_are_not_hosted_validation_green": true,
+    "wave24_accretion_complete_under_archive_rules": true
+  },
+  "schema": "vernier.w25-verifier-integration-audit/1",
+  "smallest_corrections_implemented_in_this_lane": {
+    "implemented": [
+      "preserved the verifier's volatile /tmp check logs byte-for-byte with a digest manifest as noncanonical lane evidence",
+      "added explicit forward executable commands for the wave-25 changed-test surface and the minimum composed 410-consistent surface without attaching historical pass claims",
+      "kept the 410-passed integration total with the older 157/298 totals as an unreconstructed historical claim instead of inventing its selection",
+      "accorded the conflicting-lane rejection a committed exact-overlap provenance observation rather than relying on clone-local object absence",
+      "included docs/PREREG-V2.md.sha256 in this audit's frozen negative-diff control"
+    ],
+    "not_attempted": [
+      "hosted validation, network observation or archive-wave closure",
+      "CI run-record or red-ledger mutation",
+      "post-delete, runbook, held-run or multi-clone rehearsal",
+      "full strict typecheck, make validate, mutation fuzz, torch/model work or broad validation",
+      "merging or revalidating the rejected lane",
+      "treating forward pytest commands as proof of the historical 410/377 invocations"
+    ]
+  },
+  "verifier_log_accretion": {
+    "all_files_present_byte_exact": true,
+    "byte_exact_trailing_whitespace_lines": 2,
+    "canonical_evidence_archive_closure": false,
+    "classification": "the volatile verifier check logs are now preserved byte-for-byte as lane evidence, including the 377-passed log and both deterministic logs; this is noncanonical accretion for audit provenance; its exact trailing whitespace is preserved rather than cleaned, and it is not evidence-archive closure of wave 25 and not validation-green evidence",
+    "file_count": 23,
+    "has_composed_pytest_log": true,
+    "has_environment_noise_and_passing_deterministic_logs": true,
+    "schema_correct": true,
+    "source_directory": "/tmp/w25-verifier-checks/",
+    "total_bytes": 18609
+  },
+  "verifier_omissions_or_limits": [
+    {
+      "corrected_or_bounded": true,
+      "current_correction": "forward commands pinned; historical invocation remains unreconstructed",
+      "id": "W25-V1",
+      "kind": "omission",
+      "summary": "the verifier reconstructed and ran the 17-file changed-test surface but did not pin its literal argv in an executable manifest"
+    },
+    {
+      "corrected_or_bounded": true,
+      "current_correction": "disclosed boundary carried; no evidence invented",
+      "id": "W25-V2",
+      "kind": "limit",
+      "summary": "the verifier could not run full strict typecheck because its fresh environment lacked aiohttp, modal and torch; this is disclosed environmental non-evidence in both directions"
+    },
+    {
+      "corrected_or_bounded": true,
+      "current_correction": "disclosed boundary carried; no evidence invented",
+      "id": "W25-V3",
+      "kind": "limit",
+      "summary": "the deterministic gate excludes h2 raw-corpus replay and DINOv2 re-extraction"
+    },
+    {
+      "corrected_or_bounded": true,
+      "current_correction": "disclosed boundary carried; no evidence invented",
+      "id": "W25-V4",
+      "kind": "limit",
+      "summary": "the verifier correctly records the first deterministic failure as environment noise rather than branch evidence"
+    },
+    {
+      "corrected_or_bounded": true,
+      "current_correction": "this audit's frozen diff explicitly includes docs/PREREG-V2.md.sha256",
+      "id": "W25-V5",
+      "kind": "omission",
+      "summary": "the verifier frozen-path enumeration does not name docs/PREREG-V2.md.sha256 even though project rules treat it as frozen; the direct frozen diff itself was clean"
+    },
+    {
+      "corrected_or_bounded": true,
+      "current_correction": "volatile verifier logs copied byte-for-byte noncanonically with digests",
+      "id": "W25-V6",
+      "kind": "omission-repaired-forward",
+      "summary": "the verifier left its check logs only under volatile /tmp/w25-verifier-checks; this lane preserves those bytes noncanonically without treating them as archive closure"
+    }
+  ],
+  "wave24_evidence_accretion_sufficiency": {
+    "classification": "wave-24 accretion is sufficient under the archive's rules because the served pre-ledger zip is byte-exact, the final noncanonical log is refused rather than laundered, and wave-24 citations resolve; it remains internal evidence accounting, not green validation, and wave-25 report/log accretion is future close debt rather than a wave-25 integration defect",
+    "complete_enough_for_wave24_accounting": true,
+    "final_run_artifact_outcome": "refused-rule15",
+    "final_run_noncanonical_log_not_archived": true,
+    "preledger_artifact_digest_equals_filename": true,
+    "preledger_artifact_object_present": true,
+    "w24_machine_audit_complete_under_archive_rules": true,
+    "wave24_citation_rows": 1,
+    "wave24_citations_neither_held_nor_declared_not_held": 0,
+    "wave24_validate_log_artifact_backings": 2,
+    "wave25_integration_report_archived": false,
+    "wave25_report_accretion_due_now": false,
+    "wave25_verifier_report_archived": false
+  }
+}

@@ -37,7 +37,7 @@ def test_the_input_is_the_pinned_shape() -> None:
     found = manifest.load_input(_REPO)
     assert manifest.input_problems(found) == []
     assert found["source_documents"]["w24-independent-verifier"]["sha256"] == manifest.W24_VERIFIER_SHA256
-    assert sorted(row["claimed_passed"] for row in found["unreconstructed_historical_claims"]) == [157, 298]
+    assert sorted(row["claimed_passed"] for row in found["unreconstructed_historical_claims"]) == [157, 298, 410]
 
 
 def test_the_committed_manifest_is_current_and_says_what_it_is_not(record: dict[str, Any]) -> None:
@@ -68,21 +68,40 @@ def test_the_wave24_verifier_batch_command_is_executable_and_exact(record: dict[
     assert "not a claim about the verifier's literal shell line" in batch["result_observation"]["command_provenance"]
 
 
-def test_lane_batches_are_single_file_focused_commands_without_result_claims(record: dict[str, Any]) -> None:
+def test_lane_batches_are_focused_commands_without_result_claims(record: dict[str, Any]) -> None:
     lane_batches = [row for row in record["batches"] if row["id"].startswith("w25-")]
-    assert len(lane_batches) == 4
-    assert all(len(row["test_files"]) == 1 for row in lane_batches)
+    assert len(lane_batches) == 6
+    single_file = [row for row in lane_batches if len(row["test_files"]) == 1]
+    forward = [row for row in lane_batches if row["id"].endswith("-forward")]
+    assert len(single_file) == 4
+    assert len(forward) == 2
     assert all(row["test_files"][0]["path"].startswith("tests/test_") for row in lane_batches)
     assert all(row["result_observation"] is None for row in lane_batches)
     assert all("python3.11" == row["command"]["argv"][0] for row in lane_batches)
 
 
+def test_wave25_forward_reconstruction_commands_are_explicitly_non_historical(record: dict[str, Any]) -> None:
+    verifier = _batch(record, "w25-verifier-changed-test-surface-forward")
+    composed = _batch(record, "w25-integration-composed-410-forward")
+    assert len(verifier["test_files"]) == 17
+    assert len(composed["test_files"]) == 18
+    assert "tests/test_export_space_data.py" in {row["path"] for row in composed["test_files"]}
+    assert {row["path"] for row in verifier["test_files"]} < {row["path"] for row in composed["test_files"]}
+    for batch in (verifier, composed):
+        assert batch["result_observation"] is None
+        assert "not the historical" in batch["selection_provenance"]
+        assert "no historical" in batch["selection_provenance"]
+        assert "377" not in batch["command"]["shell"]
+        assert "410" not in batch["command"]["shell"]
+
+
 def test_the_historical_unreconstructable_totals_are_visible_not_repaired_by_invention(record: dict[str, Any]) -> None:
     rows = record["unreconstructed_historical_claims"]
-    assert sorted(row["claimed_passed"] for row in rows) == [157, 298]
+    assert sorted(row["claimed_passed"] for row in rows) == [157, 298, 410]
     assert all("exact test selection" in row["reason"] for row in rows)
-    assert all((row.get("result_observation") or {}).get("passed") not in {157, 298} for row in record["batches"])
+    assert all((row.get("result_observation") or {}).get("passed") not in {157, 298, 410} for row in record["batches"])
     assert all("157" not in row["id"] and "298" not in row["id"] for row in record["batches"])
+    assert "w25-integration-composed-410-forward" in {row["id"] for row in record["batches"]}
     markdown = manifest.render_md(record)
     assert "not executable here" in markdown
     assert "invent evidence" in markdown
@@ -100,6 +119,7 @@ def test_input_attacks_are_detected() -> None:
         lambda found: found["batches"][0].__setitem__("evidence_source", "not-a-source"),
         lambda found: found["batches"][0]["result_observation"].__setitem__("passed", 0),
         lambda found: found["batches"][0]["result_observation"].__setitem__("failed", 1),
+        lambda found: found["batches"][-1].__setitem__("selection_provenance", "canonical reconstruction"),
         lambda found: found["unreconstructed_historical_claims"][0].__setitem__("claimed_passed", 156),
         lambda found: found["unreconstructed_historical_claims"][0].__setitem__("reason", "missing"),
     )

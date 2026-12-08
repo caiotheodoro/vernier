@@ -445,18 +445,22 @@ def focused_pytest_manifest_surface(root: Path) -> dict[str, Any]:
     command = wave24.get("command") or {}
     result = wave24.get("result_observation") or {}
     lane_batches = [row for row in record.get("batches", []) if str(row.get("id")).startswith("w25-")]
+    original_lane_batches = [row for row in lane_batches if not str(row.get("id")).endswith("-forward")]
+    forward_batches = [row for row in lane_batches if str(row.get("id")).endswith("-forward")]
     historical = record.get("unreconstructed_historical_claims") or []
     exact_wave24_command = command.get("argv") == ["python3.11", "-m", "pytest", "-q", *expected_files]
-    historical_visible = sorted(row.get("claimed_passed") for row in historical) == [157, 298] and all("exact test selection" in str(row.get("reason")) for row in historical)
+    historical_visible = sorted(row.get("claimed_passed") for row in historical) == [157, 298, 410] and all("exact test selection" in str(row.get("reason")) for row in historical)
+    original_lane_batches_valid = len(original_lane_batches) == 4 and all(len(row.get("test_files") or []) == 1 and row.get("result_observation") is None for row in original_lane_batches)
+    forward_batches_valid = len(forward_batches) == 2 and all(row.get("result_observation") is None for row in forward_batches)
     current = (
         not problems
         and exact_wave24_command
         and wave24.get("static_test_function_count") == 66
         and result.get("passed") == 66
         and result.get("passed_equals_static_test_function_count") is True
-        and len(lane_batches) == 4
-        and all(len(row.get("test_files") or []) == 1 for row in lane_batches)
-        and all(row.get("result_observation") is None for row in lane_batches)
+        and len(lane_batches) == 6
+        and original_lane_batches_valid
+        and forward_batches_valid
         and historical_visible
     )
     return {
@@ -471,11 +475,13 @@ def focused_pytest_manifest_surface(root: Path) -> dict[str, Any]:
         "wave24_recorded_pass_count": result.get("passed"),
         "wave24_command_not_literal_verifier_shell_claim": "not a claim about the verifier's literal shell line" in str(result.get("command_provenance")),
         "lane_batches_are_single_file_commands_without_result_claims": len(lane_batches) == 4 and all(len(row.get("test_files") or []) == 1 and row.get("result_observation") is None for row in lane_batches),
+        "original_w25_lane_batches_are_single_file_commands_without_result_claims": original_lane_batches_valid,
+        "w25_forward_batches_are_executable_commands_without_result_claims": forward_batches_valid,
         "unreconstructed_historical_totals": sorted(row.get("claimed_passed") for row in historical),
         "unreconstructed_historical_totals_visible": historical_visible,
         "machine_generated_executable_manifests_current": current,
         "classification": (
-            "N1 is repaired forward by generated executable command manifests; the 157/298-passed historical integration-report totals remain explicitly non-executable because their exact selections were never recorded"
+            "N1 is repaired forward by generated executable command manifests; the 157/298/410-passed historical integration-report totals remain explicitly non-executable because their exact selections were never recorded"
             if current else
             "focused pytest command manifests are absent, stale or still permit an unexecutable historical claim to be silently reused"
         ),

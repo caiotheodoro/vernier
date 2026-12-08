@@ -1,0 +1,4 @@
+python3 scripts/check_frozen.py
+check-frozen: 25 frozen files match docs/FROZEN.sha256.
+python3 scripts/build_release.py --check-frozen
+frozen inputs: 21 files equal release/FROZEN-INPUTS.sha256

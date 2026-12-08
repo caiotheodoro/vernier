@@ -2,7 +2,7 @@
  "authority_inputs": [
   {
    "path": "Makefile",
-   "sha256": "5416089042c3ed82aa8ac4d1357b9fb3d5d6fa1a25d2c53acc3185ea2810dca5"
+   "sha256": "b83bbc0e0ca779ebe9482bb3b12aefbde615405fa2c83032a08d20973f553dd2"
   },
   {
    "path": "scripts/heldrun_rehearsal_execution_readiness.py",

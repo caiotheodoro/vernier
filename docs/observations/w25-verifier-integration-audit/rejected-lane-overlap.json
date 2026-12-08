@@ -1,0 +1,170 @@
+{
+  "accepted_lane": {
+    "branch": "hillclimb/w25/vernier-heldrun-ownerpacket-inhistory-rehearsal-repair",
+    "changed_files": [
+      "docs/CLOSE-CHAIN.md",
+      "docs/CLOSE-ENDGAME.md",
+      "docs/CLOSE-RESTART.md",
+      "docs/CLOSE-RUNS.md",
+      "docs/DECISIONS.md",
+      "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json",
+      "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.md",
+      "docs/POSTDELETE-EXECUTION-READINESS.json",
+      "docs/POSTDELETE-EXECUTION-READINESS.md",
+      "docs/observations/close-integration-checklist/checklist.json",
+      "docs/observations/close-integration-checklist/checklist.md",
+      "docs/observations/close-verifier-adversarial-audit/audit.json",
+      "docs/observations/close-verifier-adversarial-audit/audit.md",
+      "docs/observations/red-runs-wave17/rehearsal.json",
+      "docs/observations/red-runs-wave17/rehearsal.md",
+      "scripts/close_automation.py",
+      "scripts/close_chain.py",
+      "scripts/close_endgame.py",
+      "scripts/close_integration_checklist.py",
+      "scripts/close_restart.py",
+      "scripts/close_verifier_adversarial_audit.py",
+      "scripts/heldrun_rehearsal_execution_readiness.py",
+      "scripts/postdelete_execution_readiness.py",
+      "space/public/data/stats.json",
+      "tests/test_close_automation.py",
+      "tests/test_close_chain.py",
+      "tests/test_close_integration_checklist.py",
+      "tests/test_close_restart.py",
+      "tests/test_close_verifier_adversarial_audit.py",
+      "tests/test_heldrun_rehearsal_execution_readiness.py",
+      "tests/test_postdelete_execution_readiness.py"
+    ],
+    "close_order_key_lines": [
+      {
+        "line": 208,
+        "text": "\"held-run-history-rehearsal\", HELD_RUN_HISTORY_REHEARSAL, HELD_RUN_HISTORY_REHEARSAL_READS,"
+      },
+      {
+        "line": 269,
+        "text": "VALIDATE_HELD = (\"space-stats\", \"removal-patch\", \"post-delete-rehearsal\", \"runbook-rehearsal\", \"waiver-owner-package\", \"held-run-history-rehearsal\", \"paper-read-accounts\", \"owner-decision-dossier\", \"hf-plan\", \"availability\", \"close-verifier-adversarial-audit\")"
+      },
+      {
+        "line": 335,
+        "text": "HELD_RUN_HISTORY_REHEARSAL_PHASE = Phase("
+      },
+      {
+        "line": 336,
+        "text": "\"held-run-history-rehearsal\", \"(the exact two-commit procedure in docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.md)\","
+      },
+      {
+        "line": 337,
+        "text": "(*HELD_RUN_HISTORY_REHEARSAL, *OWNER_DOSSIER), retakes=(\"held-run-history-rehearsal\", \"owner-decision-dossier\"),"
+      },
+      {
+        "line": 393,
+        "text": "ORDER: tuple[Phase, ...] = ("
+      },
+      {
+        "line": 678,
+        "text": "tuple(p for p in ORDER if p.key != \"held-run-history-rehearsal\"),"
+      },
+      {
+        "line": 683,
+        "text": "_moved(ORDER, \"held-run-history-rehearsal\", \"removal-patch\"),"
+      },
+      {
+        "line": 688,
+        "text": "_moved(ORDER, \"held-run-history-rehearsal\", \"close-verifier-adversarial-audit\"),"
+      },
+      {
+        "line": 827,
+        "text": "(\"held-run-history-rehearsal\", (\"scripts/ci_held_owner_packet.py\", \"--check\")),"
+      }
+    ],
+    "head": "e237ba03060509d9f0d541050f1ea085d8db3d63",
+    "parent": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc"
+  },
+  "base_commit": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+  "boundary": "This is a provenance observation of two exact git objects fetched in the wave-26 audit lane. It does not merge the rejected lane, validate it, disprove its observations, or make rejected-object absence in another clone evidence of anything.",
+  "generated_by": "wave-26 adversarial audit lane using git diff --name-only and git show on fetched exact worker objects",
+  "overlap_count": 13,
+  "overlap_files": [
+    "docs/CLOSE-CHAIN.md",
+    "docs/CLOSE-ENDGAME.md",
+    "docs/CLOSE-RUNS.md",
+    "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json",
+    "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.md",
+    "docs/POSTDELETE-EXECUTION-READINESS.json",
+    "docs/POSTDELETE-EXECUTION-READINESS.md",
+    "docs/observations/close-integration-checklist/checklist.json",
+    "docs/observations/close-integration-checklist/checklist.md",
+    "docs/observations/close-verifier-adversarial-audit/audit.json",
+    "scripts/close_chain.py",
+    "tests/test_close_chain.py",
+    "tests/test_close_restart.py"
+  ],
+  "rejected_lane": {
+    "branch": "hillclimb/w25/vernier-snapshot-ownerpacket-orderboundary-repair",
+    "changed_files": [
+      "docs/CLOSE-CHAIN.md",
+      "docs/CLOSE-ENDGAME.md",
+      "docs/CLOSE-RUNS.md",
+      "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json",
+      "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.md",
+      "docs/POSTDELETE-EXECUTION-READINESS.json",
+      "docs/POSTDELETE-EXECUTION-READINESS.md",
+      "docs/observations/close-integration-checklist/checklist.json",
+      "docs/observations/close-integration-checklist/checklist.md",
+      "docs/observations/close-verifier-adversarial-audit/audit.json",
+      "scripts/close_chain.py",
+      "tests/test_close_chain.py",
+      "tests/test_close_restart.py"
+    ],
+    "close_order_key_lines": [
+      {
+        "line": 224,
+        "text": "\"held-run-owner-packet\", HELD_PACKET, HELD_PACKET_READS,"
+      },
+      {
+        "line": 284,
+        "text": "VALIDATE_HELD = (\"space-stats\", \"removal-patch\", \"post-delete-rehearsal\", \"runbook-rehearsal\", \"waiver-owner-package\", \"held-run-owner-packet\", \"paper-read-accounts\", \"owner-decision-dossier\", \"hf-plan\", \"availability\", \"close-verifier-adversarial-audit\")"
+      },
+      {
+        "line": 350,
+        "text": "HELD_PACKET_PHASE = Phase("
+      },
+      {
+        "line": 351,
+        "text": "\"held-run-owner-packet\", \"make ci-held-owner-packet-rehearse && make ci-held-owner-packet\", HELD_PACKET, retakes=(\"held-run-owner-packet\",),"
+      },
+      {
+        "line": 365,
+        "text": "\"owner-decision-dossier\", \"make owner-decision-dossier\", OWNER_DOSSIER, retakes=(\"owner-decision-dossier\",), requires=(\"waiver-owner-package\", \"held-run-owner-packet\", \"hf-plan\", \"availability\", \"hf-plan-continuity\"),"
+      },
+      {
+        "line": 406,
+        "text": "ORDER: tuple[Phase, ...] = ("
+      },
+      {
+        "line": 706,
+        "text": "_moved(ORDER, \"held-run-owner-packet\", \"close-verifier-adversarial-audit\"),"
+      },
+      {
+        "line": 711,
+        "text": "_moved(ORDER, \"held-run-owner-packet\", \"owner-decision-dossier\"),"
+      },
+      {
+        "line": 716,
+        "text": "tuple(p for p in ORDER if p.key != \"held-run-owner-packet\"),"
+      },
+      {
+        "line": 845,
+        "text": "(\"held-run-owner-packet\", (\"scripts/ci_held_owner_packet.py\", \"--check\")),"
+      }
+    ],
+    "head": "0dffb94f62c63ab809cf1daab8844ccc7126145c",
+    "parent": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc"
+  },
+  "same_logical_slot_evidence": {
+    "accepted_phase_key": "held-run-history-rehearsal",
+    "both_insert_between": "waiver-owner-package and close-verifier-adversarial-audit",
+    "incompatible_representation": "different record key, output tuple, phase command, dependency/retake contract and generated fixed points",
+    "rejected_phase_key": "held-run-owner-packet"
+  },
+  "schema": "vernier.w25-rejected-lane-overlap-observation/1"
+}
