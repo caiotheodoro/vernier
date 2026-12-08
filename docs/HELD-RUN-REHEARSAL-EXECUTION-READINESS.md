@@ -155,7 +155,7 @@ The procedure pins these files byte for byte. A change in one regenerates this p
 | `scripts/owner_decision_dossier.py` | `e5ef1f3331911ef2a990b6f574cb6e988f2e993281c7d69466ac2247bf294d9b` |
 | `scripts/history_waiver_owner.py` | `8fbf80a381d5c9d0dbfad6f2f6747c89f6bc1c1f2c1f59056d19ebf1da03cdab` |
 | `scripts/waiver_owner_decision_package.py` | `cf17d13ff5aef34595217b9c0d3a22edc3fca3005cb4888eeb1eefe61f814d37` |
-| `scripts/close_chain.py` | `105601e52a41067987c0131c47dc562445dc2ed858be74a2672a24c247e29863` |
+| `scripts/close_chain.py` | `d0c6d828d682efb5f7c89087f37e7f892f4466ca64fa96790750295cb9e9f1c5` |
 | `scripts/dinov2_owner_decision.py` | `879405d44ee2b0df66794d345de2b2c8fc588987234f768ed9632f94c27c6b72` |
 | `scripts/check_ci_observations.py` | `f3dcce2a3d6e214eb754f9556e718521ef4d841e5f5abf0f66c52de0a06087e3` |
 | `scripts/dinov2_observations.py` | `054eb45c963feedf3824ba176461e3d6c78af8d7982ddae4a12c9530b1f74a45` |

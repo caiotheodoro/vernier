@@ -34,6 +34,7 @@ Start from `make close-chain-status`, not from memory: it names which records ar
 | `push-1` | `snapshots` | the dated snapshots are of the pushed head and cannot predate it |
 | `snapshots` | `hf-plan-continuity` | continuity is recorded after the plan the commit holds |
 | `hf-plan-continuity` | `owner-decision-dossier` | the dossier hash-pins the snapshots and is retaken after them |
+| `held-run-history-rehearsal` | `owner-decision-dossier` | the dossier byte-pins the held-run rehearsal, packet and rendering, so the final dossier retake may not precede the rehearsal record it binds |
 | `owner-decision-dossier` | `ci-runs-record` | the dossier retake precedes the run-record/privacy tail |
 | `wait-finished-and-classified(push-1)` | `ci-runs-record` | the listing is not read while any pushed head's run is unfinished |
 | `ci-runs-record` | `ci-red-ledger` | the listing is retaken before the ledger so every finished red run is in view |

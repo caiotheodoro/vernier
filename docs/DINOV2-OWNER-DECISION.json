@@ -105,7 +105,8 @@
   ],
   "unchanged_gate": {
    "findings": [
-    "FEATURE_ABS_TOL: the 4 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry"
+    "FEATURE_ABS_TOL: the 4 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry",
+    "docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out, docs/observations/waiver-rehearsal/w24-interrupted-status-before-heavy.out are the same bytes: an observation is committed once, where its kind is filed"
    ],
    "refuses": true
   },

@@ -171,6 +171,7 @@ def test_the_heldrun_rehearsal_is_a_close_record_after_its_upstream_rehearsals()
     phase = next(p for p in cc.ORDER if p.key == "held-run-history-rehearsal")
     keys = [p.key for p in cc.ORDER]
     assert record.files == (packet.REHEARSAL, packet.RECORD, packet.RENDERING) == cc.HELD_RUN_HISTORY_REHEARSAL
+    assert packet.RECEIPT not in record.files and packet.RECEIPT not in phase.writes
     assert set(packet.REHEARSAL_INPUT_FILES) <= set(record.reads)
     assert packet.RECEIPT in record.reads
     assert "docs/observations/ci-runs/**" in record.reads and "docs/observations/ci-runs-held/**" in record.reads
@@ -180,7 +181,7 @@ def test_the_heldrun_rehearsal_is_a_close_record_after_its_upstream_rehearsals()
     assert keys.index("waiver-owner-package") < keys.index("held-run-history-rehearsal") < keys.index("close-verifier-adversarial-audit") < keys.index("push-1")
     assert "held-run-history-rehearsal" in cc.VALIDATE_HELD and "held-run-history-rehearsal" in cc.PRE_PUSH_VALIDATE_HELD
     assert "make check-ci-held-owner-packet" in cc.CLOSED.command
-    assert {"heldrun-rehearsal-never-retaken", "heldrun-rehearsal-before-upstream-rehearsals", "heldrun-rehearsal-after-the-audit-that-reads-it"} <= {control.key for control in cc.CONTROLS}
+    assert {"heldrun-rehearsal-never-retaken", "heldrun-rehearsal-before-upstream-rehearsals", "heldrun-rehearsal-after-the-audit-that-reads-it", "heldrun-rehearsal-after-the-dossier-that-binds-it"} <= {control.key for control in cc.CONTROLS}
     impact = cc.impact(["scripts/evidence_archive.py"])
     assert impact["stale_directly"]["held-run-history-rehearsal"] == ["scripts/evidence_archive.py"]
     assert impact["redo"][:2] == ["held-run-history-rehearsal", "close-verifier-adversarial-audit"]
@@ -196,7 +197,9 @@ def test_the_owner_decision_dossier_is_a_post_snapshot_close_record_without_a_pr
     keys = [p.key for p in cc.ORDER]
     assert cc.OWNER_DOSSIER == (odd.RECORD, odd.RENDERED) == record.files == phase.writes
     assert phase.command == "make owner-decision-dossier" and phase.retakes == ("owner-decision-dossier",)
+    assert phase.requires == ("waiver-owner-package", "held-run-history-rehearsal", "hf-plan", "availability", "hf-plan-continuity")
     assert keys.index("hf-plan-continuity") < keys.index("owner-decision-dossier") < keys.index("ci-runs-record") < keys.index("privacy-absence")
+    assert "snapshots-retaken-after-the-owner-dossier" in {control.key for control in cc.CONTROLS}
     assert "owner-decision-dossier" in cc.VALIDATE_HELD and "owner-decision-dossier" not in cc.PRE_PUSH_VALIDATE_HELD
     for rel in (odd.HF_PLAN, odd.HF_CONTINUITY, odd.AVAILABILITY, "scripts/owner_decision_dossier.py"):
         assert cc.hits(record, rel), rel

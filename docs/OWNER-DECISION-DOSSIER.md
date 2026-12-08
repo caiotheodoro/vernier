@@ -114,7 +114,7 @@ Exact consequences:
   - docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-OWNER-DECISION.md (`python3 scripts/dinov2_owner_decision.py --write`)
   - docs/observations/held-run-owner-packet/, docs/CI-HELD-RUN-OWNER-PACKET.md (git rm: nothing is held, and `--check` says so)
 - **gate_exit_code**: 1
-- **gate_last_line**: check-ci-observations: REFUSING, 1 finding(s).
+- **gate_last_line**: check-ci-observations: REFUSING, 2 finding(s).
 - **held_after**:
 - **what_remains_of_the_run**: not applicable
 
@@ -130,10 +130,10 @@ Exact consequences:
   - 46551917799
   - 46579251759
   - 46611510692
-- **ends_not_closed**: yes
+- **ends_not_closed**: no
 - **files_that_change**:
-- **gate_exit_code**: 0
-- **gate_last_line**: check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164).
+- **gate_exit_code**: 1
+- **gate_last_line**: check-ci-observations: REFUSING, 1 finding(s).
 - **held_after**:
   - 46605091535
 - **what_remains_of_the_run**: not applicable
@@ -157,8 +157,8 @@ Exact consequences:
   - tests/test_dinov2_tolerances.py (the held run's pins and the tests that name a held run go)
   - docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-OWNER-DECISION.md (`python3 scripts/dinov2_owner_decision.py --write`)
   - docs/observations/held-run-owner-packet/, docs/CI-HELD-RUN-OWNER-PACKET.md (git rm)
-- **gate_exit_code**: 0
-- **gate_last_line**: check-ci-observations: the committed CI reports agree with docs/CI-RUNS.json, with their commits and with the tolerances set from them.
+- **gate_exit_code**: 1
+- **gate_last_line**: check-ci-observations: REFUSING, 1 finding(s).
 - **held_after**:
 - **what_remains_of_the_run**: its listing in docs/CI-RUNS.json for as long as that record keeps it, the archived observation under docs/archive/objects/, the earlier commits of this history, and the artifact on GitHub until it expires
 
@@ -279,11 +279,11 @@ State: open: the plan is a dry run and uploaded is no.
 
 Current facts:
 
-- **built_from_commit**: 530cf1b012dfdaa341448eb2190ae341dbf70af3
-- **commits_the_plan_would_send**: [{"add_count": 15, "commit_message": "republish from 530cf1b012df (docs/HF-PUBLISH-PLAN.md)", "delete_count": 0, "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400", "repo_id": "caiotheodoro/vernier", "repo_type": "dataset", "target": "dataset"}, {"add_count": 5, "commit_message": "republish from 530cf1b012df (docs/HF-PUBLISH-PLAN.md)", "delete_count": 3, "parent_commit": "22b871346b0e670c2a93c97bdf7e491246e708a0", "repo_id": "caiotheodoro/vernier", "repo_type": "space", "target": "space"}]
+- **built_from_commit**: e4e4588b8c37f099ebd2997a7b29e67968bc5acc
+- **commits_the_plan_would_send**: [{"add_count": 15, "commit_message": "republish from e4e4588b8c37 (docs/HF-PUBLISH-PLAN.md)", "delete_count": 0, "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400", "repo_id": "caiotheodoro/vernier", "repo_type": "dataset", "target": "dataset"}, {"add_count": 5, "commit_message": "republish from e4e4588b8c37 (docs/HF-PUBLISH-PLAN.md)", "delete_count": 3, "parent_commit": "22b871346b0e670c2a93c97bdf7e491246e708a0", "repo_id": "caiotheodoro/vernier", "repo_type": "space", "target": "space"}]
 - **credential_present_when_planned**: no
-- **observed_at**: 2026-12-06T18:26:14Z
-- **package_digest**: sha256:5bddefb3a79c0552431588761c9030821a6a3053b6ff330a023b183cc3d31cef
+- **observed_at**: 2026-12-08T09:30:05Z
+- **package_digest**: sha256:e06f8be6691f128ca11023da8084e00ce0ec629af932933737c727d35ca920d9
 - **plans_recording_an_upload**: 0
 - **repo_card_digest**: sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b
 - **uploaded**: no
@@ -488,18 +488,18 @@ Reversal:
 | `docs/WAIVER-OWNER-D149-D211.json` | `d4e3dcdc386ab3cefc61c31ac206016ff70112da54689aa0be94bb490cab33de` | 56488 | the waiver-rule owner package |
 | `docs/WAIVER-OWNER-D149-D211.md` | `dc7adb71cd9829cbcd548bc3a64505b6dd4a8a8c1c1ad9b68050a0b09a840743` | 24055 | the rendering of the waiver-rule owner package |
 | `docs/HISTORY-WAIVER-FOLLOWUP.json` | `2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484` | 9682 | the committed post-delete waiver rehearsal record |
-| `docs/observations/held-run-owner-packet/packet.json` | `b4ac4b194d09273cffb489cc371e0634fb32ab64fd6b7c5dbd257ffe4833c5e5` | 24444 | the held-run owner packet |
+| `docs/observations/held-run-owner-packet/packet.json` | `00a64b7860f64d3f5efe1b15d44d6fb5e0b44aee1d96bd301db9372d9a1fe499` | 24846 | the held-run owner packet |
 | `docs/observations/held-run-owner-packet/artifact-receipt.json` | `6e8d8fa6d1f5399f4c37bdb976067aa7b2441f63a09709b62ac0d2dc9690e0d1` | 1618 | the dated artifact receipt binding held bytes to GitHub |
 | `docs/observations/held-run-owner-packet/history-rehearsal.json` | `12e8e2577029d02e9270d646650fcf4239aa863f5a11d014775543a082b834ce` | 14340 | the in-history rehearsal of the held-run dispositions |
-| `docs/CI-HELD-RUN-OWNER-PACKET.md` | `ecc694774aae0501a9edfc7bc8fef1cf4bde00ca52272ebec012e0f12e537537` | 14650 | the rendering of the held-run owner packet |
+| `docs/CI-HELD-RUN-OWNER-PACKET.md` | `c01281572bad93e1c6a6c1faffe5da583b1986daa9cbbb402eb3ce1ec482273f` | 15017 | the rendering of the held-run owner packet |
 | `docs/PAPER-PERSON-READ-OWNER-PACKET.json` | `736087761858b18c9f4f758319763bfdde5dcaf14a2d2a0d4ff0bf9a6a20471d` | 17377 | the executable packet for the paper read by a person |
 | `docs/PAPER-PERSON-READ-OWNER-PACKET.md` | `c3ebd8c373f07d2033ca90bc6e06d1755e87c01ae3257d26fe802e2a4976e27a` | 11478 | the rendering of the paper person-read packet |
 | `docs/PRIVACY-COMPARISON-PATH.json` | `3000a6a3fb04cd66e35da5f511153f29b4edad7280b9fafc27ecdacff940403b` | 12439 | the synthetic private-comparison transport rehearsal |
 | `docs/PRIVACY-COMPARISON-PATH.md` | `70334004f7052079bbebec22314cbf5db4dca39fc929f7a0d4d354cb1f668fd1` | 10681 | the rendering of the privacy-comparison path |
-| `docs/HF-PUBLISH-PLAN.json` | `e431c17a04a6989e855e4e66081ed484e15c2efe5010dd28c78e23e1a78200f2` | 18955 | the committed Hub publish plan |
-| `docs/HF-PUBLISH-PLAN.md` | `0c94f78c737b808986b1273ae4110c93db35c475418feaae71bbe39270f97c81` | 11060 | the rendering of the Hub publish plan |
-| `docs/HF-PLAN-CONTINUITY.json` | `5d0508e0d2838e26f61adf2ab461686c8be13bd3630338886b0a1428a257eee4` | 73443 | the continuity record over committed publish plans |
-| `docs/HF-PLAN-CONTINUITY.md` | `acf3386f30a24155e307d0c98ae921bc867c03442b569ca2444d6d3625a25201` | 6910 | the rendering of Hub publish-plan continuity |
+| `docs/HF-PUBLISH-PLAN.json` | `5c2972ffac66561d816c5f471b16ff5122aa5574ab0feb2aa9366305d4ce7a6e` | 18955 | the committed Hub publish plan |
+| `docs/HF-PUBLISH-PLAN.md` | `ffa386f58fb0527889f506a44f6a6a8d2e84014478704b6cf39bb7447a8bc5f1` | 11060 | the rendering of the Hub publish plan |
+| `docs/HF-PLAN-CONTINUITY.json` | `1dbf34e07f38cb2a61af8ffa94930ecf0592f62b1a815e3d238e5898b126aa4e` | 77381 | the continuity record over committed publish plans |
+| `docs/HF-PLAN-CONTINUITY.md` | `9895154e4ff94b0778f5a89f4c2227a39c351833a9e0306d9ec9e28cf324ff5e` | 7269 | the rendering of Hub publish-plan continuity |
 | `docs/HF-PUBLISH-RUNBOOK.md` | `44c69d8f30cc2d977976fffd4f7c9dfd39504a2d778e4244261ec5750d55b877` | 10769 | the owner's Hub upload and rollback runbook |
 | `docs/HISTORY-WAIVER-CLEANUP.json` | `3bc134c47810799754d477817adf6513df835774372bae213c2cbcc8e0fa79f3` | 13258 | the waiver cleanup evidence and deletion rehearsal |
 | `docs/HISTORY-WAIVER-CLEANUP.md` | `9b9d82c750b61c2632372c0882ce2fd0017ccec2865faba8e762480e10766efe` | 11805 | the waiver branch deletion runbook |

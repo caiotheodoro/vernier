@@ -46,6 +46,7 @@ def test_the_lane_order_holds_post_delete_then_runbook_package_pushes_snapshots_
     assert at("post-delete-rehearsal") < at("runbook-rehearsal") < at("waiver-owner-package")
     assert at("waiver-owner-package") < at("held-run-history-rehearsal") < at("close-verifier-adversarial-audit") < at("push-1") < at("snapshots")
     assert at("snapshots") < at("hf-plan-continuity") < at("owner-decision-dossier") < at("ci-runs-record")
+    assert at("held-run-history-rehearsal") < at("owner-decision-dossier")
     assert at("ci-runs-record") < at("ci-red-ledger") < at("close-verifier-adversarial-audit-after-ledger") < at("close-runs-settled") < at("close-integration-checklist") < at("privacy-absence")
     assert at("privacy-absence") < at("paper-stamp") < at(cic.PUSH2_FRESHNESS_GATE) < at("push-2")
     assert at("push-2") < at(cic.CANDIDATE_GREEN_GATE) < at("ci-record-close") < at("ci-record-close-stamp") < at(cic.PUSH3_FRESHNESS_GATE) < at("push-3") < at("closed")

@@ -167,12 +167,28 @@
       "docs/OWNER-DECISION-DOSSIER.json",
       "docs/OWNER-DECISION-DOSSIER.md"
     ],
-    "phases_after_the_dossier_that_rewrite_its_inputs": [
+    "final_dossier_phase": "owner-decision-dossier",
+    "input_records_in_the_final_dossier_dependency_closure": [
+      "availability",
+      "held-run-history-rehearsal",
+      "hf-plan",
+      "hf-plan-continuity",
+      "post-delete-rehearsal",
+      "runbook-rehearsal",
+      "waiver-owner-package"
+    ],
+    "input_records_missing_from_the_final_dossier_dependency_closure": [],
+    "input_rewrites_between_the_first_and_final_dossier_writes": [
       "snapshots",
       "hf-plan-continuity"
     ],
+    "phases_after_the_final_dossier_that_rewrite_its_inputs": [],
+    "phases_that_write_the_dossier": [
+      "held-run-history-rehearsal",
+      "owner-decision-dossier"
+    ],
     "represented_as_a_close_chain_record": true,
-    "what": "A gap means a close-chain phase can rewrite evidence the dossier hashes while no close-chain record retakes or requires the dossier. It says nothing about which redesign is right."
+    "what": "The held-run rehearsal phase may rewrite the dossier only as scaffold for its two-commit byte restoration; the post-snapshot owner-dossier phase is the final retake. A gap means an input-writing close record is outside that final phase's transitive dependency closure or a later phase can rewrite dossier input evidence after it. Rewrites between the scaffold and the final retake are the reason the final retake exists, not by themselves a gap."
   },
   "registered_boundary": {
     "adoption_figures": {
