@@ -114,7 +114,7 @@ Exact consequences:
   - docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-OWNER-DECISION.md (`python3 scripts/dinov2_owner_decision.py --write`)
   - docs/observations/held-run-owner-packet/, docs/CI-HELD-RUN-OWNER-PACKET.md (git rm: nothing is held, and `--check` says so)
 - **gate_exit_code**: 1
-- **gate_last_line**: check-ci-observations: REFUSING, 2 finding(s).
+- **gate_last_line**: check-ci-observations: REFUSING, 1 finding(s).
 - **held_after**:
 - **what_remains_of_the_run**: not applicable
 
@@ -130,10 +130,10 @@ Exact consequences:
   - 46551917799
   - 46579251759
   - 46611510692
-- **ends_not_closed**: no
+- **ends_not_closed**: yes
 - **files_that_change**:
-- **gate_exit_code**: 1
-- **gate_last_line**: check-ci-observations: REFUSING, 1 finding(s).
+- **gate_exit_code**: 0
+- **gate_last_line**: check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164).
 - **held_after**:
   - 46605091535
 - **what_remains_of_the_run**: not applicable
@@ -157,8 +157,8 @@ Exact consequences:
   - tests/test_dinov2_tolerances.py (the held run's pins and the tests that name a held run go)
   - docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-OWNER-DECISION.md (`python3 scripts/dinov2_owner_decision.py --write`)
   - docs/observations/held-run-owner-packet/, docs/CI-HELD-RUN-OWNER-PACKET.md (git rm)
-- **gate_exit_code**: 1
-- **gate_last_line**: check-ci-observations: REFUSING, 1 finding(s).
+- **gate_exit_code**: 0
+- **gate_last_line**: check-ci-observations: the committed CI reports agree with docs/CI-RUNS.json, with their commits and with the tolerances set from them.
 - **held_after**:
 - **what_remains_of_the_run**: its listing in docs/CI-RUNS.json for as long as that record keeps it, the archived observation under docs/archive/objects/, the earlier commits of this history, and the artifact on GitHub until it expires
 
@@ -488,10 +488,10 @@ Reversal:
 | `docs/WAIVER-OWNER-D149-D211.json` | `d4e3dcdc386ab3cefc61c31ac206016ff70112da54689aa0be94bb490cab33de` | 56488 | the waiver-rule owner package |
 | `docs/WAIVER-OWNER-D149-D211.md` | `dc7adb71cd9829cbcd548bc3a64505b6dd4a8a8c1c1ad9b68050a0b09a840743` | 24055 | the rendering of the waiver-rule owner package |
 | `docs/HISTORY-WAIVER-FOLLOWUP.json` | `2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484` | 9682 | the committed post-delete waiver rehearsal record |
-| `docs/observations/held-run-owner-packet/packet.json` | `00a64b7860f64d3f5efe1b15d44d6fb5e0b44aee1d96bd301db9372d9a1fe499` | 24846 | the held-run owner packet |
+| `docs/observations/held-run-owner-packet/packet.json` | `b4ac4b194d09273cffb489cc371e0634fb32ab64fd6b7c5dbd257ffe4833c5e5` | 24444 | the held-run owner packet |
 | `docs/observations/held-run-owner-packet/artifact-receipt.json` | `6e8d8fa6d1f5399f4c37bdb976067aa7b2441f63a09709b62ac0d2dc9690e0d1` | 1618 | the dated artifact receipt binding held bytes to GitHub |
 | `docs/observations/held-run-owner-packet/history-rehearsal.json` | `12e8e2577029d02e9270d646650fcf4239aa863f5a11d014775543a082b834ce` | 14340 | the in-history rehearsal of the held-run dispositions |
-| `docs/CI-HELD-RUN-OWNER-PACKET.md` | `c01281572bad93e1c6a6c1faffe5da583b1986daa9cbbb402eb3ce1ec482273f` | 15017 | the rendering of the held-run owner packet |
+| `docs/CI-HELD-RUN-OWNER-PACKET.md` | `ecc694774aae0501a9edfc7bc8fef1cf4bde00ca52272ebec012e0f12e537537` | 14650 | the rendering of the held-run owner packet |
 | `docs/PAPER-PERSON-READ-OWNER-PACKET.json` | `736087761858b18c9f4f758319763bfdde5dcaf14a2d2a0d4ff0bf9a6a20471d` | 17377 | the executable packet for the paper read by a person |
 | `docs/PAPER-PERSON-READ-OWNER-PACKET.md` | `c3ebd8c373f07d2033ca90bc6e06d1755e87c01ae3257d26fe802e2a4976e27a` | 11478 | the rendering of the paper person-read packet |
 | `docs/PRIVACY-COMPARISON-PATH.json` | `3000a6a3fb04cd66e35da5f511153f29b4edad7280b9fafc27ecdacff940403b` | 12439 | the synthetic private-comparison transport rehearsal |

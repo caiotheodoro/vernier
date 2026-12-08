@@ -569,6 +569,12 @@ DATED_BOOLEANS: dict[str, frozenset[str]] = {
         "refuses", "refuses_from_lowering_alone", "refuses_from_raising_alone", "sse4_2",
         "weaker_than_d141_on_the_committed_evidence"
     }),
+    # the machine flags and comparison membership the vectorization-class root-cause
+    # record observes; none is a registered-analysis outcome
+    "docs/DINOV2-SPREADROOTCAUSE.json": frozenset({
+        "amx_tile", "avx", "avx2", "avx512_vnni", "avx512bw", "avx512f", "avx512vl",
+        "flags_equal_the_freezing_machines", "fma", "in_the_comparison", "sse4_2"
+    }),
     # whether each Hub configuration loaded
     "docs/HF-DATASET-LOAD.json": frozenset({
         "all_loaded", "loaded"

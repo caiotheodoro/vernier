@@ -152,10 +152,10 @@
    "sha256": "2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484"
   },
   {
-   "bytes": 24846,
+   "bytes": 24444,
    "file": "docs/observations/held-run-owner-packet/packet.json",
    "role": "the held-run owner packet",
-   "sha256": "00a64b7860f64d3f5efe1b15d44d6fb5e0b44aee1d96bd301db9372d9a1fe499"
+   "sha256": "b4ac4b194d09273cffb489cc371e0634fb32ab64fd6b7c5dbd257ffe4833c5e5"
   },
   {
    "bytes": 1618,
@@ -170,10 +170,10 @@
    "sha256": "12e8e2577029d02e9270d646650fcf4239aa863f5a11d014775543a082b834ce"
   },
   {
-   "bytes": 15017,
+   "bytes": 14650,
    "file": "docs/CI-HELD-RUN-OWNER-PACKET.md",
    "role": "the rendering of the held-run owner packet",
-   "sha256": "c01281572bad93e1c6a6c1faffe5da583b1986daa9cbbb402eb3ce1ec482273f"
+   "sha256": "ecc694774aae0501a9edfc7bc8fef1cf4bde00ca52272ebec012e0f12e537537"
   },
   {
    "bytes": 17377,
@@ -329,7 +329,7 @@
        "docs/observations/held-run-owner-packet/, docs/CI-HELD-RUN-OWNER-PACKET.md (git rm: nothing is held, and `--check` says so)"
       ],
       "gate_exit_code": 1,
-      "gate_last_line": "check-ci-observations: REFUSING, 2 finding(s).",
+      "gate_last_line": "check-ci-observations: REFUSING, 1 finding(s).",
       "held_after": [],
       "what_remains_of_the_run": "not applicable"
      },
@@ -343,10 +343,10 @@
        "46579251759",
        "46611510692"
       ],
-      "ends_not_closed": "no",
+      "ends_not_closed": "yes",
       "files_that_change": [],
-      "gate_exit_code": 1,
-      "gate_last_line": "check-ci-observations: REFUSING, 1 finding(s).",
+      "gate_exit_code": 0,
+      "gate_last_line": "check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164).",
       "held_after": [
        "46605091535"
       ],
@@ -370,8 +370,8 @@
        "docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-OWNER-DECISION.md (`python3 scripts/dinov2_owner_decision.py --write`)",
        "docs/observations/held-run-owner-packet/, docs/CI-HELD-RUN-OWNER-PACKET.md (git rm)"
       ],
-      "gate_exit_code": 1,
-      "gate_last_line": "check-ci-observations: REFUSING, 1 finding(s).",
+      "gate_exit_code": 0,
+      "gate_last_line": "check-ci-observations: the committed CI reports agree with docs/CI-RUNS.json, with their commits and with the tolerances set from them.",
       "held_after": [],
       "what_remains_of_the_run": "its listing in docs/CI-RUNS.json for as long as that record keeps it, the archived observation under docs/archive/objects/, the earlier commits of this history, and the artifact on GitHub until it expires"
      },

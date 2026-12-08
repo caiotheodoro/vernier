@@ -4,10 +4,11 @@
     "baseline_same_corpus_in_order": true,
     "classification": "the downstream retake is sufficient as procedural consistency evidence: inputs match, comparisons use the same corpus in order, and the smaller inversion decodes losslessly; it is not new scientific evidence, a rehearsal, validation-green evidence or close readiness",
     "close_audit_open_items": [
-      "B2:held-run-history-rehearsal-stale"
+      "B2:held-run-history-rehearsal-stale",
+      "B3:registered-boundary-retake-incomplete"
     ],
-    "input_digests_all_match": true,
-    "retake_incomplete": false,
+    "input_digests_all_match": false,
+    "retake_incomplete": true,
     "rules_1_22_same_corpus_in_order": true,
     "rules_mutant_rows": 1781,
     "same_mutant_id_sequence_after_lossless_decode": true,
@@ -16,7 +17,8 @@
   "close_order_semantics": {
     "classification": "the tree deliberately carries integration-time red-evidence accounting while close execution remains upstream at post-delete rehearsal; those rows are evidence accretion only, not completion of the later ci-runs-record or ci-red-ledger close phases, and treating them as phase completion would invert the close-order semantics",
     "close_audit_open_items": [
-      "B2:held-run-history-rehearsal-stale"
+      "B2:held-run-history-rehearsal-stale",
+      "B3:registered-boundary-retake-incomplete"
     ],
     "close_order_positions": {
       "ci-red-ledger": 15,
@@ -203,7 +205,7 @@
   ],
   "positive_evidence_boundaries": {
     "all_eight_accepted_lane_heads_are_ancestors": true,
-    "boundary_retake_procedurally_complete": true,
+    "boundary_retake_procedurally_complete": false,
     "frozen_inputs_unchanged_in_integration_range": true,
     "object_presence_not_laundered_into_rejected_lane_proof": true,
     "these_are_not_hosted_validation_green": true
@@ -298,7 +300,7 @@
     "final_in_ci_runs": true,
     "final_in_red_ledger": true,
     "final_run_id": 48022881658,
-    "handoff_archive_predates_integration_visible": false,
+    "handoff_archive_predates_integration_visible": true,
     "preledger_artifact_in_manifest_by_digest": true,
     "preledger_artifact_in_manifest_by_run": true,
     "preledger_artifact_object_bytes_present": true,

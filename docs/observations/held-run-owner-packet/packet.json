@@ -46,10 +46,9 @@
    ],
    "gate_exit_code": 1,
    "gate_findings": [
-    "FEATURE_ABS_TOL: the 4 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry",
-    "docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out, docs/observations/waiver-rehearsal/w24-interrupted-status-before-heavy.out are the same bytes: an observation is committed once, where its kind is filed"
+    "FEATURE_ABS_TOL: the 4 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry"
    ],
-   "gate_last_line": "check-ci-observations: REFUSING, 2 finding(s).",
+   "gate_last_line": "check-ci-observations: REFUSING, 1 finding(s).",
    "held_after": [],
    "the_rule_reads": {
     "confidence": {
@@ -76,13 +75,11 @@
     "46579251759",
     "46611510692"
    ],
-   "ends_not_closed": false,
+   "ends_not_closed": true,
    "files_that_change": [],
-   "gate_exit_code": 1,
-   "gate_findings": [
-    "docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out, docs/observations/waiver-rehearsal/w24-interrupted-status-before-heavy.out are the same bytes: an observation is committed once, where its kind is filed"
-   ],
-   "gate_last_line": "check-ci-observations: REFUSING, 1 finding(s).",
+   "gate_exit_code": 0,
+   "gate_findings": [],
+   "gate_last_line": "check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164).",
    "held_after": [
     "46605091535"
    ],
@@ -105,7 +102,7 @@
    "what": "nothing moves: the reports stay under docs/observations/ci-runs-held/"
   },
   "withdraw": {
-   "admit_held_exit_code": 1,
+   "admit_held_exit_code": 0,
    "admitted_after": [
     "46551917799",
     "46579251759",
@@ -119,11 +116,9 @@
     "docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-OWNER-DECISION.md (`python3 scripts/dinov2_owner_decision.py --write`)",
     "docs/observations/held-run-owner-packet/, docs/CI-HELD-RUN-OWNER-PACKET.md (git rm)"
    ],
-   "gate_exit_code": 1,
-   "gate_findings": [
-    "docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out, docs/observations/waiver-rehearsal/w24-interrupted-status-before-heavy.out are the same bytes: an observation is committed once, where its kind is filed"
-   ],
-   "gate_last_line": "check-ci-observations: REFUSING, 1 finding(s).",
+   "gate_exit_code": 0,
+   "gate_findings": [],
+   "gate_last_line": "check-ci-observations: the committed CI reports agree with docs/CI-RUNS.json, with their commits and with the tolerances set from them.",
    "held_after": [],
    "the_rule_reads": {
     "confidence": {
