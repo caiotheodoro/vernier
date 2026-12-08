@@ -123,8 +123,14 @@ def _read_alternates(root: Path) -> tuple[list[dict[str, Any]], str | None]:
     return rows, None
 
 
-def inspect_clone(root: Path) -> dict[str, Any]:
-    """A non-mutating provenance record for one checkout, including its evidence boundaries."""
+def inspect_clone(root: Path, require_self_contained: bool = False) -> dict[str, Any]:
+    """A non-mutating provenance record for one checkout, including its evidence boundaries.
+
+    Shared alternates are normally a boundary because worker lanes may intentionally use a
+    shared object mirror. Independent verification sometimes needs the stronger contract:
+    `require_self_contained=True` turns that same physical dependency into an explicit error
+    instead of letting a report quietly treat a shared clone as self-contained evidence.
+    """
     root = root.resolve()
     branch = _git_text(root, "rev-parse", "--abbrev-ref", "HEAD")
     head = _git_text(root, "rev-parse", "HEAD")
@@ -199,13 +205,31 @@ def inspect_clone(root: Path) -> dict[str, Any]:
     if alternate_error:
         code = "object_alternates_unreadable" if alternate_error.startswith("object alternates file") else "not_a_git_worktree"
         findings.append({"code": code, "severity": "error", "message": alternate_error})
+    seen_alternates: set[str] = set()
     for row in alternates:
+        if row["path"] in seen_alternates:
+            findings.append(
+                {
+                    "code": "object_alternate_duplicate",
+                    "severity": "error",
+                    "message": f"object alternate `{row['path']}` is listed more than once; provenance must be exact, not duplicated silently.",
+                }
+            )
+        seen_alternates.add(row["path"])
         if not row["exists"]:
             findings.append(
                 {
                     "code": "object_alternate_missing",
                     "severity": "error",
                     "message": f"object alternate `{row['path']}` does not exist; this clone is physically incomplete.",
+                }
+            )
+        elif not row["is_directory"]:
+            findings.append(
+                {
+                    "code": "object_alternate_not_directory",
+                    "severity": "error",
+                    "message": f"object alternate `{row['path']}` exists but is not a directory; this clone's object dependency is malformed.",
                 }
             )
     if alternates:
@@ -219,6 +243,17 @@ def inspect_clone(root: Path) -> dict[str, Any]:
                 ),
             }
         )
+        if require_self_contained:
+            findings.append(
+                {
+                    "code": "shared_object_alternates_refused",
+                    "severity": "error",
+                    "message": (
+                        "this check required a self-contained clone, but `.git/objects/info/alternates` makes object storage shared; "
+                        "use an alternates-free verifier clone or state the dependency instead of calling the clone self-contained."
+                    ),
+                }
+            )
 
     record = {
         "schema": SCHEMA,
@@ -456,6 +491,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--inspect", action="store_true", help="print the clone provenance record as JSON")
     parser.add_argument("--summary", action="store_true", help="print generated report-safe clone/mirror wording")
     parser.add_argument("--check", action="store_true", help="exit 1 when inspection has severity=error findings")
+    parser.add_argument("--require-self-contained", action="store_true", help="with --check, refuse object-store alternates instead of printing them only as a boundary")
     parser.add_argument("--compare", action="store_true", help="compare exact refs in --mirror and --remote")
     parser.add_argument("--mirror", help="mirror path or URL for --compare")
     parser.add_argument("--remote", default="origin", help="remote name, path or URL for --compare (default: origin)")
@@ -470,7 +506,7 @@ def main(argv: list[str] | None = None) -> int:
     status = 0
     inspection: dict[str, Any] | None = None
     if args.inspect or args.summary or args.check or args.lint_report:
-        inspection = inspect_clone(root)
+        inspection = inspect_clone(root, require_self_contained=args.require_self_contained)
 
     if args.inspect:
         assert inspection is not None

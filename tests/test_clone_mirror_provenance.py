@@ -140,6 +140,51 @@ def test_inspect_reports_shared_object_alternates_as_a_boundary(tmp_path: Path) 
     assert codes["remote_is_local_path"]["severity"] == "error"
 
 
+def test_malformed_or_duplicated_alternates_are_errors_not_environmental_excuses(tmp_path: Path) -> None:
+    work = tmp_path / "work"
+    work.mkdir()
+    _git(work, "init", "-q", "-b", "lane")
+    _commit(work, "one")
+    _git(work, "config", "remote.origin.url", "https://example.invalid/repo.git")
+    info = work / ".git" / "objects" / "info"
+    info.mkdir(parents=True, exist_ok=True)
+    not_directory = tmp_path / "not-directory"
+    not_directory.write_text("not an object store", encoding="utf-8")
+    alternates = info / "alternates"
+    alternates.write_text(f"{not_directory}\n{not_directory}\n", encoding="utf-8")
+    record = provenance.inspect_clone(work)
+    errors = {row["code"] for row in record["hygiene_findings"] if row["severity"] == "error"}
+    assert "object_alternate_not_directory" in errors
+    assert "object_alternate_duplicate" in errors
+
+
+def test_require_self_contained_turns_shared_alternates_into_an_explicit_error(tmp_path: Path) -> None:
+    base = tmp_path / "base.git"
+    work = tmp_path / "work"
+    work.mkdir()
+    _git(work, "init", "-q", "-b", "lane")
+    _commit(work, "one")
+    _git_plain("clone", "-q", "--bare", str(work), str(base))
+    clone = tmp_path / "clone"
+    _git_plain("clone", "-q", "--shared", str(base), str(clone))
+    _git(clone, "remote", "set-url", "origin", "https://example.invalid/repo.git")
+
+    ordinary = provenance.inspect_clone(clone)
+    assert "shared_object_alternates_refused" not in {row["code"] for row in ordinary["hygiene_findings"]}
+    strict = provenance.inspect_clone(clone, require_self_contained=True)
+    strict_errors = {row["code"]: row for row in strict["hygiene_findings"] if row["severity"] == "error"}
+    assert strict_errors["shared_object_alternates_refused"]["severity"] == "error"
+    assert "alternates-free verifier clone" in strict_errors["shared_object_alternates_refused"]["message"]
+
+    cli = subprocess.run(
+        [PYTHON, str(_REPO / "scripts" / "clone_mirror_provenance.py"), "--root", str(clone), "--check", "--require-self-contained"],
+        capture_output=True,
+        text=True,
+    )
+    assert cli.returncode == 1
+    assert "shared_object_alternates_refused" in cli.stdout
+
+
 def test_inspect_refuses_an_upstream_that_names_another_branch(tmp_path: Path) -> None:
     work = tmp_path / "work"
     work.mkdir()

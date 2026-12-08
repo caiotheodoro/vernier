@@ -1,0 +1,66 @@
+{
+  "after_all_same": true,
+  "before_all_same": false,
+  "execute": true,
+  "fetch": {
+    "command": [
+      "git",
+      "--git-dir",
+      "/home/ubuntu/repos/w25-shared-work/vernier.git",
+      "fetch",
+      "--no-tags",
+      "https://git-manager.devin.ai/proxy/github.com/caiotheodoro/vernier.git",
+      "refs/heads/hillclimb/w23-integrated-vernier:refs/heads/hillclimb/w23-integrated-vernier",
+      "refs/heads/hillclimb/w24-integrated-vernier:refs/heads/hillclimb/w24-integrated-vernier"
+    ],
+    "executed": true,
+    "output": "From https://git-manager.devin.ai/proxy/github.com/caiotheodoro/vernier\n * [new branch]      hillclimb/w23-integrated-vernier -> hillclimb/w23-integrated-vernier\n * [new branch]      hillclimb/w24-integrated-vernier -> hillclimb/w24-integrated-vernier",
+    "returncode": 0
+  },
+  "mirror": "/home/ubuntu/repos/w25-shared-work/vernier.git",
+  "nonclaims": [
+    "this is operational mirror provenance, not scientific validation evidence",
+    "same exact refs at one observation do not prove any other ref current",
+    "shared object alternates remain a physical dependency boundary even when exact refs compare same",
+    "a repaired mirror does not make any hosted red run green and does not advance close execution"
+  ],
+  "observed_at": "2026-12-08T09:39:05.529046Z",
+  "refs": {
+    "refs/heads/hillclimb/w23-integrated-vernier": {
+      "after": {
+        "mirror": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+        "remote": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+        "state": "same"
+      },
+      "before": {
+        "mirror": null,
+        "remote": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+        "state": "missing_in_mirror"
+      },
+      "outcome": "repaired_exact_ref"
+    },
+    "refs/heads/hillclimb/w24-integrated-vernier": {
+      "after": {
+        "mirror": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+        "remote": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+        "state": "same"
+      },
+      "before": {
+        "mirror": null,
+        "remote": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+        "state": "missing_in_mirror"
+      },
+      "outcome": "repaired_exact_ref"
+    }
+  },
+  "remote": "origin",
+  "remote_resolved": "https://git-manager.devin.ai/proxy/github.com/caiotheodoro/vernier.git",
+  "root": "/home/ubuntu/repos/w25-shared-work/vernier-focusedcommand-mirror-alternates-hygiene",
+  "safety": {
+    "deletes_performed": false,
+    "exact_refspecs_only": true,
+    "force_flag_used": false,
+    "unrelated_refs_fetched": false
+  },
+  "schema": "vernier.exact-mirror-ref-repair/1"
+}
