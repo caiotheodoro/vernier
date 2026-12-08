@@ -25,6 +25,7 @@ _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_ROOT / "scripts"))
 
 import check_registered_boundaries as gate  # noqa: E402
+import compact_json  # noqa: E402
 import fuzz_registered_boundaries as fuzz  # noqa: E402
 import registered_boundary_heldout_2 as heldout_lists_2  # noqa: E402
 
@@ -302,6 +303,14 @@ def test_the_rules_1_22_json_is_losslessly_compacted_under_the_tracked_file_cap(
     raw = (_ROOT / _BEFORE_JSON).read_text()
     assert len(raw.encode()) <= 1 << 20
     assert raw == json.dumps(json.loads(raw), sort_keys=True, indent=0, separators=(",", ":")) + "\n"
+    assert compact_json.compact_text(raw) == raw
+    found = json.loads(raw)
+    plain = compact_json.plain_standing_findings(found["standing_findings"])
+    assert len(plain) == found["standing_findings"]["count"]
+    tampered = json.loads(raw)
+    tampered["standing_findings"]["sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="digest"):
+        compact_json.plain_standing_findings(tampered["standing_findings"])
 
 
 def test_the_baseline_is_the_same_corpus_against_an_earlier_gate(report: dict[str, Any], baseline: dict[str, Any]) -> None:
@@ -441,7 +450,9 @@ def test_the_second_lists_were_committed_alone_after_rule_23_and_are_unedited() 
 # record. D243 changed only the same key table for the wave-16 red-run rehearsal. Neither second list writes
 # into either record; those entries say the same two things. D283 accounts for the wave-20 admission of the
 # preserved post-delete negative evidence record under rule 19; neither second list writes into that record.
-_GATE_SINCE_THE_SECOND_LISTS = ("89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b", "D283")
+# D311 accounts for the wave-23 admission of the heavyweight environment contract under rule 19; neither
+# second list writes into that record either.
+_GATE_SINCE_THE_SECOND_LISTS = ("332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b", "D311")
 
 
 def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it(report: dict[str, Any]) -> None:
@@ -552,7 +563,9 @@ def test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against()
     assert before["gate_rev"] == _BEFORE_REV
     assert [m["id"] for m in before["mutants"]] == [m["id"] for m in now["mutants"]]
     assert before["fuzzer_sha256"] == now["fuzzer_sha256"], _RERUN.replace("-baseline", "-rules-1-22")
-    assert (_ROOT / _BEFORE_MD).read_text() == fuzz.render_md(before, f"Registered boundary: the gate at {_BEFORE_REV[:12]} under today's mutants")
+    expanded = dict(before)
+    expanded["standing_findings"] = compact_json.plain_standing_findings(before["standing_findings"])
+    assert (_ROOT / _BEFORE_MD).read_text() == fuzz.render_md(expanded, f"Registered boundary: the gate at {_BEFORE_REV[:12]} under today's mutants")
     if _has_commit(_BEFORE_REV):
         gate_then = subprocess.run(
             ["git", "-C", str(_ROOT), "show", f"{_BEFORE_REV}:scripts/check_registered_boundaries.py"], capture_output=True, check=True,
