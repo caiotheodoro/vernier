@@ -358,6 +358,36 @@ def test_the_wave26_retake_negative_record_and_validation_log_are_preserved_toge
     assert validate_step["observed"]["also_changed"] == ["docs/DINOV2-OWNER-DECISION.json", "docs/DINOV2-OWNER-DECISION.md"]
 
 
+def test_the_wave27_workerbase_retake_negative_record_and_validation_log_are_preserved_together() -> None:
+    base = _REPO / "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z"
+    evidence = json.loads(base.with_suffix(".json").read_text())
+    rehearsal = evidence["removal_rehearsal"]
+    assert rehearsal["head_commit"] == "408fc4f6f8317791549c630a36b35492d2ce1251"
+    assert rehearsal["python"] == "3.11.18"
+    assert rehearsal["validate_ran"] is True
+    assert rehearsal["all_ok"] is False
+    validate_step = next(step for step in rehearsal["steps"] if step["step"].startswith("make -k validate"))
+    preserved_log = base.with_suffix(".validate.log")
+    assert hashlib.sha256(preserved_log.read_bytes()).hexdigest() == validate_step["observed"]["log_sha256"]
+    assert "validation-log-v2 rc=2 " in preserved_log.read_text()
+    assert "Every step as expected: **no**." in base.with_suffix(".md").read_text()
+    # Worker-base evidence at the wave-26 integrated head, not a final-integration close retake:
+    # every removal-mechanics step held and only the validate step did not. The target shape was
+    # the expected post-delete one, but the test-file shape carried more than D211's expected
+    # snapshot files. Typecheck and the DINOv2 re-extraction file are absent from the failure rows.
+    mechanics = [step for step in rehearsal["steps"] if not step["step"].startswith("make -k validate")]
+    assert mechanics and all(step["ok"] for step in mechanics)
+    observed = validate_step["observed"]
+    assert sorted(observed["targets_failed"]) == sorted((*hwf.SNAPSHOT_GATES, "test"))
+    assert "typecheck" not in observed["targets_failed"]
+    assert "tests/test_dinov2_reextraction.py" not in observed["test_files_failed"]
+    assert observed["baseline_test_files_failed"] == []
+    assert observed["expected_test_files"] == sorted(hwf.REQUIRED_SNAPSHOT_TESTS)
+    assert set(hwf.REQUIRED_SNAPSHOT_TESTS) <= set(observed["test_files_failed"])
+    assert set(observed["test_files_failed"]) - set(hwf.REQUIRED_SNAPSHOT_TESTS)
+    assert observed["also_changed"] == []
+
+
 def _record() -> dict[str, Any]:
     return hwf.load(_REPO)
 
