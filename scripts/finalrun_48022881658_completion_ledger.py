@@ -26,6 +26,7 @@ machine.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -49,6 +50,8 @@ REPO = "caiotheodoro/vernier"
 API = "https://api.github.com"
 STATE_SCHEMA = "vernier.finalrun-48022881658-completion-ledger.v1"
 STATE_DIR_NAME = "finalrun-48022881658-completion-ledger"
+OUTCOME_DIR = Path("docs/observations/finalrun-48022881658-completion-ledger")
+OUTCOME_JSON = OUTCOME_DIR / "validation-artifact-outcome.json"
 TERMINAL_SUCCESS = "terminal-success"
 TERMINAL_RED = "terminal-red"
 UNFINISHED = "unfinished"
@@ -124,12 +127,12 @@ def steps(reports_dir: Path = REPORTS_DIR) -> tuple[Step, ...]:
         Step(
             "validation-log-artifact",
             (
-                ("python3", "scripts/evidence_archive.py", "observe-validation-log", str(RUN_ID)),
+                ("python3", "scripts/finalrun_48022881658_completion_ledger.py", "validation-artifact-outcome"),
                 ("python3", "scripts/evidence_archive.py", "--render"),
             ),
-            (ARCHIVE_WRITE,),
-            "evidence: archive final wave-24 validation log artifact",
-            "the zip is the exact bytes GitHub serves and is never unzipped into the evidence tree",
+            (ARCHIVE_WRITE, str(OUTCOME_DIR) + "/"),
+            "evidence: record final wave-24 validation artifact outcome",
+            "an acceptable zip is archived exactly as served; a rule-15 refusal is recorded as negative evidence rather than weakened",
         ),
         Step(
             "offline-checks",
@@ -340,6 +343,129 @@ def _restore_writes(repo: Path, head: str, writes: Sequence[str]) -> None:
             target.unlink()
 
 
+def _sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _artifact_cache_payload(cache: Mapping[str, tuple[int, Any]], suffix: str) -> Any:
+    for url, (_code, payload) in cache.items():
+        if url.endswith(suffix):
+            return payload
+    return None
+
+
+def _member_facts(data: bytes) -> dict[str, Any]:
+    """Digest and boundary-line facts of an already served zip, without extracting it to disk."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import evidence_archive as ea  # noqa: PLC0415
+    import validation_log_zip as vzip  # noqa: PLC0415
+
+    facts, errors = ea.inspect_hosted_validation_log_zip(data)
+    out: dict[str, Any] = {"zip_sha256": facts.get("zip_sha256"), "zip_bytes": facts.get("zip_bytes"), "rule15_internal_errors": errors}
+    member = facts.get("member")
+    if isinstance(member, dict):
+        out["member"] = member
+    payload, container_error = vzip.single_member_payload(data, ea.VALIDATION_LOG_MEMBER)
+    if payload is not None:
+        lines = payload.decode("utf-8", errors="replace").splitlines()
+        out["member_text"] = {
+            "first_line": lines[0] if lines else "",
+            "last_line": lines[-1] if lines else "",
+        }
+    elif container_error:
+        out["container_error"] = container_error
+    return out
+
+
+def validation_artifact_outcome(root: Path, *, now: str | None = None) -> dict[str, Any]:
+    """NETWORK, read-only: archive an acceptable artifact or write exact negative evidence of refusal.
+
+    This deliberately does not loosen rule 15. A cancelled validate job can leave a syntactically
+    incomplete log; those bytes remain outside the content-addressed archive, while their digests,
+    boundary lines and the archive rule's refusal are committed as the negative outcome. That rule-15 refusal is not validation success.
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import evidence_archive as ea  # noqa: PLC0415
+
+    retrieved = now or utc_now()
+    cache: dict[str, tuple[int, Any]] = {}
+
+    def caching_get(url: str, *, raw: bool = False) -> tuple[int, Any]:
+        answer = ea._get(url, raw=raw)
+        cache[url + ("#raw" if raw else "")] = answer
+        return answer
+
+    manifest = ea.load_manifest(root)
+    existing = next(
+        (
+            entry
+            for entry in manifest["objects"]
+            if entry.get("kind") == ea.HOSTED_VALIDATION_LOG and str((entry.get("run") or {}).get("id")) == str(RUN_ID)
+        ),
+        None,
+    )
+    refusal: str | None = None
+    archived_object: str | None = None
+    outcome = "archived"
+    if existing is not None:
+        outcome = "already-archived"
+        archived_object = str(existing.get("object"))
+    else:
+        try:
+            archived_object = ea.observe_validation_log_artifact(root, RUN_ID, now=retrieved, get=caching_get)
+        except SystemExit as exc:
+            refusal = str(exc)
+            outcome = "refused-rule15"
+
+    run_payload = _artifact_cache_payload(cache, f"/actions/runs/{RUN_ID}") or {}
+    jobs_payload = _artifact_cache_payload(cache, f"/actions/runs/{RUN_ID}/jobs?per_page=100") or {}
+    artifacts_payload = _artifact_cache_payload(cache, f"/actions/runs/{RUN_ID}/artifacts?per_page=100") or {}
+    zip_bytes: bytes | None = None
+    zip_api: str | None = None
+    artifact_meta: Any = None
+    for url, (code, payload) in cache.items():
+        if url.endswith("/zip#raw") and code == 200 and isinstance(payload, bytes):
+            zip_bytes = payload
+            zip_api = url.removesuffix("#raw")
+        if "/actions/artifacts/" in url and not url.endswith("/zip#raw") and code == 200:
+            artifact_meta = payload
+
+    artifact_list = artifacts_payload.get("artifacts") if isinstance(artifacts_payload, dict) else []
+    expected_name = f"{ea.VALIDATION_LOG_ARTIFACT_PREFIX}{FINAL_HEAD}"
+    listed = [a for a in artifact_list or [] if isinstance(a, dict) and a.get("name") == expected_name]
+    jobs = jobs_payload.get("jobs") if isinstance(jobs_payload, dict) else []
+    validate_job = next((job for job in jobs or [] if isinstance(job, dict) and job.get("name") == "validate"), {})
+    body: dict[str, Any] = {
+        "schema": STATE_SCHEMA + ".validation-artifact-outcome",
+        "recorded_utc": retrieved,
+        "outcome": outcome,
+        "run": {
+            "id": RUN_ID,
+            "head_branch": INTEGRATION_BRANCH,
+            "head_sha": FINAL_HEAD,
+            "status": run_payload.get("status") if isinstance(run_payload, dict) else None,
+            "conclusion": run_payload.get("conclusion") if isinstance(run_payload, dict) else None,
+            "validate_job": {
+                "status": validate_job.get("status") if isinstance(validate_job, dict) else None,
+                "conclusion": validate_job.get("conclusion") if isinstance(validate_job, dict) else None,
+            },
+        },
+        "expected_artifact_name": expected_name,
+        "matching_artifacts_in_listing": len(listed),
+        "artifact_metadata": artifact_meta or (listed[0] if listed else None),
+        "archive_object": archived_object,
+        "archive_refusal": refusal,
+        "negative_evidence_meaning": "a rule-15 refusal means the served bytes are not acceptable canonical validation-log evidence; it is not validation success and the bytes are not archived",
+    }
+    if zip_bytes is not None:
+        body["served_zip"] = {"api": zip_api, **_member_facts(zip_bytes)}
+    path = root / OUTCOME_JSON
+    path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write_json(path, body)
+    return body
+
+
+
 def order_problems() -> list[str]:
     """Pure control of the order this file claims to execute."""
     keys = [step.key for step in steps()]
@@ -359,8 +485,10 @@ def order_problems() -> list[str]:
     if archive[:2] != ("make", "evidence-archive-close") or f"ABOUT_COMMIT={FINAL_HEAD}" not in archive:
         problems.append("the archive step does not close wave 24 against the exact final head")
     artifact = by_key["validation-log-artifact"].commands[0]
-    if artifact[:3] != ("python3", "scripts/evidence_archive.py", "observe-validation-log") or artifact[3] != str(RUN_ID):
-        problems.append("the hosted validation-log artifact step does not name the exact final run")
+    if artifact != ("python3", "scripts/finalrun_48022881658_completion_ledger.py", "validation-artifact-outcome"):
+        problems.append("the hosted validation-log artifact step does not use the exact outcome recorder")
+    if str(OUTCOME_DIR) + "/" not in by_key["validation-log-artifact"].writes:
+        problems.append("the validation artifact outcome is outside the step's committed writes")
     if "validate" in {part for step in steps() for command in step.commands for part in command}:
         problems.append("the evidence machinery must never rerun validation")
     return problems
@@ -445,6 +573,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("plan", help="offline: print the exact resumable order")
     status = sub.add_parser("status", help="NETWORK, read-only: print and checkpoint the exact run/job observation in gitdir")
     status.add_argument("--no-write", action="store_true", help="do not write the gitdir observation checkpoint")
+    sub.add_parser("validation-artifact-outcome", help="NETWORK, read-only: archive the artifact if acceptable, else write exact rule-15 refusal evidence")
     resume = sub.add_parser("resume", help="NETWORK, read-only GitHub plus local evidence commits; refuses while the run is unfinished")
     resume.add_argument("--resume-interrupted", action="store_true", help="restore only an interrupted step's declared writes and retry it")
     args = parser.parse_args(argv)
@@ -461,6 +590,10 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "plan":
             print(plan_text())
+            return 0
+        if args.command == "validation-artifact-outcome":
+            body = validation_artifact_outcome(root)
+            print(f"finalrun-completion-ledger: validation artifact outcome `{body['outcome']}` written to {OUTCOME_JSON}")
             return 0
         observation = fetch_observation()
         if args.command == "status":

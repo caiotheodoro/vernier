@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import io
 import json
 import sys
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -100,6 +102,12 @@ def test_commit_boundaries_cover_exact_generated_surfaces() -> None:
     assert by_key["run-record"].writes == ("docs/CI-RUNS.json", "docs/CI-RUNS.md", "docs/HANDOFF.md")
     assert by_key["red-ledger"].writes == ("docs/CI-RED-HISTORY.json", "docs/CI-RED-HISTORY.md")
     assert "docs/archive/" in by_key["wave24-archive"].writes
+    assert str(fcl.OUTCOME_DIR) + "/" in by_key["validation-log-artifact"].writes
+    assert by_key["validation-log-artifact"].commands[0] == (
+        "python3",
+        "scripts/finalrun_48022881658_completion_ledger.py",
+        "validation-artifact-outcome",
+    )
     assert by_key["offline-checks"].commit_message is None
 
 
@@ -117,3 +125,22 @@ def test_trim_run_keeps_no_log_or_person_fields() -> None:
     trimmed = fcl.trim_run(run, jobs, observed_at="2026-12-08T09:30:00Z")
     assert "actor" not in trimmed["run"]
     assert "runner_name" not in trimmed["jobs"][0]
+
+
+def test_member_facts_record_rule15_refusal_without_archiving_bytes() -> None:
+    payload = b"validation-log-v2 start=2026-12-08T08:49:13Z head=abc python=x cwd=/x worktree=clean command=make validate\ntests stopped before the end\n"
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        archive.writestr("validate.log", payload)
+    facts = fcl._member_facts(buffer.getvalue())
+    assert facts["zip_bytes"] == len(buffer.getvalue())
+    assert facts["member"]["sha256"] == fcl._sha256(payload)
+    assert facts["member_text"]["last_line"] == "tests stopped before the end"
+    assert any("not canonical" in error for error in facts["rule15_internal_errors"])
+
+
+def test_negative_outcome_wording_does_not_claim_success() -> None:
+    doc = fcl.validation_artifact_outcome.__doc__
+    assert doc is not None
+    assert "not validation success" in doc
+    assert "rule-15 refusal" in doc
