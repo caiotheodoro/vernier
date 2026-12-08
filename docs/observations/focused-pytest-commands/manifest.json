@@ -84,13 +84,13 @@
       "purpose": "Focused single-file test command for the machine-generated command-manifest control implemented in this wave-25 lane.",
       "result_observation": null,
       "selection_provenance": null,
-      "static_test_function_count": 10,
+      "static_test_function_count": 11,
       "test_files": [
         {
-          "bytes": 8035,
+          "bytes": 9728,
           "path": "tests/test_focused_pytest_command_manifest.py",
-          "sha256": "bd1e4d0619f3b466f95e6b7bac8495c05f4446ef98b3b57b6320e91c96ac92e5",
-          "static_test_function_count": 10
+          "sha256": "8da08c6fb303a0f74873441d4338029fe1d3ade0db41050c5684f87a00cc6ffb",
+          "static_test_function_count": 11
         }
       ]
     },
@@ -216,7 +216,7 @@
       "purpose": "Forward executable command over the seventeen test files that constitute the wave-25 integration changed-test surface at its base-to-final diff; it is not presented as the verifier historical invocation.",
       "result_observation": null,
       "selection_provenance": "canonical forward reconstruction derived from the base-to-final git diff; not the historical verifier invocation, not byte-provenance for its run, and no historical 377-passed result is attached",
-      "static_test_function_count": 305,
+      "static_test_function_count": 306,
       "test_files": [
         {
           "bytes": 14742,
@@ -273,10 +273,10 @@
           "static_test_function_count": 14
         },
         {
-          "bytes": 8035,
+          "bytes": 9728,
           "path": "tests/test_focused_pytest_command_manifest.py",
-          "sha256": "bd1e4d0619f3b466f95e6b7bac8495c05f4446ef98b3b57b6320e91c96ac92e5",
-          "static_test_function_count": 10
+          "sha256": "8da08c6fb303a0f74873441d4338029fe1d3ade0db41050c5684f87a00cc6ffb",
+          "static_test_function_count": 11
         },
         {
           "bytes": 11388,
@@ -358,7 +358,7 @@
       "purpose": "Forward executable command over the seventeen wave-25 changed test files plus tests/test_export_space_data.py, one explicit eighteen-file hypothesis consistent with the numerical gap and with the report separately naming that file as 33 passed; it is not presented as the historical composed invocation.",
       "result_observation": null,
       "selection_provenance": "canonical forward reconstruction using the locally derived numerical reconciliation 377 plus 33 equals 410; not the historical integration invocation, not byte-provenance for its run, and no historical 410-passed result is attached",
-      "static_test_function_count": 338,
+      "static_test_function_count": 339,
       "test_files": [
         {
           "bytes": 14742,
@@ -421,10 +421,10 @@
           "static_test_function_count": 14
         },
         {
-          "bytes": 8035,
+          "bytes": 9728,
           "path": "tests/test_focused_pytest_command_manifest.py",
-          "sha256": "bd1e4d0619f3b466f95e6b7bac8495c05f4446ef98b3b57b6320e91c96ac92e5",
-          "static_test_function_count": 10
+          "sha256": "8da08c6fb303a0f74873441d4338029fe1d3ade0db41050c5684f87a00cc6ffb",
+          "static_test_function_count": 11
         },
         {
           "bytes": 11388,
@@ -469,6 +469,210 @@
           "static_test_function_count": 9
         }
       ]
+    },
+    {
+      "command": {
+        "argv": [
+          "python3.11",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_ci_observations.py",
+          "tests/test_close_automation.py",
+          "tests/test_close_chain.py",
+          "tests/test_close_integration_checklist.py",
+          "tests/test_close_verifier_adversarial_audit.py",
+          "tests/test_dinov2_spread_rootcause.py",
+          "tests/test_focused_pytest_command_manifest.py",
+          "tests/test_heavyweight_environment_contract.py",
+          "tests/test_history_waiver_followup.py",
+          "tests/test_replay_scope_provenance.py",
+          "tests/test_runbook_closeorder_conditional.py",
+          "tests/test_snapshot_claims.py",
+          "tests/test_w23_verifier_integration_audit.py",
+          "tests/test_w25_verifier_integration_audit.py",
+          "tests/test_wave25run_48050750295_harvest.py",
+          "tests/test_dinov2_tolerances.py",
+          "tests/test_dinov2_owner_decision.py",
+          "tests/test_owner_decision_dossier.py",
+          "tests/test_owner_publication_cascade.py",
+          "tests/test_ci_held_owner_packet.py",
+          "tests/test_export_space_data.py",
+          "tests/test_postdelete_execution_readiness.py",
+          "tests/test_heldrun_rehearsal_execution_readiness.py",
+          "tests/test_w24_verifier_integration_audit.py"
+        ],
+        "shell": "python3.11 -m pytest -q tests/test_ci_observations.py tests/test_close_automation.py tests/test_close_chain.py tests/test_close_integration_checklist.py tests/test_close_verifier_adversarial_audit.py tests/test_dinov2_spread_rootcause.py tests/test_focused_pytest_command_manifest.py tests/test_heavyweight_environment_contract.py tests/test_history_waiver_followup.py tests/test_replay_scope_provenance.py tests/test_runbook_closeorder_conditional.py tests/test_snapshot_claims.py tests/test_w23_verifier_integration_audit.py tests/test_w25_verifier_integration_audit.py tests/test_wave25run_48050750295_harvest.py tests/test_dinov2_tolerances.py tests/test_dinov2_owner_decision.py tests/test_owner_decision_dossier.py tests/test_owner_publication_cascade.py tests/test_ci_held_owner_packet.py tests/test_export_space_data.py tests/test_postdelete_execution_readiness.py tests/test_heldrun_rehearsal_execution_readiness.py tests/test_w24_verifier_integration_audit.py",
+        "working_directory": "repository root"
+      },
+      "evidence_excerpt": "exact harvested integration command composition (24 files, 574 collected tests); independent verifier rerun: 23 failed, 551 passed in 207.98s",
+      "evidence_source": "w26-verifier-log-accretion",
+      "execution_boundary": "an executable command manifest only; no pass is claimed unless result_observation names an authoritative recorded execution",
+      "id": "w26-verifier-exact-affected-surface",
+      "purpose": "Executable command for the exact 24-file wave-26 affected-surface pytest composition recovered by the independent verifier and now branch-preserved; its recorded red result belongs to the audited head, is evidence of disclosed debt, and is not validation-green evidence or byte-provenance for later edits.",
+      "result_observation": {
+        "collected": 574,
+        "command_provenance": "the file selection is explicit in the authoritative report; the argv is a canonical reconstruction, not a claim about the verifier's literal shell line",
+        "failed": 23,
+        "not_byte_provenance_for_current_files": true,
+        "observed_tree": "408fc4f6f8317791549c630a36b35492d2ce1251",
+        "passed": 551,
+        "passed_equals_static_test_function_count": false,
+        "passed_plus_failed_equals_collected": true,
+        "red_result_is_not_validation_green_evidence": true,
+        "scope": "independent verifier rerun at the wave-26 integration head",
+        "seconds": 207.98,
+        "source": "w26-verifier-log-accretion",
+        "status": "failed"
+      },
+      "selection_provenance": null,
+      "static_test_function_count": 435,
+      "test_files": [
+        {
+          "bytes": 26490,
+          "path": "tests/test_ci_observations.py",
+          "sha256": "114913676beefa20403d48fa75981662ea2043600c443e2df84d57e8447250a6",
+          "static_test_function_count": 37
+        },
+        {
+          "bytes": 25066,
+          "path": "tests/test_close_automation.py",
+          "sha256": "f8f9e10ef4815bc7e254c66b70a840ec11842d78a4b89bf1a2b10148a028ed42",
+          "static_test_function_count": 19
+        },
+        {
+          "bytes": 36022,
+          "path": "tests/test_close_chain.py",
+          "sha256": "e8a12575988871b784bd0a8a4dfc9420ba2110d58de3484a1121da3b4136ff51",
+          "static_test_function_count": 31
+        },
+        {
+          "bytes": 9641,
+          "path": "tests/test_close_integration_checklist.py",
+          "sha256": "ab3635c2ae11eb7a8055114175c83e7b1e5077a9b988f92485ba4d929f19b390",
+          "static_test_function_count": 18
+        },
+        {
+          "bytes": 20399,
+          "path": "tests/test_close_verifier_adversarial_audit.py",
+          "sha256": "0e94c6385651313d7ce8e2c7563b745a28912727b471880b843df38ea8dd7abb",
+          "static_test_function_count": 19
+        },
+        {
+          "bytes": 3159,
+          "path": "tests/test_dinov2_spread_rootcause.py",
+          "sha256": "71a1878be937ff27357abf855dc8fe40a72754685266d7e212606e66010aa5e4",
+          "static_test_function_count": 4
+        },
+        {
+          "bytes": 9728,
+          "path": "tests/test_focused_pytest_command_manifest.py",
+          "sha256": "8da08c6fb303a0f74873441d4338029fe1d3ade0db41050c5684f87a00cc6ffb",
+          "static_test_function_count": 11
+        },
+        {
+          "bytes": 9701,
+          "path": "tests/test_heavyweight_environment_contract.py",
+          "sha256": "6db7710c68036efcd0279ab9962b205fa3726f8be5819b8d43527a8e6e49f643",
+          "static_test_function_count": 14
+        },
+        {
+          "bytes": 34740,
+          "path": "tests/test_history_waiver_followup.py",
+          "sha256": "adaf514fa6247ccbf08f67b4a1b1be59bc71f345a7f173b015543f7dbd006016",
+          "static_test_function_count": 28
+        },
+        {
+          "bytes": 6736,
+          "path": "tests/test_replay_scope_provenance.py",
+          "sha256": "a193ef146967ec0e2c107823cd23adbc77fc385eadfca8fa2a5b2d953379a314",
+          "static_test_function_count": 11
+        },
+        {
+          "bytes": 4517,
+          "path": "tests/test_runbook_closeorder_conditional.py",
+          "sha256": "c1b350a3e6d0f5b9ee5e5182b64c29b652cda8af7d72c1f034628a7fa95450d5",
+          "static_test_function_count": 5
+        },
+        {
+          "bytes": 15670,
+          "path": "tests/test_snapshot_claims.py",
+          "sha256": "63a9764f3b0557bc84272918b84fe2b986301fb899fdf1e11cb7f1170e769f26",
+          "static_test_function_count": 20
+        },
+        {
+          "bytes": 11566,
+          "path": "tests/test_w23_verifier_integration_audit.py",
+          "sha256": "c9bf53c0e1d00bd3dee1c18f78da5475612c20af41a5282ec7d319836b30d427",
+          "static_test_function_count": 9
+        },
+        {
+          "bytes": 12630,
+          "path": "tests/test_w25_verifier_integration_audit.py",
+          "sha256": "08b1a1ef2480f92871723865ab6a81277b9d95a91a39e5a5ba6fc8b797a5b067",
+          "static_test_function_count": 11
+        },
+        {
+          "bytes": 4111,
+          "path": "tests/test_wave25run_48050750295_harvest.py",
+          "sha256": "a85f79885c71359f7650ac53482bfd8b2e23277cd55220cdd2b13de9d9104e6f",
+          "static_test_function_count": 10
+        },
+        {
+          "bytes": 23715,
+          "path": "tests/test_dinov2_tolerances.py",
+          "sha256": "825c63c7fff43af1a9a08c8b0610b384e0ca39723e3f4f915e91a7d934137136",
+          "static_test_function_count": 25
+        },
+        {
+          "bytes": 16918,
+          "path": "tests/test_dinov2_owner_decision.py",
+          "sha256": "928439cd146415d35e04222ad5f4fb45c632e8a64bae89edab9008da7b4df2a6",
+          "static_test_function_count": 19
+        },
+        {
+          "bytes": 9209,
+          "path": "tests/test_owner_decision_dossier.py",
+          "sha256": "9198984727a19ae1e629aa77644121e68b0e5cac4b76c950aeb49143eee16b47",
+          "static_test_function_count": 13
+        },
+        {
+          "bytes": 7272,
+          "path": "tests/test_owner_publication_cascade.py",
+          "sha256": "722b5d4a339ff332b7fff075f6fe5651ba44b92c8f50e3f873dd2acc7b72e17e",
+          "static_test_function_count": 14
+        },
+        {
+          "bytes": 31565,
+          "path": "tests/test_ci_held_owner_packet.py",
+          "sha256": "f25ad0ce57b5552a213d0b1cb5b136aadf9456c2698459a5aa6833f697b51eec",
+          "static_test_function_count": 26
+        },
+        {
+          "bytes": 32128,
+          "path": "tests/test_export_space_data.py",
+          "sha256": "b5af5de5595a6660bcda353a51d11165e8c370610ddd17b4a6bb10c8346482c4",
+          "static_test_function_count": 33
+        },
+        {
+          "bytes": 29055,
+          "path": "tests/test_postdelete_execution_readiness.py",
+          "sha256": "c51cf4fbacf8e7871848cd3e37fb50eabc6d0acb499cf9bcff86bd4b98bb9fae",
+          "static_test_function_count": 34
+        },
+        {
+          "bytes": 11388,
+          "path": "tests/test_heldrun_rehearsal_execution_readiness.py",
+          "sha256": "2a30db1d579e80de8a9f94e1a568fd5c33546a91dc1f0ad88465400209aca533",
+          "static_test_function_count": 15
+        },
+        {
+          "bytes": 12024,
+          "path": "tests/test_w24_verifier_integration_audit.py",
+          "sha256": "beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e",
+          "static_test_function_count": 9
+        }
+      ]
     }
   ],
   "decides": "nothing. These are executable focused-test commands and provenance boundaries, not validation-green evidence",
@@ -476,7 +680,7 @@
   "historical_boundary": "the wave-24 integration report's 157-passed and 298-passed totals and the wave-25 integration report's 410-passed total remain non-executable historical claims because their exact selections were not recorded; forward reconstruction commands are labelled non-historical and this manifest does not invent those selections",
   "input": {
     "path": "docs/observations/focused-pytest-commands/batches.input.json",
-    "sha256": "ccda996f8fc29bb1206a149f80e1245c2005517161254b64bcdee7b0e3bb878a"
+    "sha256": "58b385d8b842352e9e7d4ec31a8baeab9a122aa8db5f150a881fef4ebe692e3c"
   },
   "interpreter_contract": "argv[0] is python3.11; provisioning that interpreter and dependencies is required but is never itself test-success evidence",
   "schema": "vernier.focused-pytest-command-manifest/2",
@@ -504,6 +708,24 @@
       "bytes": null,
       "path": "this repository's wave-25 focusedcommand/mirror/alternates hygiene lane",
       "sha256": null
+    },
+    "w26-independent-verifier": {
+      "authority": "wave-26 independent verifier report",
+      "bytes": 25679,
+      "path": "/home/ubuntu/repos/hillclimb-notes/w26-reports/vernier-verifier.md",
+      "sha256": "0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8"
+    },
+    "w26-integration-report": {
+      "authority": "wave-26 integration report",
+      "bytes": 13408,
+      "path": "/home/ubuntu/repos/hillclimb-notes/w26-reports/vernier-integration.md",
+      "sha256": "b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1"
+    },
+    "w26-verifier-log-accretion": {
+      "authority": "byte-preserved wave-26 verifier machine residue manifest",
+      "bytes": 5045,
+      "path": "docs/observations/w26-verifier-integration-audit/verifier-log-accretion.json",
+      "sha256": "dd8bb82090e3da37d1c7fccecc519eb0db54e61fb7411707a11e5acdb31203bb"
     }
   },
   "unreconstructed_historical_claims": [

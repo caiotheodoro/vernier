@@ -1,0 +1,17 @@
+Removing .mypy_cache/
+Removing scripts/__pycache__/
+Removing space/dist/
+Removing src/vernier/__pycache__/
+Removing src/vernier/agreement/__pycache__/
+Removing src/vernier/calibration/__pycache__/
+Removing src/vernier/card/__pycache__/
+Removing src/vernier/distil/__pycache__/
+Removing src/vernier/estimation/__pycache__/
+Removing src/vernier/judges/__pycache__/
+Removing src/vernier/labels/__pycache__/
+Removing src/vernier/sampling/__pycache__/
+Removing tests/__pycache__/
+Removing tests/agreement/__pycache__/
+Removing tests/calibration/__pycache__/
+Removing tests/distil/__pycache__/
+Removing tests/estimation/__pycache__/

@@ -1,0 +1,12 @@
+  docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 530cf1b012df; the file has changed since: run `make availability` on the committed tree and commit the snapshot
+docs/AVAILABILITY.json: observed 2026-12-06T18:26:27Z at commit 530cf1b012df; HEAD is 183 commit(s) past it
+docs/HF-PUBLISH-PLAN.json: observed 2026-12-08T15:41:23Z at commit 2bf6720e33db; HEAD is 4 commit(s) past it
+the publish plan's staged files are checked by `make check-hf-publish`; here only its commit and tracked Space files
+what the current-state documents say the snapshots observed (scripts/snapshot_claims.py):
+  citation_version_not_deposited: said in README.md, llms.txt, AGENTS.md, docs/REPRODUCTION.md, docs/HANDOFF.md, CITATION.cff
+  citation_doi_is_an_earlier_versions: said in README.md, llms.txt, AGENTS.md, docs/REPRODUCTION.md, docs/HANDOFF.md, CITATION.cff
+  prereg_v2_tag_not_on_github: said in README.md, AGENTS.md
+  hub_copies_are_stale: said in docs/HANDOFF.md
+  plan_not_uploaded: said in README.md, docs/HANDOFF.md
+  vendor_1m_not_publicly_listed: said in AGENTS.md, docs/DATASET_CARD.md, docs/UPSTREAM-FINDINGS.md
+snapshot freshness: STALE

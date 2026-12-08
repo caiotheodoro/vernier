@@ -95,6 +95,26 @@ def test_wave25_forward_reconstruction_commands_are_explicitly_non_historical(re
         assert "410" not in batch["command"]["shell"]
 
 
+def test_wave26_exact_red_batch_is_machine_pinned_without_greenwashing(record: dict[str, Any]) -> None:
+    batch = _batch(record, "w26-verifier-exact-affected-surface")
+    assert tuple(row["path"] for row in batch["test_files"]) == manifest.W26_EXACT_AFFECTED_SURFACE_FILES
+    assert len(batch["test_files"]) == 24
+    assert batch["result_observation"]["status"] == "failed"
+    assert batch["result_observation"]["collected"] == 574
+    assert batch["result_observation"]["passed"] == 551
+    assert batch["result_observation"]["failed"] == 23
+    assert batch["result_observation"]["passed_plus_failed_equals_collected"] is True
+    assert batch["result_observation"]["red_result_is_not_validation_green_evidence"] is True
+    assert batch["result_observation"]["observed_tree"] == "408fc4f6f8317791549c630a36b35492d2ce1251"
+    assert batch["result_observation"]["not_byte_provenance_for_current_files"] is True
+    assert batch["command"]["argv"][:3] == ["python3.11", "-m", "pytest"]
+    assert "tests/test_ci_observations.py" in batch["command"]["shell"]
+    assert "tests/test_w24_verifier_integration_audit.py" in batch["command"]["shell"]
+    text = manifest.render_md(record)
+    assert "Recorded red observation: 551 passed, 23 failed" in text
+    assert "not validation-green evidence" in text
+
+
 def test_the_historical_unreconstructable_totals_are_visible_not_repaired_by_invention(record: dict[str, Any]) -> None:
     rows = record["unreconstructed_historical_claims"]
     assert sorted(row["claimed_passed"] for row in rows) == [157, 298, 410]
@@ -120,6 +140,10 @@ def test_input_attacks_are_detected() -> None:
         lambda found: found["batches"][0]["result_observation"].__setitem__("passed", 0),
         lambda found: found["batches"][0]["result_observation"].__setitem__("failed", 1),
         lambda found: found["batches"][-1].__setitem__("selection_provenance", "canonical reconstruction"),
+        lambda found: found["batches"][-1]["test_files"].reverse(),
+        lambda found: found["batches"][-1]["result_observation"].__setitem__("failed", 0),
+        lambda found: found["batches"][-1]["result_observation"].__setitem__("collected", 573),
+        lambda found: found["batches"][-1]["result_observation"].__setitem__("not_byte_provenance_for_current_files", False),
         lambda found: found["unreconstructed_historical_claims"][0].__setitem__("claimed_passed", 156),
         lambda found: found["unreconstructed_historical_claims"][0].__setitem__("reason", "missing"),
     )

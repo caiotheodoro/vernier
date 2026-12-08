@@ -1,0 +1,30 @@
+start=2026-12-08T18:03:25Z
+using symlinked pre-existing package-lock node_modules because fresh npm ci hit ENOSPC; package-lock bytes are branch bytes
+v24.22.2
+10.8.3
+
+> vernier-space@0.1.0 build
+> tsc --noEmit -p tsconfig.json && vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 633 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.96 kB │ gzip:   0.53 kB
+dist/assets/index-DC8o_Aew.css   15.10 kB │ gzip:   3.60 kB
+dist/assets/index-BpZbnZUa.js   591.89 kB │ gzip: 178.91 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.91s
+build_rc=0
+space-build: built here with node v24.22.2, npm 10.8.3; the plan (2bf6720e33db) recorded node v24.22.2, npm 10.8.3
+space-build: 9 file(s), each the bytes the plan names
+space-build check: ok
+check_rc=0
+hf-publish check: ok
+hf_rc=0
+end=2026-12-08T18:03:37Z

@@ -1,0 +1,40 @@
+python:
+/home/ubuntu/repos/w26-shared-work/vernier-HEAVY_ALLOWED-postdelete-environment-torch-rehearsal/.venv/bin/python3
+Python 3.11.18
+== check-frozen
+python3 scripts/check_frozen.py
+check-frozen: 25 frozen files match docs/FROZEN.sha256.
+python3 scripts/build_release.py --check-frozen
+frozen inputs: 21 files equal release/FROZEN-INPUTS.sha256
+rc=0
+== privacy
+python3 scripts/privacy_gate.py
+privacy-gate: note: docs/private/ is absent here: the content-leak check had nothing to compare
+privacy-gate: docs/private/ is ignored, untracked and unstageable; see notes above for what was not checked.
+rc=0
+== secret
+python3 scripts/secret_scan.py
+secret-scan: 1118 tracked text files scanned against 11 rules.
+secret-scan: no credential-shaped string found.
+rc=0
+== release hygiene
+python3 scripts/check_release_hygiene.py
+release-hygiene: 1132 tracked files, 72193745 bytes; release trees present: none.
+release-hygiene: nothing oversized, ignored-but-tracked, credential-named or image-bearing.
+rc=0
+== ci workflow
+python3 scripts/check_ci_workflow.py
+check-ci-workflow: .github/workflows/ci.yml triggers on push, pull_request, workflow_dispatch; 11 named branches start a run on push; 16 required steps present, in order, none skippable or non-fatal.
+rc=0
+== stale prose
+python3 scripts/check_stale_prose.py
+check-stale-prose: no stale design language found
+rc=0
+== prose figures
+python3 scripts/check_prose_figures.py
+check-prose-figures: 133 pins, 22 table cells, 182 paper macros and 75 anchored phrases agree with their sources; all 576 numbers typed into the paper are accounted for
+rc=0
+== registered boundaries
+python3 scripts/check_registered_boundaries.py
+check-registered-boundaries: 9 locked files match docs/REGISTERED-RECORDS.sha256; 8 registered sections match docs/REGISTERED-SECTIONS.sha256; 14 post-hoc artifacts are labelled, their verdict copies equal the records, every boolean in a derived artifact is accounted for, no surface or prose file states a verdict against its record, 2 post-hoc companions are labelled, verdict-free and named by no registered surface, and no source on a registered verdict's path names a post-hoc artifact.
+rc=0

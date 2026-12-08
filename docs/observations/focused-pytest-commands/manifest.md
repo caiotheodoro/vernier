@@ -31,12 +31,12 @@ Focused single-file test command for the machine-generated command-manifest cont
 python3.11 -m pytest -q tests/test_focused_pytest_command_manifest.py
 ```
 
-Working directory: repository root. Static test-function count in the pinned files: 10.
+Working directory: repository root. Static test-function count in the pinned files: 11.
 No execution result is recorded in this manifest for this batch; running the command is still required before any pass claim.
 
 Files:
 
-- `tests/test_focused_pytest_command_manifest.py` (`10` static test functions, sha256 `bd1e4d0619f3b466f95e6b7bac8495c05f4446ef98b3b57b6320e91c96ac92e5`)
+- `tests/test_focused_pytest_command_manifest.py` (`11` static test functions, sha256 `8da08c6fb303a0f74873441d4338029fe1d3ade0db41050c5684f87a00cc6ffb`)
 
 ### `w25-clone-mirror-provenance`
 
@@ -91,7 +91,7 @@ Forward executable command over the seventeen test files that constitute the wav
 python3.11 -m pytest -q tests/test_clone_mirror_provenance.py tests/test_close_automation.py tests/test_close_chain.py tests/test_close_integration_checklist.py tests/test_close_restart.py tests/test_close_verifier_adversarial_audit.py tests/test_evidence_archive.py tests/test_evidence_archive_completeness.py tests/test_finalrun_48022881658_completion_ledger.py tests/test_focused_pytest_command_manifest.py tests/test_heldrun_rehearsal_execution_readiness.py tests/test_mirror_ref_repair.py tests/test_postdelete_execution_readiness.py tests/test_runbook_closeorder_conditional.py tests/test_validation_log_hosted_artifact.py tests/test_w23_verifier_integration_audit.py tests/test_w24_verifier_integration_audit.py
 ```
 
-Working directory: repository root. Static test-function count in the pinned files: 305.
+Working directory: repository root. Static test-function count in the pinned files: 306.
 
 Selection provenance: canonical forward reconstruction derived from the base-to-final git diff; not the historical verifier invocation, not byte-provenance for its run, and no historical 377-passed result is attached.
 No execution result is recorded in this manifest for this batch; running the command is still required before any pass claim.
@@ -107,7 +107,7 @@ Files:
 - `tests/test_evidence_archive.py` (`50` static test functions, sha256 `d842576a36760c337bb456af064608f55b7b51fc2b7fce2ba275f5bdf5551984`)
 - `tests/test_evidence_archive_completeness.py` (`22` static test functions, sha256 `ec2edd5b5460308caf451f66cf2d6fc7b9fe351b8216aa758a6e147336b168ee`)
 - `tests/test_finalrun_48022881658_completion_ledger.py` (`14` static test functions, sha256 `e5ce2aadbc13133ba9f87ca8235d5a97f2ae4165d70f0735ec9eddd9cca1722b`)
-- `tests/test_focused_pytest_command_manifest.py` (`10` static test functions, sha256 `bd1e4d0619f3b466f95e6b7bac8495c05f4446ef98b3b57b6320e91c96ac92e5`)
+- `tests/test_focused_pytest_command_manifest.py` (`11` static test functions, sha256 `8da08c6fb303a0f74873441d4338029fe1d3ade0db41050c5684f87a00cc6ffb`)
 - `tests/test_heldrun_rehearsal_execution_readiness.py` (`15` static test functions, sha256 `2a30db1d579e80de8a9f94e1a568fd5c33546a91dc1f0ad88465400209aca533`)
 - `tests/test_mirror_ref_repair.py` (`9` static test functions, sha256 `a24335a83a89f6fc3f7e2a2b30243a97f68337279c832707301b8dd9abb8bbb4`)
 - `tests/test_postdelete_execution_readiness.py` (`34` static test functions, sha256 `c51cf4fbacf8e7871848cd3e37fb50eabc6d0acb499cf9bcff86bd4b98bb9fae`)
@@ -124,7 +124,7 @@ Forward executable command over the seventeen wave-25 changed test files plus te
 python3.11 -m pytest -q tests/test_clone_mirror_provenance.py tests/test_close_automation.py tests/test_close_chain.py tests/test_close_integration_checklist.py tests/test_close_restart.py tests/test_close_verifier_adversarial_audit.py tests/test_evidence_archive.py tests/test_evidence_archive_completeness.py tests/test_export_space_data.py tests/test_finalrun_48022881658_completion_ledger.py tests/test_focused_pytest_command_manifest.py tests/test_heldrun_rehearsal_execution_readiness.py tests/test_mirror_ref_repair.py tests/test_postdelete_execution_readiness.py tests/test_runbook_closeorder_conditional.py tests/test_validation_log_hosted_artifact.py tests/test_w23_verifier_integration_audit.py tests/test_w24_verifier_integration_audit.py
 ```
 
-Working directory: repository root. Static test-function count in the pinned files: 338.
+Working directory: repository root. Static test-function count in the pinned files: 339.
 
 Selection provenance: canonical forward reconstruction using the locally derived numerical reconciliation 377 plus 33 equals 410; not the historical integration invocation, not byte-provenance for its run, and no historical 410-passed result is attached.
 No execution result is recorded in this manifest for this batch; running the command is still required before any pass claim.
@@ -141,13 +141,51 @@ Files:
 - `tests/test_evidence_archive_completeness.py` (`22` static test functions, sha256 `ec2edd5b5460308caf451f66cf2d6fc7b9fe351b8216aa758a6e147336b168ee`)
 - `tests/test_export_space_data.py` (`33` static test functions, sha256 `b5af5de5595a6660bcda353a51d11165e8c370610ddd17b4a6bb10c8346482c4`)
 - `tests/test_finalrun_48022881658_completion_ledger.py` (`14` static test functions, sha256 `e5ce2aadbc13133ba9f87ca8235d5a97f2ae4165d70f0735ec9eddd9cca1722b`)
-- `tests/test_focused_pytest_command_manifest.py` (`10` static test functions, sha256 `bd1e4d0619f3b466f95e6b7bac8495c05f4446ef98b3b57b6320e91c96ac92e5`)
+- `tests/test_focused_pytest_command_manifest.py` (`11` static test functions, sha256 `8da08c6fb303a0f74873441d4338029fe1d3ade0db41050c5684f87a00cc6ffb`)
 - `tests/test_heldrun_rehearsal_execution_readiness.py` (`15` static test functions, sha256 `2a30db1d579e80de8a9f94e1a568fd5c33546a91dc1f0ad88465400209aca533`)
 - `tests/test_mirror_ref_repair.py` (`9` static test functions, sha256 `a24335a83a89f6fc3f7e2a2b30243a97f68337279c832707301b8dd9abb8bbb4`)
 - `tests/test_postdelete_execution_readiness.py` (`34` static test functions, sha256 `c51cf4fbacf8e7871848cd3e37fb50eabc6d0acb499cf9bcff86bd4b98bb9fae`)
 - `tests/test_runbook_closeorder_conditional.py` (`5` static test functions, sha256 `c1b350a3e6d0f5b9ee5e5182b64c29b652cda8af7d72c1f034628a7fa95450d5`)
 - `tests/test_validation_log_hosted_artifact.py` (`7` static test functions, sha256 `c7fbfc68af28507852108a42823af2b4e1699fd63c08ffffce517cef9bda99b8`)
 - `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `c9bf53c0e1d00bd3dee1c18f78da5475612c20af41a5282ec7d319836b30d427`)
+- `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e`)
+
+### `w26-verifier-exact-affected-surface`
+
+Executable command for the exact 24-file wave-26 affected-surface pytest composition recovered by the independent verifier and now branch-preserved; its recorded red result belongs to the audited head, is evidence of disclosed debt, and is not validation-green evidence or byte-provenance for later edits.
+
+```sh
+python3.11 -m pytest -q tests/test_ci_observations.py tests/test_close_automation.py tests/test_close_chain.py tests/test_close_integration_checklist.py tests/test_close_verifier_adversarial_audit.py tests/test_dinov2_spread_rootcause.py tests/test_focused_pytest_command_manifest.py tests/test_heavyweight_environment_contract.py tests/test_history_waiver_followup.py tests/test_replay_scope_provenance.py tests/test_runbook_closeorder_conditional.py tests/test_snapshot_claims.py tests/test_w23_verifier_integration_audit.py tests/test_w25_verifier_integration_audit.py tests/test_wave25run_48050750295_harvest.py tests/test_dinov2_tolerances.py tests/test_dinov2_owner_decision.py tests/test_owner_decision_dossier.py tests/test_owner_publication_cascade.py tests/test_ci_held_owner_packet.py tests/test_export_space_data.py tests/test_postdelete_execution_readiness.py tests/test_heldrun_rehearsal_execution_readiness.py tests/test_w24_verifier_integration_audit.py
+```
+
+Working directory: repository root. Static test-function count in the pinned files: 435.
+Recorded red observation: 551 passed, 23 failed, attributed to `w26-verifier-log-accretion`. The file selection is authoritative; the argv is a canonical reconstruction, not a claim about the verifier's literal shell line. This red result is evidence of the named debt, not validation-green evidence. The observation belongs to the tree named in the result and is not byte-provenance for the current files.
+
+Files:
+
+- `tests/test_ci_observations.py` (`37` static test functions, sha256 `114913676beefa20403d48fa75981662ea2043600c443e2df84d57e8447250a6`)
+- `tests/test_close_automation.py` (`19` static test functions, sha256 `f8f9e10ef4815bc7e254c66b70a840ec11842d78a4b89bf1a2b10148a028ed42`)
+- `tests/test_close_chain.py` (`31` static test functions, sha256 `e8a12575988871b784bd0a8a4dfc9420ba2110d58de3484a1121da3b4136ff51`)
+- `tests/test_close_integration_checklist.py` (`18` static test functions, sha256 `ab3635c2ae11eb7a8055114175c83e7b1e5077a9b988f92485ba4d929f19b390`)
+- `tests/test_close_verifier_adversarial_audit.py` (`19` static test functions, sha256 `0e94c6385651313d7ce8e2c7563b745a28912727b471880b843df38ea8dd7abb`)
+- `tests/test_dinov2_spread_rootcause.py` (`4` static test functions, sha256 `71a1878be937ff27357abf855dc8fe40a72754685266d7e212606e66010aa5e4`)
+- `tests/test_focused_pytest_command_manifest.py` (`11` static test functions, sha256 `8da08c6fb303a0f74873441d4338029fe1d3ade0db41050c5684f87a00cc6ffb`)
+- `tests/test_heavyweight_environment_contract.py` (`14` static test functions, sha256 `6db7710c68036efcd0279ab9962b205fa3726f8be5819b8d43527a8e6e49f643`)
+- `tests/test_history_waiver_followup.py` (`28` static test functions, sha256 `adaf514fa6247ccbf08f67b4a1b1be59bc71f345a7f173b015543f7dbd006016`)
+- `tests/test_replay_scope_provenance.py` (`11` static test functions, sha256 `a193ef146967ec0e2c107823cd23adbc77fc385eadfca8fa2a5b2d953379a314`)
+- `tests/test_runbook_closeorder_conditional.py` (`5` static test functions, sha256 `c1b350a3e6d0f5b9ee5e5182b64c29b652cda8af7d72c1f034628a7fa95450d5`)
+- `tests/test_snapshot_claims.py` (`20` static test functions, sha256 `63a9764f3b0557bc84272918b84fe2b986301fb899fdf1e11cb7f1170e769f26`)
+- `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `c9bf53c0e1d00bd3dee1c18f78da5475612c20af41a5282ec7d319836b30d427`)
+- `tests/test_w25_verifier_integration_audit.py` (`11` static test functions, sha256 `08b1a1ef2480f92871723865ab6a81277b9d95a91a39e5a5ba6fc8b797a5b067`)
+- `tests/test_wave25run_48050750295_harvest.py` (`10` static test functions, sha256 `a85f79885c71359f7650ac53482bfd8b2e23277cd55220cdd2b13de9d9104e6f`)
+- `tests/test_dinov2_tolerances.py` (`25` static test functions, sha256 `825c63c7fff43af1a9a08c8b0610b384e0ca39723e3f4f915e91a7d934137136`)
+- `tests/test_dinov2_owner_decision.py` (`19` static test functions, sha256 `928439cd146415d35e04222ad5f4fb45c632e8a64bae89edab9008da7b4df2a6`)
+- `tests/test_owner_decision_dossier.py` (`13` static test functions, sha256 `9198984727a19ae1e629aa77644121e68b0e5cac4b76c950aeb49143eee16b47`)
+- `tests/test_owner_publication_cascade.py` (`14` static test functions, sha256 `722b5d4a339ff332b7fff075f6fe5651ba44b92c8f50e3f873dd2acc7b72e17e`)
+- `tests/test_ci_held_owner_packet.py` (`26` static test functions, sha256 `f25ad0ce57b5552a213d0b1cb5b136aadf9456c2698459a5aa6833f697b51eec`)
+- `tests/test_export_space_data.py` (`33` static test functions, sha256 `b5af5de5595a6660bcda353a51d11165e8c370610ddd17b4a6bb10c8346482c4`)
+- `tests/test_postdelete_execution_readiness.py` (`34` static test functions, sha256 `c51cf4fbacf8e7871848cd3e37fb50eabc6d0acb499cf9bcff86bd4b98bb9fae`)
+- `tests/test_heldrun_rehearsal_execution_readiness.py` (`15` static test functions, sha256 `2a30db1d579e80de8a9f94e1a568fd5c33546a91dc1f0ad88465400209aca533`)
 - `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e`)
 
 ## Historical claims deliberately not reconstructed

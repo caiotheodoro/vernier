@@ -1,0 +1,4 @@
+hf-plan-drift: plan built from 2bf6720e33db; HEAD is 4 commit(s) past it
+hf-plan-drift: build inputs: unchanged since the plan's commit, so `make space` gives the bundle the plan names
+hf-plan-drift: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 530cf1b012df; the file has changed since: run `make availability` on the committed tree and commit the snapshot
+hf-plan-drift: nothing tracked moved the Space since the plan: a retake would restate it

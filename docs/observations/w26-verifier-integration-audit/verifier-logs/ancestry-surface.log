@@ -1,0 +1,56 @@
+1052f509313fe4e14f4aeac50f3c15b59c1485ef ancestor yes
+7af26efdd7df623784acd81a8bc327419d075f63 ancestor yes
+8a8f94a297a810669396ea7ded08f1ecc73ae32a ancestor yes
+6198a698c2f0e1710d16d5d53d1b4c3a9b76533b ancestor yes
+cde411463520dd45a8439a7206fab8fe32dbaff2 ancestor yes
+2cc48ae3f09a1edb0a7fbc780c70f58a50d5b765 ancestor yes
+8d83b1a27176bb9580aaf055db27b4680d68ed7c ancestor yes
+5735a4084372486d70ed7bdc1edd1de237f91bec ancestor yes
+62089724f7cd818f20bd65795ce06086c9477ea6 ancestor yes
+rejected ancestor no
+decision headings
+329
+## D320
+## D321
+## D322
+## D323
+## D324
+## D325
+## D326
+## D327
+## D328
+## D329
+changed tests
+tests/test_ci_observations.py
+tests/test_close_automation.py
+tests/test_close_chain.py
+tests/test_close_integration_checklist.py
+tests/test_close_verifier_adversarial_audit.py
+tests/test_dinov2_spread_rootcause.py
+tests/test_focused_pytest_command_manifest.py
+tests/test_heavyweight_environment_contract.py
+tests/test_history_waiver_followup.py
+tests/test_replay_scope_provenance.py
+tests/test_runbook_closeorder_conditional.py
+tests/test_snapshot_claims.py
+tests/test_w23_verifier_integration_audit.py
+tests/test_w25_verifier_integration_audit.py
+tests/test_wave25run_48050750295_harvest.py
+count=15
+scripts
+scripts/check_ci_observations.py
+scripts/check_registered_boundaries.py
+scripts/close_automation.py
+scripts/close_chain.py
+scripts/close_integration_checklist.py
+scripts/close_verifier_adversarial_audit.py
+scripts/dinov2_observations.py
+scripts/dinov2_spread_rootcause.py
+scripts/focused_pytest_command_manifest.py
+scripts/heavyweight_environment_contract.py
+scripts/replay_scope_provenance.py
+scripts/runbook_closeorder_conditional.py
+scripts/snapshot_claims.py
+scripts/w23_verifier_integration_audit.py
+scripts/w25_verifier_integration_audit.py
+scripts/wave25run_48050750295_harvest.py

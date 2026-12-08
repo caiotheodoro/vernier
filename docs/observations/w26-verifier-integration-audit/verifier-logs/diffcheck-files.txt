@@ -1,0 +1,4 @@
+28 docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log
+6 docs/archive/objects/f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff.md
+1 docs/observations/w25-verifier-integration-audit/verifier-logs/deterministic2.log
+1 docs/observations/w25-verifier-integration-audit/verifier-logs/deterministic.log

@@ -142,6 +142,53 @@
         "tests/test_w23_verifier_integration_audit.py",
         "tests/test_w24_verifier_integration_audit.py"
       ]
+    },
+    {
+      "evidence_excerpt": "exact harvested integration command composition (24 files, 574 collected tests); independent verifier rerun: 23 failed, 551 passed in 207.98s",
+      "evidence_source": "w26-verifier-log-accretion",
+      "id": "w26-verifier-exact-affected-surface",
+      "interpreter": "python3.11",
+      "purpose": "Executable command for the exact 24-file wave-26 affected-surface pytest composition recovered by the independent verifier and now branch-preserved; its recorded red result belongs to the audited head, is evidence of disclosed debt, and is not validation-green evidence or byte-provenance for later edits.",
+      "pytest_args": [
+        "-q"
+      ],
+      "result_observation": {
+        "collected": 574,
+        "failed": 23,
+        "not_byte_provenance_for_current_files": true,
+        "observed_tree": "408fc4f6f8317791549c630a36b35492d2ce1251",
+        "passed": 551,
+        "scope": "independent verifier rerun at the wave-26 integration head",
+        "seconds": 207.98,
+        "source": "w26-verifier-log-accretion",
+        "status": "failed"
+      },
+      "test_files": [
+        "tests/test_ci_observations.py",
+        "tests/test_close_automation.py",
+        "tests/test_close_chain.py",
+        "tests/test_close_integration_checklist.py",
+        "tests/test_close_verifier_adversarial_audit.py",
+        "tests/test_dinov2_spread_rootcause.py",
+        "tests/test_focused_pytest_command_manifest.py",
+        "tests/test_heavyweight_environment_contract.py",
+        "tests/test_history_waiver_followup.py",
+        "tests/test_replay_scope_provenance.py",
+        "tests/test_runbook_closeorder_conditional.py",
+        "tests/test_snapshot_claims.py",
+        "tests/test_w23_verifier_integration_audit.py",
+        "tests/test_w25_verifier_integration_audit.py",
+        "tests/test_wave25run_48050750295_harvest.py",
+        "tests/test_dinov2_tolerances.py",
+        "tests/test_dinov2_owner_decision.py",
+        "tests/test_owner_decision_dossier.py",
+        "tests/test_owner_publication_cascade.py",
+        "tests/test_ci_held_owner_packet.py",
+        "tests/test_export_space_data.py",
+        "tests/test_postdelete_execution_readiness.py",
+        "tests/test_heldrun_rehearsal_execution_readiness.py",
+        "tests/test_w24_verifier_integration_audit.py"
+      ]
     }
   ],
   "schema": "vernier.focused-pytest-command-batches-input/2",
@@ -169,6 +216,24 @@
       "bytes": null,
       "path": "this repository's wave-25 focusedcommand/mirror/alternates hygiene lane",
       "sha256": null
+    },
+    "w26-independent-verifier": {
+      "authority": "wave-26 independent verifier report",
+      "bytes": 25679,
+      "path": "/home/ubuntu/repos/hillclimb-notes/w26-reports/vernier-verifier.md",
+      "sha256": "0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8"
+    },
+    "w26-integration-report": {
+      "authority": "wave-26 integration report",
+      "bytes": 13408,
+      "path": "/home/ubuntu/repos/hillclimb-notes/w26-reports/vernier-integration.md",
+      "sha256": "b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1"
+    },
+    "w26-verifier-log-accretion": {
+      "authority": "byte-preserved wave-26 verifier machine residue manifest",
+      "bytes": 5045,
+      "path": "docs/observations/w26-verifier-integration-audit/verifier-log-accretion.json",
+      "sha256": "dd8bb82090e3da37d1c7fccecc519eb0db54e61fb7411707a11e5acdb31203bb"
     }
   },
   "unreconstructed_historical_claims": [

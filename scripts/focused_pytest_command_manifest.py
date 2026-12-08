@@ -39,6 +39,34 @@ INPUT_SCHEMA = "vernier.focused-pytest-command-batches-input/2"
 SCHEMA = "vernier.focused-pytest-command-manifest/2"
 W24_VERIFIER_SHA256 = "f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6"
 W24_VERIFIER_BYTES = 25552
+W26_EXACT_AFFECTED_SURFACE_FILES = (
+    "tests/test_ci_observations.py",
+    "tests/test_close_automation.py",
+    "tests/test_close_chain.py",
+    "tests/test_close_integration_checklist.py",
+    "tests/test_close_verifier_adversarial_audit.py",
+    "tests/test_dinov2_spread_rootcause.py",
+    "tests/test_focused_pytest_command_manifest.py",
+    "tests/test_heavyweight_environment_contract.py",
+    "tests/test_history_waiver_followup.py",
+    "tests/test_replay_scope_provenance.py",
+    "tests/test_runbook_closeorder_conditional.py",
+    "tests/test_snapshot_claims.py",
+    "tests/test_w23_verifier_integration_audit.py",
+    "tests/test_w25_verifier_integration_audit.py",
+    "tests/test_wave25run_48050750295_harvest.py",
+    "tests/test_dinov2_tolerances.py",
+    "tests/test_dinov2_owner_decision.py",
+    "tests/test_owner_decision_dossier.py",
+    "tests/test_owner_publication_cascade.py",
+    "tests/test_ci_held_owner_packet.py",
+    "tests/test_export_space_data.py",
+    "tests/test_postdelete_execution_readiness.py",
+    "tests/test_heldrun_rehearsal_execution_readiness.py",
+    "tests/test_w24_verifier_integration_audit.py",
+)
+
+
 REQUIRED_BATCH_IDS = {
     "w24-independent-verifier-repair-boundary",
     "w25-focused-pytest-command-manifest",
@@ -47,6 +75,7 @@ REQUIRED_BATCH_IDS = {
     "w25-w23-verifier-integration-audit",
     "w25-verifier-changed-test-surface-forward",
     "w25-integration-composed-410-forward",
+    "w26-verifier-exact-affected-surface",
 }
 
 
@@ -163,12 +192,29 @@ def input_problems(found: dict[str, Any]) -> list[str]:
             else:
                 if result.get("source") != row.get("evidence_source"):
                     problems.append(f"{batch_id}: result observation is not attributed to the batch evidence source")
-                if result.get("status") != "passed":
-                    problems.append(f"{batch_id}: only an authoritative passed observation is represented here")
-                if not isinstance(result.get("passed"), int) or int(result.get("passed", -1)) < 1:
-                    problems.append(f"{batch_id}: passed observation is not a positive integer")
-                if result.get("failed") != 0:
-                    problems.append(f"{batch_id}: failed observation is not zero")
+                status = result.get("status")
+                if status not in {"passed", "failed"}:
+                    problems.append(f"{batch_id}: only authoritative passed or failed observations are represented here")
+                if not isinstance(result.get("passed"), int) or int(result.get("passed", -1)) < 0:
+                    problems.append(f"{batch_id}: passed observation is not a nonnegative integer")
+                if not isinstance(result.get("failed"), int) or int(result.get("failed", -1)) < 0:
+                    problems.append(f"{batch_id}: failed observation is not a nonnegative integer")
+                if status == "passed" and result.get("failed") != 0:
+                    problems.append(f"{batch_id}: a passed observation has nonzero failures")
+                if status == "passed" and int(result.get("passed", 0)) < 1:
+                    problems.append(f"{batch_id}: a passed observation has no passes")
+                if status == "failed" and int(result.get("failed", 0)) < 1:
+                    problems.append(f"{batch_id}: a failed observation has no failures")
+
+    w26 = next((row for row in batches if isinstance(row, dict) and row.get("id") == "w26-verifier-exact-affected-surface"), None)
+    if w26 is not None:
+        if tuple(w26.get("test_files") or ()) != W26_EXACT_AFFECTED_SURFACE_FILES:
+            problems.append("w26-verifier-exact-affected-surface: test files are not the exact verifier-recovered 24-file composition")
+        result = w26.get("result_observation") or {}
+        if (result.get("status"), result.get("collected"), result.get("passed"), result.get("failed")) != ("failed", 574, 551, 23):
+            problems.append("w26-verifier-exact-affected-surface: result is not the authoritative red 574/551/23 observation")
+        if result.get("observed_tree") != "408fc4f6f8317791549c630a36b35492d2ce1251" or result.get("not_byte_provenance_for_current_files") is not True:
+            problems.append("w26-verifier-exact-affected-surface: result does not carry its audited-head byte-provenance boundary")
 
     historical = found.get("unreconstructed_historical_claims")
     if not isinstance(historical, list):
@@ -223,6 +269,10 @@ def build(root: Path) -> dict[str, Any]:
                 "passed_equals_static_test_function_count": result["passed"] == static_count,
                 "command_provenance": "the file selection is explicit in the authoritative report; the argv is a canonical reconstruction, not a claim about the verifier's literal shell line",
             }
+            if result.get("status") == "failed":
+                result_out["red_result_is_not_validation_green_evidence"] = True
+                if isinstance(result.get("collected"), int):
+                    result_out["passed_plus_failed_equals_collected"] = result["passed"] + result["failed"] == result["collected"]
         batches.append({
             "id": row["id"],
             "purpose": row["purpose"],
@@ -286,6 +336,14 @@ def render_md(record: dict[str, Any]) -> str:
         result = batch["result_observation"]
         if result is None:
             lines.append("No execution result is recorded in this manifest for this batch; running the command is still required before any pass claim.")
+        elif result.get("status") == "failed":
+            lines.append(
+                f"Recorded red observation: {result['passed']} passed, {result['failed']} failed, attributed to `{result['source']}`. "
+                "The file selection is authoritative; the argv is a canonical reconstruction, not a claim about the verifier's literal shell line. "
+                "This red result is evidence of the named debt, not validation-green evidence."
+                + (" The observation belongs to the tree named in the result and is not byte-provenance for the current files."
+                   if result.get("not_byte_provenance_for_current_files") else "")
+            )
         else:
             lines.append(
                 f"Recorded observation: {result['passed']} passed, {result['failed']} failed, attributed to `{result['source']}`. "
