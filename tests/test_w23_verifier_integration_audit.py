@@ -112,9 +112,11 @@ def test_the_four_mechanical_control_pin_corrections_are_visible(report: dict[st
     assert set(rows) == {"C1", "C2", "C3", "C4"}
     assert all(row["baseline_status_at_audited_head"] == "open" for row in rows.values())
     assert all(row["current_status"] == "corrected-in-this-lane" for row in rows.values())
-    assert rows["C1"]["current_state"]["archive_hosted_log_count"] == 10
+    assert rows["C1"]["current_state"]["archive_hosted_log_count"] == 11
     assert rows["C1"]["current_state"]["archive_has_wave23_run"] is True
-    assert rows["C1"]["current_state"]["test_holds_ten_entries"] is True
+    assert rows["C1"]["current_state"]["archive_has_wave25_final_run"] is True
+    assert rows["C1"]["current_state"]["test_names_wave25_final_run"] is True
+    assert rows["C1"]["current_state"]["test_holds_eleven_entries"] is True
     assert rows["C1"]["current_state"]["archive_has_wave24_preledger_run"] is True
     assert rows["C1"]["current_state"]["test_names_wave24_preledger_run"] is True
     assert rows["C2"]["current_state"]["test_admission_names_d304"] is True
