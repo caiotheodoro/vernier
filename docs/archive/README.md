@@ -45,6 +45,8 @@ status lines. For what is true now, read `docs/HANDOFF.md`.
 | 23 | integration report | `hillclimb/w23-integrated-vernier` | `3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312` | [`2b0529cea72c`](objects/2b0529cea72c9413b4650a34ce9c84b3a0da9e0ac8342c62093ee21314881f62.md) | 12240 | `3c3e7ecb1538` |
 | 24 | independent verifier report | `hillclimb/w24-integrated-vernier` | `e4e4588b8c37f099ebd2997a7b29e67968bc5acc` | [`f76c3f85bcaf`](objects/f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6.md) | 25552 | `3500f52e34e0` |
 | 24 | integration report | `hillclimb/w24-integrated-vernier` | `e4e4588b8c37f099ebd2997a7b29e67968bc5acc` | [`c8b6ddeb765a`](objects/c8b6ddeb765a2c2bed043870f18054dd343dde70c9eefbe31d9e1c34d26c9efd.md) | 20006 | `3500f52e34e0` |
+| 25 | independent verifier report | `hillclimb/w25-integrated-vernier` | `b4f11d827b61c192adc3b5fddb030d969a6268ed` | [`01d057edefdf`](objects/01d057edefdfe2d92dd39539ea9378a88ad85e0552e322b991a3919beb6e6c71.md) | 21351 | `a9f5ec0ef8b0` |
+| 25 | integration report | `hillclimb/w25-integrated-vernier` | `b4f11d827b61c192adc3b5fddb030d969a6268ed` | [`f55996ecc7e8`](objects/f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff.md) | 16310 | `a9f5ec0ef8b0` |
 | 4 | independent verifier report | `hillclimb/w4-integrated-vernier` | `a6693f4818f8cc3fb3ce149d5de0e0a0acc75aa8` | [`00afc84f00c8`](objects/00afc84f00c8e556282f84a6f9070d3646131ee9d119dabc42e494db3767a2d6.md) | 8900 | `fdcdbc8366c0` |
 | 5 | independent verifier report | `hillclimb/w5-integrated-vernier` | `fdcdbc8366c04e8bf7588632831a3e9494dc8b32` | [`c906419f3ba1`](objects/c906419f3ba1a8656588f42929af4686455af8e2da1513936d719f287e618488.md) | 8873 | `fdcdbc8366c0` |
 | 5 | integration report | `hillclimb/w5-integrated-vernier` | `fdcdbc8366c04e8bf7588632831a3e9494dc8b32` | [`b73bede91b49`](objects/b73bede91b497c1fde4230bf4a4517dee6dbc8ee1d3362171f069f6a22cac841.md) | 16354 | `fdcdbc8366c0` |
@@ -86,6 +88,7 @@ Closed says the record is complete; how the run ended is in its own column.
 | 22 | `186e405d145f` | independent verifier report, integration report | 3 / 3 | 47742503708 completed / failure | closed |
 | 23 | `3c3e7ecb1538` | independent verifier report, integration report | 2 / 2 | 47786159957 completed / failure | closed |
 | 24 | `e4e4588b8c37` | independent verifier report, integration report | 11 / 11 | 48022881658 completed / failure | closed |
+| 25 | `b4f11d827b61` | independent verifier report, integration report | 12 / 12 | none observed | open: no finished run on the commit it is about is observed |
 
 **A closed wave is a complete record, not a chain of green commits.**
 Listed per wave: the observed runs on the wave's own branch, on a commit other than the one its
@@ -115,6 +118,7 @@ keeps the red runs the run record listed.
 - wave 22: no such run is observed.
 - wave 23: no such run is observed.
 - wave 24: 1 such run(s) observed: 48016553768 on `ea24883a2c5f` (`failure`).
+- wave 25: no such run is observed.
 
 ## What each report is, and the runs it names
 
@@ -148,6 +152,8 @@ keeps the red runs the run record listed.
 - **wave 23 integration report**, [`2b0529cea72c`](objects/2b0529cea72c9413b4650a34ce9c84b3a0da9e0ac8342c62093ee21314881f62.md): SHA-256 `2b0529cea72c9413b4650a34ce9c84b3a0da9e0ac8342c62093ee21314881f62`, source file name `vernier-integrator.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 1 workflow run(s); 1 have an observation below.
 - **wave 24 independent verifier report**, [`f76c3f85bcaf`](objects/f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6.md): SHA-256 `f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6`, source file name `vernier-verifier.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 3 workflow run(s); 3 have an observation below.
 - **wave 24 integration report**, [`c8b6ddeb765a`](objects/c8b6ddeb765a2c2bed043870f18054dd343dde70c9eefbe31d9e1c34d26c9efd.md): SHA-256 `c8b6ddeb765a2c2bed043870f18054dd343dde70c9eefbe31d9e1c34d26c9efd`, source file name `vernier-integration.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 11 workflow run(s); 11 have an observation below.
+- **wave 25 independent verifier report**, [`01d057edefdf`](objects/01d057edefdfe2d92dd39539ea9378a88ad85e0552e322b991a3919beb6e6c71.md): SHA-256 `01d057edefdfe2d92dd39539ea9378a88ad85e0552e322b991a3919beb6e6c71`, source file name `vernier-verifier.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 1 workflow run(s); 1 have an observation below.
+- **wave 25 integration report**, [`f55996ecc7e8`](objects/f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff.md): SHA-256 `f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff`, source file name `vernier-integration.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 12 workflow run(s); 12 have an observation below.
 - **wave 4 independent verifier report**, [`00afc84f00c8`](objects/00afc84f00c8e556282f84a6f9070d3646131ee9d119dabc42e494db3767a2d6.md): SHA-256 `00afc84f00c8e556282f84a6f9070d3646131ee9d119dabc42e494db3767a2d6`, source file name `vernier.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 2 workflow run(s); 2 have an observation below.
 - **wave 5 independent verifier report**, [`c906419f3ba1`](objects/c906419f3ba1a8656588f42929af4686455af8e2da1513936d719f287e618488.md): SHA-256 `c906419f3ba1a8656588f42929af4686455af8e2da1513936d719f287e618488`, source file name `vernier.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 9 workflow run(s); 9 have an observation below.
 - **wave 5 integration report**, [`b73bede91b49`](objects/b73bede91b497c1fde4230bf4a4517dee6dbc8ee1d3362171f069f6a22cac841.md): SHA-256 `b73bede91b497c1fde4230bf4a4517dee6dbc8ee1d3362171f069f6a22cac841`, source file name `vernier-integration.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 21 workflow run(s); 21 have an observation below.
@@ -285,6 +291,7 @@ below is the workflow run's, not a validation verdict typed here.
 | 47742503708 | `186e405d145f` | `validation-log-186e405d145f3f3b142ad2335094414f607b0d23` | 2 | failure | [`99dcc2275642`](objects/99dcc2275642b6c9b4fba63140662b9be87c5877b5db174019b0c0911c182519.zip) | 2026-12-07T06:12:07Z |
 | 47786159957 | `3c3e7ecb1538` | `validation-log-3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312` | 2 | failure | [`48f6644e560f`](objects/48f6644e560f5c2330375dc26f1e66400f7dae6a57b8e2ed18e34b62c6d035e0.zip) | 2026-12-08T05:57:26Z |
 | 48016553768 | `ea24883a2c5f` | `validation-log-ea24883a2c5fe17b4dea75d368e1c04d4a1830b3` | 2 | failure | [`f3ee70ce0c1d`](objects/f3ee70ce0c1d49cbae8e1fc2e10fee825e408fcc7a3170765e68d4268bfb2436.zip) | 2026-12-08T09:26:38Z |
+| 48050750295 | `b4f11d827b61` | `validation-log-b4f11d827b61c192adc3b5fddb030d969a6268ed` | 2 | failure | [`4b5c3992ba1b`](objects/4b5c3992ba1b066c3ba56e7c28305fdc94b338a1562f7651c9e2c14942adf30f.zip) | 2026-12-08T12:59:47Z |
 
 ## Cited and not held
 
@@ -403,8 +410,18 @@ answered at the time shown. A run a report calls unfinished or does not conclude
 | 48001500699 | `hillclimb/w24/vernier-adversarial-w23-verifier-integration-audit` | `34f034c4f329` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`a646d8aa45b8`](objects/a646d8aa45b8c3c272e2a4a2bf2fffe2c29284179f5811afbce676a00c88d988.json) | 2026-12-08T09:47:12Z | `c8b6ddeb765a` |
 | 48001894233 | `hillclimb/w24/vernier-wave23-redrun-47786159957-ledger-closechain` | `add3d51128ef` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`4ba2adcbc6fb`](objects/4ba2adcbc6fb16b4da8dd20024129b954103731d0eac35554a0d3afeae96157a.json) | 2026-12-08T09:47:17Z | `c8b6ddeb765a` |
 | 48005127732 | `hillclimb/w24/vernier-registeredboundary-downstream-retake-completion` | `ad60a7672fb0` | completed / failure | space: the built Space is the bytes the publish plan names | [`bf92d6d0baa8`](objects/bf92d6d0baa8179ba318526e27a18b272d4f2b772713cba4aed055fb4fdbb847.json) | 2026-12-08T09:47:26Z | `c8b6ddeb765a` |
-| 48016553768 | `hillclimb/w24-integrated-vernier` | `ea24883a2c5f` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`3e586acabbf9`](objects/3e586acabbf9ad939e74aa8a96a5337dea93c64a4a228e7e3e3981e33a0ad0bb.json) | 2026-12-08T09:47:30Z | `f76c3f85bcaf`, `c8b6ddeb765a` |
-| 48022881658 | `hillclimb/w24-integrated-vernier` | `e4e4588b8c37` | completed / failure | space: the built Space is the bytes the publish plan names | [`def38c4fb22f`](objects/def38c4fb22f76a10774edc431d251aa8129262897caebee9712965c7d9a5bf7.json) | 2026-12-08T09:47:34Z | `f76c3f85bcaf`, `c8b6ddeb765a` |
+| 48016553768 | `hillclimb/w24-integrated-vernier` | `ea24883a2c5f` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`3e586acabbf9`](objects/3e586acabbf9ad939e74aa8a96a5337dea93c64a4a228e7e3e3981e33a0ad0bb.json) | 2026-12-08T09:47:30Z | `f76c3f85bcaf`, `c8b6ddeb765a`, `f55996ecc7e8` |
+| 48022881658 | `hillclimb/w24-integrated-vernier` | `e4e4588b8c37` | completed / failure | space: the built Space is the bytes the publish plan names | [`def38c4fb22f`](objects/def38c4fb22f76a10774edc431d251aa8129262897caebee9712965c7d9a5bf7.json) | 2026-12-08T09:47:34Z | `f76c3f85bcaf`, `c8b6ddeb765a`, `01d057edefdf`, `f55996ecc7e8` |
+| 48029939878 | `hillclimb/w25/vernier-runbook-rehearsal-closeorder-conditional` | `e3e5208ea2fe` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`a6413a3153ce`](objects/a6413a3153ce5d87b549ba04bf1f43ead140e8a33427b4eec0196534df4914f4.json) | 2026-12-08T12:55:51Z | `f55996ecc7e8` |
+| 48032109432 | `hillclimb/w25/vernier-redartifact-48016553768-archive-accretion` | `20ec376972bc` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`8bbe609cb630`](objects/8bbe609cb6306465e15a71330808eb33795b9ece83af0342ed47d46cef255c6c.json) | 2026-12-08T12:55:55Z | `f55996ecc7e8` |
+| 48032364451 | `hillclimb/w25/vernier-space-publishplan-bytepin-environmentdrift-repair` | `7906d4cf7afa` | completed / cancelled | none | [`f9ce9a2518f8`](objects/f9ce9a2518f87830c90c6046285dccf7a4bd70ff452df9499d66e2a5f9cc83ba.json) | 2026-12-08T12:55:59Z | `f55996ecc7e8` |
+| 48033828604 | `hillclimb/w25/vernier-focusedcommand-mirror-alternates-hygiene` | `61991278a238` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`c81a2c7f4148`](objects/c81a2c7f41481c143edf93399cdfe41f5c03e01d3cfdf176fef9cb9b3b6f30c6.json) | 2026-12-08T12:56:01Z | `f55996ecc7e8` |
+| 48033924029 | `hillclimb/w25/vernier-HEAVY_ALLOWED-postdelete-rehearsal-currentcontent-retake` | `92fecd7e9fa0` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`c9a0c0032a1a`](objects/c9a0c0032a1acd52758e1a4af1aec96c3da3203b5bfb0884596d2eab1eb629fe.json) | 2026-12-08T12:56:07Z | `f55996ecc7e8` |
+| 48034135756 | `hillclimb/w25/vernier-focusedcommand-mirror-alternates-hygiene` | `334afba86157` | completed / failure | space: the built Space is the bytes the publish plan names | [`a7bc4605aeb9`](objects/a7bc4605aeb92660d94eeea0ba3e500745aec28e2888d3c4637a7207c165efe0.json) | 2026-12-08T12:56:13Z | `f55996ecc7e8` |
+| 48034662097 | `hillclimb/w25/vernier-finalrun-48022881658-completion-ledger-endgame` | `6c674290a6cb` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`fcdbb9ddaccd`](objects/fcdbb9ddaccd178a63d21ba101a478b44af6fb0a171fb91fa07dc6ac7049b825.json) | 2026-12-08T12:56:18Z | `f55996ecc7e8` |
+| 48035060925 | `hillclimb/w25/vernier-adversarial-w24-verifier-integration-audit` | `a6cf8803c6a9` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`96bd5418af9c`](objects/96bd5418af9cd96f6c939cae60a6a4e8da971446af7b26d362d450f59ecb8f0a.json) | 2026-12-08T12:56:24Z | `f55996ecc7e8` |
+| 48035780718 | `hillclimb/w25/vernier-wave24-redtest-18failure-triage-repair` | `39bcbc5bd2dd` | completed / failure | space: the built Space is the bytes the publish plan names | [`ab341ed08435`](objects/ab341ed0843546e5939ca5f6bf480ab343300a9e90849c1523508ff0594080c4.json) | 2026-12-08T12:56:30Z | `f55996ecc7e8` |
+| 48038376107 | `hillclimb/w25/vernier-heldrun-ownerpacket-inhistory-rehearsal-repair` | `e237ba030605` | completed / failure | space: the built Space is the bytes the publish plan names | [`9e5aacd6d28c`](objects/9e5aacd6d28c41ec989059d144ffb63e88d2004585be0c454adbf0026be4503e.json) | 2026-12-08T12:56:35Z | `f55996ecc7e8` |
 
 ## Lines of a report that call a run unfinished, and how the run ended
 
@@ -2507,6 +2524,213 @@ as served 2026-12-08T09:47:34Z).
 ```
 ```
 
+Run 48029939878 on `e3e5208ea2fe`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 253 lines and 20972 bytes (SHA-256 `488ff3fecb4143949d8f8b38f88f06fd7e8a40e04a6cab5f674f75012cd47073`,
+as served 2026-12-08T12:55:51Z).
+
+```
+```
+
+Run 48029939878 on `e3e5208ea2fe`, job `validate`: the 19 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 2014 lines and 232539 bytes (SHA-256 `86670e7c7682e34d7b948a3905d3dbab2ca3014d0fa3fa555c9cf95b9bc04614`,
+as served 2026-12-08T12:55:51Z).
+
+```
+1788: 2026-12-08T10:03:46.3770125Z FAILED tests/test_check_release_metadata.py::test_repository_passes - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+1799: 2026-12-08T10:03:46.3773931Z FAILED tests/test_ci_held_owner_packet.py::test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole - AssertionError: assert ['docs/observ...-in-history`'] == []
+1812: 2026-12-08T10:03:46.3778493Z FAILED tests/test_ci_held_owner_packet.py::test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held - AssertionError: assert ['docs/observ...-in-history`'] == []
+1825: 2026-12-08T10:03:46.3783474Z FAILED tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed - AssertionError: assert ([{'archived': False, 'cited_as': '.git/objects/info/alternates', 'role': 'independent-verifier-report', 'state': 'neit...neither', ...}, {'archived': False, 'cited_as': 'validate.log', 'role': 'integration-report', 'state': 'neither', ...}] and False)
+1827: 2026-12-08T10:03:46.3785474Z FAILED tests/test_ci_held_owner_packet.py::test_nothing_was_decided_and_nothing_knows_the_packet - AssertionError: assert 1 == 0
+1830: 2026-12-08T10:03:46.3786788Z FAILED tests/test_ci_held_owner_packet.py::test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing - AssertionError: assert (['docs/observ...-in-history`'] == []
+1843: 2026-12-08T10:03:46.3791312Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history - assert False
+1845: 2026-12-08T10:03:46.3792630Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state - assert ([] == []
+1850: 2026-12-08T10:03:46.3794593Z FAILED tests/test_ci_held_owner_packet.py::test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused - AssertionError: assert ['docs/observ...-in-history`'] == []
+1863: 2026-12-08T10:03:46.3799485Z FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+1874: 2026-12-08T10:03:46.3803249Z FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+1877: 2026-12-08T10:03:46.3804765Z FAILED tests/test_history_waiver_followup.py::test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands - AssertionError: run `make waiver-followup-rehearse`
+1882: 2026-12-08T10:03:46.3806875Z FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history - AssertionError: run `make waiver-followup-rehearse`
+1892: 2026-12-08T10:03:46.3809126Z FAILED tests/test_history_waiver_owner.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+1895: 2026-12-08T10:03:46.3810744Z FAILED tests/test_history_waiver_owner.py::test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now - AssertionError: run `make waiver-runbook-rehearse`
+1900: 2026-12-08T10:03:46.3812774Z FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+1911: 2026-12-08T10:03:46.3816905Z FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+1922: 2026-12-08T10:03:46.3820324Z =========== 17 failed, 4076 passed, 9 skipped in 1917.84s (0:31:57) ============
+1923: 2026-12-08T10:03:47.7506983Z make: *** [Makefile:77: test] Error 1
+```
+
+Run 48032109432 on `20ec376972bc`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 255 lines and 21145 bytes (SHA-256 `c44e13eb90b8fad0e98997947e1476484367b31c56c9735c4430908726c44f59`,
+as served 2026-12-08T12:55:55Z).
+
+```
+```
+
+Run 48032109432 on `20ec376972bc`, job `validate`: the 19 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 2016 lines and 232842 bytes (SHA-256 `3ec340d17188d5ed283180a62e45de8c0c85bb83d39316eb004a9b46cf0e0cd3`,
+as served 2026-12-08T12:55:55Z).
+
+```
+1790: 2026-12-08T10:26:15.1492264Z FAILED tests/test_check_release_metadata.py::test_repository_passes - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+1801: 2026-12-08T10:26:15.1499382Z FAILED tests/test_ci_held_owner_packet.py::test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole - AssertionError: assert ['docs/observ...-in-history`'] == []
+1814: 2026-12-08T10:26:15.1508293Z FAILED tests/test_ci_held_owner_packet.py::test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held - AssertionError: assert ['docs/observ...-in-history`'] == []
+1827: 2026-12-08T10:26:15.1518081Z FAILED tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed - AssertionError: assert ([{'archived': False, 'cited_as': '.git/objects/info/alternates', 'role': 'independent-verifier-report', 'state': 'neit...neither', ...}, {'archived': False, 'cited_as': 'validate.log', 'role': 'integration-report', 'state': 'neither', ...}] and False)
+1829: 2026-12-08T10:26:15.1521587Z FAILED tests/test_ci_held_owner_packet.py::test_nothing_was_decided_and_nothing_knows_the_packet - AssertionError: assert 1 == 0
+1832: 2026-12-08T10:26:15.1524211Z FAILED tests/test_ci_held_owner_packet.py::test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing - AssertionError: assert (['docs/observ...-in-history`'] == []
+1845: 2026-12-08T10:26:15.1534677Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history - assert False
+1847: 2026-12-08T10:26:15.1537044Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state - assert ([] == []
+1852: 2026-12-08T10:26:15.1540328Z FAILED tests/test_ci_held_owner_packet.py::test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused - AssertionError: assert ['docs/observ...-in-history`'] == []
+1865: 2026-12-08T10:26:15.1553708Z FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+1876: 2026-12-08T10:26:15.1564860Z FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+1879: 2026-12-08T10:26:15.1569400Z FAILED tests/test_history_waiver_followup.py::test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands - AssertionError: run `make waiver-followup-rehearse`
+1884: 2026-12-08T10:26:15.1575657Z FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history - AssertionError: run `make waiver-followup-rehearse`
+1894: 2026-12-08T10:26:15.1581992Z FAILED tests/test_history_waiver_owner.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+1897: 2026-12-08T10:26:15.1586403Z FAILED tests/test_history_waiver_owner.py::test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now - AssertionError: run `make waiver-runbook-rehearse`
+1902: 2026-12-08T10:26:15.1592204Z FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+1913: 2026-12-08T10:26:15.1604198Z FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+1924: 2026-12-08T10:26:15.1615081Z =========== 17 failed, 4076 passed, 9 skipped in 2484.09s (0:41:24) ============
+1925: 2026-12-08T10:26:16.7938327Z make: *** [Makefile:77: test] Error 1
+```
+
+Run 48033828604 on `61991278a238`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 251 lines and 20818 bytes (SHA-256 `b2653d7a02bc67e7de2d7917a6a0b5dc5b689fff063a157bc4cf4be3d78b29af`,
+as served 2026-12-08T12:56:01Z).
+
+```
+```
+
+Run 48033828604 on `61991278a238`, job `validate`: the 24 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 2136 lines and 245078 bytes (SHA-256 `2370248222c426fe7a260824dbee10d5ca775595a500c6264f0f391ccb6f8954`,
+as served 2026-12-08T12:56:01Z).
+
+```
+1875: 2026-12-08T10:25:50.4658694Z FAILED tests/test_check_release_metadata.py::test_repository_passes - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+1886: 2026-12-08T10:25:50.4663065Z FAILED tests/test_ci_held_owner_packet.py::test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole - AssertionError: assert ['docs/observ...-in-history`'] == []
+1899: 2026-12-08T10:25:50.4668254Z FAILED tests/test_ci_held_owner_packet.py::test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held - AssertionError: assert ['docs/observ...-in-history`'] == []
+1912: 2026-12-08T10:25:50.4674858Z FAILED tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed - AssertionError: assert ([{'archived': False, 'cited_as': '.git/objects/info/alternates', 'role': 'independent-verifier-report', 'state': 'neit...neither', ...}, {'archived': False, 'cited_as': 'validate.log', 'role': 'integration-report', 'state': 'neither', ...}] and False)
+1914: 2026-12-08T10:25:50.4677308Z FAILED tests/test_ci_held_owner_packet.py::test_nothing_was_decided_and_nothing_knows_the_packet - AssertionError: assert 1 == 0
+1917: 2026-12-08T10:25:50.4678766Z FAILED tests/test_ci_held_owner_packet.py::test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing - AssertionError: assert (['docs/observ...-in-history`'] == []
+1930: 2026-12-08T10:25:50.4683908Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history - assert False
+1932: 2026-12-08T10:25:50.4685566Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state - assert ([] == []
+1937: 2026-12-08T10:25:50.4687849Z FAILED tests/test_ci_held_owner_packet.py::test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused - AssertionError: assert ['docs/observ...-in-history`'] == []
+1950: 2026-12-08T10:25:50.4693455Z FAILED tests/test_heldrun_rehearsal_execution_readiness.py::test_committed_generated_files_are_current - assert '{\n "authori...dossier"\n}\n' == '{\n "authori...dossier"\n}\n'
+1957: 2026-12-08T10:25:50.4696399Z FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+1968: 2026-12-08T10:25:50.4699805Z FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+1971: 2026-12-08T10:25:50.4700914Z FAILED tests/test_history_waiver_followup.py::test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands - AssertionError: run `make waiver-followup-rehearse`
+1976: 2026-12-08T10:25:50.4702646Z FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history - AssertionError: run `make waiver-followup-rehearse`
+1986: 2026-12-08T10:25:50.4704315Z FAILED tests/test_history_waiver_owner.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+1989: 2026-12-08T10:25:50.4705409Z FAILED tests/test_history_waiver_owner.py::test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now - AssertionError: run `make waiver-runbook-rehearse`
+1994: 2026-12-08T10:25:50.4706837Z FAILED tests/test_owner_publication_cascade.py::test_every_artifact_is_current_here - AssertionError: assert ['postdelete-...rator writes'] == []
+2008: 2026-12-08T10:25:50.4710480Z FAILED tests/test_owner_publication_cascade.py::test_the_rootcause_account_is_commit_scoped_and_current_here - assert 1 == 0
+2009: 2026-12-08T10:25:50.4711348Z FAILED tests/test_owner_publication_cascade.py::test_a_retake_due_verdict_names_exact_commits - assert 'Makefile' in ('docs/WAIVER-OWNER-D149-D211.json', 'docs/WAIVER-OWNER-D149-D211.md', 'docs/HISTORY-WAIVER-FOLLOWUP.json', 'docs/HISTORY-WAIVER-OWNER-CHECK.json', 'scripts/postdelete_execution_readiness.py', 'scripts/postdelete_readiness_inputs.py', ...)
+2012: 2026-12-08T10:25:50.4716022Z FAILED tests/test_owner_publication_cascade.py::test_retake_is_byte_identical_on_a_current_tree - AssertionError: postdelete-execution-readiness moved on a current tree: a fixed point is not one
+2022: 2026-12-08T10:25:50.4718274Z FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+2033: 2026-12-08T10:25:50.4721213Z FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+2044: 2026-12-08T10:25:50.4723978Z =========== 22 failed, 4090 passed, 10 skipped in 1888.25s (0:31:28) ===========
+2045: 2026-12-08T10:25:52.6556316Z make: *** [Makefile:77: test] Error 1
+```
+
+Run 48033924029 on `92fecd7e9fa0`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 251 lines and 20930 bytes (SHA-256 `767f10d1d62acb928021390e2564de95cb61150645dcbe2f5ca928ca6ed40703`,
+as served 2026-12-08T12:56:07Z).
+
+```
+```
+
+Run 48033924029 on `92fecd7e9fa0`, job `validate`: the 1 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 1241 lines and 151166 bytes (SHA-256 `b530078f103ab24b1086a46e034d81b94f319697d5daf3970d83806004b440d4`,
+as served 2026-12-08T12:56:07Z).
+
+```
+1150: 2026-12-08T09:54:58.1812418Z make: *** [Makefile:689: check-ci-observations] Error 1
+```
+
+Run 48034135756 on `334afba86157`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 251 lines and 20818 bytes (SHA-256 `4814b5c6cb319d527131387eaf803bd10c22f76b22b84bef7aebdcb3e62723a4`,
+as served 2026-12-08T12:56:13Z).
+
+```
+```
+
+Run 48034662097 on `6c674290a6cb`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 252 lines and 20944 bytes (SHA-256 `36e9308b241f6709c7bcc583bc56a0c97aa0c0763d1bbcad565961d79bfa2ef5`,
+as served 2026-12-08T12:56:18Z).
+
+```
+```
+
+Run 48034662097 on `6c674290a6cb`, job `validate`: the 20 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 2067 lines and 238379 bytes (SHA-256 `48821e2d659be29633fe81aa37f2a771ad6b3d55ce59bfe0ce4e22ac9694893f`,
+as served 2026-12-08T12:56:18Z).
+
+```
+1827: 2026-12-08T10:40:56.4424977Z FAILED tests/test_check_release_metadata.py::test_repository_passes - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+1838: 2026-12-08T10:40:56.4428820Z FAILED tests/test_ci_held_owner_packet.py::test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole - AssertionError: assert ['docs/observ...-in-history`'] == []
+1851: 2026-12-08T10:40:56.4433303Z FAILED tests/test_ci_held_owner_packet.py::test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held - AssertionError: assert ['docs/observ...-in-history`'] == []
+1864: 2026-12-08T10:40:56.4438282Z FAILED tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed - AssertionError: assert ([{'archived': False, 'cited_as': '.git/objects/info/alternates', 'role': 'independent-verifier-report', 'state': 'neit...neither', ...}, {'archived': False, 'cited_as': 'validate.log', 'role': 'integration-report', 'state': 'neither', ...}] and False)
+1866: 2026-12-08T10:40:56.4440091Z FAILED tests/test_ci_held_owner_packet.py::test_nothing_was_decided_and_nothing_knows_the_packet - AssertionError: assert 1 == 0
+1869: 2026-12-08T10:40:56.4441315Z FAILED tests/test_ci_held_owner_packet.py::test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing - AssertionError: assert (['docs/observ...-in-history`'] == []
+1882: 2026-12-08T10:40:56.4445890Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history - assert False
+1884: 2026-12-08T10:40:56.4447316Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state - assert ([] == []
+1889: 2026-12-08T10:40:56.4449279Z FAILED tests/test_ci_held_owner_packet.py::test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused - AssertionError: assert ['docs/observ...-in-history`'] == []
+1902: 2026-12-08T10:40:56.4453872Z FAILED tests/test_close_verifier_adversarial_audit.py::test_the_committed_packet_is_current_and_says_what_it_is_not - AssertionError: assert ['docs/observ...ead the diff'] == []
+1916: 2026-12-08T10:40:56.4458223Z FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+1927: 2026-12-08T10:40:56.4461931Z FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+1930: 2026-12-08T10:40:56.4463456Z FAILED tests/test_history_waiver_followup.py::test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands - AssertionError: run `make waiver-followup-rehearse`
+1935: 2026-12-08T10:40:56.4465424Z FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history - AssertionError: run `make waiver-followup-rehearse`
+1945: 2026-12-08T10:40:56.4467603Z FAILED tests/test_history_waiver_owner.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+1948: 2026-12-08T10:40:56.4469009Z FAILED tests/test_history_waiver_owner.py::test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now - AssertionError: run `make waiver-runbook-rehearse`
+1953: 2026-12-08T10:40:56.4470823Z FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+1964: 2026-12-08T10:40:56.4474444Z FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+1975: 2026-12-08T10:40:56.4478031Z =========== 18 failed, 4092 passed, 9 skipped in 1881.26s (0:31:21) ============
+1976: 2026-12-08T10:40:57.5034200Z make: *** [Makefile:77: test] Error 1
+```
+
+Run 48035060925 on `a6cf8803c6a9`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 253 lines and 20996 bytes (SHA-256 `1f5b148e2b9970bd10a74413cf94859fc7ab6dee285e23c05657ec0304b92c29`,
+as served 2026-12-08T12:56:24Z).
+
+```
+```
+
+Run 48035060925 on `a6cf8803c6a9`, job `validate`: the 19 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 2029 lines and 234943 bytes (SHA-256 `e5bdfb9e8bcbcb76717e46d7939437ce972c1ec2cee291c2d9b473ca7400f437`,
+as served 2026-12-08T12:56:24Z).
+
+```
+1803: 2026-12-08T10:35:49.3652064Z FAILED tests/test_check_release_metadata.py::test_repository_passes - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+1814: 2026-12-08T10:35:49.3655849Z FAILED tests/test_ci_held_owner_packet.py::test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole - AssertionError: assert ['docs/observ...-in-history`'] == []
+1827: 2026-12-08T10:35:49.3660245Z FAILED tests/test_ci_held_owner_packet.py::test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held - AssertionError: assert ['docs/observ...-in-history`'] == []
+1840: 2026-12-08T10:35:49.3665424Z FAILED tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed - AssertionError: assert ([{'archived': False, 'cited_as': '.git/objects/info/alternates', 'role': 'independent-verifier-report', 'state': 'neit...neither', ...}, {'archived': False, 'cited_as': 'validate.log', 'role': 'integration-report', 'state': 'neither', ...}] and False)
+1842: 2026-12-08T10:35:49.3667269Z FAILED tests/test_ci_held_owner_packet.py::test_nothing_was_decided_and_nothing_knows_the_packet - AssertionError: assert 1 == 0
+1845: 2026-12-08T10:35:49.3668522Z FAILED tests/test_ci_held_owner_packet.py::test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing - AssertionError: assert (['docs/observ...-in-history`'] == []
+1858: 2026-12-08T10:35:49.3672951Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history - assert False
+1860: 2026-12-08T10:35:49.3674272Z FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state - assert ([] == []
+1865: 2026-12-08T10:35:49.3676138Z FAILED tests/test_ci_held_owner_packet.py::test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused - AssertionError: assert ['docs/observ...-in-history`'] == []
+1878: 2026-12-08T10:35:49.3680840Z FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+1889: 2026-12-08T10:35:49.3684784Z FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+1892: 2026-12-08T10:35:49.3686322Z FAILED tests/test_history_waiver_followup.py::test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands - AssertionError: run `make waiver-followup-rehearse`
+1897: 2026-12-08T10:35:49.3688369Z FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history - AssertionError: run `make waiver-followup-rehearse`
+1907: 2026-12-08T10:35:49.3690582Z FAILED tests/test_history_waiver_owner.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0
+1910: 2026-12-08T10:35:49.3692073Z FAILED tests/test_history_waiver_owner.py::test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now - AssertionError: run `make waiver-runbook-rehearse`
+1915: 2026-12-08T10:35:49.3694165Z FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+1926: 2026-12-08T10:35:49.3698130Z FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+1937: 2026-12-08T10:35:49.3701753Z =========== 17 failed, 4085 passed, 9 skipped in 1903.88s (0:31:43) ============
+1938: 2026-12-08T10:35:50.4870866Z make: *** [Makefile:77: test] Error 1
+```
+
+Run 48035780718 on `39bcbc5bd2dd`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 254 lines and 21048 bytes (SHA-256 `240d287af63cca2fb6ecc0f471ddff7df7da6df18fbf7d994e8b812ef18cb7ee`,
+as served 2026-12-08T12:56:30Z).
+
+```
+```
+
+Run 48038376107 on `e237ba030605`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 254 lines and 21097 bytes (SHA-256 `32e2b64666013463788f0eb8512c94834dec234625d0c6a6c27c9e7e3ca727bb`,
+as served 2026-12-08T12:56:35Z).
+
+```
+```
+
 ## Artifacts the observed runs uploaded
 
 Names and digests as GitHub listed them. The files are not copied here: a run's reports, when
@@ -2635,3 +2859,23 @@ committed, are under `docs/observations/ci-runs/` and held by `make check-ci-obs
 | 48016553768 | `validation-log-ea24883a2c5fe17b4dea75d368e1c04d4a1830b3` | 12151 | `sha256:f3ee70ce0c1d49cbae8e1fc2e10fee825e408fcc7a3170765e68d4268bfb2436` | 2027-03-08T08:07:03Z |
 | 48022881658 | `ci-provenance-e4e4588b8c37f099ebd2997a7b29e67968bc5acc` | 8219 | `sha256:80b9b2635d009ae77c04189b4950e29c9a4a2f262dd3b6dad87b1a173a211d0b` | 2027-03-08T08:47:06Z |
 | 48022881658 | `validation-log-e4e4588b8c37f099ebd2997a7b29e67968bc5acc` | 5297 | `sha256:e8db17de678b97a3eea5fbc96f411c911bef678589848298f5664dd59da858c2` | 2027-03-08T08:47:06Z |
+| 48029939878 | `ci-provenance-e3e5208ea2fe79ae72e479df11ffa128ced922a7` | 8208 | `sha256:87b750d7f03767753bf92af2a5321627d31180c08f9ebbdf3189cd46c5e350c5` | 2027-03-08T09:29:33Z |
+| 48029939878 | `validation-log-e3e5208ea2fe79ae72e479df11ffa128ced922a7` | 11141 | `sha256:b4c91a700fcc63d7c5bbba8a46751b52c56136572815fd9db04c0c68a6998dbc` | 2027-03-08T09:29:33Z |
+| 48032109432 | `ci-provenance-20ec376972bcc84fa7bdb5a83a9f1ff847f21e88` | 8225 | `sha256:7ea880b4dceac793fcee367e9cfb4453a7d50c8b1fb04340da5a6069fa771ddc` | 2027-03-08T09:42:14Z |
+| 48032109432 | `validation-log-20ec376972bcc84fa7bdb5a83a9f1ff847f21e88` | 11139 | `sha256:0463ab743e39f5ab8dd3328dc3c8d0fa96e941d67422f68ef3203b7f5be0093a` | 2027-03-08T09:42:14Z |
+| 48032364451 | `ci-provenance-7906d4cf7afa4b841c2326dcf03462b9e67e65c9` | 8263 | `sha256:237f9ea83b3a0d2f53e190ed9bed376049b3b4efcddaf3c8f1fcf643dbf949f0` | 2027-03-08T09:43:44Z |
+| 48032364451 | `validation-log-7906d4cf7afa4b841c2326dcf03462b9e67e65c9` | 5291 | `sha256:647a228540962a4c93dfa08441483c5c3e9f305c0ce5690b62e66e9053eb015c` | 2027-03-08T09:43:44Z |
+| 48033828604 | `ci-provenance-61991278a2383cff1cf3d6da0c9f460b9593c962` | 8262 | `sha256:c3eac260b495c3eb50f59418bcce333925c5634b78b6e1a1d1505a3721f32b8d` | 2027-03-08T09:52:19Z |
+| 48033828604 | `validation-log-61991278a2383cff1cf3d6da0c9f460b9593c962` | 12456 | `sha256:27577c2fede340b987618b8fe3ec36cf7b16756b01ca448d11e02769f2508dc9` | 2027-03-08T09:52:19Z |
+| 48033924029 | `ci-provenance-92fecd7e9fa0bb78ec2ff220124dabfe87054e49` | 8219 | `sha256:4767f188d2828f71b3a8e658d992c89965538a486462b7720a439dc2468fe203` | 2027-03-08T09:52:54Z |
+| 48033924029 | `validation-log-92fecd7e9fa0bb78ec2ff220124dabfe87054e49` | 1535 | `sha256:e60b5b87393905598bf78b05f26070a758070244f53bd546cad7d06c53636ecc` | 2027-03-08T09:52:54Z |
+| 48034135756 | `ci-provenance-334afba861576c075c28f6a1382c86b7d77a2257` | 8263 | `sha256:594f622dd4453722ccd99dfa18cd38d26c4ddd7c48f933137327784bd0dd6a50` | 2027-03-08T09:54:09Z |
+| 48034135756 | `validation-log-334afba861576c075c28f6a1382c86b7d77a2257` | 5305 | `sha256:ca07767bb881c68b2dd43d76f034df93e9032c817530a90250680990c3cc97a8` | 2027-03-08T09:54:09Z |
+| 48034662097 | `ci-provenance-6c674290a6cb04ef2e648abfc667c1bb8544b875` | 8210 | `sha256:4aee1f7d728571cf1eb545b84fcb502ad6cc588163f36889c7ab4945b77b3795` | 2027-03-08T09:57:18Z |
+| 48034662097 | `validation-log-6c674290a6cb04ef2e648abfc667c1bb8544b875` | 11419 | `sha256:33e9ecf59a8817430276d44f0c33b192e44755a33593c830e51ccbe79d969ebf` | 2027-03-08T09:57:18Z |
+| 48035060925 | `ci-provenance-a6cf8803c6a9da504cdd21dfd5940e441fe3202e` | 8207 | `sha256:d1da6d42d8fa2ed8956c9f546a974da73d703547c8d26c932733b5dabbc102dc` | 2027-03-08T09:59:44Z |
+| 48035060925 | `validation-log-a6cf8803c6a9da504cdd21dfd5940e441fe3202e` | 11161 | `sha256:9a4b0385d363d50e10be2b89b3175359bc9388b5395fdd52529143cbd8c4f3e7` | 2027-03-08T09:59:44Z |
+| 48035780718 | `ci-provenance-39bcbc5bd2dd98da1b6a827f9ec09a29ffcff86d` | 8220 | `sha256:1147c458b27a4cd08055aa95d2c6695bedf2dc9079842b2d5093901e580e384b` | 2027-03-08T10:03:49Z |
+| 48035780718 | `validation-log-39bcbc5bd2dd98da1b6a827f9ec09a29ffcff86d` | 5286 | `sha256:665b6777f12212b09b890ab33005dbcfc8c3f6ad3b72760ab32ed71d668c5ea7` | 2027-03-08T10:03:49Z |
+| 48038376107 | `ci-provenance-e237ba03060509d9f0d541050f1ea085d8db3d63` | 8228 | `sha256:dd078b7c1d1d08d74775cfae726d58f71244e892e693f953348c36bdff090d1b` | 2027-03-08T10:18:44Z |
+| 48038376107 | `validation-log-e237ba03060509d9f0d541050f1ea085d8db3d63` | 5289 | `sha256:7a1d6b030ccd40fe83fc9efaf33f897c8b699f86a0a5fd029ab23c417586d058` | 2027-03-08T10:18:44Z |
