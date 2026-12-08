@@ -1097,15 +1097,15 @@ _ONE_WORD_KEY_ADMISSIONS_AFTER_D188 = {
     "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json": {
         "heavyweight": "D304",
     },
-    # D330 admitted the spread-rootcause record's one-word CPU flags as machine-provenance
+    # D337 admitted the spread-rootcause record's one-word CPU flags as machine-provenance
     # observations. They say which instruction-set flag was observed, never whether a hypothesis held.
     "docs/DINOV2-SPREADROOTCAUSE.json": {
-        "avx": "D330",
-        "avx2": "D330",
-        "avx512bw": "D330",
-        "avx512f": "D330",
-        "avx512vl": "D330",
-        "fma": "D330",
+        "avx": "D337",
+        "avx2": "D337",
+        "avx512bw": "D337",
+        "avx512f": "D337",
+        "avx512vl": "D337",
+        "fma": "D337",
     },
     "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json": {
         "a contradictory same attempt is detected": "D242",
