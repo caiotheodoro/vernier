@@ -62,15 +62,15 @@ def test_the_committed_rehearsal_is_the_shape_the_control_reads(rehearsal: dict[
 
 def test_the_committed_truth_is_the_openly_pinned_one(rehearsal: dict[str, Any]) -> None:
     """A retaken rehearsal fails here until these pins are reset in the open with it."""
-    assert wording.refusal_counts(rehearsal) == {"retain": (0, 4), "release": (1, 4), "withdraw": (0, 4)}
+    assert wording.refusal_counts(rehearsal) == {"retain": (1, 4), "release": (1, 4), "withdraw": (0, 4)}
     assert wording.refusals(rehearsal)["release"] == ["scripts/check_ci_observations.py"]
-    assert wording.refusals(rehearsal)["retain"] == []
+    assert wording.refusals(rehearsal)["retain"] == ["scripts/ci_held_owner_packet.py --check"]
     assert wording.refusals(rehearsal)["withdraw"] == []
 
 
 def test_zero_exits_under_retain_are_not_closed_states_not_passes(rehearsal: dict[str, Any]) -> None:
     states = wording.zero_exit_states(rehearsal)
-    assert len(states["retain"]) == 3
+    assert states["retain"] == ["scripts/check_ci_observations.py", "scripts/dinov2_owner_decision.py --check"]
     assert states["release"] == []
     assert states["withdraw"] == []
 
@@ -89,8 +89,8 @@ def test_the_canonical_summary_passes_its_own_lint(rehearsal: dict[str, Any]) ->
 
 def test_correct_mixed_wording_passes(rehearsal: dict[str, Any]) -> None:
     text = (
-        "after `release` the count is 1 of 4 gates refusing, and `withdraw` reaches 0 of 4; "
-        "scripts/check_ci_observations.py is the refusing gate.\n"
+        "after `retain` the count is 1 of 4 gates refusing, `release` also reaches 1 of 4, and `withdraw` reaches 0 of 4; "
+        "scripts/ci_held_owner_packet.py --check and scripts/check_ci_observations.py are the refusing gates.\n"
     )
     assert wording.wording_problems(text, rehearsal) == []
 
@@ -100,16 +100,17 @@ def test_a_contradicted_per_disposition_count_is_refused(rehearsal: dict[str, An
     assert any("no consistent reading" in problem for problem in wording.wording_problems(text, rehearsal))
 
 
-def test_counts_quoted_without_naming_the_refusing_gate_are_refused(rehearsal: dict[str, Any]) -> None:
-    text = "after `retain`, the rewrites and completion, 0 of 4 gates refuse, and the same holds for `withdraw`."
+def test_counts_quoted_without_naming_the_refusing_gates_are_refused(rehearsal: dict[str, Any]) -> None:
+    text = "after `retain`, the rewrites and completion, 1 of 4 gates refuse, `release` also reaches 1 of 4, and `withdraw` reaches 0 of 4."
     problems = wording.wording_problems(text, rehearsal)
     assert any("selective emphasis" in problem for problem in problems)
+    assert not any("no consistent reading" in problem for problem in problems)
 
 
-def test_the_same_counts_pass_once_the_refusing_gate_is_named(rehearsal: dict[str, Any]) -> None:
+def test_the_same_counts_pass_once_the_refusing_gates_are_named(rehearsal: dict[str, Any]) -> None:
     text = (
-        "after `retain`, the rewrites and completion, 0 of 4 gates refuse, and the same holds for `withdraw`. "
-        "Under `release`, scripts/check_ci_observations.py still refuses."
+        "after `retain`, the rewrites and completion, 1 of 4 gates refuse, `release` also reaches 1 of 4, and `withdraw` reaches 0 of 4. "
+        "Under `retain`, scripts/ci_held_owner_packet.py --check still refuses; under `release`, scripts/check_ci_observations.py still refuses."
     )
     assert wording.wording_problems(text, rehearsal) == []
 
