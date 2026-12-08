@@ -95,7 +95,7 @@ def test_the_waiver_owner_package_is_a_close_record_retaken_before_push_1() -> N
     assert record.files == cc.WAIVER_OWNER_PACKAGE
     assert "docs/HISTORY-WAIVER-FOLLOWUP.json" in record.reads
     assert phase.retakes == ("waiver-owner-package",)
-    assert keys.index("runbook-rehearsal") < keys.index("waiver-owner-package") < keys.index("push-1")
+    assert keys.index("runbook-rehearsal") < keys.index("waiver-owner-package") < keys.index("held-run-history-rehearsal") < keys.index("push-1")
     assert "waiver-owner-package" in cc.VALIDATE_HELD
     push = next(p for p in cc.ORDER if p.key == "push-1")
     assert "waiver-owner-package" in push.requires and "hf-plan" not in push.requires and "availability" not in push.requires
@@ -110,7 +110,7 @@ def test_the_scratch_end_to_end_rehearsal_refuses_the_continuation_and_restarts_
     assert found["waiver_owner_package_before_new_push_1"] is True
     assert found["ended_clean_on_scratch_remote"] is True
     walked = found["walked_after_repair"]
-    assert walked[:7] == ["space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "close-verifier-adversarial-audit", "push-1"]
+    assert walked[:8] == ["space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "held-run-history-rehearsal", "close-verifier-adversarial-audit", "push-1"]
     assert walked[-1] == "closed"
     assert _status() == before
 

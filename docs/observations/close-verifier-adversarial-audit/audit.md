@@ -20,6 +20,8 @@ The audit is procedural. It decides no owner question, closes no wave and moves 
 ## Focused freshness and consistency challenges
 
 - Held-run in-history rehearsal fresh: no; findings: 1.
+- Exact held-run rehearsal input drift: changed program input(s) `scripts/evidence_archive.py`; changed/added/removed report input(s) 0/0/0.
+- Held-run retake close-order phase encoded: yes; after upstream precondition(s) `post-delete-rehearsal`, `runbook-rehearsal`, `waiver-owner-package`: yes; before the audit that reads it: yes; rerun by this audit: no.
 - Boundary baseline corpus same as main report: yes; rules-1-22 corpus same: yes.
 - Boundary adoption provenance current: yes; relation: differs (disclosed immutable-history difference, not itself an incomplete retake); input digests all match: yes.
 - Owner-decision dossier is a close-chain record: yes; cascade gap: no.

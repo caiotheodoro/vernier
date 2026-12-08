@@ -24,6 +24,7 @@ import boundary_survivor_prototypes as proto  # noqa: E402
 import close_chain as cc  # noqa: E402
 import close_verifier_adversarial_audit as audit  # noqa: E402
 import close_verifier_audit_inputs as audit_inputs  # noqa: E402
+import ci_held_owner_packet as held_packet  # noqa: E402
 import fuzz_registered_boundaries as fuzz  # noqa: E402
 import owner_decision_dossier as dossier  # noqa: E402
 
@@ -173,6 +174,28 @@ def test_open_items_follow_the_tree_evidence_whichever_way_the_repairs_go() -> N
         "B4-cascade:owner-dossier-outside-close-chain",
     }
     assert set(report["open_items"]) <= allowed
+
+
+def test_the_heldrun_row_diagnoses_exact_drift_and_its_encoded_execution_scope() -> None:
+    """The audit exposes the packet's live drift comparison without pinning the transient stale state into the retake path."""
+    held = audit.build(_REPO)["held_run_owner_packet"]
+    live = held_packet.rehearsal_input_drift(_REPO)
+    summary = held["exact_input_drift_summary"]
+    assert held["input_drift"] == live
+    assert summary["changed_program_inputs"] == live["programs"]["changed"]
+    assert summary["added_program_inputs"] == live["programs"]["added"]
+    assert summary["removed_program_inputs"] == live["programs"]["removed"]
+    assert summary["changed_report_inputs"] == live["report_files"]["changed"]
+    assert summary["added_report_inputs"] == live["report_files"]["added"]
+    assert summary["removed_report_inputs"] == live["report_files"]["removed"]
+    assert held["input_drift"]["report_fingerprint_recorded"] is True
+    scope = held["execution_scope"]
+    assert scope["close_chain_phase_encoded"] is True
+    assert scope["upstream_rehearsal_preconditions"] == ["post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package"]
+    assert scope["after_every_upstream_precondition"] is True
+    assert scope["before_the_audit_that_reads_it"] is True
+    assert scope["heavy_rehearsal_rerun_by_this_audit"] == "no"
+    assert ("B2:held-run-history-rehearsal-stale" in audit.build(_REPO)["open_items"]) == (held["rehearsal_present"] and not held["fresh"])
 
 
 def test_the_boundary_row_uses_d246_provenance_not_verbatim_history() -> None:

@@ -61,13 +61,16 @@ PUSH2_FRESHNESS_GATE = ce.PUSH2_FRESHNESS_GATE
 PUSH3_FRESHNESS_GATE = ce.PUSH3_FRESHNESS_GATE
 
 # The dependency chain the lane is executed in: post-delete rehearsal, then the runbook and
-# owner package, then the pushes/snapshots/dossier/run-record/red-ledger/privacy/stamp/close
+# owner package, then the held-run in-history rehearsal, then the pre-push audit and the
+# pushes/snapshots/dossier/run-record/red-ledger/privacy/stamp/close
 # tail. Each pair must hold by position in the composed order; `why` is the operator-facing
 # reason the order may not invert.
 ORDERING_INVARIANTS: tuple[tuple[str, str, str], ...] = (
     ("content", "post-delete-rehearsal", "the removal rehearsal validates the tree the content phase left"),
     ("post-delete-rehearsal", "runbook-rehearsal", "the runbook rehearsal reads the post-delete rehearsal"),
     ("runbook-rehearsal", "waiver-owner-package", "the owner package is regenerated after the rehearsals it reads"),
+    ("waiver-owner-package", "held-run-history-rehearsal", "the held-run multi-clone retake is not allowed to jump the upstream waiver rehearsals and owner package"),
+    ("held-run-history-rehearsal", "close-verifier-adversarial-audit", "the cheap procedural audit is proven current after the rehearsal freshness it reports, before any head is exposed to hosted validation"),
     ("waiver-owner-package", "close-verifier-adversarial-audit", "the cheap procedural audit is proven current after the rehearsals, before any head is exposed to hosted validation"),
     ("close-verifier-adversarial-audit", "push-1", "the first pushed head validates with the adversarial close-evidence audit current"),
     ("waiver-owner-package", "push-1", "the first push carries the validate-held owner package"),

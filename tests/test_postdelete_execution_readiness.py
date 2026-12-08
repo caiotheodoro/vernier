@@ -158,7 +158,8 @@ def test_close_order_excerpt_is_the_real_close_order_prefix() -> None:
     rows = mod.record(_REPO)["close_order_excerpt"]
     assert [row["phase"] for row in rows] == [
         "content", "paper-read-accounts", "space-stats", "removal-patch",
-        "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "push-1",
+        "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package",
+        "held-run-history-rehearsal", "close-verifier-adversarial-audit", "push-1",
     ]
     positions = {phase.key: index for index, phase in enumerate(cc.ORDER, 1)}
     assert all(row["position"] == positions[row["phase"]] for row in rows)

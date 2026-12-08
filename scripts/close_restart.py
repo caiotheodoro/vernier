@@ -22,7 +22,9 @@ has to be recorded and ledgered. A repair that makes a record stale goes back to
 that retakes one of those records; if that is before `push-1`, the first push happens again.
 This file also puts the waiver owner package in that model: it reads the committed rehearsal,
 so a rehearsal retake silently stales it unless the close order retakes the package before any
-pushed head is asked to validate.
+pushed head is asked to validate. The held-run in-history rehearsal is likewise a close record:
+its measured retake is sequenced after that upstream waiver chain and before the pre-push audit
+that reports its freshness, never as a side path that jumps the queue.
 
     python3 scripts/close_restart.py check                  # pure: controls and this page
     python3 scripts/close_restart.py rehearse               # scratch git only; nothing here written

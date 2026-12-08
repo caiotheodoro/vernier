@@ -37,6 +37,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -366,6 +367,11 @@ def phase10_steps(
     )
 
 
+def closed_head_commands() -> tuple[tuple[str, ...], ...]:
+    """The offline closed-head checks, parsed from the close-chain authority rather than copied."""
+    return tuple(tuple(shlex.split(part.strip())) for part in cc.CLOSED.command.split("&&"))
+
+
 def candidate_steps(branch: str, *, remote: str, wait_minutes: float) -> tuple[Step, ...]:
     """Phases 16-19. The close command is idempotent and is never called for a red candidate."""
     return (
@@ -381,23 +387,7 @@ def candidate_steps(branch: str, *, remote: str, wait_minutes: float) -> tuple[S
             kind="commands",
         ),
         Step("push-3", (("git", "push", remote, f"HEAD:refs/heads/{branch}"),), kind="push"),
-        Step(
-            "closed",
-            (
-                ("make", "check-ci-record-close"),
-                ("make", "check-privacy-receipt", "CLOSE=1"),
-                ("make", "check-ci-red-history", "STRICT=1"),
-                ("make", "check-close-integration-checklist"),
-                ("make", "check-close-verifier-adversarial-audit"),
-                ("make", "check-paper-stamp"),
-                ("make", "waiver-chain-status"),
-                ("make", "check-owner-decision-dossier"),
-                ("make", "check-paper-read-accounts", "CLOSE=1"),
-                ("make", "check-close-verifier-adversarial-audit"),
-                ("make", "close-runs-witness"),
-                ("make", "check-close-integration-checklist"),
-            ),
-        ),
+        Step("closed", closed_head_commands()),
     )
 
 

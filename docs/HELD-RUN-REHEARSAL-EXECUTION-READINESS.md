@@ -12,9 +12,11 @@ The first commit is only a clean input commit. The second is the measured retake
 
 ## Close-order position
 
-Existing close-order phase for this retake: **no**. Integration-safe insertion: **immediately before close-verifier-adversarial-audit, after final content**.
+Existing close-order phase for this retake: **yes**. Integration-safe insertion: **already encoded as close-chain phase `held-run-history-rehearsal`: after `waiver-owner-package` and immediately before `close-verifier-adversarial-audit`**.
 
-the pre-push adversarial audit reads the rehearsal freshness, and the owner dossier byte-pins the rehearsal, packet and rendering; the retake is independent of the post-delete, runbook, waiver-owner, snapshot and continuity artifacts that precede the dossier.
+Upstream rehearsal preconditions in the encoded order: `post-delete-rehearsal`, `runbook-rehearsal`, `waiver-owner-package`.
+
+the pre-push adversarial audit reads the rehearsal freshness, and the owner dossier byte-pins the rehearsal, packet and rendering; the measured retake has no byte dependency on the waiver artifacts, but close execution is deliberately sequenced after the upstream post-delete and runbook rehearsals and the waiver owner package rather than allowing a second heavyweight path to jump the encoded order.
 
 ## Exact path contract
 
@@ -119,6 +121,7 @@ cat "$LOGDIR/close-chain-status-after.log"
 - refuse to start without git history, without a held run, without a v3 rehearsal marked NOT DECIDED, or after any owner disposition is written
 - refuse to start when python3 is not Python 3.11, because the committed gates are developed and checked under that version
 - refuse concurrent execution with a shell flock under .git; never run two multi-clone rehearsals together
+- refuse to start until the post-delete rehearsal, runbook rehearsal and waiver owner package all stand in the encoded close-chain order; this retake must not jump the upstream rehearsal queue even though it does not read those waiver artifacts byte for byte
 - do not execute the heavy command from --write, --check or --preflight
 - never use the network, never fetch the artifact again and never edit the receipt during the retake
 - do not regenerate the owner dossier in the bootstrap commit: it byte-pins the rehearsal file that commit deliberately removes; its stale intermediate state is explicit and is repaired in the retake commit
@@ -147,10 +150,12 @@ The procedure pins these files byte for byte. A change in one regenerates this p
 | path | SHA-256 |
 |---|---|
 | `Makefile` | `b1f88a78e71a0295a84bf313331c6b0817f66b3664fa369d89c313e958943bf7` |
-| `scripts/heldrun_rehearsal_execution_readiness.py` | `1f3a37590507747d6bad6d3328e513b53b799a309bb7848895fe59f43ca25ed6` |
+| `scripts/heldrun_rehearsal_execution_readiness.py` | `39efb83ea3bcba3d35c209da207a843d6b9c6431f00bf840ab2ce186704de1ea` |
 | `scripts/ci_held_owner_packet.py` | `e5e550ee0140234d4f40b6bdbd64698597f77712909575151c9c7ee584e651a4` |
 | `scripts/owner_decision_dossier.py` | `e5ef1f3331911ef2a990b6f574cb6e988f2e993281c7d69466ac2247bf294d9b` |
-| `scripts/close_chain.py` | `23afae456c44704f044b103eb0181724bee20502e697743fe1c69ef994681d66` |
+| `scripts/history_waiver_owner.py` | `8fbf80a381d5c9d0dbfad6f2f6747c89f6bc1c1f2c1f59056d19ebf1da03cdab` |
+| `scripts/waiver_owner_decision_package.py` | `cf17d13ff5aef34595217b9c0d3a22edc3fca3005cb4888eeb1eefe61f814d37` |
+| `scripts/close_chain.py` | `105601e52a41067987c0131c47dc562445dc2ed858be74a2672a24c247e29863` |
 | `scripts/dinov2_owner_decision.py` | `879405d44ee2b0df66794d345de2b2c8fc588987234f768ed9632f94c27c6b72` |
 | `scripts/check_ci_observations.py` | `f3dcce2a3d6e214eb754f9556e718521ef4d841e5f5abf0f66c52de0a06087e3` |
 | `scripts/dinov2_observations.py` | `054eb45c963feedf3824ba176461e3d6c78af8d7982ddae4a12c9530b1f74a45` |

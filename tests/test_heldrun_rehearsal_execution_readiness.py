@@ -93,14 +93,18 @@ def test_exact_path_contract_is_derived_from_the_real_packet_and_dossier_constan
     assert packet.RECEIPT not in contract["files_written_by_the_retake_commit"]
 
 
-def test_close_order_insertion_is_before_the_first_artifact_that_reads_the_rehearsal() -> None:
+def test_close_order_phase_is_encoded_after_upstream_rehearsals_and_before_the_audit() -> None:
     position = mod.close_order_position(_REPO)
     keys = [phase.key for phase in cc.ORDER]
-    assert position["existing_phase_for_this_retake"] == "no"
-    assert position["integration_safe_insertion"] == "immediately before close-verifier-adversarial-audit, after final content"
-    assert keys.index("close-verifier-adversarial-audit") < keys.index("owner-decision-dossier")
+    assert position["existing_phase_for_this_retake"] == "yes"
+    assert position["integration_safe_insertion"] == "already encoded as close-chain phase `held-run-history-rehearsal`: after `waiver-owner-package` and immediately before `close-verifier-adversarial-audit`"
+    assert position["upstream_rehearsal_preconditions"] == ["post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package"]
+    assert position["after_every_upstream_precondition"] == "yes"
+    assert position["before_the_audit_that_reads_it"] == "yes"
+    assert keys.index("waiver-owner-package") < keys.index("held-run-history-rehearsal") < keys.index("close-verifier-adversarial-audit") < keys.index("owner-decision-dossier")
+    assert position["held_run_history_rehearsal_position"] == keys.index("held-run-history-rehearsal") + 1
     assert position["close_verifier_adversarial_audit_position"] == keys.index("close-verifier-adversarial-audit") + 1
-    assert "owner dossier byte-pins" in position["why"]
+    assert "owner dossier byte-pins" in position["why"] and "deliberately sequenced after the upstream" in position["why"]
 
 
 def test_stage_verification_accepts_only_the_exact_staged_statuses(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -129,6 +133,11 @@ def test_preflight_reports_input_drift_without_running_the_rehearsal(monkeypatch
     monkeypatch.setattr(mod, "_git", fake_git)
     monkeypatch.setattr(ci_gate, "history_available", lambda root: None)
     monkeypatch.setattr(
+        mod,
+        "upstream_rehearsal_precondition_problems",
+        lambda root: {"post-delete-rehearsal": [], "runbook-rehearsal": [], "waiver-owner-package": []},
+    )
+    monkeypatch.setattr(
         packet,
         "rehearsal_input_drift",
         lambda root: {
@@ -143,6 +152,36 @@ def test_preflight_reports_input_drift_without_running_the_rehearsal(monkeypatch
     assert any("changed program input(s): scripts/evidence_archive.py" in note for note in notes)
     assert any("retake is needed" in note for note in notes)
     assert notes[-1].startswith(f"decision state: {packet.NOT_DECIDED}")
+
+
+def test_preflight_refuses_to_jump_upstream_rehearsal_preconditions(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(ci_gate, "history_available", lambda root: None)
+    monkeypatch.setattr(mod, "_git", lambda root, *args: SimpleNamespace(returncode=0, stdout="", stderr=""))
+    monkeypatch.setattr(
+        mod,
+        "upstream_rehearsal_precondition_problems",
+        lambda root: {
+            "post-delete-rehearsal": ["the removal edit changed since it was rehearsed"],
+            "runbook-rehearsal": ["the removal edit changed since it was rehearsed"],
+            "waiver-owner-package": [],
+        },
+    )
+    findings, notes = mod.preflight(_REPO)
+    assert any("upstream close-order precondition `post-delete-rehearsal` does not stand" in finding for finding in findings)
+    assert any("upstream close-order precondition `runbook-rehearsal` does not stand" in finding for finding in findings)
+    assert any("upstream close-order precondition `waiver-owner-package` stands" in note for note in notes)
+    assert any("retake the upstream rehearsal/package chain before this one" in finding for finding in findings)
+
+
+def test_upstream_preconditions_use_the_upstream_records_own_lightweight_checks() -> None:
+    import history_waiver_owner as waiver_rehearsals
+    import waiver_owner_decision_package as waiver_package
+
+    found = mod.upstream_rehearsal_precondition_problems(_REPO)
+    assert set(found) == {"post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package"}
+    assert found["post-delete-rehearsal"] == waiver_rehearsals.post_delete_rehearsal_problems(_REPO)
+    assert found["runbook-rehearsal"] == waiver_rehearsals.runbook_rehearsal_problems(_REPO)
+    assert found["waiver-owner-package"] == waiver_package.check(_REPO)
 
 
 def test_the_package_stores_no_live_rehearsal_state_that_success_would_falsify() -> None:

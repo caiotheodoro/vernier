@@ -7,6 +7,7 @@ GitHub says both `completed` and `success`. Nothing here contacts GitHub.
 from __future__ import annotations
 
 import os
+import shlex
 import subprocess
 import sys
 from collections.abc import Mapping
@@ -201,6 +202,8 @@ def test_the_automation_never_pushes_a_candidate_or_closed_head_with_stale_close
     keys = [step.key for step in after]
     assert keys.index("ci-record-close") < keys.index("push-3-freshness-gate") < keys.index("push-3")
     assert after[keys.index("push-3-freshness-gate")].commands == (("make", "close-push-check", "PUSH=push-3"),)
+    assert ("make", "check-ci-held-owner-packet") in after[keys.index("closed")].commands
+    assert " && ".join(shlex.join(command) for command in after[keys.index("closed")].commands) == cc.CLOSED.command
 
 
 def _git(repo: Path, *args: str) -> str:

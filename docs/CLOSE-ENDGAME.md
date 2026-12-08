@@ -18,7 +18,7 @@ The restart phase is computed by `scripts/close_restart.py` from the observed pu
 - correct phase now: `content`
 - resume after the content repair at: `space-stats`
 - restart kind: `wide`
-- retake phases after content: `space-stats`, `waiver-owner-package`, `snapshots`, `hf-plan-continuity`, `owner-decision-dossier`, `privacy-absence`, `paper-stamp`, `ci-record-close`, `ci-record-close-stamp`
+- retake phases after content: `space-stats`, `waiver-owner-package`, `held-run-history-rehearsal`, `close-verifier-adversarial-audit`, `snapshots`, `hf-plan-continuity`, `owner-decision-dossier`, `close-verifier-adversarial-audit-after-ledger`, `privacy-absence`, `paper-stamp`, `ci-record-close`, `ci-record-close-stamp`
 
 A narrow repair resumes at `ci-runs-record` rather than skipping ahead: the red run that caused the recovery is permanent pushed evidence and still has to be recorded and ledgered. A wide repair resumes at the first stale retake phase; when that phase precedes `push-1`, the first push is a new pushed head too.
 
@@ -51,7 +51,7 @@ After a narrow forward repair, the order is:
 
 The wide order is the whole close order, not a shortcut:
 
-`content` → `paper-read-accounts` → `space-stats` → `removal-patch` → `post-delete-rehearsal` → `runbook-rehearsal` → `waiver-owner-package` → `close-verifier-adversarial-audit` → `push-1` → `snapshots` → `hf-plan-continuity` → `owner-decision-dossier` → `wait-finished-and-classified(push-1)` → `ci-runs-record` → `ci-red-ledger` → `close-verifier-adversarial-audit-after-ledger` → `close-runs-settled` → `close-integration-checklist` → `privacy-absence` → `paper-stamp` → `push-2-freshness-gate` → `push-2` → `wait-completed-success(push-2)` → `ci-record-close` → `ci-record-close-stamp` → `push-3-freshness-gate` → `push-3` → `closed`
+`content` → `paper-read-accounts` → `space-stats` → `removal-patch` → `post-delete-rehearsal` → `runbook-rehearsal` → `waiver-owner-package` → `held-run-history-rehearsal` → `close-verifier-adversarial-audit` → `push-1` → `snapshots` → `hf-plan-continuity` → `owner-decision-dossier` → `wait-finished-and-classified(push-1)` → `ci-runs-record` → `ci-red-ledger` → `close-verifier-adversarial-audit-after-ledger` → `close-runs-settled` → `close-integration-checklist` → `privacy-absence` → `paper-stamp` → `push-2-freshness-gate` → `push-2` → `wait-completed-success(push-2)` → `ci-record-close` → `ci-record-close-stamp` → `push-3-freshness-gate` → `push-3` → `closed`
 
 ## Refusal controls held by programs
 

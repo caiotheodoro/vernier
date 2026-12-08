@@ -92,14 +92,9 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         ("close-integration-checklist", "close-verifier-adversarial-audit-after-ledger"),
         ("close-verifier-adversarial-audit-after-ledger", "close-integration-checklist"),
         ("close-verifier-adversarial-audit-after-ledger", "close-runs-settled"),
-        # The adversarial audit reads none of the pre-push offline records. Its pre-push retake
-        # may therefore trade places with them, and they with it, but it may not cross push-1:
-        # the pushed head is expected to validate with the audit current.
-        ("close-verifier-adversarial-audit", "paper-read-accounts"),
-        ("close-verifier-adversarial-audit", "space-stats"),
-        ("close-verifier-adversarial-audit", "removal-patch"),
-        ("close-verifier-adversarial-audit", "post-delete-rehearsal"),
-        ("close-verifier-adversarial-audit", "runbook-rehearsal"),
+        # The pre-push adversarial audit is no longer free across the upstream records: the
+        # held-run rehearsal phase writes the rehearsal the audit reads, so the audit must stay
+        # after that phase and may not cross push-1.
         # The owner dossier may move across the run-record, ledger, ledger-moved artifacts and
         # offline settled gate, whose writes it does not read — but only later, never earlier
         # than the snapshots and continuity record it hash-pins, and never across the privacy
@@ -110,13 +105,13 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         ("owner-decision-dossier", "close-runs-settled"),
         ("owner-decision-dossier", "close-integration-checklist"),
         # The owner package reads the post-delete rehearsal, not the runbook's own record, so the
-        # package, audit and runbook may trade places before push-1. The stricter push-1 requirement
-        # means none is free across that push or at any later point in the order.
-        ("runbook-rehearsal", "close-verifier-adversarial-audit"),
+        # package and runbook may still trade places inside their upstream envelope. The stricter
+        # push-1 requirement means neither is free across that push or at any later point in the order.
         ("runbook-rehearsal", "waiver-owner-package"),
-        ("waiver-owner-package", "close-verifier-adversarial-audit"),
         ("waiver-owner-package", "post-delete-rehearsal"),
     }, sorted(free)
+    assert not any(move[0] == "held-run-history-rehearsal" for move in free)
+    assert not any(move[0] == "close-verifier-adversarial-audit" and keys.index(move[1]) < keys.index("held-run-history-rehearsal") for move in free)
 
 
 def test_a_tolerance_removed_is_a_violation_so_no_tolerance_is_idle() -> None:
@@ -132,7 +127,7 @@ def test_impact_follows_a_retake_to_what_it_writes() -> None:
     entry = cc.impact(["docs/DECISIONS.md"])
     # the page accounts read the decision log (a read in the ledger names its entry), and their phase
     # rewrites the handoff's statement about the candidate record, so the removal patch follows
-    assert entry["redo"][:8] == ["paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "close-verifier-adversarial-audit", "snapshots"]
+    assert entry["redo"][:9] == ["paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "held-run-history-rehearsal", "close-verifier-adversarial-audit", "snapshots"]
     assert "close-verifier-adversarial-audit-after-ledger" in entry["redo"]
     assert {"hf-plan", "availability"} <= set(entry["stale"]) and "hf-plan" not in entry["stale_directly"]
     assert entry["pushes_after"] == ["push-1", "push-2", "push-3"]
@@ -166,6 +161,29 @@ def test_the_owner_package_is_a_close_record_and_reads_the_rehearsal_not_the_run
     impact = cc.impact([wodp.LIVE_RECORD])
     assert "waiver-owner-package" in impact["stale_directly"]
     assert impact["redo"][:2] == ["runbook-rehearsal", "waiver-owner-package"]
+
+
+def test_the_heldrun_rehearsal_is_a_close_record_after_its_upstream_rehearsals() -> None:
+    """Wave-24 B2: the retake is deliberately downstream of the waiver rehearsal chain and upstream of the audit that reads it."""
+    import ci_held_owner_packet as packet
+
+    record = cc.BY_RECORD["held-run-history-rehearsal"]
+    phase = next(p for p in cc.ORDER if p.key == "held-run-history-rehearsal")
+    keys = [p.key for p in cc.ORDER]
+    assert record.files == (packet.REHEARSAL, packet.RECORD, packet.RENDERING) == cc.HELD_RUN_HISTORY_REHEARSAL
+    assert set(packet.REHEARSAL_INPUT_FILES) <= set(record.reads)
+    assert packet.RECEIPT in record.reads
+    assert "docs/observations/ci-runs/**" in record.reads and "docs/observations/ci-runs-held/**" in record.reads
+    assert record.gate == "make check-ci-held-owner-packet"
+    assert phase.requires == ("post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package")
+    assert phase.retakes == ("held-run-history-rehearsal", "owner-decision-dossier")
+    assert keys.index("waiver-owner-package") < keys.index("held-run-history-rehearsal") < keys.index("close-verifier-adversarial-audit") < keys.index("push-1")
+    assert "held-run-history-rehearsal" in cc.VALIDATE_HELD and "held-run-history-rehearsal" in cc.PRE_PUSH_VALIDATE_HELD
+    assert "make check-ci-held-owner-packet" in cc.CLOSED.command
+    assert {"heldrun-rehearsal-never-retaken", "heldrun-rehearsal-before-upstream-rehearsals", "heldrun-rehearsal-after-the-audit-that-reads-it"} <= {control.key for control in cc.CONTROLS}
+    impact = cc.impact(["scripts/evidence_archive.py"])
+    assert impact["stale_directly"]["held-run-history-rehearsal"] == ["scripts/evidence_archive.py"]
+    assert impact["redo"][:2] == ["held-run-history-rehearsal", "close-verifier-adversarial-audit"]
 
 
 def test_the_owner_decision_dossier_is_a_post_snapshot_close_record_without_a_privacy_hash_circle() -> None:
@@ -258,7 +276,9 @@ def test_close_chain_status_asks_the_owner_packages_own_gate(monkeypatch: pytest
     monkeypatch.setattr(cc, "_ask", ask)
     found = cc.standings(_ROOT)
     assert ("scripts/waiver_owner_decision_package.py", "--check") in calls
+    assert ("scripts/ci_held_owner_packet.py", "--check") in calls
     assert found["waiver-owner-package"] == []
+    assert found["held-run-history-rehearsal"] == []
 
 
 def test_the_close_writes_are_the_residue_both_closed_head_gates_tolerate() -> None:
