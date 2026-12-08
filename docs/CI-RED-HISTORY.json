@@ -2485,6 +2485,64 @@
       "taken_at_commit": "f7ab494008d3ee6429f1b52ce4b5837b64424cce",
       "unfinished": [],
       "workflow": ".github/workflows/ci.yml"
+    },
+    {
+      "attempt_times": [],
+      "concluded_otherwise": 311,
+      "concluded_success": 65,
+      "earlier_readings_asked_again": [
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T07:30:09Z",
+          "of_them_listed_now": 207,
+          "runs_it_read_on_its_history": 207,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "e16a99585bafa23cfd2b4d0e7560f224201e295e"
+        },
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T13:29:45Z",
+          "of_them_listed_now": 217,
+          "runs_it_read_on_its_history": 217,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "52d81ac7e3e8b4956aa5e893aaf51387f8163cd8"
+        },
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T14:13:56Z",
+          "of_them_listed_now": 218,
+          "runs_it_read_on_its_history": 218,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "21d551adaa40eea5ae2b4c075b5163e9a96095d3"
+        }
+      ],
+      "green_on_a_later_attempt": [],
+      "listing": {
+        "http_status": 200,
+        "pages_read": 5,
+        "runs_read": 413,
+        "state": "read to the end",
+        "total_runs": 413
+      },
+      "newest_run_created_at": "2026-12-08T06:11:50Z",
+      "observed_at": "2026-12-08T06:19:01Z",
+      "red_runs_added": [],
+      "red_runs_already_held": 311,
+      "repository": "caiotheodoro/vernier",
+      "runs_of_the_commit_itself": [],
+      "runs_on_other_commits": 37,
+      "runs_on_this_history": 376,
+      "runs_since_previous_observation": {
+        "commits": 2,
+        "previous_observation": {
+          "observed_at": "2026-12-08T06:09:36Z",
+          "taken_at_commit": "f7ab494008d3ee6429f1b52ce4b5837b64424cce"
+        },
+        "runs": []
+      },
+      "taken_at_commit": "bc58cbcb66737b230043e00d49d5ca3520ce3064",
+      "unfinished": [],
+      "workflow": ".github/workflows/ci.yml"
     }
   ],
   "red_runs": [
