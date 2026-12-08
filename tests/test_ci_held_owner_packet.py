@@ -477,7 +477,9 @@ def test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history
     stored = _rehearsal()["dispositions"]
     held_files = sorted(p.name for p in (_REPO / obs.HELD_DIR / _HELD).iterdir())
     assert stored["retain"]["changed_by_the_step"] == [] and stored["retain"]["changed_further_by_the_rewrites"] == []
-    assert all(v["exit_code"] == 0 for v in stored["retain"]["gates_after_the_rewrites"].values())
+    retain_rewrites = stored["retain"]["gates_after_the_rewrites"]
+    assert retain_rewrites["scripts/ci_held_owner_packet.py --check"]["exit_code"] == 1
+    assert all(v["exit_code"] == 0 for command, v in retain_rewrites.items() if command != "scripts/ci_held_owner_packet.py --check")
     assert stored["withdraw"]["changed_by_the_step"] == sorted([*[f"D  {obs.HELD_DIR}/{_HELD}/{name}" for name in held_files], f"D  {obs.HELD_DIR}/{obs.HELD_RECORD}"])
     assert stored["release"]["changed_by_the_step"] == sorted(
         [*[f"R  {obs.HELD_DIR}/{_HELD}/{name} -> {obs.RUNS_DIR}/{_HELD}/{name}" for name in held_files], f"D  {obs.HELD_DIR}/{obs.HELD_RECORD}"]
@@ -508,7 +510,10 @@ def test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_st
         assert set(stored[name]["rewrites"]) == {" ".join(c) for c in packet.REHEARSAL_REWRITES}
     assert stored["release"]["gates_after_completion"]["scripts/check_ci_observations.py"]["exit_code"] == 1
     assert stored["withdraw"]["gates_after_completion"]["scripts/check_ci_observations.py"]["exit_code"] == 0
-    assert stored["retain"]["completion_steps"] == [] and all(v["exit_code"] == 0 for v in stored["retain"]["gates_after_completion"].values())
+    retain_final = stored["retain"]["gates_after_completion"]
+    assert stored["retain"]["completion_steps"] == []
+    assert retain_final["scripts/ci_held_owner_packet.py --check"]["exit_code"] == 1
+    assert all(v["exit_code"] == 0 for command, v in retain_final.items() if command != "scripts/ci_held_owner_packet.py --check")
 
 
 def test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused(tmp_path: Path) -> None:
