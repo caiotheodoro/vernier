@@ -25,6 +25,7 @@ _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_ROOT / "scripts"))
 
 import check_registered_boundaries as gate  # noqa: E402
+import compact_json  # noqa: E402
 import fuzz_registered_boundaries as fuzz  # noqa: E402
 import registered_boundary_heldout_2 as heldout_lists_2  # noqa: E402
 
@@ -291,17 +292,26 @@ def test_the_baseline_corpus_has_no_missing_or_extra_mutant_keys(report: dict[st
 
 def test_the_rules_1_22_corpus_has_no_missing_or_extra_mutant_keys(report: dict[str, Any]) -> None:
     before_path = _ROOT / _BEFORE_JSON
-    before = json.loads(before_path.read_text())
+    before = compact_json.load_with_standing(before_path)
     assert before_path.stat().st_size <= 1 << 20, "the dated comparison is release evidence; compact JSON keeps it inside the tracked-file cap"
-    assert json.dumps(before, indent=0, sort_keys=True, separators=(",", ":")) + "\n" == before_path.read_text()
+    assert compact_json.compact_text(before_path.read_text()) == before_path.read_text()
     _assert_no_missing_or_extra_mutant_keys(report, before, "the rules-1-22 comparison")
 
 
 def test_the_rules_1_22_json_is_losslessly_compacted_under_the_tracked_file_cap() -> None:
-    """D253. The comparison stays ordinary JSON, but its insignificant whitespace is not tracked."""
+    """D253, extended when the unmutated-tree list itself crossed the cap.
+
+    The file stays ordinary standalone JSON. Its `standing_findings` rows are inverted into
+    reason-to-paths form, not dropped; loading reconstructs the original sorted list exactly,
+    and recompacting that reconstruction reproduces the committed bytes.
+    """
     raw = (_ROOT / _BEFORE_JSON).read_text()
     assert len(raw.encode()) <= 1 << 20
-    assert raw == json.dumps(json.loads(raw), sort_keys=True, indent=0, separators=(",", ":")) + "\n"
+    assert raw == compact_json.compact_text(raw)
+    stored = json.loads(raw)
+    assert stored["standing_findings"]["format"] == compact_json.STANDING_FORMAT
+    before = compact_json.load_with_standing(_ROOT / _BEFORE_JSON)
+    assert compact_json.compact_standing_by_reason_text(json.dumps(before)) == raw
 
 
 def test_the_baseline_is_the_same_corpus_against_an_earlier_gate(report: dict[str, Any], baseline: dict[str, Any]) -> None:
@@ -441,7 +451,9 @@ def test_the_second_lists_were_committed_alone_after_rule_23_and_are_unedited() 
 # record. D243 changed only the same key table for the wave-16 red-run rehearsal. Neither second list writes
 # into either record; those entries say the same two things. D283 accounts for the wave-20 admission of the
 # preserved post-delete negative evidence record under rule 19; neither second list writes into that record.
-_GATE_SINCE_THE_SECOND_LISTS = ("89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b", "D283")
+# D314 accounts for the wave-23 heavyweight environment contract admission in the same way; neither second
+# list writes into that record either.
+_GATE_SINCE_THE_SECOND_LISTS = ("332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b", "D314")
 
 
 def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it(report: dict[str, Any]) -> None:
@@ -547,7 +559,7 @@ def test_control_accounting_names_missing_stale_and_wrongly_directed_controls() 
 
 
 def test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against() -> None:
-    before = json.loads((_ROOT / _BEFORE_JSON).read_text())
+    before = compact_json.load_with_standing(_ROOT / _BEFORE_JSON)
     now = json.loads((_ROOT / fuzz.REPORT_JSON).read_text())
     assert before["gate_rev"] == _BEFORE_REV
     assert [m["id"] for m in before["mutants"]] == [m["id"] for m in now["mutants"]]
@@ -660,7 +672,7 @@ def test_the_earlier_gates_do_not_have_rule_24() -> None:
     list for all records refuses them, as it refuses this record's control: its list has none of the
     record's keys, so the refusal is for the key and says nothing of the place."""
     baseline = json.loads((_ROOT / _BASELINE_JSON).read_text())
-    before = json.loads((_ROOT / _BEFORE_JSON).read_text())
+    before = compact_json.load_with_standing(_ROOT / _BEFORE_JSON)
     if _has_commit(_BEFORE_REV):
         assert "DATED_BOOLEAN_POSITIONS" not in _git("show", f"{_BEFORE_REV}:scripts/check_registered_boundaries.py")
     for earlier, outcome in ((baseline, "passed"), (before, "refused")):

@@ -90,9 +90,7 @@
     "source_sha256": "79dd99369dd27a1d7c4459a2b98a83bf458146130b7bf03caa15a8524e2a9fb5",
     "verdict": "needs-fix"
   },
-  "open_items": [
-    "B3:registered-boundary-retake-incomplete"
-  ],
+  "open_items": [],
   "owner_decision_dossier_cascade": {
     "cascade_gap": false,
     "close_chain_records_whose_files_the_dossier_reads": {
@@ -130,26 +128,26 @@
   },
   "registered_boundary": {
     "adoption_figures": {
-      "mutants_in_generated_sentence": 1888,
+      "mutants_in_generated_sentence": 1905,
       "provenance": {
         "current": true,
-        "current_mutants": 1888,
+        "current_mutants": 1905,
         "error": null,
         "historical_mutants": 1773,
         "input_digest_relations": {
           "attack_lists": "matches",
           "candidates": "matches",
-          "fuzz_report": "differs",
+          "fuzz_report": "matches",
           "fuzzer": "matches",
-          "gate": "differs",
-          "survivors_report": "differs"
+          "gate": "matches",
+          "survivors_report": "matches"
         },
-        "input_digests_all_match": false,
+        "input_digests_all_match": true,
         "json_current": true,
         "json_present": true,
         "markdown_current": true,
         "markdown_present": true,
-        "mutant_count_delta": 115,
+        "mutant_count_delta": 132,
         "relation": "differs",
         "schema": "vernier.boundary_adoption_provenance/1",
         "semantics": "D246: the historical decision paragraph is immutable; a differs relation is disclosed provenance, not by itself an incomplete retake."
@@ -157,23 +155,23 @@
     },
     "baseline_comparison": {
       "gate_differs_from_main": true,
-      "ids_missing_from_comparison": 154,
-      "ids_only_in_comparison": 137,
-      "mutant_rows": 1764,
-      "same_corpus_in_order": false
+      "ids_missing_from_comparison": 0,
+      "ids_only_in_comparison": 0,
+      "mutant_rows": 1781,
+      "same_corpus_in_order": true
     },
     "main_report": {
       "mutant_rows": 1781,
       "non_control_mutants": 1710,
       "survivor_rows": 132
     },
-    "retake_incomplete": true,
+    "retake_incomplete": false,
     "rules_1_22_comparison": {
       "gate_differs_from_main": true,
-      "ids_missing_from_comparison": 154,
-      "ids_only_in_comparison": 137,
-      "mutant_rows": 1764,
-      "same_corpus_in_order": false
+      "ids_missing_from_comparison": 0,
+      "ids_only_in_comparison": 0,
+      "mutant_rows": 1781,
+      "same_corpus_in_order": true
     }
   },
   "schema": "vernier.close-verifier-adversarial-audit/2",
