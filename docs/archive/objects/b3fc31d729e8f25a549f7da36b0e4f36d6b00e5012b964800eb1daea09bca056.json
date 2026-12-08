@@ -1,0 +1,268 @@
+{
+  "artifacts": [
+    {
+      "created_at": "2026-12-08T06:14:22Z",
+      "digest": "sha256:d01a5544d1dc6444090c6d87827e1f1638c6640e13411f90928aa9256d3488fb",
+      "expired": false,
+      "expires_at": "2027-03-08T06:11:51Z",
+      "id": 16140996665,
+      "name": "ci-provenance-1c0bcc8430ca5cc874e62eb260955eb6a4c95491",
+      "size_in_bytes": 8207
+    },
+    {
+      "created_at": "2026-12-08T06:14:23Z",
+      "digest": "sha256:1f1249501e43a53ca0200addaa05f22034fd52cc39f1bd3ec070c42264310ee5",
+      "expired": false,
+      "expires_at": "2027-03-08T06:11:51Z",
+      "id": 16141391672,
+      "name": "validation-log-1c0bcc8430ca5cc874e62eb260955eb6a4c95491",
+      "size_in_bytes": 3877
+    }
+  ],
+  "jobs": [
+    {
+      "completed_at": "2026-12-08T06:14:48Z",
+      "conclusion": "success",
+      "id": 147253269331,
+      "name": "history",
+      "started_at": "2026-12-08T06:11:53Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "success",
+          "name": "privacy gate (work tree and full history)"
+        },
+        {
+          "conclusion": "success",
+          "name": "secret scan (work tree and full history)"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job"
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-08T06:12:25Z",
+      "conclusion": "failure",
+      "id": 147253268966,
+      "name": "space",
+      "started_at": "2026-12-08T06:11:54Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run npm ci"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run npm run build"
+        },
+        {
+          "conclusion": "success",
+          "name": "release hygiene on the built Space"
+        },
+        {
+          "conclusion": "failure",
+          "name": "the built Space is the bytes the publish plan names"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "install what staging and loading the package need"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "the publish package rebuilds offline as the plan's bytes"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "the rebuilt package verifies"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "the upload path, dry, issues the plan's commits and sends nothing"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "every dataset config in the package loads as the committed record says"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job"
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-08T06:14:26Z",
+      "conclusion": "failure",
+      "id": 147253269377,
+      "name": "validate",
+      "started_at": "2026-12-08T06:11:54Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run python -m pip install --upgrade pip"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt"
+        },
+        {
+          "conclusion": "success",
+          "name": "freeze gate (manifest, and no frozen path or registered record changed since the base)"
+        },
+        {
+          "conclusion": "success",
+          "name": "the workflow still covers what it must (triggers, required steps, hardening)"
+        },
+        {
+          "conclusion": "success",
+          "name": "ppi surface stage record (an observation, never a verdict)"
+        },
+        {
+          "conclusion": "failure",
+          "name": "make validate (self-attributing validation log)"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "deterministic artifacts, and the DINOv2 re-extraction against the committed features"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "nothing the gates ran left the tree changed"
+        },
+        {
+          "conclusion": "success",
+          "name": "provenance record"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        },
+        {
+          "conclusion": "success",
+          "name": "validation log artifact"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job"
+        }
+      ]
+    }
+  ],
+  "log_excerpts": [
+    {
+      "job": "space",
+      "job_id": 147253268966,
+      "log_bytes": 20902,
+      "log_lines": 252,
+      "log_sha256": "2dbe33b5820bbf44ea7159d945e7f7b1d43421b51208a4aad9d55ebf4c52a205",
+      "matched": [],
+      "pattern": "(^|\\s)(FAILED|ERROR) tests/|=+ .*\\d+ (failed|passed).* in [0-9.]+s|make(\\[\\d+\\])?: \\*\\*\\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)"
+    },
+    {
+      "job": "validate",
+      "job_id": 147253269377,
+      "log_bytes": 161550,
+      "log_lines": 1326,
+      "log_sha256": "2ac50c37af856a12d970054630f4a955fa986275d136905da96e828e95408c50",
+      "matched": [
+        {
+          "line": 1232,
+          "text": "2026-12-08T06:14:20.7067893Z ERROR tests/test_runbook_closeorder_conditional.py"
+        },
+        {
+          "line": 1235,
+          "text": "2026-12-08T06:14:20.9804341Z make: *** [Makefile:77: test] Error 2"
+        }
+      ],
+      "pattern": "(^|\\s)(FAILED|ERROR) tests/|=+ .*\\d+ (failed|passed).* in [0-9.]+s|make(\\[\\d+\\])?: \\*\\*\\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)"
+    }
+  ],
+  "repository": "caiotheodoro/vernier",
+  "retrieved_utc": "2026-12-08T09:47:08Z",
+  "run": {
+    "conclusion": "failure",
+    "created_at": "2026-12-08T06:11:50Z",
+    "event": "push",
+    "head_branch": "hillclimb/w24/vernier-runbook-rehearsal-closeorder-conditional",
+    "head_sha": "1c0bcc8430ca5cc874e62eb260955eb6a4c95491",
+    "html_url": "https://github.com/caiotheodoro/vernier/actions/runs/48000225734",
+    "id": 48000225734,
+    "path": ".github/workflows/ci.yml",
+    "run_attempt": 1,
+    "run_number": 413,
+    "status": "completed",
+    "updated_at": "2026-12-08T06:14:48Z"
+  },
+  "schema": "vernier.evidence_archive.ci_run.v1"
+}

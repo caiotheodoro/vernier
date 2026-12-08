@@ -1,0 +1,59 @@
+{
+  "archive_object": null,
+  "archive_refusal": "evidence-archive: the artifact GitHub served is not acceptable under rule 15; nothing written (first failure: validate.log is not canonical validation-log-v2: last line is not `validation-log-v2 rc=... end=...`)",
+  "artifact_metadata": {
+    "archive_download_url": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16153812739/zip",
+    "created_at": "2026-12-08T09:32:25Z",
+    "digest": "sha256:e8db17de678b97a3eea5fbc96f411c911bef678589848298f5664dd59da858c2",
+    "expired": false,
+    "expires_at": "2027-03-08T08:47:06Z",
+    "id": 16153812739,
+    "name": "validation-log-e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+    "node_id": "MDg6QXJ0aWZhY3QxNjE1MzgxMjczOQ==",
+    "size_in_bytes": 5297,
+    "updated_at": "2026-12-08T09:32:25Z",
+    "url": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16153812739",
+    "workflow_run": {
+      "head_branch": "hillclimb/w24-integrated-vernier",
+      "head_repository_id": 1357525278,
+      "head_sha": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+      "id": 48022881658,
+      "repository_id": 1357525278
+    }
+  },
+  "expected_artifact_name": "validation-log-e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+  "matching_artifacts_in_listing": 1,
+  "negative_evidence_meaning": "a rule-15 refusal means the served bytes are not acceptable canonical validation-log evidence; it is not validation success and the bytes are not archived",
+  "outcome": "refused-rule15",
+  "recorded_utc": "2026-12-08T09:54:04Z",
+  "run": {
+    "conclusion": "failure",
+    "head_branch": "hillclimb/w24-integrated-vernier",
+    "head_sha": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+    "id": 48022881658,
+    "status": "completed",
+    "validate_job": {
+      "conclusion": "cancelled",
+      "status": "completed"
+    }
+  },
+  "schema": "vernier.finalrun-48022881658-completion-ledger.v1.validation-artifact-outcome",
+  "served_zip": {
+    "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16153812739/zip",
+    "member": {
+      "bytes": 24709,
+      "lines": 257,
+      "name": "validate.log",
+      "sha256": "9f7af16c8e00c17c54dd46429c40d533b9d2f27fd36bac9882978dc13d48b2de"
+    },
+    "member_text": {
+      "first_line": "validation-log-v2 start=2026-12-08T08:49:13Z head=e4e4588b8c37f099ebd2997a7b29e67968bc5acc python=Python 3.11.18 python_executable=/opt/hostedtoolcache/Python/3.11.18/x64/bin/python cwd=/home/runner/work/vernier/vernier worktree=clean command=make validate",
+      "last_line": "tests/test_ppi_surface_independence.py .........................         [ 65%]"
+    },
+    "rule15_internal_errors": [
+      "validate.log is not canonical validation-log-v2: last line is not `validation-log-v2 rc=... end=...`"
+    ],
+    "zip_bytes": 5297,
+    "zip_sha256": "e8db17de678b97a3eea5fbc96f411c911bef678589848298f5664dd59da858c2"
+  }
+}
