@@ -2,7 +2,7 @@
   "authority_inputs": [
     {
       "path": "Makefile",
-      "sha256": "5416089042c3ed82aa8ac4d1357b9fb3d5d6fa1a25d2c53acc3185ea2810dca5"
+      "sha256": "6fcaf338d13670d6407665a172f18f9fb29b830dc209a308da8a3b6feb47f9f3"
     },
     {
       "path": "docs/observations/waiver-rehearsal/d178-full-run.json",

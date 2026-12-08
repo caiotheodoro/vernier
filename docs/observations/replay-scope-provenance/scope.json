@@ -1,0 +1,106 @@
+{
+  "generated_by": "scripts/check_deterministic_artifacts.py introspected by scripts/replay_scope_provenance.py",
+  "n5_boundary": "passing this control is not validation-green evidence: it proves only that the heavyweight exclusions are present, slow, digest-pinned and prose-carried; it says nothing about whether the h2 replays or the DINOv2 re-extraction would agree if run, and no positive fixed point anywhere in this repository is hosted validation evidence",
+  "pinned_heavyweight_members": [
+    {
+      "argv": [
+        "scripts/h2_design_effect.py",
+        "--replay",
+        "--sample",
+        "S10k-U",
+        "--n",
+        "10000",
+        "--out",
+        "data/h2_design_effect.S10k-U.json"
+      ],
+      "argv_sha256": "5a5c0d92581e2ade373aecf9851173a403cad1e3199e9d0509bea28d183e1187",
+      "kind": "generator",
+      "name": "h2-replay-S10k-U",
+      "outputs": [
+        "data/h2_design_effect.S10k-U.json"
+      ],
+      "outputs_sha256": "292956c913d78036b31464b12a55bf8628775a872f7f4492747a1744f6aeb0a0",
+      "slow": true
+    },
+    {
+      "argv": [
+        "scripts/h2_design_effect.py",
+        "--replay",
+        "--sample",
+        "S10k-S",
+        "--n",
+        "10000",
+        "--out",
+        "data/h2_design_effect.S10k-S.json"
+      ],
+      "argv_sha256": "fbd42eb9644bd2c25edf8a4e35ea49212c976af149222f80b6731dc37a87a460",
+      "kind": "generator",
+      "name": "h2-replay-S10k-S",
+      "outputs": [
+        "data/h2_design_effect.S10k-S.json"
+      ],
+      "outputs_sha256": "6189d2fde4bcf878b2084fc4443ce310495797f8c69eaf60a0c001ed76e09308",
+      "slow": true
+    },
+    {
+      "argv": [
+        "scripts/check_dinov2_reextraction.py"
+      ],
+      "argv_sha256": "8c9111da30226ae280aedda725c1ab6e3340d7b3a7876c07f6c40d98c94f5ff6",
+      "kind": "numeric",
+      "name": "dinov2-reextraction",
+      "outputs": [],
+      "outputs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "slow": true
+    }
+  ],
+  "plain_pass": {
+    "loudly_skipped_in_plain_pass": [
+      "dinov2-reextraction",
+      "h2-replay-S10k-S",
+      "h2-replay-S10k-U"
+    ],
+    "non_slow_generator_count": 21,
+    "non_slow_generators": [
+      "agreement",
+      "card",
+      "cluster-posthoc",
+      "coverage-caveat",
+      "deff-jackknife-coverage",
+      "fixtures",
+      "h6-all-labels",
+      "h6-diagnostics",
+      "judge-error-dependence",
+      "margin",
+      "net-overcall",
+      "paper-tables",
+      "posthoc-companion",
+      "ppi-coverage",
+      "ppi-coverage-profile",
+      "ppi-coverage-surface",
+      "rater-review-sensitivity",
+      "registered-boundaries",
+      "space-stats",
+      "uncertainty",
+      "v2-manifests"
+    ],
+    "non_slow_numeric_checks": [
+      "h6-predictions-replay"
+    ]
+  },
+  "prose_pins": [
+    {
+      "file": "docs/REPRODUCTION.md",
+      "phrase": "The registered H2 records can be recomputed offline from their committed judge\nresponses with `make h2-replay` (minutes per arm)",
+      "phrase_sha256": "7f477485d386c0dd03b3a85b2f2a46e89cdd7eb6f55a37cb8a093bfc6b4bc440",
+      "present": true
+    },
+    {
+      "file": "docs/REPRODUCTION.md",
+      "phrase": "`python3 scripts/check_dinov2_reextraction.py` re-runs the backbone over the network",
+      "phrase_sha256": "c94adf5472df54fda06f9b39ef983d60bce003995e65ef7096f576e9ec6d7219",
+      "present": true
+    }
+  ],
+  "schema": "vernier.replay-scope-provenance/1"
+}
