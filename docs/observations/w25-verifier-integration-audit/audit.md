@@ -8,15 +8,13 @@ The audited range recomputes as 33 commits, 8 merges, 95 files, 12345 insertions
 
 ## Red hosted validation posture
 
-All ten named wave-25 worker runs are faithfully carried in the red ledger as failure/cancelled rows: **yes**; none is green. The strict ledger facts match the verifier: **yes**.
+All ten named wave-25 worker runs are faithfully carried in the red ledger as failure/cancelled rows: **yes**; none is green. The strict ledger facts match the verifier: **no**.
 
-The older dated CI-runs record still has point-in-time rows superseded by the later red ledger; this is horizon skew, not a current contradiction or close-order completion:
-- run `48029939878` on `hillclimb/w25/vernier-runbook-rehearsal-closeorder-conditional`: dated record `in_progress`, later ledger `failure`
-- run `48032109432` on `hillclimb/w25/vernier-redartifact-48016553768-archive-accretion`: dated record `in_progress`, later ledger `failure`
+No in-progress wave-25 worker rows remain in the dated CI-runs record for the named runs.
 
 ## Evidence accretion sufficiency
 
-The wave-24 pre-ledger artifact is byte-identical to its content-addressed name: **yes**. The final run's noncanonical log remains outside the archive under `refused-rule15`. Wave-24 citations neither held nor declared absent: **0**. This is sufficient internal evidence accounting, never green validation. Wave-25 canonical archive closure remains future debt: integration report archived **no**, verifier report archived **no**.
+The wave-24 pre-ledger artifact is byte-identical to its content-addressed name: **yes**. The final run's noncanonical log remains outside the archive under `refused-rule15`. Wave-24 citations neither held nor declared absent: **0**. This is sufficient internal evidence accounting, never green validation. Wave-25 canonical archive closure remains future debt: integration report archived **yes**, verifier report archived **yes**.
 
 ## Close-order dependency correctness
 

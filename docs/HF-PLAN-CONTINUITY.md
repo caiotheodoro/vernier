@@ -6,7 +6,7 @@ committed plan or computed from a git blob. No build ran to write this file, the
 and nothing was uploaded.
 
 Covers 28 committed plan(s) on the first-parent history, through the plan committed in
-`796e9dd59452` (built from `b4f11d827b61`,
+`87e68f2e7f27` (built from `b4f11d827b61`,
 package `sha256:67e0e05afefe53fb5c6231b3aca0fa648a0d5a7da8e91c7e8978e117555b3950`). A plan committed later is not covered until this file is retaken.
 
 ## Every plan was a dry run
@@ -25,7 +25,7 @@ are not an observation of the Hub now (`make hf-plan`, `make availability`).
 
 | | old plan | new plan |
 |---|---|---|
-| committed in | `7a11b1b15b29` | `796e9dd59452` |
+| committed in | `7a11b1b15b29` | `87e68f2e7f27` |
 | built from | `e4e4588b8c37` | `b4f11d827b61` |
 | observed at | 2026-12-08T09:30:05Z | 2026-12-08T12:52:45Z |
 | package digest | `sha256:e06f8be6691f128ca11023da8084e00ce0ec629af932933737c727d35ca920d9` | `sha256:67e0e05afefe53fb5c6231b3aca0fa648a0d5a7da8e91c7e8978e117555b3950` |
@@ -47,7 +47,7 @@ Unexplained Space differences: none.
 - `92414c3e5389` → `724dab0db410`: the Space was built at each plan's tree and each build was,
   file for file, the bytes its plan names (`docs/observations/hf-plan-continuity/space-build-2d2a3a206115.json`, `docs/observations/hf-plan-continuity/space-build-a78e464f8bb8.json`; node v24.22.2).
   Between the two builds 8 file(s) have the same bytes and 1 differ (`data/stats.json`); that is the set of paths the two plans differ in.
-- `7a11b1b15b29` → `796e9dd59452`: the Space was built at each plan's tree and each build was,
+- `7a11b1b15b29` → `87e68f2e7f27`: the Space was built at each plan's tree and each build was,
   file for file, the bytes its plan names (`docs/observations/hf-plan-continuity/space-build-e4e4588b8c37.json`, `docs/observations/hf-plan-continuity/space-build-b4f11d827b61.json`; node v24.22.2).
   Between the two builds 8 file(s) have the same bytes and 1 differ (`data/stats.json`); that is the set of paths the two plans differ in.
 
@@ -84,7 +84,7 @@ bytes are the same under another is what CI's `space` job observes, on the plan 
 | `a73c58f006ea` | `0bb5acdf398a` | `data/stats.json` | none | none | 0 | none | none | none |
 | `8104946be5b9` | `530cf1b012df` | none | none | none | 0 | none | none | none |
 | `7a11b1b15b29` | `e4e4588b8c37` | `data/stats.json` | none | none | 0 | none | none | none |
-| `796e9dd59452` | `b4f11d827b61` | `data/stats.json` | none | none | 0 | none | none | none |
+| `87e68f2e7f27` | `b4f11d827b61` | `data/stats.json` | none | none | 0 | none | none | none |
 
 Dataset and model differences are listed and not attributed: those trees are exports, and
 `make check-hf-publish` holds the current plan to a fresh export.

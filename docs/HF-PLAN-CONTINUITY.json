@@ -65,7 +65,7 @@
    "observed_at": "2026-12-08T12:53:07Z",
    "paths_not_the_plans_bytes": [],
    "plan_built_from_commit": "b4f11d827b61c192adc3b5fddb030d969a6268ed",
-   "plan_commit": "796e9dd59452acc23ec4684b72ec4afc3dcbafb6",
+   "plan_commit": "87e68f2e7f271b6ca6b25905c820ea3f9433351b",
    "plan_package_digest": "sha256:67e0e05afefe53fb5c6231b3aca0fa648a0d5a7da8e91c7e8978e117555b3950",
    "sha256": "ebd678cf0b97ce519bb0b6c5932165b63d83edcfd11bc33c7a37656afa7be981"
   },
@@ -161,7 +161,7 @@
     "fonts/GeistMono-Regular.woff2",
     "index.html"
    ],
-   "to_plan_commit": "796e9dd59452acc23ec4684b72ec4afc3dcbafb6"
+   "to_plan_commit": "87e68f2e7f271b6ca6b25905c820ea3f9433351b"
   }
  ],
  "revisions": [
@@ -792,7 +792,7 @@
    "observed_at": "2026-12-08T12:52:45Z",
    "package_digest": "sha256:67e0e05afefe53fb5c6231b3aca0fa648a0d5a7da8e91c7e8978e117555b3950",
    "plan_blob": "b2bb6ece759b8da9f5b02509253263fc5cc1b989",
-   "plan_commit": "796e9dd59452acc23ec4684b72ec4afc3dcbafb6",
+   "plan_commit": "87e68f2e7f271b6ca6b25905c820ea3f9433351b",
    "plan_schema": 2,
    "space_build": {
     "node": "v24.22.2",
@@ -811,7 +811,7 @@
   "built_from_commit": "b4f11d827b61c192adc3b5fddb030d969a6268ed",
   "package_digest": "sha256:67e0e05afefe53fb5c6231b3aca0fa648a0d5a7da8e91c7e8978e117555b3950",
   "plan_blob": "b2bb6ece759b8da9f5b02509253263fc5cc1b989",
-  "plan_commit": "796e9dd59452acc23ec4684b72ec4afc3dcbafb6"
+  "plan_commit": "87e68f2e7f271b6ca6b25905c820ea3f9433351b"
  },
  "transitions": [
   {
@@ -2568,7 +2568,7 @@
     }
    },
    "to_built_from_commit": "b4f11d827b61c192adc3b5fddb030d969a6268ed",
-   "to_plan_commit": "796e9dd59452acc23ec4684b72ec4afc3dcbafb6"
+   "to_plan_commit": "87e68f2e7f271b6ca6b25905c820ea3f9433351b"
   }
  ],
  "unexplained_space_differences": []

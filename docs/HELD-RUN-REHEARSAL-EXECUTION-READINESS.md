@@ -149,15 +149,15 @@ The procedure pins these files byte for byte. A change in one regenerates this p
 
 | path | SHA-256 |
 |---|---|
-| `Makefile` | `b83bbc0e0ca779ebe9482bb3b12aefbde615405fa2c83032a08d20973f553dd2` |
+| `Makefile` | `d389a981a0add862fea9541e0b75283696954cd03ff91727c9d2942d7faf5e26` |
 | `scripts/heldrun_rehearsal_execution_readiness.py` | `39efb83ea3bcba3d35c209da207a843d6b9c6431f00bf840ab2ce186704de1ea` |
 | `scripts/ci_held_owner_packet.py` | `e5e550ee0140234d4f40b6bdbd64698597f77712909575151c9c7ee584e651a4` |
 | `scripts/owner_decision_dossier.py` | `e5ef1f3331911ef2a990b6f574cb6e988f2e993281c7d69466ac2247bf294d9b` |
 | `scripts/history_waiver_owner.py` | `8fbf80a381d5c9d0dbfad6f2f6747c89f6bc1c1f2c1f59056d19ebf1da03cdab` |
 | `scripts/waiver_owner_decision_package.py` | `cf17d13ff5aef34595217b9c0d3a22edc3fca3005cb4888eeb1eefe61f814d37` |
-| `scripts/close_chain.py` | `105601e52a41067987c0131c47dc562445dc2ed858be74a2672a24c247e29863` |
+| `scripts/close_chain.py` | `d0c6d828d682efb5f7c89087f37e7f892f4466ca64fa96790750295cb9e9f1c5` |
 | `scripts/dinov2_owner_decision.py` | `879405d44ee2b0df66794d345de2b2c8fc588987234f768ed9632f94c27c6b72` |
-| `scripts/check_ci_observations.py` | `f3dcce2a3d6e214eb754f9556e718521ef4d841e5f5abf0f66c52de0a06087e3` |
-| `scripts/dinov2_observations.py` | `054eb45c963feedf3824ba176461e3d6c78af8d7982ddae4a12c9530b1f74a45` |
+| `scripts/check_ci_observations.py` | `59597561b8af0289ce51cd0a2375bcfd324e7352cdba77d8048b4c018aa42897` |
+| `scripts/dinov2_observations.py` | `2dae0d56e80ea16a7914448a2a41db94c67be80ac3ce2a7a125905c153c3dd23` |
 | `scripts/evidence_archive.py` | `6b720c3801fbc8313a6657a0ab7dc20d57f01078b9ee3eeb6e7267918b81080f` |
 | `scripts/check_dinov2_reextraction.py` | `4c9c237b30881aac94dc7408f3eba8bd87d887b5732ebdba87039f4b0bd9b99c` |

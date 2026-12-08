@@ -2,7 +2,7 @@
  "authority_inputs": [
   {
    "path": "Makefile",
-   "sha256": "b83bbc0e0ca779ebe9482bb3b12aefbde615405fa2c83032a08d20973f553dd2"
+   "sha256": "d389a981a0add862fea9541e0b75283696954cd03ff91727c9d2942d7faf5e26"
   },
   {
    "path": "scripts/heldrun_rehearsal_execution_readiness.py",
@@ -26,7 +26,7 @@
   },
   {
    "path": "scripts/close_chain.py",
-   "sha256": "105601e52a41067987c0131c47dc562445dc2ed858be74a2672a24c247e29863"
+   "sha256": "d0c6d828d682efb5f7c89087f37e7f892f4466ca64fa96790750295cb9e9f1c5"
   },
   {
    "path": "scripts/dinov2_owner_decision.py",
@@ -34,11 +34,11 @@
   },
   {
    "path": "scripts/check_ci_observations.py",
-   "sha256": "f3dcce2a3d6e214eb754f9556e718521ef4d841e5f5abf0f66c52de0a06087e3"
+   "sha256": "59597561b8af0289ce51cd0a2375bcfd324e7352cdba77d8048b4c018aa42897"
   },
   {
    "path": "scripts/dinov2_observations.py",
-   "sha256": "054eb45c963feedf3824ba176461e3d6c78af8d7982ddae4a12c9530b1f74a45"
+   "sha256": "2dae0d56e80ea16a7914448a2a41db94c67be80ac3ce2a7a125905c153c3dd23"
   },
   {
    "path": "scripts/evidence_archive.py",

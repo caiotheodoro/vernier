@@ -173,7 +173,7 @@
     },
     {
       "path": "scripts/close_chain.py",
-      "sha256": "105601e52a41067987c0131c47dc562445dc2ed858be74a2672a24c247e29863"
+      "sha256": "d0c6d828d682efb5f7c89087f37e7f892f4466ca64fa96790750295cb9e9f1c5"
     },
     {
       "path": "scripts/heldrun_rehearsal_execution_readiness.py",

@@ -120,45 +120,21 @@
     "all_ten_worker_runs_faithfully_red": true,
     "all_ten_worker_runs_in_red_ledger": true,
     "any_worker_run_green": false,
-    "ci_runs_record_observed_at": "2026-12-08T09:39:51Z",
+    "ci_runs_record_observed_at": "2026-12-08T12:47:23Z",
     "classification": "all ten named wave-25 worker validations are red or cancelled in the later strict ledger, so none is hosted-green evidence; two in-progress rows in the older dated CI-runs record are horizon skew superseded by that ledger, not contradictory current status and not close-order run-record completion",
-    "dated_ci_record_rows_superseded_by_later_red_ledger": [
-      {
-        "branch": "hillclimb/w25/vernier-runbook-rehearsal-closeorder-conditional",
-        "conclusion": null,
-        "later_red_ledger_conclusion": "failure",
-        "run_id": 48029939878,
-        "status": "in_progress"
-      },
-      {
-        "branch": "hillclimb/w25/vernier-redartifact-48016553768-archive-accretion",
-        "conclusion": null,
-        "later_red_ledger_conclusion": "failure",
-        "run_id": 48032109432,
-        "status": "in_progress"
-      }
-    ],
-    "integrated_final_head_run_present_in_ledger": false,
+    "dated_ci_record_rows_superseded_by_later_red_ledger": [],
+    "integrated_final_head_run_present_in_ledger": true,
     "latest_observation": {
-      "observed_at": "2026-12-08T11:25:04Z",
+      "observed_at": "2026-12-08T12:54:27Z",
       "red_runs_added": [
-        48029939878,
-        48032109432,
-        48032364451,
-        48033828604,
-        48033924029,
-        48034135756,
-        48034662097,
-        48035060925,
-        48035780718,
-        48038376107
+        48050750295
       ],
-      "runs_on_this_history": 396,
-      "runs_read": 436,
-      "taken_at_commit": "5bb533a1e6c07fd7989c8138c5f49911b746cf02",
+      "runs_on_this_history": 397,
+      "runs_read": 438,
+      "taken_at_commit": "b50feef2a9161e6f191cc1a16016099d9b25e297",
       "unfinished": []
     },
-    "matches_verifier_strict_red_facts": true,
+    "matches_verifier_strict_red_facts": false,
     "runs": [
       {
         "branch": "hillclimb/w25/vernier-space-publishplan-bytepin-environmentdrift-repair",
@@ -508,8 +484,8 @@
     "wave24_citation_rows": 1,
     "wave24_citations_neither_held_nor_declared_not_held": 0,
     "wave24_validate_log_artifact_backings": 2,
-    "wave25_integration_report_archived": false,
+    "wave25_integration_report_archived": true,
     "wave25_report_accretion_due_now": false,
-    "wave25_verifier_report_archived": false
+    "wave25_verifier_report_archived": true
   }
 }

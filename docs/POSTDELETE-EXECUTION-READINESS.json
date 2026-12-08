@@ -2,7 +2,7 @@
   "authority_inputs": [
     {
       "path": "Makefile",
-      "sha256": "b83bbc0e0ca779ebe9482bb3b12aefbde615405fa2c83032a08d20973f553dd2"
+      "sha256": "d389a981a0add862fea9541e0b75283696954cd03ff91727c9d2942d7faf5e26"
     },
     {
       "path": "docs/observations/waiver-rehearsal/d178-full-run.json",
@@ -62,11 +62,11 @@
     },
     {
       "path": "scripts/heavyweight_environment_contract.py",
-      "sha256": "bcff8bcdc51b25881a270723b8f7607bf0a95a17b4e60021d6c960e99ed4eb20"
+      "sha256": "a9db4fdefc75c6a411857c11e6ac2dcf492ea06104202f3a38042253dc143ad0"
     },
     {
       "path": "scripts/close_chain.py",
-      "sha256": "105601e52a41067987c0131c47dc562445dc2ed858be74a2672a24c247e29863"
+      "sha256": "d0c6d828d682efb5f7c89087f37e7f892f4466ca64fa96790750295cb9e9f1c5"
     },
     {
       "path": "scripts/history_waiver_followup.py",
@@ -134,7 +134,7 @@
     },
     {
       "path": "scripts/snapshot_claims.py",
-      "sha256": "da6c4d48eb0e99450e763f7ce1aac739cc67a6cb402abfaa788d23e1f489ce6b"
+      "sha256": "3542ed9234a60a4d333ff557be339fe55b4836bb65611a83a218235e46f9cf43"
     },
     {
       "path": "scripts/history_waiver_owner.py",
@@ -142,11 +142,11 @@
     },
     {
       "path": "scripts/check_ci_observations.py",
-      "sha256": "f3dcce2a3d6e214eb754f9556e718521ef4d841e5f5abf0f66c52de0a06087e3"
+      "sha256": "59597561b8af0289ce51cd0a2375bcfd324e7352cdba77d8048b4c018aa42897"
     },
     {
       "path": "scripts/dinov2_observations.py",
-      "sha256": "054eb45c963feedf3824ba176461e3d6c78af8d7982ddae4a12c9530b1f74a45"
+      "sha256": "2dae0d56e80ea16a7914448a2a41db94c67be80ac3ce2a7a125905c153c3dd23"
     },
     {
       "path": "scripts/dinov2_owner_decision.py",

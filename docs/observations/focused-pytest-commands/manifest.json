@@ -225,21 +225,21 @@
           "static_test_function_count": 24
         },
         {
-          "bytes": 23670,
+          "bytes": 25066,
           "path": "tests/test_close_automation.py",
-          "sha256": "ae104b58ebc5be4357817d93dd68d75e11507cfd1f4ad3c0b95ce48c67a3a07c",
+          "sha256": "f8f9e10ef4815bc7e254c66b70a840ec11842d78a4b89bf1a2b10148a028ed42",
           "static_test_function_count": 19
         },
         {
-          "bytes": 35652,
+          "bytes": 36022,
           "path": "tests/test_close_chain.py",
-          "sha256": "bd1a4f294d7a2b7ca54b350a7b0715d7e03cac3a039414f0756e3bd707aa21c6",
+          "sha256": "e8a12575988871b784bd0a8a4dfc9420ba2110d58de3484a1121da3b4136ff51",
           "static_test_function_count": 31
         },
         {
-          "bytes": 9566,
+          "bytes": 9641,
           "path": "tests/test_close_integration_checklist.py",
-          "sha256": "9e3787bf4fb8c559df42f0c6d507f19f237378e91aa1de1573c124e60027ccf5",
+          "sha256": "ab3635c2ae11eb7a8055114175c83e7b1e5077a9b988f92485ba4d929f19b390",
           "static_test_function_count": 18
         },
         {
@@ -249,9 +249,9 @@
           "static_test_function_count": 10
         },
         {
-          "bytes": 19629,
+          "bytes": 20399,
           "path": "tests/test_close_verifier_adversarial_audit.py",
-          "sha256": "3e707b42fcf8660f312ca9445df879fe867d72c3cb320c0466d56a1189c76d4f",
+          "sha256": "0e94c6385651313d7ce8e2c7563b745a28912727b471880b843df38ea8dd7abb",
           "static_test_function_count": 19
         },
         {
@@ -297,9 +297,9 @@
           "static_test_function_count": 34
         },
         {
-          "bytes": 3333,
+          "bytes": 4517,
           "path": "tests/test_runbook_closeorder_conditional.py",
-          "sha256": "16acbf71ae05ba58190d086d17f503b76557e8127328bf6383127db73c3121db",
+          "sha256": "c1b350a3e6d0f5b9ee5e5182b64c29b652cda8af7d72c1f034628a7fa95450d5",
           "static_test_function_count": 5
         },
         {
@@ -367,21 +367,21 @@
           "static_test_function_count": 24
         },
         {
-          "bytes": 23670,
+          "bytes": 25066,
           "path": "tests/test_close_automation.py",
-          "sha256": "ae104b58ebc5be4357817d93dd68d75e11507cfd1f4ad3c0b95ce48c67a3a07c",
+          "sha256": "f8f9e10ef4815bc7e254c66b70a840ec11842d78a4b89bf1a2b10148a028ed42",
           "static_test_function_count": 19
         },
         {
-          "bytes": 35652,
+          "bytes": 36022,
           "path": "tests/test_close_chain.py",
-          "sha256": "bd1a4f294d7a2b7ca54b350a7b0715d7e03cac3a039414f0756e3bd707aa21c6",
+          "sha256": "e8a12575988871b784bd0a8a4dfc9420ba2110d58de3484a1121da3b4136ff51",
           "static_test_function_count": 31
         },
         {
-          "bytes": 9566,
+          "bytes": 9641,
           "path": "tests/test_close_integration_checklist.py",
-          "sha256": "9e3787bf4fb8c559df42f0c6d507f19f237378e91aa1de1573c124e60027ccf5",
+          "sha256": "ab3635c2ae11eb7a8055114175c83e7b1e5077a9b988f92485ba4d929f19b390",
           "static_test_function_count": 18
         },
         {
@@ -391,9 +391,9 @@
           "static_test_function_count": 10
         },
         {
-          "bytes": 19629,
+          "bytes": 20399,
           "path": "tests/test_close_verifier_adversarial_audit.py",
-          "sha256": "3e707b42fcf8660f312ca9445df879fe867d72c3cb320c0466d56a1189c76d4f",
+          "sha256": "0e94c6385651313d7ce8e2c7563b745a28912727b471880b843df38ea8dd7abb",
           "static_test_function_count": 19
         },
         {
@@ -445,9 +445,9 @@
           "static_test_function_count": 34
         },
         {
-          "bytes": 3333,
+          "bytes": 4517,
           "path": "tests/test_runbook_closeorder_conditional.py",
-          "sha256": "16acbf71ae05ba58190d086d17f503b76557e8127328bf6383127db73c3121db",
+          "sha256": "c1b350a3e6d0f5b9ee5e5182b64c29b652cda8af7d72c1f034628a7fa95450d5",
           "static_test_function_count": 5
         },
         {
