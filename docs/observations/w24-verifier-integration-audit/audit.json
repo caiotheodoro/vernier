@@ -19,10 +19,10 @@
       "B2:held-run-history-rehearsal-stale"
     ],
     "close_order_positions": {
-      "ci-red-ledger": 14,
-      "ci-runs-record": 13,
+      "ci-red-ledger": 15,
+      "ci-runs-record": 14,
       "post-delete-rehearsal": 5,
-      "privacy-absence": 18
+      "privacy-absence": 19
     },
     "close_order_positions_have_rehearsal_before_record_before_ledger": true,
     "input_next_required_phase": "post-delete-rehearsal",
@@ -64,9 +64,9 @@
   },
   "generated_by": "python3 scripts/w24_verifier_integration_audit.py --write",
   "hosted_validate_failure": {
-    "artifact_archived": false,
+    "artifact_archived": true,
     "artifact_digest": "f3ee70ce0c1d49cbae8e1fc2e10fee825e408fcc7a3170765e68d4268bfb2436",
-    "classification": "the only completed wave-24 integration validation in the pinned input is red exact-head evidence; until its artifact is archived the detailed 18-failure taxonomy is verifier-backed input rather than independently reproducible repository bytes",
+    "classification": "the only completed wave-24 integration validation in the pinned input is red exact-head evidence; its artifact is now archived byte-for-byte, so the detailed 18-failure taxonomy is reproducible from committed bytes without making the run less red",
     "counts_by_file": {
       "tests/test_check_release_metadata.py": 1,
       "tests/test_ci_held_owner_packet.py": 8,
@@ -76,7 +76,7 @@
       "tests/test_history_waiver_owner.py": 2,
       "tests/test_snapshot_freshness.py": 2
     },
-    "detailed_taxonomy_reproducible_from_committed_bytes": false,
+    "detailed_taxonomy_reproducible_from_committed_bytes": true,
     "failure_count_sum": 18,
     "summary": {
       "failed": 18,
@@ -194,16 +194,12 @@
   "open_items": [
     "B1:no-green-exact-head-validation-exists-and-final-head-run-cannot-be-green",
     "B2:close-order-execution-still-stopped-before-post-delete-rehearsal",
-    "B3:wave24-red-evidence-accretion-incomplete",
     "W24-A1:archive-pass-is-internal-consistency-not-wave24-evidence-completeness",
     "W24-A2:integration-time-red-rows-are-not-close-record-or-ledger-phase-completion",
-    "N1:integration-report-focused-pytest-command-manifests-absent",
     "N2:mirror-alternates-hygiene-remains-environmental-debt",
     "N3:offline-reproduction-excludes-h2-and-dinov2-heavyweight-scope",
     "N4:evidence-preserving-whitespace-noise-remains-scoped-not-cleaned",
-    "N5:positive-static-fixed-points-are-not-validation-green-evidence",
-    "W24-A3:preledger-validation-log-artifact-not-yet-committed-so-18-failure-taxonomy-is-input-backed-not-tree-backed",
-    "W24-A4:wave24-integration-and-verifier-reports-not-yet-archived"
+    "N5:positive-static-fixed-points-are-not-validation-green-evidence"
   ],
   "positive_evidence_boundaries": {
     "all_eight_accepted_lane_heads_are_ancestors": true,
@@ -295,19 +291,21 @@
   ],
   "wave24_red_evidence_accretion": {
     "archive_check_passed_in_verifier_input": true,
-    "classification": "the archive gate can pass as an internal-consistency and scoped-closure check while wave-24 accretion is incomplete; the wave-24 reports, pre-ledger artifact and final-run evidence are not all archived, and the committed handoff openly says the archive predates this integration, so the pass must not be read as evidence completeness",
+    "classification": "wave-24 evidence accretion is complete under the archive's rules, but the archive gate remains internal-consistency evidence rather than green validation; the committed handoff openly says the archive predates this integration, so the pass must not be read as evidence completeness for the merged tree",
+    "complete_under_archive_rules": true,
     "final_artifact_in_manifest_by_run": false,
-    "final_in_ci_runs": false,
-    "final_in_red_ledger": false,
+    "final_artifact_rule15_refusal_recorded": true,
+    "final_in_ci_runs": true,
+    "final_in_red_ledger": true,
     "final_run_id": 48022881658,
     "handoff_archive_predates_integration_visible": true,
-    "preledger_artifact_in_manifest_by_digest": false,
-    "preledger_artifact_in_manifest_by_run": false,
-    "preledger_artifact_object_bytes_present": false,
-    "preledger_in_ci_runs": false,
+    "preledger_artifact_in_manifest_by_digest": true,
+    "preledger_artifact_in_manifest_by_run": true,
+    "preledger_artifact_object_bytes_present": true,
+    "preledger_in_ci_runs": true,
     "preledger_in_red_ledger": true,
     "preledger_run_id": 48016553768,
-    "wave24_integration_report_object_bytes_present": false,
-    "wave24_verifier_report_object_bytes_present": false
+    "wave24_integration_report_object_bytes_present": true,
+    "wave24_verifier_report_object_bytes_present": true
   }
 }

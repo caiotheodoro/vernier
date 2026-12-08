@@ -17,8 +17,8 @@ Recorded observation: 66 passed, 0 failed, attributed to `w24-independent-verifi
 
 Files:
 
-- `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `3e27095361cfb171c251b3fd74b84a14b055b58837d3072745380bba7de53f14`)
-- `tests/test_validation_log_hosted_artifact.py` (`7` static test functions, sha256 `a87f462fb5c7f62cf48ad580625f6bc61579d0878c66ae665707a83fa3e19bee`)
+- `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `0fbd463783d666e6363c44455286d570878a8e7f7a76d124fe75c74485def616`)
+- `tests/test_validation_log_hosted_artifact.py` (`7` static test functions, sha256 `c7fbfc68af28507852108a42823af2b4e1699fd63c08ffffce517cef9bda99b8`)
 - `tests/test_postdelete_negative_evidence.py` (`14` static test functions, sha256 `e0e9e165eb5621682a80190549e9069aa2ca315b6304e1e44dfe2cba17c6a511`)
 - `tests/test_held_run_report_wording.py` (`17` static test functions, sha256 `f70a68d6bebd5c9517f54bdbecde1b516cb84db659187ea2c7253020530e74c1`)
 - `tests/test_boundary_adoption_package.py` (`19` static test functions, sha256 `f72f40d4c8aba32636425c4b7a676082b79b71e1b85725e9cf70048e0b6de0af`)
@@ -81,7 +81,7 @@ No execution result is recorded in this manifest for this batch; running the com
 
 Files:
 
-- `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `3e27095361cfb171c251b3fd74b84a14b055b58837d3072745380bba7de53f14`)
+- `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `0fbd463783d666e6363c44455286d570878a8e7f7a76d124fe75c74485def616`)
 
 ## Historical claims deliberately not reconstructed
 

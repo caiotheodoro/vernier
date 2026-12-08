@@ -34,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import check_deterministic_artifacts as deterministic  # noqa: E402
 import compact_json  # noqa: E402
+import focused_pytest_command_manifest as focused_manifest  # noqa: E402
 
 INPUT = "docs/observations/w24-verifier-integration-audit/w24-verifier-input.json"
 OUT_JSON = "docs/observations/w24-verifier-integration-audit/audit.json"
@@ -50,6 +51,7 @@ WAVE20_BASE = "8104946be5b91b0400ca157ff956a7d3e8ae935b"
 PRELEDGER_RUN = 48016553768
 FINAL_RUN = 48022881658
 PRELEDGER_HEAD = "ea24883a2c5fe17b4dea75d368e1c04d4a1830b3"
+FINAL_ARTIFACT_OUTCOME = "docs/observations/finalrun-48022881658-completion-ledger/validation-artifact-outcome.json"
 EXPECTED_BLOCKING = {"B1", "B2", "B3"}
 EXPECTED_NONBLOCKING = {"N1", "N2", "N3", "N4", "N5"}
 EXPECTED_ACCEPTED_HEADS = (
@@ -291,6 +293,28 @@ def red_evidence_surface(root: Path, found: dict[str, Any]) -> dict[str, Any]:
     artifact_by_digest = {str(e.get("sha256")): e for e in entries}
     artifact_by_run = {int((e.get("run") or {}).get("id") or 0): e for e in entries}
     pre_digest = found["preledger_hosted_run"]["artifact"]["digest_sha256"]
+    preledger_artifact_present = pre_digest in artifact_by_digest and (root / "docs/archive/objects" / f"{pre_digest}.zip").is_file()
+    final_in_ci_runs = _mentions_run(ci_runs, FINAL_RUN)
+    final_in_red_ledger = _mentions_run(red, FINAL_RUN)
+    outcome_path = root / FINAL_ARTIFACT_OUTCOME
+    final_outcome: dict[str, Any] = json.loads(outcome_path.read_text()) if outcome_path.is_file() else {}
+    final_rule15_refusal_recorded = (
+        final_outcome.get("outcome") == "refused-rule15"
+        and int((final_outcome.get("run") or {}).get("id") or 0) == FINAL_RUN
+        and final_outcome.get("archive_object") is None
+        and "not acceptable canonical validation-log evidence" in str(final_outcome.get("negative_evidence_meaning"))
+    )
+    complete_under_archive_rules = (
+        preledger_artifact_present
+        and final_in_ci_runs
+        and final_in_red_ledger
+        and final_rule15_refusal_recorded
+    )
+    classification = (
+        "wave-24 red-evidence accretion is complete under the archive's rules: the pre-ledger artifact is archived byte-for-byte, the final run is recorded and ledgered as failure, and the final served log's rule-15 refusal is recorded without archiving noncanonical bytes; this is evidence accounting only, not green validation"
+        if complete_under_archive_rules
+        else "the completed pre-ledger run is red hosted validation evidence and is already red-ledgered, but neither its served artifact nor the final-head run's evidence is fully accreted; the final run was still unfinished at the verifier horizon and must not be silently dropped once finished"
+    )
     return {
         "preledger_run_id": PRELEDGER_RUN,
         "final_run_id": FINAL_RUN,
@@ -299,10 +323,12 @@ def red_evidence_surface(root: Path, found: dict[str, Any]) -> dict[str, Any]:
         "preledger_artifact_in_manifest_by_run": PRELEDGER_RUN in artifact_by_run,
         "preledger_artifact_in_manifest_by_digest": pre_digest in artifact_by_digest,
         "preledger_artifact_object_bytes_present": (root / "docs/archive/objects" / f"{pre_digest}.zip").is_file(),
-        "final_in_ci_runs": _mentions_run(ci_runs, FINAL_RUN),
-        "final_in_red_ledger": _mentions_run(red, FINAL_RUN),
+        "final_in_ci_runs": final_in_ci_runs,
+        "final_in_red_ledger": final_in_red_ledger,
         "final_artifact_in_manifest_by_run": FINAL_RUN in artifact_by_run,
-        "classification": "the completed pre-ledger run is red hosted validation evidence and is already red-ledgered, but neither its served artifact nor the final-head run's evidence is fully accreted; the final run was still unfinished at the verifier horizon and must not be silently dropped once finished",
+        "final_artifact_rule15_refusal_recorded": final_rule15_refusal_recorded,
+        "complete_under_archive_rules": complete_under_archive_rules,
+        "classification": classification,
     }
 
 
@@ -315,7 +341,11 @@ def hosted_validate_surface(found: dict[str, Any], red_evidence: dict[str, Any])
         "artifact_digest": found["preledger_hosted_run"]["artifact"]["digest_sha256"],
         "artifact_archived": red_evidence["preledger_artifact_in_manifest_by_digest"] and red_evidence["preledger_artifact_object_bytes_present"],
         "detailed_taxonomy_reproducible_from_committed_bytes": red_evidence["preledger_artifact_in_manifest_by_digest"] and red_evidence["preledger_artifact_object_bytes_present"],
-        "classification": "the only completed wave-24 integration validation in the pinned input is red exact-head evidence; until its artifact is archived the detailed 18-failure taxonomy is verifier-backed input rather than independently reproducible repository bytes",
+        "classification": (
+            "the only completed wave-24 integration validation in the pinned input is red exact-head evidence; its artifact is now archived byte-for-byte, so the detailed 18-failure taxonomy is reproducible from committed bytes without making the run less red"
+            if red_evidence["preledger_artifact_in_manifest_by_digest"] and red_evidence["preledger_artifact_object_bytes_present"]
+            else "the only completed wave-24 integration validation in the pinned input is red exact-head evidence; until its artifact is archived the detailed 18-failure taxonomy is verifier-backed input rather than independently reproducible repository bytes"
+        ),
     }
 
 
@@ -378,7 +408,11 @@ def evidence_archive_surface(root: Path, found: dict[str, Any], red_evidence: di
         "wave24_integration_report_object_bytes_present": (root / "docs/archive/objects" / f"{integration_digest}.md").is_file(),
         "handoff_archive_predates_integration_visible": archive_predates,
         "archive_check_passed_in_verifier_input": found["close_order_facts"]["evidence_archive_check_passed_when_verified"],
-        "classification": "the archive gate can pass as an internal-consistency and scoped-closure check while wave-24 accretion is incomplete; the wave-24 reports, pre-ledger artifact and final-run evidence are not all archived, and the committed handoff openly says the archive predates this integration, so the pass must not be read as evidence completeness",
+        "classification": (
+            "wave-24 evidence accretion is complete under the archive's rules, but the archive gate remains internal-consistency evidence rather than green validation; the committed handoff openly says the archive predates this integration, so the pass must not be read as evidence completeness for the merged tree"
+            if red_evidence.get("complete_under_archive_rules")
+            else "the archive gate can pass as an internal-consistency and scoped-closure check while wave-24 accretion is incomplete; the wave-24 reports, pre-ledger artifact and final-run evidence are not all archived, and the committed handoff openly says the archive predates this integration, so the pass must not be read as evidence completeness"
+        ),
     }
 
 
@@ -553,15 +587,17 @@ def build(root: Path) -> dict[str, Any]:
     open_items = [
         "B1:no-green-exact-head-validation-exists-and-final-head-run-cannot-be-green",
         "B2:close-order-execution-still-stopped-before-post-delete-rehearsal",
-        "B3:wave24-red-evidence-accretion-incomplete",
         "W24-A1:archive-pass-is-internal-consistency-not-wave24-evidence-completeness",
         "W24-A2:integration-time-red-rows-are-not-close-record-or-ledger-phase-completion",
-        "N1:integration-report-focused-pytest-command-manifests-absent",
         "N2:mirror-alternates-hygiene-remains-environmental-debt",
         "N3:offline-reproduction-excludes-h2-and-dinov2-heavyweight-scope",
         "N4:evidence-preserving-whitespace-noise-remains-scoped-not-cleaned",
         "N5:positive-static-fixed-points-are-not-validation-green-evidence",
     ]
+    if not record["wave24_red_evidence_accretion"]["complete_under_archive_rules"]:
+        open_items.insert(2, "B3:wave24-red-evidence-accretion-incomplete")
+    if focused_manifest.check(root):
+        open_items.append("N1:integration-report-focused-pytest-command-manifests-absent")
     if not record["hosted_validate_failure"]["artifact_archived"]:
         open_items.append("W24-A3:preledger-validation-log-artifact-not-yet-committed-so-18-failure-taxonomy-is-input-backed-not-tree-backed")
     if not (record["wave24_red_evidence_accretion"]["wave24_verifier_report_object_bytes_present"] and record["wave24_red_evidence_accretion"]["wave24_integration_report_object_bytes_present"]):

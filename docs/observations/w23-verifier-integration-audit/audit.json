@@ -93,10 +93,10 @@
     ],
     "canonical_rehearsal_is_not_of_audited_content": true,
     "close_order_positions": {
-      "ci-red-ledger": 14,
-      "ci-runs-record": 13,
+      "ci-red-ledger": 15,
+      "ci-runs-record": 14,
       "post-delete-rehearsal": 5,
-      "privacy-absence": 18
+      "privacy-absence": 19
     },
     "close_order_positions_have_record_before_ledger": true,
     "hosted_validation_log_in_evidence_archive": true,

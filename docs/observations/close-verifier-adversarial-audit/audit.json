@@ -1,7 +1,7 @@
 {
   "close_status": {
     "handoff_honesty": {
-      "ci_runs_predates_integration_is_visible": true,
+      "ci_runs_predates_integration_is_visible": false,
       "close_overclaim_found": false,
       "evidence_archive_predates_integration_is_visible": true,
       "overclaim_phrases_found": [],

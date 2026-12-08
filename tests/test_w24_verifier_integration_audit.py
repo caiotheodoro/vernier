@@ -51,8 +51,8 @@ def test_red_validate_final_head_and_space_classifications_are_not_inverted(repo
     hosted = report["hosted_validate_failure"]
     assert hosted["summary"] == {"failed": 18, "passed": 4075, "skipped": 9, "seconds": 1806.39}
     assert hosted["failure_count_sum"] == 18
-    assert hosted["artifact_archived"] is False
-    assert hosted["detailed_taxonomy_reproducible_from_committed_bytes"] is False
+    assert hosted["artifact_archived"] is True
+    assert hosted["detailed_taxonomy_reproducible_from_committed_bytes"] is True
     assert "red exact-head evidence" in hosted["classification"]
 
     final = report["final_head_validation_impossibility"]
@@ -72,21 +72,25 @@ def test_red_validate_final_head_and_space_classifications_are_not_inverted(repo
 def test_archive_completeness_and_close_order_semantics_remain_hostilely_separate(report: dict[str, Any]) -> None:
     accretion = report["wave24_red_evidence_accretion"]
     assert accretion["preledger_in_red_ledger"] is True
-    assert accretion["preledger_in_ci_runs"] is False
-    assert accretion["preledger_artifact_in_manifest_by_digest"] is False
-    assert accretion["preledger_artifact_object_bytes_present"] is False
-    assert accretion["final_in_ci_runs"] is False
-    assert accretion["final_in_red_ledger"] is False
+    assert accretion["preledger_in_ci_runs"] is True
+    assert accretion["preledger_artifact_in_manifest_by_digest"] is True
+    assert accretion["preledger_artifact_object_bytes_present"] is True
+    assert accretion["final_in_ci_runs"] is True
+    assert accretion["final_in_red_ledger"] is True
+    assert accretion["final_artifact_in_manifest_by_run"] is False
+    assert accretion["final_artifact_rule15_refusal_recorded"] is True
+    assert accretion["complete_under_archive_rules"] is True
     assert accretion["archive_check_passed_in_verifier_input"] is True
-    assert accretion["wave24_verifier_report_object_bytes_present"] is False
-    assert accretion["wave24_integration_report_object_bytes_present"] is False
+    assert accretion["wave24_verifier_report_object_bytes_present"] is True
+    assert accretion["wave24_integration_report_object_bytes_present"] is True
     assert accretion["handoff_archive_predates_integration_visible"] is True
-    assert "must not be read as evidence completeness" in accretion["classification"]
+    assert "not be read as evidence completeness" in accretion["classification"]
+    assert "green validation" in accretion["classification"]
 
     close = report["close_order_semantics"]
     assert close["close_order_positions"]["post-delete-rehearsal"] == 5
-    assert close["close_order_positions"]["ci-runs-record"] == 13
-    assert close["close_order_positions"]["ci-red-ledger"] == 14
+    assert close["close_order_positions"]["ci-runs-record"] == 14
+    assert close["close_order_positions"]["ci-red-ledger"] == 15
     assert close["close_order_positions_have_rehearsal_before_record_before_ledger"] is True
     assert close["close_audit_open_items"] == ["B2:held-run-history-rehearsal-stale"]
     assert close["wave24_red_rows_present_before_close_reaches_record_or_ledger_phase"] is True
@@ -191,11 +195,12 @@ def test_open_items_and_corrections_keep_negative_results_visible(report: dict[s
     open_items = report["open_items"]
     assert "B1:no-green-exact-head-validation-exists-and-final-head-run-cannot-be-green" in open_items
     assert "B2:close-order-execution-still-stopped-before-post-delete-rehearsal" in open_items
-    assert "B3:wave24-red-evidence-accretion-incomplete" in open_items
+    assert "B3:wave24-red-evidence-accretion-incomplete" not in open_items
     assert "W24-A1:archive-pass-is-internal-consistency-not-wave24-evidence-completeness" in open_items
     assert "W24-A2:integration-time-red-rows-are-not-close-record-or-ledger-phase-completion" in open_items
-    assert "W24-A3:preledger-validation-log-artifact-not-yet-committed-so-18-failure-taxonomy-is-input-backed-not-tree-backed" in open_items
-    assert "W24-A4:wave24-integration-and-verifier-reports-not-yet-archived" in open_items
+    assert "W24-A3:preledger-validation-log-artifact-not-yet-committed-so-18-failure-taxonomy-is-input-backed-not-tree-backed" not in open_items
+    assert "W24-A4:wave24-integration-and-verifier-reports-not-yet-archived" not in open_items
+    assert "N1:integration-report-focused-pytest-command-manifests-absent" not in open_items
     assert "N2:mirror-alternates-hygiene-remains-environmental-debt" in open_items
     assert "N5:positive-static-fixed-points-are-not-validation-green-evidence" in open_items
 

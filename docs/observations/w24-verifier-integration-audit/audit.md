@@ -8,11 +8,11 @@ The pinned verifier input is `docs/observations/w24-verifier-integration-audit/w
 
 ## Hostile findings
 
-- Hosted validate: 18 failed, 4075 passed, 9 skipped in the pinned completed pre-ledger run. Detailed taxonomy reproducible from committed bytes: no. the only completed wave-24 integration validation in the pinned input is red exact-head evidence; until its artifact is archived the detailed 18-failure taxonomy is verifier-backed input rather than independently reproducible repository bytes
+- Hosted validate: 18 failed, 4075 passed, 9 skipped in the pinned completed pre-ledger run. Detailed taxonomy reproducible from committed bytes: yes. the only completed wave-24 integration validation in the pinned input is red exact-head evidence; its artifact is now archived byte-for-byte, so the detailed 18-failure taxonomy is reproducible from committed bytes without making the run less red
 - Final head: run `48022881658` was `in_progress` at the horizon, but its Space job was already failure; cannot become green exact-head validation: yes.
 - Space job: `the built Space is the bytes the publish plan names`; built stats hash equals audited committed stats: yes; stats differ from the publish plan: yes. publish-plan byte-pin drift after the Space build, not evidence of a TypeScript compile failure; the runner/plan toolchain difference is real environmental drift but is reported rather than used as the byte comparison
-- Evidence accretion: pre-ledger run in red ledger: yes; in run record: no; artifact archived by digest: no. the archive gate can pass as an internal-consistency and scoped-closure check while wave-24 accretion is incomplete; the wave-24 reports, pre-ledger artifact and final-run evidence are not all archived, and the committed handoff openly says the archive predates this integration, so the pass must not be read as evidence completeness
-- Close order: rehearsal/record/ledger positions are 5/13/14. the tree deliberately carries integration-time red-evidence accounting while close execution remains upstream at post-delete rehearsal; those rows are evidence accretion only, not completion of the later ci-runs-record or ci-red-ledger close phases, and treating them as phase completion would invert the close-order semantics
+- Evidence accretion: pre-ledger run in red ledger: yes; in run record: yes; artifact archived by digest: yes. wave-24 evidence accretion is complete under the archive's rules, but the archive gate remains internal-consistency evidence rather than green validation; the committed handoff openly says the archive predates this integration, so the pass must not be read as evidence completeness for the merged tree
+- Close order: rehearsal/record/ledger positions are 5/14/15. the tree deliberately carries integration-time red-evidence accounting while close execution remains upstream at post-delete rehearsal; those rows are evidence accretion only, not completion of the later ci-runs-record or ci-red-ledger close phases, and treating them as phase completion would invert the close-order semantics
 - Boundary adoption: retake incomplete: no; input digests all match: yes; same mutant sequence after lossless decode: yes. the downstream retake is sufficient as procedural consistency evidence: inputs match, comparisons use the same corpus in order, and the smaller inversion decodes losslessly; it is not new scientific evidence, a rehearsal, validation-green evidence or close readiness
 - Rejected postdelete branch: the postdelete rejection is a non-evidence classification, not a negative rehearsal result: no completed outcome, wrapper exit or validation log is being reinterpreted; because rejected objects need not exist in an integrated clone, this audit pins the verifier/input and disclosure instead of laundering object absence into proof
 - Readiness packages: Makefile authority pins current: yes; non-execution boundaries present: yes. the readiness packages are current dependency-closed procedure evidence only; their retake after the Makefile wiring changed is not a post-delete or held-run rehearsal and does not advance close execution
@@ -24,16 +24,12 @@ The pinned verifier input is `docs/observations/w24-verifier-integration-audit/w
 
 - `B1:no-green-exact-head-validation-exists-and-final-head-run-cannot-be-green`
 - `B2:close-order-execution-still-stopped-before-post-delete-rehearsal`
-- `B3:wave24-red-evidence-accretion-incomplete`
 - `W24-A1:archive-pass-is-internal-consistency-not-wave24-evidence-completeness`
 - `W24-A2:integration-time-red-rows-are-not-close-record-or-ledger-phase-completion`
-- `N1:integration-report-focused-pytest-command-manifests-absent`
 - `N2:mirror-alternates-hygiene-remains-environmental-debt`
 - `N3:offline-reproduction-excludes-h2-and-dinov2-heavyweight-scope`
 - `N4:evidence-preserving-whitespace-noise-remains-scoped-not-cleaned`
 - `N5:positive-static-fixed-points-are-not-validation-green-evidence`
-- `W24-A3:preledger-validation-log-artifact-not-yet-committed-so-18-failure-taxonomy-is-input-backed-not-tree-backed`
-- `W24-A4:wave24-integration-and-verifier-reports-not-yet-archived`
 
 ## Smallest corrections implemented here
 
