@@ -146,7 +146,7 @@ The procedure pins these files byte for byte. A change in one regenerates this p
 
 | path | SHA-256 |
 |---|---|
-| `Makefile` | `232ccd3deb4ef4aa254c0bf8294845e0964215c64ba1da7747b1cce698e9127e` |
+| `Makefile` | `b1f88a78e71a0295a84bf313331c6b0817f66b3664fa369d89c313e958943bf7` |
 | `scripts/heldrun_rehearsal_execution_readiness.py` | `1f3a37590507747d6bad6d3328e513b53b799a309bb7848895fe59f43ca25ed6` |
 | `scripts/ci_held_owner_packet.py` | `e5e550ee0140234d4f40b6bdbd64698597f77712909575151c9c7ee584e651a4` |
 | `scripts/owner_decision_dossier.py` | `e5ef1f3331911ef2a990b6f574cb6e988f2e993281c7d69466ac2247bf294d9b` |
@@ -154,5 +154,5 @@ The procedure pins these files byte for byte. A change in one regenerates this p
 | `scripts/dinov2_owner_decision.py` | `879405d44ee2b0df66794d345de2b2c8fc588987234f768ed9632f94c27c6b72` |
 | `scripts/check_ci_observations.py` | `f3dcce2a3d6e214eb754f9556e718521ef4d841e5f5abf0f66c52de0a06087e3` |
 | `scripts/dinov2_observations.py` | `054eb45c963feedf3824ba176461e3d6c78af8d7982ddae4a12c9530b1f74a45` |
-| `scripts/evidence_archive.py` | `f6288339fa5565970b01c0b2b0cfd1e6201061acb4f3b83c372073248c535112` |
+| `scripts/evidence_archive.py` | `abaa3fef3700f3cdf246154a1686ed692a64cc48fefe0d9cf3312ceb79d76f91` |
 | `scripts/check_dinov2_reextraction.py` | `4c9c237b30881aac94dc7408f3eba8bd87d887b5732ebdba87039f4b0bd9b99c` |
