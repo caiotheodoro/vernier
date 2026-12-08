@@ -530,6 +530,7 @@ def test_only_the_identifier_explicitly_called_a_hypothetical_run_is_not_an_evid
 def test_an_identifier_explicitly_called_an_artifact_is_not_a_run_reference() -> None:
     text = "Run 46000000001 is evidence; artifact `16025959894` is its validation-log zip, and artifact 16025959895 is named too."
     assert ea._run_ids(text) == ["46000000001"]
+    assert ea._run_ids("The validation-log artifact is `16048120143`, while run 46000000001 is evidence.") == ["46000000001"]
 
 
 # --- closing a wave: the derived record, the handoff block, and one command -------------------

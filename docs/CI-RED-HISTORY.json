@@ -2417,6 +2417,132 @@
       "taken_at_commit": "1603fc410d519811dcfaa83f61e0fa3f988fe51c",
       "unfinished": [],
       "workflow": ".github/workflows/ci.yml"
+    },
+    {
+      "attempt_times": [],
+      "concluded_otherwise": 311,
+      "concluded_success": 65,
+      "earlier_readings_asked_again": [
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T07:30:09Z",
+          "of_them_listed_now": 207,
+          "runs_it_read_on_its_history": 207,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "e16a99585bafa23cfd2b4d0e7560f224201e295e"
+        },
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T13:29:45Z",
+          "of_them_listed_now": 217,
+          "runs_it_read_on_its_history": 217,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "52d81ac7e3e8b4956aa5e893aaf51387f8163cd8"
+        },
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T14:13:56Z",
+          "of_them_listed_now": 218,
+          "runs_it_read_on_its_history": 218,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "21d551adaa40eea5ae2b4c075b5163e9a96095d3"
+        }
+      ],
+      "green_on_a_later_attempt": [],
+      "listing": {
+        "http_status": 200,
+        "pages_read": 5,
+        "runs_read": 412,
+        "state": "read to the end",
+        "total_runs": 412
+      },
+      "newest_run_created_at": "2026-12-08T06:04:09Z",
+      "observed_at": "2026-12-08T06:09:36Z",
+      "red_runs_added": [
+        47786159957
+      ],
+      "red_runs_already_held": 310,
+      "repository": "caiotheodoro/vernier",
+      "runs_of_the_commit_itself": [],
+      "runs_on_other_commits": 36,
+      "runs_on_this_history": 376,
+      "runs_since_previous_observation": {
+        "commits": 3,
+        "previous_observation": {
+          "observed_at": "2026-12-07T09:01:52Z",
+          "taken_at_commit": "1603fc410d519811dcfaa83f61e0fa3f988fe51c"
+        },
+        "runs": [
+          {
+            "attempt": 1,
+            "branch": "hillclimb/w23-integrated-vernier",
+            "head_sha": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+            "run_id": 47786159957,
+            "state": "failure"
+          }
+        ]
+      },
+      "taken_at_commit": "f7ab494008d3ee6429f1b52ce4b5837b64424cce",
+      "unfinished": [],
+      "workflow": ".github/workflows/ci.yml"
+    },
+    {
+      "attempt_times": [],
+      "concluded_otherwise": 311,
+      "concluded_success": 65,
+      "earlier_readings_asked_again": [
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T07:30:09Z",
+          "of_them_listed_now": 207,
+          "runs_it_read_on_its_history": 207,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "e16a99585bafa23cfd2b4d0e7560f224201e295e"
+        },
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T13:29:45Z",
+          "of_them_listed_now": 217,
+          "runs_it_read_on_its_history": 217,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "52d81ac7e3e8b4956aa5e893aaf51387f8163cd8"
+        },
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T14:13:56Z",
+          "of_them_listed_now": 218,
+          "runs_it_read_on_its_history": 218,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "21d551adaa40eea5ae2b4c075b5163e9a96095d3"
+        }
+      ],
+      "green_on_a_later_attempt": [],
+      "listing": {
+        "http_status": 200,
+        "pages_read": 5,
+        "runs_read": 413,
+        "state": "read to the end",
+        "total_runs": 413
+      },
+      "newest_run_created_at": "2026-12-08T06:11:50Z",
+      "observed_at": "2026-12-08T06:19:01Z",
+      "red_runs_added": [],
+      "red_runs_already_held": 311,
+      "repository": "caiotheodoro/vernier",
+      "runs_of_the_commit_itself": [],
+      "runs_on_other_commits": 37,
+      "runs_on_this_history": 376,
+      "runs_since_previous_observation": {
+        "commits": 2,
+        "previous_observation": {
+          "observed_at": "2026-12-08T06:09:36Z",
+          "taken_at_commit": "f7ab494008d3ee6429f1b52ce4b5837b64424cce"
+        },
+        "runs": []
+      },
+      "taken_at_commit": "bc58cbcb66737b230043e00d49d5ca3520ce3064",
+      "unfinished": [],
+      "workflow": ".github/workflows/ci.yml"
     }
   ],
   "red_runs": [
@@ -8364,6 +8490,38 @@
       "recorded_from_observation_of": "2026-12-07T06:22:14Z",
       "run_id": 47726635787,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47726635787"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w23-integrated-vernier",
+      "conclusion": "failure",
+      "created_at": "2026-12-07T09:03:38Z",
+      "event": "push",
+      "head_sha": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "the built Space is the bytes the publish plan names"
+          ],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "make validate (self-attributing validation log)"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-08T06:09:36Z",
+      "run_id": 47786159957,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47786159957"
     },
     {
       "attempt": 1,

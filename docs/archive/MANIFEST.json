@@ -1293,6 +1293,20 @@
       "title": "run 47742503708"
     },
     {
+      "backs": [
+        "docs/archive/objects/a5a78bf21bb99793de740f7a859a8967e682a25bd5fe6543f604c450a780a901.md"
+      ],
+      "bytes": 18143,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/13110559f6fb48d76f71abdf4349eab2338f2d3063fe19e77692874bf297c679.json",
+      "sha256": "13110559f6fb48d76f71abdf4349eab2338f2d3063fe19e77692874bf297c679",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47786159957",
+        "retrieved_utc": "2026-12-08T05:56:53Z"
+      },
+      "title": "run 47786159957"
+    },
+    {
       "archived": {
         "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
         "utc": "2026-12-04T02:00:55Z"
@@ -3139,6 +3153,57 @@
       }
     },
     {
+      "artifact": {
+        "created_at": "2026-12-07T09:36:56Z",
+        "digest": "sha256:48f6644e560f5c2330375dc26f1e66400f7dae6a57b8e2ed18e34b62c6d035e0",
+        "expired": false,
+        "expires_at": "2027-03-07T09:03:38Z",
+        "id": 16048120143,
+        "name": "validation-log-3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+        "size_in_bytes": 109131
+      },
+      "bytes": 109131,
+      "kind": "hosted-validation-log-artifact",
+      "object": "docs/archive/objects/48f6644e560f5c2330375dc26f1e66400f7dae6a57b8e2ed18e34b62c6d035e0.zip",
+      "run": {
+        "conclusion": "failure",
+        "head_branch": "hillclimb/w23-integrated-vernier",
+        "head_sha": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+        "id": 47786159957,
+        "status": "completed",
+        "validate_job": {
+          "conclusion": "failure",
+          "name": "validate",
+          "step": "make validate (self-attributing validation log)",
+          "step_conclusion": "failure"
+        }
+      },
+      "sha256": "48f6644e560f5c2330375dc26f1e66400f7dae6a57b8e2ed18e34b62c6d035e0",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16048120143",
+        "retrieved_utc": "2026-12-08T05:57:26Z",
+        "zip_api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16048120143/zip"
+      },
+      "title": "validation log artifact of run 47786159957",
+      "validation_log": {
+        "bytes": 1124039,
+        "lines": 23672,
+        "member": "validate.log",
+        "provenance": {
+          "command": "make validate",
+          "cwd": "/home/runner/work/vernier/vernier",
+          "end": "2026-12-07T09:36:55Z",
+          "head": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+          "python": "Python 3.11.18",
+          "python_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+          "rc": "2",
+          "start": "2026-12-07T09:05:30Z",
+          "worktree": "clean"
+        },
+        "sha256": "575ed4049cb427ce32181bf81f355bb60019f1f76eb82df9023400a66036b867"
+      }
+    },
+    {
       "archived": {
         "at_commit": "45ef6382da7def03af760911559ff8065cd5222b",
         "utc": "2026-12-03T03:41:46Z"
@@ -3683,6 +3748,48 @@
       },
       "title": "wave 22 integration report",
       "wave": 22
+    },
+    {
+      "archived": {
+        "at_commit": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+        "utc": "2026-12-08T05:56:51Z"
+      },
+      "bytes": 27731,
+      "describes": {
+        "branch": "hillclimb/w23-integrated-vernier",
+        "commit": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/a5a78bf21bb99793de740f7a859a8967e682a25bd5fe6543f604c450a780a901.md",
+      "role": "independent-verifier-report",
+      "sha256": "a5a78bf21bb99793de740f7a859a8967e682a25bd5fe6543f604c450a780a901",
+      "source": {
+        "file_name": "vernier-verifier.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 23 independent verifier report",
+      "wave": 23
+    },
+    {
+      "archived": {
+        "at_commit": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+        "utc": "2026-12-08T05:56:51Z"
+      },
+      "bytes": 12240,
+      "describes": {
+        "branch": "hillclimb/w23-integrated-vernier",
+        "commit": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/2b0529cea72c9413b4650a34ce9c84b3a0da9e0ac8342c62093ee21314881f62.md",
+      "role": "integration-report",
+      "sha256": "2b0529cea72c9413b4650a34ce9c84b3a0da9e0ac8342c62093ee21314881f62",
+      "source": {
+        "file_name": "vernier-integrator.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 23 integration report",
+      "wave": 23
     },
     {
       "archived": {

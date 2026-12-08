@@ -122,7 +122,7 @@
     },
     {
       "path": "scripts/evidence_archive.py",
-      "sha256": "f6288339fa5565970b01c0b2b0cfd1e6201061acb4f3b83c372073248c535112"
+      "sha256": "abaa3fef3700f3cdf246154a1686ed692a64cc48fefe0d9cf3312ceb79d76f91"
     }
   ],
   "close_order_excerpt": [
