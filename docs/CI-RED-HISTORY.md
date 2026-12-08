@@ -4,7 +4,7 @@
      `make check-ci-red-history` fails if this file is not the rendering of that one. -->
 
 **The history of this repository is not a linear chain of green commits, and a green run at the head of a branch does not make it one.**
-This page keeps 321 hosted run(s) of `.github/workflows/ci.yml`, on 220 branch(es), that finished with a conclusion other than
+This page keeps 331 hosted run(s) of `.github/workflows/ci.yml`, on 229 branch(es), that finished with a conclusion other than
 `success`, and 1 commit(s) that a decision entry says were made while a gate refused them. Each run
 ran on a commit that was pushed; a checkout of an intermediate commit, a bisect or a reading of the
 Actions tab can land on any of them. `docs/CI-RUNS.md` is the dated record of what GitHub ran; this
@@ -1337,6 +1337,79 @@ when this page is not the rendering of the ledger.
 |---|---|---|---|---|---|---|---|
 | [48001894233](https://github.com/caiotheodoro/vernier/actions/runs/48001894233) | `add3d51128ef` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-08T06:23:54Z | 2026-12-08T08:45:44Z |
 
+### `hillclimb/w25/vernier-HEAVY_ALLOWED-postdelete-rehearsal-currentcontent-retake`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [48033924029](https://github.com/caiotheodoro/vernier/actions/runs/48033924029) | `92fecd7e9fa0` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-08T09:52:54Z | 2026-12-08T11:25:04Z |
+
+### `hillclimb/w25/vernier-adversarial-w24-verifier-integration-audit`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [48035060925](https://github.com/caiotheodoro/vernier/actions/runs/48035060925) | `a6cf8803c6a9` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-08T09:59:43Z | 2026-12-08T11:25:04Z |
+
+### `hillclimb/w25/vernier-finalrun-48022881658-completion-ledger-endgame`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [48034662097](https://github.com/caiotheodoro/vernier/actions/runs/48034662097) | `6c674290a6cb` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-08T09:57:18Z | 2026-12-08T11:25:04Z |
+
+### `hillclimb/w25/vernier-focusedcommand-mirror-alternates-hygiene`
+
+2 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [48034135756](https://github.com/caiotheodoro/vernier/actions/runs/48034135756) | `334afba86157` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `cancelled` | 2026-12-08T09:54:09Z | 2026-12-08T11:25:04Z |
+| [48033828604](https://github.com/caiotheodoro/vernier/actions/runs/48033828604) | `61991278a238` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-08T09:52:19Z | 2026-12-08T11:25:04Z |
+
+### `hillclimb/w25/vernier-heldrun-ownerpacket-inhistory-rehearsal-repair`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [48038376107](https://github.com/caiotheodoro/vernier/actions/runs/48038376107) | `e237ba030605` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `cancelled` | 2026-12-08T10:18:43Z | 2026-12-08T11:25:04Z |
+
+### `hillclimb/w25/vernier-redartifact-48016553768-archive-accretion`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [48032109432](https://github.com/caiotheodoro/vernier/actions/runs/48032109432) | `20ec376972bc` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-08T09:42:13Z | 2026-12-08T11:25:04Z |
+
+### `hillclimb/w25/vernier-runbook-rehearsal-closeorder-conditional`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [48029939878](https://github.com/caiotheodoro/vernier/actions/runs/48029939878) | `e3e5208ea2fe` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-08T09:29:32Z | 2026-12-08T11:25:04Z |
+
+### `hillclimb/w25/vernier-space-publishplan-bytepin-environmentdrift-repair`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [48032364451](https://github.com/caiotheodoro/vernier/actions/runs/48032364451) | `7906d4cf7afa` | `push` | 1 | `cancelled` | `validate`: `cancelled` | 2026-12-08T09:43:44Z | 2026-12-08T11:25:04Z |
+
+### `hillclimb/w25/vernier-wave24-redtest-18failure-triage-repair`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [48035780718](https://github.com/caiotheodoro/vernier/actions/runs/48035780718) | `39bcbc5bd2dd` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `cancelled` | 2026-12-08T10:03:49Z | 2026-12-08T11:25:04Z |
+
 ### `hillclimb/w3-integrated-vernier`
 
 3 run(s). Newest first.
@@ -1953,6 +2026,7 @@ under `success` are not listed anywhere on this page.
 | 2026-12-08T06:19:01Z | `bc58cbcb6673` | 413 of 413 | 376 | 65 | 311 | none | 0 | 311 |
 | 2026-12-08T08:45:44Z | `69f57fc94ce4` | 423 of 423 | 385 | 65 | 320 | none | 9 | 311 |
 | 2026-12-08T09:46:28Z | `84a974f9e974` | 428 of 428 | 386 | 65 | 321 | none | 1 | 320 |
+| 2026-12-08T11:25:04Z | `5bb533a1e6c0` | 436 of 436 | 396 | 65 | 331 | none | 10 | 321 |
 
 ### Earlier attempts the observation of 2026-12-04T02:00:33Z asked for
 
@@ -2030,6 +2104,10 @@ No finished run on this history was listed as `success` under a second or later 
 
 No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
 
+### Earlier attempts the observation of 2026-12-08T11:25:04Z asked for
+
+No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
+
 ### Observations that read the latest attempt alone, and what a later one found
 
 An observation is never rewritten. One that asks for earlier attempts also writes, for each observation
@@ -2057,6 +2135,7 @@ GitHub's listing, and whether it was red and run again can no longer be asked by
 | 2026-12-03T07:30:09Z | 2026-12-08T06:19:01Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T07:30:09Z | 2026-12-08T08:45:44Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T07:30:09Z | 2026-12-08T09:46:28Z | 207 | 207 | 0 | every run it read on its history is listed now |
+| 2026-12-03T07:30:09Z | 2026-12-08T11:25:04Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-04T10:32:54Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T11:41:08Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T12:39:05Z | 217 | 217 | 0 | every run it read on its history is listed now |
@@ -2074,6 +2153,7 @@ GitHub's listing, and whether it was red and run again can no longer be asked by
 | 2026-12-03T13:29:45Z | 2026-12-08T06:19:01Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-08T08:45:44Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-08T09:46:28Z | 217 | 217 | 0 | every run it read on its history is listed now |
+| 2026-12-03T13:29:45Z | 2026-12-08T11:25:04Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-04T10:32:54Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T11:41:08Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T12:39:05Z | 218 | 218 | 0 | every run it read on its history is listed now |
@@ -2091,6 +2171,7 @@ GitHub's listing, and whether it was red and run again can no longer be asked by
 | 2026-12-03T14:13:56Z | 2026-12-08T06:19:01Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-08T08:45:44Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-08T09:46:28Z | 218 | 218 | 0 | every run it read on its history is listed now |
+| 2026-12-03T14:13:56Z | 2026-12-08T11:25:04Z | 218 | 218 | 0 | every run it read on its history is listed now |
 
 No run is recorded as having ended without `success` before one of these observations while the ledger it wrote did not hold it.
 
@@ -2443,3 +2524,22 @@ No run is recorded as having ended without `success` before one of these observa
 | Run | Commit | Branch | Attempt | How it stood |
 |---|---|---|---|---|
 | 48022881658 | `e4e4588b8c37` | `hillclimb/w24-integrated-vernier` | 1 | `failure` |
+
+### What the observation of 2026-12-08T11:25:04Z found after `84a974f9e974`
+
+30 commit(s) lie between the commit the observation of 2026-12-08T09:46:28Z was taken at and
+`5bb533a1e6c0`. None of their runs could be in the ledger those commits carried. GitHub listed
+10 run(s) on them:
+
+| Run | Commit | Branch | Attempt | How it stood |
+|---|---|---|---|---|
+| 48038376107 | `e237ba030605` | `hillclimb/w25/vernier-heldrun-ownerpacket-inhistory-rehearsal-repair` | 1 | `failure` |
+| 48035780718 | `39bcbc5bd2dd` | `hillclimb/w25/vernier-wave24-redtest-18failure-triage-repair` | 1 | `failure` |
+| 48035060925 | `a6cf8803c6a9` | `hillclimb/w25/vernier-adversarial-w24-verifier-integration-audit` | 1 | `failure` |
+| 48034662097 | `6c674290a6cb` | `hillclimb/w25/vernier-finalrun-48022881658-completion-ledger-endgame` | 1 | `failure` |
+| 48034135756 | `334afba86157` | `hillclimb/w25/vernier-focusedcommand-mirror-alternates-hygiene` | 1 | `failure` |
+| 48033924029 | `92fecd7e9fa0` | `hillclimb/w25/vernier-HEAVY_ALLOWED-postdelete-rehearsal-currentcontent-retake` | 1 | `failure` |
+| 48033828604 | `61991278a238` | `hillclimb/w25/vernier-focusedcommand-mirror-alternates-hygiene` | 1 | `failure` |
+| 48032364451 | `7906d4cf7afa` | `hillclimb/w25/vernier-space-publishplan-bytepin-environmentdrift-repair` | 1 | `cancelled` |
+| 48032109432 | `20ec376972bc` | `hillclimb/w25/vernier-redartifact-48016553768-archive-accretion` | 1 | `failure` |
+| 48029939878 | `e3e5208ea2fe` | `hillclimb/w25/vernier-runbook-rehearsal-closeorder-conditional` | 1 | `failure` |
