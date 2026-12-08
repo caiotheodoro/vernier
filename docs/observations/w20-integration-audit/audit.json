@@ -184,27 +184,27 @@
       {
         "file": "docs/REGISTERED-BOUNDARY-FUZZ.json",
         "matches_current_gate": true,
-        "pinned_gate_sha256": "332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b"
+        "pinned_gate_sha256": "a6df745ad7a365e89e066cebfa238b1984df907b24cd4f82fffe857902768644"
       },
       {
         "file": "docs/boundary/BOUNDARY-ADOPTION-DECISION.json",
         "matches_current_gate": true,
-        "pinned_gate_sha256": "332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b"
+        "pinned_gate_sha256": "a6df745ad7a365e89e066cebfa238b1984df907b24cd4f82fffe857902768644"
       },
       {
         "file": "docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.json",
         "matches_current_gate": true,
-        "pinned_gate_sha256": "332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b"
+        "pinned_gate_sha256": "a6df745ad7a365e89e066cebfa238b1984df907b24cd4f82fffe857902768644"
       }
     ],
     "artifacts_with_stale_gate_digest": [],
-    "current_gate_sha256": "332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b",
+    "current_gate_sha256": "a6df745ad7a365e89e066cebfa238b1984df907b24cd4f82fffe857902768644",
     "postdelete_boolean_admission_present_in_gate": true,
     "postdelete_negative_evidence_mutant_rows_in_committed_fuzz_report": 17,
     "retake_incomplete": false,
     "test_sentinel": {
-      "digest": "332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b",
-      "entry": "D313",
+      "digest": "a6df745ad7a365e89e066cebfa238b1984df907b24cd4f82fffe857902768644",
+      "entry": "D330",
       "matches_current_gate": true
     },
     "what": "The narrow gate repair can be correct while every downstream artifact that pins its digest is stale. This section checks digests and corpus coverage only; it does not run the fuzz or adoption rehearsals."

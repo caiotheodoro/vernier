@@ -114,7 +114,7 @@ Files:
 - `tests/test_runbook_closeorder_conditional.py` (`5` static test functions, sha256 `c1b350a3e6d0f5b9ee5e5182b64c29b652cda8af7d72c1f034628a7fa95450d5`)
 - `tests/test_validation_log_hosted_artifact.py` (`7` static test functions, sha256 `c7fbfc68af28507852108a42823af2b4e1699fd63c08ffffce517cef9bda99b8`)
 - `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `c9bf53c0e1d00bd3dee1c18f78da5475612c20af41a5282ec7d319836b30d427`)
-- `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e`)
+- `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `be91288452fb30a807452ab7c36358104dc8a896becb7f430f2cba5fba7e96c5`)
 
 ### `w25-integration-composed-410-forward`
 
@@ -148,7 +148,7 @@ Files:
 - `tests/test_runbook_closeorder_conditional.py` (`5` static test functions, sha256 `c1b350a3e6d0f5b9ee5e5182b64c29b652cda8af7d72c1f034628a7fa95450d5`)
 - `tests/test_validation_log_hosted_artifact.py` (`7` static test functions, sha256 `c7fbfc68af28507852108a42823af2b4e1699fd63c08ffffce517cef9bda99b8`)
 - `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `c9bf53c0e1d00bd3dee1c18f78da5475612c20af41a5282ec7d319836b30d427`)
-- `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e`)
+- `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `be91288452fb30a807452ab7c36358104dc8a896becb7f430f2cba5fba7e96c5`)
 
 ## Historical claims deliberately not reconstructed
 

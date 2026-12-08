@@ -317,7 +317,7 @@
         {
           "bytes": 12024,
           "path": "tests/test_w24_verifier_integration_audit.py",
-          "sha256": "beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e",
+          "sha256": "be91288452fb30a807452ab7c36358104dc8a896becb7f430f2cba5fba7e96c5",
           "static_test_function_count": 9
         }
       ]
@@ -465,7 +465,7 @@
         {
           "bytes": 12024,
           "path": "tests/test_w24_verifier_integration_audit.py",
-          "sha256": "beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e",
+          "sha256": "be91288452fb30a807452ab7c36358104dc8a896becb7f430f2cba5fba7e96c5",
           "static_test_function_count": 9
         }
       ]

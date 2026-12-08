@@ -77,16 +77,13 @@
       ]
     },
     "baseline_same_corpus_in_order": true,
-    "classification": "the registered-boundary adoption package retake remains incomplete procedural debt in the current tree",
+    "classification": "the audited wave-23 head's boundary retake was incomplete; the current integration tree carries the completed procedural retake, without making hosted validation green or close execution ready",
     "close_audit_open_items": [
-      "B2:held-run-history-rehearsal-stale",
-      "B3:registered-boundary-retake-incomplete"
+      "B2:held-run-history-rehearsal-stale"
     ],
-    "input_digests_all_match": false,
-    "input_digests_differing": [
-      "gate"
-    ],
-    "retake_incomplete": true,
+    "input_digests_all_match": true,
+    "input_digests_differing": [],
+    "retake_incomplete": false,
     "rules_1_22_same_corpus_in_order": true,
     "w20_stale_gate_digest_artifacts": []
   },
@@ -497,7 +494,6 @@
   "open_items": [
     "B1:exact-wave23-head-hosted-validation-red-cannot-be-made-green-retroactively",
     "B2:close-order-execution-still-stopped-before-post-delete-rehearsal",
-    "B3:registered-boundary-adoption-retake-incomplete",
     "W24-O1:space-publish-plan-byte-pin-drift-not-repaired-in-this-lane",
     "W24-O2:removal-runbook-stale-snapshot-and-held-run-packet-validation-debt-remains",
     "N3:offline-reproduction-removes-no-heavyweight-scope-limit",

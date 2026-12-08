@@ -452,8 +452,9 @@ def test_the_second_lists_were_committed_alone_after_rule_23_and_are_unedited() 
 # into either record; those entries say the same two things. D283 accounts for the wave-20 admission of the
 # preserved post-delete negative evidence record under rule 19; neither second list writes into that record.
 # D313 accounts for the wave-23 heavyweight environment contract admission in the same way; neither second
-# list writes into that record either.
-_GATE_SINCE_THE_SECOND_LISTS = ("332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b", "D313")
+# list writes into that record either. D330 accounts for the wave-26 DINOv2 spread-rootcause admission in
+# the same way; neither second list writes into that record either.
+_GATE_SINCE_THE_SECOND_LISTS = ("a6df745ad7a365e89e066cebfa238b1984df907b24cd4f82fffe857902768644", "D330")
 
 
 def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it(report: dict[str, Any]) -> None:

@@ -11,7 +11,7 @@ The pinned verifier input is `docs/observations/w23-verifier-integration-audit/w
 - Hosted validate: 31 failed, 4048 passed, 9 skipped in the pinned input. Detailed taxonomy reproducible from committed bytes: yes. the hosted validate job is red exact-head evidence; its served artifact is now archived, so the verifier's detailed grouping is checkable against committed evidence bytes
 - Space job: `check_space_build`; built stats hash equals audited committed stats: yes; stats differ from the publish plan: yes. publish-plan byte-pin drift after the Space build, not evidence of a TypeScript compile failure; the runner/plan toolchain difference is reported but is not the byte comparison
 - Red-ledger order: wave-23 run in run record: yes; in red ledger: yes; validation artifact archived: yes. the wave-23 run is now archived, recorded and ledgered as red evidence; that evidence accounting does not retake the incomplete post-delete rehearsal, make hosted validation green, or advance close execution
-- Boundary adoption: retake incomplete: yes; all input digests match: no; stale adoption artifact(s): .
+- Boundary adoption: retake incomplete: no; all input digests match: yes; stale adoption artifact(s): .
 - Negative rehearsals: wave-22 is `completed negative rehearsal` with failed steps ['apply-removal after the deletion', 'post-delete cascade', 'make -k validate on the committed tree the removal leaves']; wave-23-retake is `completed negative rehearsal` with failed steps ['make -k validate on the committed tree the removal leaves']. Provisioning classification never becomes success evidence.
 - Accepted/reconciled lanes: first eight accepted heads all ancestors: yes; manual ninth-lane reconciliation disclosed: yes.
 - Focused command manifests: machine-generated executable manifests current: yes; unreconstructable historical totals still visible: yes. N1 is repaired forward by generated executable command manifests; the 157/298/410-passed historical integration-report totals remain explicitly non-executable because their exact selections were never recorded
@@ -28,7 +28,6 @@ The pinned verifier input is `docs/observations/w23-verifier-integration-audit/w
 
 - `B1:exact-wave23-head-hosted-validation-red-cannot-be-made-green-retroactively`
 - `B2:close-order-execution-still-stopped-before-post-delete-rehearsal`
-- `B3:registered-boundary-adoption-retake-incomplete`
 - `W24-O1:space-publish-plan-byte-pin-drift-not-repaired-in-this-lane`
 - `W24-O2:removal-runbook-stale-snapshot-and-held-run-packet-validation-debt-remains`
 - `N3:offline-reproduction-removes-no-heavyweight-scope-limit`

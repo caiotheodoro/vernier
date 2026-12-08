@@ -104,8 +104,8 @@ def test_boundary_retake_sufficiency_and_postdelete_non_evidence_are_bounded(rep
     assert boundary["input_digests_all_match"] is True
     assert boundary["baseline_same_corpus_in_order"] is True
     assert boundary["rules_1_22_same_corpus_in_order"] is True
-    assert boundary["baseline_mutant_rows"] == 1781
-    assert boundary["rules_mutant_rows"] == 1781
+    assert boundary["baseline_mutant_rows"] == 1798
+    assert boundary["rules_mutant_rows"] == 1798
     assert boundary["same_mutant_id_sequence_after_lossless_decode"] is True
     assert boundary["standing_findings_decode_to_sorted_unique_rows"] is True
     assert "not new scientific evidence" in boundary["classification"]
