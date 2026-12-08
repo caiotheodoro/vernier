@@ -18,14 +18,18 @@ repository has forks or pull requests, whether the branch is protected, whether 
 head of any other branch, and whether GitHub's own comparison of `HEAD` with the branch agrees
 with the clone's. `rehearse-removal` builds a scratch remote holding every ref of this clone,
 clones it, runs `apply-removal` where it must refuse, deletes the branch on the scratch remote
-only, runs `apply-removal` again, and then runs `make space-stats` and `make -k validate` on
-the tree that leaves. Two gates are expected to fail there and no other: the ones that hold the
-two dated snapshots to the tree (D125), which the new decision entry makes stale. Which test
-files are expected to fail is D211's rule: three always, and a fourth exactly when it already
-fails on the commit itself (`expected_test_files`).
+only, runs `apply-removal` again, and then runs `make space-stats` on the tree that leaves.
+With `--validate` it commits that scratch tree and runs `make -k validate`; without the flag it
+stops before both the commit and validation. In a validating run two gates are expected to fail
+there and no other: the ones that hold the two dated snapshots to the tree (D125), which the new
+decision entry makes stale. Which test files are expected to fail is D211's rule: three always,
+and a fourth exactly when it already fails on the commit itself (`expected_test_files`).
 
 `docs/HISTORY-WAIVER-FOLLOWUP.json` is the observation; `docs/HISTORY-WAIVER-FOLLOWUP.md` is
-rendered from it and from nothing else. Each command rewrites its own section and keeps the
+rendered from it and from nothing else. A run without `--validate` is mechanics-only: it does
+not run `make validate`, does not claim validation of its head, and if it replaces a
+validation-bearing record it may carry that record's validation-only rows only as byte-exact
+evidence with the source rehearsal embedded. Each command rewrites its own section and keeps the
 others. `check` holds each section to the checkout it is read in (D156): the commit a section
 names is in `HEAD`'s history, the clone's half of the GitHub comparison is what this clone
 still computes, and the entry the rehearsed removal appended is the next free one in
