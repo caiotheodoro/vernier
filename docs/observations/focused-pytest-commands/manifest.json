@@ -92,13 +92,13 @@
       "result_head_file_bytes": null,
       "result_observation": null,
       "selection_provenance": null,
-      "static_test_function_count": 10,
+      "static_test_function_count": 11,
       "test_files": [
         {
-          "bytes": 8035,
+          "bytes": 9728,
           "path": "tests/test_focused_pytest_command_manifest.py",
-          "sha256": "bd1e4d0619f3b466f95e6b7bac8495c05f4446ef98b3b57b6320e91c96ac92e5",
-          "static_test_function_count": 10
+          "sha256": "8da08c6fb303a0f74873441d4338029fe1d3ade0db41050c5684f87a00cc6ffb",
+          "static_test_function_count": 11
         }
       ]
     },
@@ -240,7 +240,7 @@
       "result_head_file_bytes": null,
       "result_observation": null,
       "selection_provenance": "canonical forward reconstruction derived from the base-to-final git diff; not the historical verifier invocation, not byte-provenance for its run, and no historical 377-passed result is attached",
-      "static_test_function_count": 305,
+      "static_test_function_count": 310,
       "test_files": [
         {
           "bytes": 14742,
@@ -279,10 +279,10 @@
           "static_test_function_count": 19
         },
         {
-          "bytes": 66038,
+          "bytes": 72379,
           "path": "tests/test_evidence_archive.py",
-          "sha256": "d842576a36760c337bb456af064608f55b7b51fc2b7fce2ba275f5bdf5551984",
-          "static_test_function_count": 50
+          "sha256": "82a3362e6ce19d3827e3c63912d9b2b50a63f3d0ab42d3227df39e8c3faf76f2",
+          "static_test_function_count": 54
         },
         {
           "bytes": 26151,
@@ -297,10 +297,10 @@
           "static_test_function_count": 14
         },
         {
-          "bytes": 8035,
+          "bytes": 9728,
           "path": "tests/test_focused_pytest_command_manifest.py",
-          "sha256": "bd1e4d0619f3b466f95e6b7bac8495c05f4446ef98b3b57b6320e91c96ac92e5",
-          "static_test_function_count": 10
+          "sha256": "8da08c6fb303a0f74873441d4338029fe1d3ade0db41050c5684f87a00cc6ffb",
+          "static_test_function_count": 11
         },
         {
           "bytes": 11388,
@@ -323,7 +323,7 @@
         {
           "bytes": 4517,
           "path": "tests/test_runbook_closeorder_conditional.py",
-          "sha256": "c1b350a3e6d0f5b9ee5e5182b64c29b652cda8af7d72c1f034628a7fa95450d5",
+          "sha256": "66f4b4ea61055fedabb0e5995cbfdb0301e4ab19d296047a7cccdaa5f081f2b4",
           "static_test_function_count": 5
         },
         {
@@ -339,9 +339,9 @@
           "static_test_function_count": 9
         },
         {
-          "bytes": 12024,
+          "bytes": 12094,
           "path": "tests/test_w24_verifier_integration_audit.py",
-          "sha256": "be91288452fb30a807452ab7c36358104dc8a896becb7f430f2cba5fba7e96c5",
+          "sha256": "2e7cac7c79c45174aaf6d534f648669472e2d7d2997b1e6e0fb646766880089f",
           "static_test_function_count": 9
         }
       ]
@@ -386,7 +386,7 @@
       "result_head_file_bytes": null,
       "result_observation": null,
       "selection_provenance": "canonical forward reconstruction using the locally derived numerical reconciliation 377 plus 33 equals 410; not the historical integration invocation, not byte-provenance for its run, and no historical 410-passed result is attached",
-      "static_test_function_count": 338,
+      "static_test_function_count": 343,
       "test_files": [
         {
           "bytes": 14742,
@@ -425,10 +425,10 @@
           "static_test_function_count": 19
         },
         {
-          "bytes": 66038,
+          "bytes": 72379,
           "path": "tests/test_evidence_archive.py",
-          "sha256": "d842576a36760c337bb456af064608f55b7b51fc2b7fce2ba275f5bdf5551984",
-          "static_test_function_count": 50
+          "sha256": "82a3362e6ce19d3827e3c63912d9b2b50a63f3d0ab42d3227df39e8c3faf76f2",
+          "static_test_function_count": 54
         },
         {
           "bytes": 26151,
@@ -449,10 +449,10 @@
           "static_test_function_count": 14
         },
         {
-          "bytes": 8035,
+          "bytes": 9728,
           "path": "tests/test_focused_pytest_command_manifest.py",
-          "sha256": "bd1e4d0619f3b466f95e6b7bac8495c05f4446ef98b3b57b6320e91c96ac92e5",
-          "static_test_function_count": 10
+          "sha256": "8da08c6fb303a0f74873441d4338029fe1d3ade0db41050c5684f87a00cc6ffb",
+          "static_test_function_count": 11
         },
         {
           "bytes": 11388,
@@ -475,7 +475,7 @@
         {
           "bytes": 4517,
           "path": "tests/test_runbook_closeorder_conditional.py",
-          "sha256": "c1b350a3e6d0f5b9ee5e5182b64c29b652cda8af7d72c1f034628a7fa95450d5",
+          "sha256": "66f4b4ea61055fedabb0e5995cbfdb0301e4ab19d296047a7cccdaa5f081f2b4",
           "static_test_function_count": 5
         },
         {
@@ -491,9 +491,9 @@
           "static_test_function_count": 9
         },
         {
-          "bytes": 12024,
+          "bytes": 12094,
           "path": "tests/test_w24_verifier_integration_audit.py",
-          "sha256": "be91288452fb30a807452ab7c36358104dc8a896becb7f430f2cba5fba7e96c5",
+          "sha256": "2e7cac7c79c45174aaf6d534f648669472e2d7d2997b1e6e0fb646766880089f",
           "static_test_function_count": 9
         }
       ]
@@ -560,7 +560,7 @@
         "source_path": "/tmp/w26-verifier-checks/exact-focused-tests.txt"
       },
       "result_head_file_bytes": {
-        "all_current_files_equal_result_head": true,
+        "all_current_files_equal_result_head": false,
         "boundary": "the historical result belongs to the file bytes at head_sha; the canonical command executes whatever bytes the current checkout contains, so a false equality flag means the current command is a modified-surface rerun rather than byte-identical historical reproduction",
         "head_sha": "408fc4f6f8317791549c630a36b35492d2ce1251"
       },
@@ -602,7 +602,7 @@
         "status": "failed"
       },
       "selection_provenance": "exact file composition recovered by the wave-26 independent verifier from surviving volatile process residue; not the historical integrator invocation, not pinned before the original run, and no historical literal shell line or historical pre-execution pin is claimed",
-      "static_test_function_count": 434,
+      "static_test_function_count": 437,
       "test_files": [
         {
           "bytes": 26490,
@@ -659,13 +659,13 @@
           "static_test_function_count": 4
         },
         {
-          "bytes": 8035,
+          "bytes": 9728,
           "bytes_at_result_head": 8035,
-          "current_bytes_equal_result_head": true,
+          "current_bytes_equal_result_head": false,
           "path": "tests/test_focused_pytest_command_manifest.py",
-          "sha256": "bd1e4d0619f3b466f95e6b7bac8495c05f4446ef98b3b57b6320e91c96ac92e5",
+          "sha256": "8da08c6fb303a0f74873441d4338029fe1d3ade0db41050c5684f87a00cc6ffb",
           "sha256_at_result_head": "bd1e4d0619f3b466f95e6b7bac8495c05f4446ef98b3b57b6320e91c96ac92e5",
-          "static_test_function_count": 10
+          "static_test_function_count": 11
         },
         {
           "bytes": 9701,
@@ -677,13 +677,13 @@
           "static_test_function_count": 14
         },
         {
-          "bytes": 34740,
+          "bytes": 39449,
           "bytes_at_result_head": 34740,
-          "current_bytes_equal_result_head": true,
+          "current_bytes_equal_result_head": false,
           "path": "tests/test_history_waiver_followup.py",
-          "sha256": "adaf514fa6247ccbf08f67b4a1b1be59bc71f345a7f173b015543f7dbd006016",
+          "sha256": "3a850c2f1a2415b5af871200bd820ab744ab881934e67a286a3692c17af62076",
           "sha256_at_result_head": "adaf514fa6247ccbf08f67b4a1b1be59bc71f345a7f173b015543f7dbd006016",
-          "static_test_function_count": 28
+          "static_test_function_count": 30
         },
         {
           "bytes": 6736,
@@ -697,36 +697,36 @@
         {
           "bytes": 4517,
           "bytes_at_result_head": 4517,
-          "current_bytes_equal_result_head": true,
+          "current_bytes_equal_result_head": false,
           "path": "tests/test_runbook_closeorder_conditional.py",
-          "sha256": "c1b350a3e6d0f5b9ee5e5182b64c29b652cda8af7d72c1f034628a7fa95450d5",
+          "sha256": "66f4b4ea61055fedabb0e5995cbfdb0301e4ab19d296047a7cccdaa5f081f2b4",
           "sha256_at_result_head": "c1b350a3e6d0f5b9ee5e5182b64c29b652cda8af7d72c1f034628a7fa95450d5",
           "static_test_function_count": 5
         },
         {
-          "bytes": 15670,
+          "bytes": 15963,
           "bytes_at_result_head": 15670,
-          "current_bytes_equal_result_head": true,
+          "current_bytes_equal_result_head": false,
           "path": "tests/test_snapshot_claims.py",
-          "sha256": "63a9764f3b0557bc84272918b84fe2b986301fb899fdf1e11cb7f1170e769f26",
+          "sha256": "4321be5f3d26d65c008105ea1294a7d21e18c86f3144c7bbe867d42cd49f0f31",
           "sha256_at_result_head": "63a9764f3b0557bc84272918b84fe2b986301fb899fdf1e11cb7f1170e769f26",
           "static_test_function_count": 20
         },
         {
-          "bytes": 11566,
+          "bytes": 11726,
           "bytes_at_result_head": 11566,
-          "current_bytes_equal_result_head": true,
+          "current_bytes_equal_result_head": false,
           "path": "tests/test_w23_verifier_integration_audit.py",
-          "sha256": "c9bf53c0e1d00bd3dee1c18f78da5475612c20af41a5282ec7d319836b30d427",
+          "sha256": "82b48f5273b5a6546f67a641a11e19cb95cac7103950ddfb6ffad8ca34f1ac3f",
           "sha256_at_result_head": "c9bf53c0e1d00bd3dee1c18f78da5475612c20af41a5282ec7d319836b30d427",
           "static_test_function_count": 9
         },
         {
-          "bytes": 12630,
+          "bytes": 14230,
           "bytes_at_result_head": 12630,
-          "current_bytes_equal_result_head": true,
+          "current_bytes_equal_result_head": false,
           "path": "tests/test_w25_verifier_integration_audit.py",
-          "sha256": "08b1a1ef2480f92871723865ab6a81277b9d95a91a39e5a5ba6fc8b797a5b067",
+          "sha256": "8806fdd2298f22984e248b4f0f5fa29f4c7f277e6d9279f76a8a2de1a225c4d7",
           "sha256_at_result_head": "08b1a1ef2480f92871723865ab6a81277b9d95a91a39e5a5ba6fc8b797a5b067",
           "static_test_function_count": 11
         },
@@ -812,11 +812,11 @@
           "static_test_function_count": 15
         },
         {
-          "bytes": 12024,
+          "bytes": 12094,
           "bytes_at_result_head": 12024,
-          "current_bytes_equal_result_head": true,
+          "current_bytes_equal_result_head": false,
           "path": "tests/test_w24_verifier_integration_audit.py",
-          "sha256": "beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e",
+          "sha256": "2e7cac7c79c45174aaf6d534f648669472e2d7d2997b1e6e0fb646766880089f",
           "sha256_at_result_head": "beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e",
           "static_test_function_count": 9
         }

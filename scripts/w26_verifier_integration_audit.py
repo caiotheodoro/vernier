@@ -527,20 +527,38 @@ def frozen_surface(root: Path) -> dict[str, Any]:
 
 def command_manifest_correction_surface(root: Path) -> dict[str, Any]:
     record = focused_manifest.build(root)
-    batch: dict[str, Any] = next((row for row in record.get("batches") or [] if row.get("id") == "w26-verifier-exact-affected-surface"), {})
+    batch: dict[str, Any] = next((row for row in record.get("batches") or [] if row.get("id") == "w26-integration-affected-surface-recovered"), {})
     result = batch.get("result_observation") or {}
-    files = tuple(str(row.get("path")) for row in batch.get("test_files") or [])
+    rows = batch.get("test_files") or []
+    files = tuple(str(row.get("path")) for row in rows)
+    changed_since_result_head = sorted(
+        str(row.get("path")) for row in rows if row.get("current_bytes_equal_result_head") is False
+    )
+    pinning = batch.get("execution_pinning") or {}
+    provenance = str(result.get("command_provenance") or "")
+    red_failure = result.get("status") == "failed" and result.get("failed") == 23 and result.get("passed") == 551
     return {
         "batch_present": bool(batch),
+        "batch_id": batch.get("id"),
+        "schema": record.get("schema"),
         "file_count": len(files),
-        "files_match_exact_composition": files == focused_manifest.W26_EXACT_AFFECTED_SURFACE_FILES,
+        "files_match_exact_composition": files == tuple(EXACT_TEST_FILES),
         "command_uses_python311_pytest": (batch.get("command") or {}).get("argv", [])[:3] == ["python3.11", "-m", "pytest"],
         "result_status": result.get("status"),
         "result_totals": {"collected": result.get("collected"), "passed": result.get("passed"), "failed": result.get("failed")},
-        "red_result_is_not_validation_green_evidence": result.get("red_result_is_not_validation_green_evidence") is True,
-        "audited_head_boundary_present": result.get("observed_tree") == AUDITED_HEAD and result.get("not_byte_provenance_for_current_files") is True,
+        "red_result_is_not_validation_green_evidence": bool(red_failure and "not presented as the original integrator invocation" in provenance),
+        "audited_head_boundary_present": bool(
+            result.get("head_sha") == AUDITED_HEAD
+            and pinning.get("mode") == "post-hoc-composition-recovery"
+            and pinning.get("pinned_before_execution") is False
+            and changed_since_result_head
+        ),
+        "execution_pinning_mode": pinning.get("mode"),
+        "pinned_before_execution": pinning.get("pinned_before_execution"),
+        "files_changed_since_result_head": changed_since_result_head,
+        "per_file_result_head_provenance_present": bool(rows) and all("current_bytes_equal_result_head" in row for row in rows),
         "committed_manifest_is_current": focused_manifest.check(root) == [],
-        "classification": "the exact composition is executable and the red observation is honestly attributed to the audited head; the command is not byte-provenance for later edits and not validation-green evidence",
+        "classification": "the exact composition is executable and the red observation is honestly attributed to the audited head; the schema-3 manifest carries per-file byte provenance, the post-hoc recovery boundary is explicit, and the red result is not validation-green evidence",
     }
 
 

@@ -7,7 +7,8 @@
     ],
     "close_audit_open_item_at_verifier_horizon": "B2:held-run-history-rehearsal-stale",
     "close_audit_open_items": [
-      "B2:held-run-history-rehearsal-stale"
+      "B2:held-run-history-rehearsal-stale",
+      "B3:registered-boundary-retake-incomplete"
     ],
     "held_run_after_every_declared_upstream": true,
     "held_run_before_pre_push_audit": true,
@@ -564,7 +565,7 @@
     }
   ],
   "wave24_evidence_accretion_sufficiency": {
-    "classification": "wave-24 accretion is sufficient under the archive's rules because the served pre-ledger zip is byte-exact, the final noncanonical log is refused rather than laundered, and wave-24 citations resolve; it remains internal evidence accounting, not green validation; the wave-25 integration and verifier report objects have since been accreted into the archive byte-for-byte, while canonical wave-25 closure stays open because validate-log citations are neither held nor declared not held \u2014 remaining close debt, not a wave-25 integration defect",
+    "classification": "wave-24 accretion is sufficient under the archive's rules because the served pre-ledger zip is byte-exact, the final noncanonical log is refused rather than laundered, and wave-24 citations resolve; it remains internal evidence accounting, not green validation; the wave-25 integration and verifier report objects have since been accreted into the archive byte-for-byte, while canonical wave-25 closure stays open because validate-log citations are neither held nor declared not held \u2014 record completeness, not validation; remaining close debt, not a wave-25 integration defect",
     "complete_enough_for_wave24_accounting": true,
     "final_run_artifact_outcome": "refused-rule15",
     "final_run_noncanonical_log_not_archived": true,

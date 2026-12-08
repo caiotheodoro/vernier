@@ -30,19 +30,33 @@
   },
   "command_manifest_correction": {
     "audited_head_boundary_present": true,
+    "batch_id": "w26-integration-affected-surface-recovered",
     "batch_present": true,
-    "classification": "the exact composition is executable and the red observation is honestly attributed to the audited head; the command is not byte-provenance for later edits and not validation-green evidence",
+    "classification": "the exact composition is executable and the red observation is honestly attributed to the audited head; the schema-3 manifest carries per-file byte provenance, the post-hoc recovery boundary is explicit, and the red result is not validation-green evidence",
     "command_uses_python311_pytest": true,
     "committed_manifest_is_current": true,
+    "execution_pinning_mode": "post-hoc-composition-recovery",
     "file_count": 24,
+    "files_changed_since_result_head": [
+      "tests/test_focused_pytest_command_manifest.py",
+      "tests/test_history_waiver_followup.py",
+      "tests/test_runbook_closeorder_conditional.py",
+      "tests/test_snapshot_claims.py",
+      "tests/test_w23_verifier_integration_audit.py",
+      "tests/test_w24_verifier_integration_audit.py",
+      "tests/test_w25_verifier_integration_audit.py"
+    ],
     "files_match_exact_composition": true,
+    "per_file_result_head_provenance_present": true,
+    "pinned_before_execution": false,
     "red_result_is_not_validation_green_evidence": true,
     "result_status": "failed",
     "result_totals": {
       "collected": 574,
       "failed": 23,
       "passed": 551
-    }
+    },
+    "schema": "vernier.focused-pytest-command-manifest/3"
   },
   "conflicting_lane_rejection": {
     "classification": "the rejection is adequately bounded as a composability/representation choice: exactly seven files in the rejected lane's pinned seventeen-file batch changed in the integrated surface; this neither falsifies nor adopts the rejected lane",
@@ -287,8 +301,8 @@
   "report_preservation": {
     "all_files_present_byte_exact": true,
     "canonical_archive_objects_present": {
-      "integration": false,
-      "verifier": false
+      "integration": true,
+      "verifier": true
     },
     "classification": "the two outside reports are preserved byte-for-byte as noncanonical lane evidence; preserving the false sentence is not endorsing it, and copying reports here is not evidence-archive wave closure",
     "files": [
