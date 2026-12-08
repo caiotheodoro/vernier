@@ -110,7 +110,7 @@ def test_the_scratch_end_to_end_rehearsal_refuses_the_continuation_and_restarts_
     assert found["waiver_owner_package_before_new_push_1"] is True
     assert found["ended_clean_on_scratch_remote"] is True
     walked = found["walked_after_repair"]
-    assert walked[:7] == ["space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "close-verifier-adversarial-audit", "push-1"]
+    assert walked[:8] == ["space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "held-run-owner-packet", "close-verifier-adversarial-audit", "push-1"]
     assert walked[-1] == "closed"
     assert _status() == before
 

@@ -113,6 +113,32 @@ CHECKLIST = (
 )
 ADVERSARIAL_AUDIT = cva.OUTPUTS
 ADVERSARIAL_AUDIT_READS = cva.READS
+# The held-run owner packet (`scripts/ci_held_owner_packet.py`): the record of what the owner's
+# decision on a held CI run rests on, its dated artifact receipt, its in-history rehearsal and
+# its rendering. The paths are literals here and held to that module's constants in
+# `tests/test_close_chain.py`, because importing it would pull the whole evidence-archive chain
+# into every consumer of this pure table.
+HELD_PACKET = (
+    "docs/observations/held-run-owner-packet/packet.json",
+    "docs/observations/held-run-owner-packet/artifact-receipt.json",
+    "docs/observations/held-run-owner-packet/history-rehearsal.json",
+    "docs/CI-HELD-RUN-OWNER-PACKET.md",
+)
+# What the committed packet bytes are taken from: the rehearsal's fingerprinted inputs (the gate
+# programs whose outcomes it records, the tolerance source and the packet program itself) and the
+# held and admitted report trees it fingerprints. `docs/CI-RUNS.json` and `docs/archive/` are
+# deliberately absent: the packet's design keeps what moves with every integration out of the
+# stored record exactly so that the close's run-record retake cannot circle back into it.
+HELD_PACKET_READS = (
+    "scripts/ci_held_owner_packet.py",
+    "scripts/dinov2_owner_decision.py",
+    "scripts/check_ci_observations.py",
+    "scripts/dinov2_observations.py",
+    "scripts/evidence_archive.py",
+    "scripts/check_dinov2_reextraction.py",
+    "docs/observations/ci-runs-held/**",
+    "docs/observations/ci-runs/**",
+)
 W16_REHEARSAL = "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
 CHECKLIST_READS = (
     RUN_RECORD[0],
@@ -195,6 +221,10 @@ RECORDS: tuple[Record, ...] = (
         gate="make check-waiver-owner-d149-d211", why="reads the post-delete rehearsal's JSON and the waiver run/probe evidence byte for byte; the owner question stays NOT DECIDED",
     ),  # fmt: skip
     Record(
+        "held-run-owner-packet", HELD_PACKET, HELD_PACKET_READS,
+        gate="make check-ci-held-owner-packet", why="the in-history rehearsal fingerprints the held and admitted reports, the tolerance source and the gate programs whose outcomes it records; the adversarial audit reads it and the owner dossier byte-pins it, so it is retaken before both and never after them",
+    ),  # fmt: skip
+    Record(
         "owner-decision-dossier", OWNER_DOSSIER, OWNER_DOSSIER_READS,
         gate="make check-owner-decision-dossier", why="hash-pins the snapshot and owner evidence after those snapshots are retaken; the privacy absence record is a stable-field input, not byte-pinned, so the close has no hash circle",
     ),  # fmt: skip
@@ -251,7 +281,7 @@ RECORDS: tuple[Record, ...] = (
     ),  # fmt: skip
 )
 BY_RECORD = {r.key: r for r in RECORDS}
-VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "paper-read-accounts", "owner-decision-dossier", "hf-plan", "availability", "close-verifier-adversarial-audit")
+VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "held-run-owner-packet", "paper-read-accounts", "owner-decision-dossier", "hf-plan", "availability", "close-verifier-adversarial-audit")
 # The dated snapshots cannot be of HEAD before push-1. The owner dossier is retaken only after
 # those snapshots because it hash-pins them; before push-1 it is part of the content validation
 # state, not a record this order can have retaken.
@@ -317,6 +347,10 @@ WAIVER_OWNER_PACKAGE_PHASE = Phase(
     "waiver-owner-package", "make waiver-owner-d149-d211", WAIVER_OWNER_PACKAGE, retakes=("waiver-owner-package",), requires=("post-delete-rehearsal",),
     what="offline; regenerates the owner package after the post-delete rehearsal it reads. It decides nothing",
 )  # fmt: skip
+HELD_PACKET_PHASE = Phase(
+    "held-run-owner-packet", "make ci-held-owner-packet-rehearse && make ci-held-owner-packet", HELD_PACKET, retakes=("held-run-owner-packet",),
+    what="offline, minutes, needs a clean tree; the in-history rehearsal in clones of HEAD, then the packet. Lawful only here: after the content it fingerprints, before the audit that reads it and the dossier that byte-pins it. It decides nothing and moves no report",
+)  # fmt: skip
 AUDIT_PRE_PUSH_PHASE = Phase(
     "close-verifier-adversarial-audit", "make close-verifier-adversarial-audit", ADVERSARIAL_AUDIT, retakes=("close-verifier-adversarial-audit",),
     what="offline, seconds; prove the procedural audit is current before the first pushed head is asked to validate. It decides and ledgers nothing",
@@ -328,7 +362,7 @@ SNAPSHOTS = Phase(
 )  # fmt: skip
 CONTINUITY_PHASE = Phase("hf-plan-continuity", "make hf-plan-continuity", CONTINUITY, retakes=("hf-plan-continuity",), requires=("hf-plan",), what="offline; after the commit that holds the plan")
 OWNER_DOSSIER_PHASE = Phase(
-    "owner-decision-dossier", "make owner-decision-dossier", OWNER_DOSSIER, retakes=("owner-decision-dossier",), requires=("waiver-owner-package", "hf-plan", "availability", "hf-plan-continuity"),
+    "owner-decision-dossier", "make owner-decision-dossier", OWNER_DOSSIER, retakes=("owner-decision-dossier",), requires=("waiver-owner-package", "held-run-owner-packet", "hf-plan", "availability", "hf-plan-continuity"),
     what="offline; after the snapshots it hash-pins. It decides nothing and does not byte-pin the privacy absence record, so the later absence rewrite cannot circle back into it",
 )  # fmt: skip
 RUN_RECORD_PHASE = Phase(
@@ -370,7 +404,7 @@ CLOSED = Phase(
 )  # fmt: skip
 
 ORDER: tuple[Phase, ...] = (
-    CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, WAIVER_OWNER_PACKAGE_PHASE, AUDIT_PRE_PUSH_PHASE, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
+    CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, WAIVER_OWNER_PACKAGE_PHASE, HELD_PACKET_PHASE, AUDIT_PRE_PUSH_PHASE, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
     OWNER_DOSSIER_PHASE, RUN_RECORD_PHASE, LEDGER_PHASE, AUDIT_AFTER_LEDGER_PHASE, RUNS_SETTLED, CHECKLIST_PHASE, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
 )  # fmt: skip
 
@@ -667,6 +701,26 @@ CONTROLS: tuple[Control, ...] = (
         _moved(ORDER, "ci-red-ledger", "close-integration-checklist"),
         ("`close-verifier-adversarial-audit` does not stand at the end: `ci-red-ledger` wrote docs/CI-RED-HISTORY.json", "`close-integration-checklist` does not stand at the end: `ci-red-ledger` wrote docs/CI-RED-HISTORY.json"),
     ),  # fmt: skip
+    Control(
+        "owner-packet-after-the-pre-push-audit", "the in-history rehearsal retaken after the pre-push adversarial audit: the audit reads the rehearsal and the packet program, so the pushed head would validate an audit of the previous packet's bytes",
+        _moved(ORDER, "held-run-owner-packet", "close-verifier-adversarial-audit"),
+        ("`push-1` needs `close-verifier-adversarial-audit`, which `held-run-owner-packet` made stale",),
+    ),  # fmt: skip
+    Control(
+        "owner-packet-after-the-dossier", "the packet retaken after the owner dossier that byte-pins it: the dossier would pin the previous rehearsal's bytes, and the dossier is never retaken again",
+        _moved(ORDER, "held-run-owner-packet", "owner-decision-dossier"),
+        ("`owner-decision-dossier` needs `held-run-owner-packet`, which no earlier phase has taken", "`owner-decision-dossier` does not stand at the end: `held-run-owner-packet` wrote"),
+    ),  # fmt: skip
+    Control(
+        "owner-packet-never-retaken", "the close run with the in-history rehearsal left stale (the wave-24 verifier's open `B2:held-run-history-rehearsal-stale` item, advanced)",
+        tuple(p for p in ORDER if p.key != "held-run-owner-packet"),
+        ("`push-1` needs `held-run-owner-packet`, which no earlier phase has taken", "`held-run-owner-packet` is never taken", "`owner-decision-dossier` needs `held-run-owner-packet`, which no earlier phase has taken"),
+    ),  # fmt: skip
+    Control(
+        "snapshots-retaken-after-the-dossier", "the dated snapshots retaken a second time after the owner dossier: they are taken once, on the one pushed head, and a retake undoes the dossier and the continuity record that pin them",
+        _inserted(ORDER, Phase("snapshots-again", "make space && make hf-plan && make availability", (*PLAN, *AVAILABILITY), retakes=("hf-plan", "availability"), pushed=True), "owner-decision-dossier"),
+        ("`owner-decision-dossier` does not stand at the end: `snapshots-again` wrote", "`hf-plan-continuity` does not stand at the end: `snapshots-again` wrote", "needs `owner-decision-dossier`, which `snapshots-again` made stale"),
+    ),  # fmt: skip
 )
 
 
@@ -784,10 +838,11 @@ def standings(root: Path) -> dict[str, list[str]]:
     code, last = _ask(root, "scripts/ci_red_history.py", "--check", "--strict")
     if code != 0:
         out["ci-red-ledger"].append(f"`make check-ci-red-history STRICT=1` exits {code}: {last}")
+    evaluated = set(out)
     for key, argv in (
         ("waiver-owner-package", ("scripts/waiver_owner_decision_package.py", "--check")),
         ("paper-read-accounts", ("scripts/paper_rc_reconcile.py", "--accounts", "--close")),
-        ("waiver-owner-package", ("scripts/waiver_owner_decision_package.py", "--check")),
+        ("held-run-owner-packet", ("scripts/ci_held_owner_packet.py", "--check")),
         ("owner-decision-dossier", ("scripts/owner_decision_dossier.py", "--check")),
         ("close-integration-checklist", ("scripts/close_integration_checklist.py", "check")),
         ("close-verifier-adversarial-audit", ("scripts/close_verifier_adversarial_audit.py", "--check")),
@@ -796,8 +851,15 @@ def standings(root: Path) -> dict[str, list[str]]:
     ):
         code, last = _ask(root, *argv)
         out[key] = [] if code == 0 else [f"`python3 {' '.join(argv)}` exits {code}: {last}"]
+        evaluated.add(key)
         if key == "paper-read-accounts":
             said[key] = last
+    # Exact blocker evidence, not silence: a record no gate evaluated cannot admit anything.
+    # Admission is positive evidence of freshness, so an unevaluated record is reported as a
+    # blocker rather than passed by default.
+    for key in ALL_RECORDS:
+        if key not in evaluated:
+            out[key] = [f"no gate evaluated `{key}` for this checkout: the close may not advance on silence"]
     return {key: out.get(key, []) for key in ALL_RECORDS}
 
 

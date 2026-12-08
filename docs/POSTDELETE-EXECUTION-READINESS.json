@@ -54,7 +54,7 @@
     },
     {
       "path": "scripts/close_chain.py",
-      "sha256": "23afae456c44704f044b103eb0181724bee20502e697743fe1c69ef994681d66"
+      "sha256": "52ba684fc74fa05e22f54e854d17f8e2d25e2aad18de591a22b347f0377cb68c"
     },
     {
       "path": "scripts/history_waiver_followup.py",
@@ -164,7 +164,7 @@
     {
       "command": "git push",
       "phase": "push-1",
-      "position": 9
+      "position": 10
     }
   ],
   "close_order_retake_contract": {

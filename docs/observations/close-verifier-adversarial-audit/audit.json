@@ -100,6 +100,12 @@
         "docs/AVAILABILITY.json",
         "docs/AVAILABILITY.md"
       ],
+      "held-run-owner-packet": [
+        "docs/CI-HELD-RUN-OWNER-PACKET.md",
+        "docs/observations/held-run-owner-packet/artifact-receipt.json",
+        "docs/observations/held-run-owner-packet/history-rehearsal.json",
+        "docs/observations/held-run-owner-packet/packet.json"
+      ],
       "hf-plan": [
         "docs/HF-PUBLISH-PLAN.json",
         "docs/HF-PUBLISH-PLAN.md"

@@ -92,14 +92,11 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         ("close-integration-checklist", "close-verifier-adversarial-audit-after-ledger"),
         ("close-verifier-adversarial-audit-after-ledger", "close-integration-checklist"),
         ("close-verifier-adversarial-audit-after-ledger", "close-runs-settled"),
-        # The adversarial audit reads none of the pre-push offline records. Its pre-push retake
-        # may therefore trade places with them, and they with it, but it may not cross push-1:
-        # the pushed head is expected to validate with the audit current.
-        ("close-verifier-adversarial-audit", "paper-read-accounts"),
-        ("close-verifier-adversarial-audit", "space-stats"),
-        ("close-verifier-adversarial-audit", "removal-patch"),
-        ("close-verifier-adversarial-audit", "post-delete-rehearsal"),
-        ("close-verifier-adversarial-audit", "runbook-rehearsal"),
+        # The adversarial audit reads the held-run owner packet's rehearsal and program, so since
+        # the packet became a close record the audit may no longer trade places with the offline
+        # records before it: moved earlier it would be taken before the packet and made stale by
+        # the packet's writes. The runbook and the waiver owner package may still cross it the
+        # other way, because neither writes anything the audit reads.
         # The owner dossier may move across the run-record, ledger, ledger-moved artifacts and
         # offline settled gate, whose writes it does not read — but only later, never earlier
         # than the snapshots and continuity record it hash-pins, and never across the privacy
@@ -116,6 +113,21 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         ("runbook-rehearsal", "waiver-owner-package"),
         ("waiver-owner-package", "close-verifier-adversarial-audit"),
         ("waiver-owner-package", "post-delete-rehearsal"),
+        # The held-run owner packet reads none of the waiver chain's writes and none of the waiver
+        # chain reads its files, so it is free across the other offline pre-push records in both
+        # directions. It is not free across the pre-push adversarial audit forward (the audit reads
+        # the rehearsal and the packet program, so the audit must be retaken after it), not free
+        # across push-1 (push-1 admission requires it standing), and never free across the owner
+        # dossier that byte-pins it. The canonical position inside this envelope — after the waiver
+        # owner package, before the audit — is pinned by the executable checklist.
+        ("held-run-owner-packet", "content"),
+        ("held-run-owner-packet", "paper-read-accounts"),
+        ("held-run-owner-packet", "space-stats"),
+        ("held-run-owner-packet", "removal-patch"),
+        ("held-run-owner-packet", "post-delete-rehearsal"),
+        ("held-run-owner-packet", "runbook-rehearsal"),
+        ("runbook-rehearsal", "held-run-owner-packet"),
+        ("waiver-owner-package", "held-run-owner-packet"),
     }, sorted(free)
 
 
@@ -259,6 +271,64 @@ def test_close_chain_status_asks_the_owner_packages_own_gate(monkeypatch: pytest
     found = cc.standings(_ROOT)
     assert ("scripts/waiver_owner_decision_package.py", "--check") in calls
     assert found["waiver-owner-package"] == []
+    assert ("scripts/ci_held_owner_packet.py", "--check") in calls
+    assert found["held-run-owner-packet"] == []
+
+
+def test_close_chain_status_never_passes_an_unevaluated_record(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Exact blocker evidence, not silence: a record no gate evaluated is a blocker, because
+    admission is positive evidence of freshness. Remove the packet's gate and its standing must
+    be a refusal, never a default pass."""
+    monkeypatch.setattr(cc, "_ask", lambda root, *argv: (0, ""))
+    found = cc.standings(_ROOT)
+    # every close record is covered by the waiver chain's detect or an explicit gate above:
+    # none may fall through to the default
+    assert not any("no gate evaluated" in reason for reasons in found.values() for reason in reasons), found
+
+    monkeypatch.setattr(cc, "ALL_RECORDS", tuple((*cc.ALL_RECORDS, "a-record-nothing-evaluates")))
+    try:
+        found = cc.standings(_ROOT)
+    finally:
+        monkeypatch.undo()
+    assert found["a-record-nothing-evaluates"] == ["no gate evaluated `a-record-nothing-evaluates` for this checkout: the close may not advance on silence"]
+
+
+def test_the_held_run_owner_packet_is_a_close_record_ordered_before_the_audit_and_dossier() -> None:
+    """The wave-24 verifier's open `B2:held-run-history-rehearsal-stale` item: the packet was a
+    dependency of the audit and the dossier with no close-order position of its own, so nothing
+    machine-readable said when its lawful retake is. The record's files and reads are the packet
+    module's own constants, and the walk refuses its retake after the audit, after the dossier,
+    or never."""
+    import ci_held_owner_packet as hop
+    import dinov2_observations as obs
+
+    record = cc.BY_RECORD["held-run-owner-packet"]
+    phase = next(p for p in cc.ORDER if p.key == "held-run-owner-packet")
+    keys = [p.key for p in cc.ORDER]
+    assert record.files == phase.writes == cc.HELD_PACKET == (hop.RECORD, hop.RECEIPT, hop.REHEARSAL, hop.RENDERING)
+    assert tuple(hop.REHEARSAL_INPUT_FILES) == tuple(path for path in cc.HELD_PACKET_READS if path.startswith("scripts/"))
+    assert obs.TOLERANCE_SOURCE in hop.REHEARSAL_INPUT_FILES and obs.TOLERANCE_SOURCE in record.reads
+    assert obs.HELD_DIR + "/**" in record.reads and obs.OBSERVATIONS_DIR + "/ci-runs/**" in record.reads
+    # the run record and the evidence archive are deliberately not reads: the packet's design
+    # keeps what moves with every integration out of the stored bytes, so the close's run-record
+    # retake cannot circle back into it
+    assert "docs/CI-RUNS.json" not in record.reads and not any(path.startswith("docs/archive") for path in record.reads)
+    assert keys.index("waiver-owner-package") < keys.index("held-run-owner-packet") < keys.index("close-verifier-adversarial-audit") < keys.index("push-1")
+    assert keys.index("held-run-owner-packet") < keys.index("owner-decision-dossier")
+    dossier = next(p for p in cc.ORDER if p.key == "owner-decision-dossier")
+    assert "held-run-owner-packet" in dossier.requires
+    # the audit and the dossier read the packet, in both directions of the boundary
+    audit_record = cc.BY_RECORD["close-verifier-adversarial-audit"]
+    assert cc.hits(audit_record, hop.REHEARSAL) and cc.hits(audit_record, "scripts/ci_held_owner_packet.py")
+    dossier_record = cc.BY_RECORD["owner-decision-dossier"]
+    assert cc.hits(dossier_record, hop.REHEARSAL) and cc.hits(dossier_record, hop.RECORD)
+    # admission: required before the first push (it can be of this checkout offline), at the
+    # candidate, and at the closed head; never excused like the dated snapshots
+    assert "held-run-owner-packet" in cc.PRE_PUSH_VALIDATE_HELD and "held-run-owner-packet" in cc.VALIDATE_HELD
+    assert "held-run-owner-packet" not in cc.SNAPSHOT_ORDERED_RECORDS
+    assert "held-run-owner-packet" in cc.PUSH_GATE_RECORDS["push-2"] and "held-run-owner-packet" in cc.PUSH_GATE_RECORDS["push-3"]
+    refused = {c.key for c in cc.CONTROLS}
+    assert {"owner-packet-after-the-pre-push-audit", "owner-packet-after-the-dossier", "owner-packet-never-retaken", "snapshots-retaken-after-the-dossier"} <= refused
 
 
 def test_the_close_writes_are_the_residue_both_closed_head_gates_tolerate() -> None:

@@ -51,7 +51,7 @@ After a narrow forward repair, the order is:
 
 The wide order is the whole close order, not a shortcut:
 
-`content` → `paper-read-accounts` → `space-stats` → `removal-patch` → `post-delete-rehearsal` → `runbook-rehearsal` → `waiver-owner-package` → `close-verifier-adversarial-audit` → `push-1` → `snapshots` → `hf-plan-continuity` → `owner-decision-dossier` → `wait-finished-and-classified(push-1)` → `ci-runs-record` → `ci-red-ledger` → `close-verifier-adversarial-audit-after-ledger` → `close-runs-settled` → `close-integration-checklist` → `privacy-absence` → `paper-stamp` → `push-2-freshness-gate` → `push-2` → `wait-completed-success(push-2)` → `ci-record-close` → `ci-record-close-stamp` → `push-3-freshness-gate` → `push-3` → `closed`
+`content` → `paper-read-accounts` → `space-stats` → `removal-patch` → `post-delete-rehearsal` → `runbook-rehearsal` → `waiver-owner-package` → `held-run-owner-packet` → `close-verifier-adversarial-audit` → `push-1` → `snapshots` → `hf-plan-continuity` → `owner-decision-dossier` → `wait-finished-and-classified(push-1)` → `ci-runs-record` → `ci-red-ledger` → `close-verifier-adversarial-audit-after-ledger` → `close-runs-settled` → `close-integration-checklist` → `privacy-absence` → `paper-stamp` → `push-2-freshness-gate` → `push-2` → `wait-completed-success(push-2)` → `ci-record-close` → `ci-record-close-stamp` → `push-3-freshness-gate` → `push-3` → `closed`
 
 ## Refusal controls held by programs
 

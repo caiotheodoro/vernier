@@ -67,7 +67,7 @@ After the waiver owner package commit, stop and ask close_chain.py status; this 
 | 5 | `post-delete-rehearsal` | `make waiver-followup-rehearse` |
 | 6 | `runbook-rehearsal` | `make waiver-runbook-rehearse` |
 | 7 | `waiver-owner-package` | `make waiver-owner-d149-d211` |
-| 9 | `push-1` | `git push` |
+| 10 | `push-1` | `git push` |
 
 The package covers the final-content preludes, the full post-delete rehearsal and the two cascade retakes before `push-1`. It then hands control back to `close_chain.py status`; it does not execute pushes, snapshots, owner decisions, privacy/stamp close phases or hosted-run waiting.
 

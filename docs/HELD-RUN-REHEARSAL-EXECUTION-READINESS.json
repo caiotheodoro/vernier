@@ -18,7 +18,7 @@
   },
   {
    "path": "scripts/close_chain.py",
-   "sha256": "23afae456c44704f044b103eb0181724bee20502e697743fe1c69ef994681d66"
+   "sha256": "52ba684fc74fa05e22f54e854d17f8e2d25e2aad18de591a22b347f0377cb68c"
   },
   {
    "path": "scripts/dinov2_owner_decision.py",
@@ -42,7 +42,7 @@
   }
  ],
  "close_order_position": {
-  "close_verifier_adversarial_audit_position": 8,
+  "close_verifier_adversarial_audit_position": 9,
   "existing_phase_for_this_retake": "no",
   "integration_safe_insertion": "immediately before close-verifier-adversarial-audit, after final content",
   "order_keys": [
@@ -53,6 +53,7 @@
    "post-delete-rehearsal",
    "runbook-rehearsal",
    "waiver-owner-package",
+   "held-run-owner-packet",
    "close-verifier-adversarial-audit",
    "push-1",
    "snapshots",
@@ -71,7 +72,7 @@
    "push-3",
    "closed"
   ],
-  "owner_decision_dossier_position": 12,
+  "owner_decision_dossier_position": 13,
   "why": "the pre-push adversarial audit reads the rehearsal freshness, and the owner dossier byte-pins the rehearsal, packet and rendering; the retake is independent of the post-delete, runbook, waiver-owner, snapshot and continuity artifacts that precede the dossier"
  },
  "decision": {
