@@ -407,6 +407,41 @@ def test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stan
         assert rehearsal["all_ok"] and all(s["ok"] for s in rehearsal["steps"])
         if secret_scan.HISTORY_WAIVERS:
             assert rehearsal["removal_inputs_sha256"] == hwf.removal_inputs_digest(_REPO), "run `make waiver-followup-rehearse`"
+        if not rehearsal["validate_ran"]:
+            carried = hwf.carried_validation(rehearsal)
+            assert carried is not None, "a mechanics-only committed record must carry its validation evidence forward explicitly"
+            assert hwf.carried_validation_problems(rehearsal) == []
+            assert carried["not_validation_of_head_commit"] == rehearsal["head_commit"]
+            assert carried["source_validate_ran"] is True
+
+
+def test_carried_validation_is_exactly_the_source_rehearsal_and_never_a_new_validation(tmp_path: Path) -> None:
+    """A mechanics-only retake may preserve the validation evidence it replaces, but only as a
+    byte-exact carry with the source rehearsal embedded. The carry is not a validation of the
+    retake's head, and a bit moved in a carried step is refused."""
+    _checkout_for_the_check(tmp_path)
+    source = _rehearsal_record(tmp_path)
+    fresh: dict[str, Any] = {
+        "observed_at": "new", "head_commit": "1" * 40, "worktree_clean": True, "python": "3", "generated_by": "t",
+        "scratch_remote_refs": 1, "refs_deleted_on_the_scratch_remote": ["side"], "validate_ran": False, "validate_requested": False,
+        "steps": [{"step": "mechanics", "expect": "e", "observed": 1, "ok": True}], "all_ok": True,
+        "removal_inputs_sha256": hwf.removal_inputs_digest(tmp_path),
+    }
+    combined = hwf.with_carried_validation(fresh, source)
+    carried = hwf.carried_validation(combined)
+    assert carried is not None and hwf.carried_validation_problems(combined) == []
+    assert combined["validate_ran"] is False and carried["not_validation_of_head_commit"] == fresh["head_commit"]
+    for name in hwf.CARRIED_VALIDATION_STEPS:
+        copied = next(s for s in combined["steps"] if s["step"] == name)
+        original = next(s for s in source["steps"] if s["step"] == name)
+        assert copied == original and copied is not original
+    rendered = hwf.render({"schema": 1, "clone": None, "github": None, "removal_rehearsal": combined})
+    assert "carried forward; not run here" in rendered and "not make that evidence current" in rendered
+    broken = json.loads(json.dumps(combined))
+    next(s for s in broken["steps"] if s["step"] == hwf.VALIDATE_STEP)["observed"]["exit"] = 99
+    assert any("not byte-for-byte" in p for p in hwf.carried_validation_problems(broken))
+    unnested = hwf.with_carried_validation(fresh, {**source, "validate_ran": False})
+    assert hwf.carried_validation(unnested) is None
 
 
 def test_a_stale_or_failed_record_fails_the_offline_check(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
@@ -447,6 +482,7 @@ def _rehearsal_record(root: Path, appended: str = "D003") -> dict[str, Any]:
             {"step": hwf.DECISIONS_STEP, "expect": "one entry appended, numbered next", "observed": {"appended": [appended]}, "ok": True},
             # D211: a record that ran `make validate` carries the baseline its validate step was read by.
             {"step": hwf.BASELINE_STEP, "expect": "e", "observed": {"exit": 0, "pytest": ["1 passed"], "test_files_failed": [], "changed": []}, "ok": True},
+            {"step": hwf.COMMIT_STEP, "expect": "e", "observed": {"exit": 0, "clean": True}, "ok": True},
             {
                 "step": hwf.VALIDATE_STEP, "expect": "e", "ok": True,
                 "observed": {

@@ -318,8 +318,16 @@ def test_read_run_names_the_outcome_and_refuses_what_is_not_a_full_rehearsal(tmp
     # conditional fourth file passed is refused by both, and says of itself that it holds. Asserted
     # as `not decidable` outright until the fourteenth integration's record made that untrue.
     on_file = pkg.read_run(_REPO / hwf.REPORT_JSON)
-    step = pkg._validate_step(hwf.load(_REPO)["removal_rehearsal"])
+    rehearsal = hwf.load(_REPO)["removal_rehearsal"]
+    step = pkg._validate_step(rehearsal)
     assert step is not None
+    if not rehearsal["validate_ran"]:
+        carried = hwf.carried_validation(rehearsal)
+        assert carried is not None
+        marker = on_file["validation_carried_forward"]
+        assert marker["source_head_commit"] == carried["source_head_commit"] == on_file["rehearsed_commit"]
+        assert marker["mechanics_record_head_commit"] == rehearsal["head_commit"]
+        assert marker["not_a_full_rehearsal_of_the_mechanics_record_head"] is True
     if set(hwf.SNAPSHOT_TESTS) <= set(step["observed"]["test_files_failed"]):
         assert on_file["outcome"].startswith("not decidable")
     else:

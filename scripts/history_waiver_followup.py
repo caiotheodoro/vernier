@@ -18,14 +18,18 @@ repository has forks or pull requests, whether the branch is protected, whether 
 head of any other branch, and whether GitHub's own comparison of `HEAD` with the branch agrees
 with the clone's. `rehearse-removal` builds a scratch remote holding every ref of this clone,
 clones it, runs `apply-removal` where it must refuse, deletes the branch on the scratch remote
-only, runs `apply-removal` again, and then runs `make space-stats` and `make -k validate` on
-the tree that leaves. Two gates are expected to fail there and no other: the ones that hold the
-two dated snapshots to the tree (D125), which the new decision entry makes stale. Which test
-files are expected to fail is D211's rule: three always, and a fourth exactly when it already
-fails on the commit itself (`expected_test_files`).
+only, runs `apply-removal` again, and then runs `make space-stats` on the tree that leaves.
+With `--validate` it commits that scratch tree and runs `make -k validate`; without the flag it
+stops before both the commit and validation. In a validating run two gates are expected to fail
+there and no other: the ones that hold the two dated snapshots to the tree (D125), which the new
+decision entry makes stale. Which test files are expected to fail is D211's rule: three always,
+and a fourth exactly when it already fails on the commit itself (`expected_test_files`).
 
 `docs/HISTORY-WAIVER-FOLLOWUP.json` is the observation; `docs/HISTORY-WAIVER-FOLLOWUP.md` is
-rendered from it and from nothing else. Each command rewrites its own section and keeps the
+rendered from it and from nothing else. A run without `--validate` is mechanics-only: it does
+not run `make validate`, does not claim validation of its head, and if it replaces a
+validation-bearing record it may carry that record's validation-only rows only as byte-exact
+evidence with the source rehearsal embedded. Each command rewrites its own section and keeps the
 others. `check` holds each section to the checkout it is read in (D156): the commit a section
 names is in `HEAD`'s history, the clone's half of the GitHub comparison is what this clone
 still computes, and the entry the rehearsed removal appended is the next free one in
@@ -36,6 +40,7 @@ ref-changing command below has the scratch remote or the scratch clone as its ta
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import os
@@ -315,9 +320,12 @@ SNAPSHOT_TESTS = (
 CONDITIONAL_SNAPSHOT_TESTS = ("tests/test_hf_dry_run.py",)
 REQUIRED_SNAPSHOT_TESTS = tuple(t for t in SNAPSHOT_TESTS if t not in CONDITIONAL_SNAPSHOT_TESTS)
 BASELINE_STEP = "the conditional snapshot test files on the commit itself, before the removal"
+COMMIT_STEP = "commit in the scratch clone"
 VALIDATE_STEP = "make -k validate on the committed tree the removal leaves"
 NARROWED_STEP = "the two snapshot gates and the four snapshot test files on the committed tree the removal leaves"
 RULE = "D211: the three required snapshot test files fail; a conditional one fails if and only if it failed before the removal"
+CARRIED_VALIDATION = "carried_validation_evidence"
+CARRIED_VALIDATION_STEPS = (BASELINE_STEP, COMMIT_STEP, VALIDATE_STEP)
 _MAKE_FAILED = re.compile(r"^make(?:\[\d+\])?: \*\*\* \[[^\]]*?:\d+: ([\w.-]+)\] Error", re.M)
 _PYTEST_SUMMARY = re.compile(r"^=+ (\d[^=]*?) in [\d.]+s(?: \([\d:]+\))? =+$", re.M)
 
@@ -615,6 +623,94 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
     return record
 
 
+def _without_carried_validation(rehearsal: dict[str, Any]) -> dict[str, Any]:
+    """A validation-bearing rehearsal with no nested carry: the evidence object, not its own predecessor."""
+    source = copy.deepcopy(rehearsal)
+    source.pop(CARRIED_VALIDATION, None)
+    return source
+
+
+def carried_validation(rehearsal: dict[str, Any]) -> dict[str, Any] | None:
+    """The validation evidence a mechanics-only retake carries forward, if it carries one."""
+    carried = rehearsal.get(CARRIED_VALIDATION)
+    return carried if isinstance(carried, dict) else None
+
+
+def with_carried_validation(rehearsal: dict[str, Any], previous: dict[str, Any] | None) -> dict[str, Any]:
+    """Compose a mechanics-only retake with the validation evidence of the record it replaces.
+
+    The composition is explicit, not a claim that `make validate` ran in the new rehearsal: the
+    three validation-only steps are copied byte-for-byte from the previous validation-bearing
+    record, and the previous rehearsal is embedded as their provenance. A full retake
+    (`--validate`) never uses this path. A record with no validation-bearing predecessor gains
+    nothing here.
+    """
+    if rehearsal.get("validate_ran") or not previous or not previous.get("validate_ran"):
+        return rehearsal
+    source = _without_carried_validation(previous)
+    by_name = {s.get("step"): s for s in source.get("steps") or []}
+    if any(name not in by_name for name in CARRIED_VALIDATION_STEPS):
+        return rehearsal
+    carried_steps = {name: copy.deepcopy(by_name[name]) for name in CARRIED_VALIDATION_STEPS}
+    combined = copy.deepcopy(rehearsal)
+    combined["steps"] = [carried_steps[BASELINE_STEP], *combined["steps"], carried_steps[COMMIT_STEP], carried_steps[VALIDATE_STEP]]
+    combined["all_ok"] = all(s["ok"] for s in combined["steps"])
+    combined[CARRIED_VALIDATION] = {
+        "what": (
+            "validation-only steps carried byte-for-byte from the validation-bearing record this mechanics-only retake replaced; "
+            "they are evidence about the source rehearsal's commit, not about this rehearsal's head_commit"
+        ),
+        "step_names": list(CARRIED_VALIDATION_STEPS),
+        "source_head_commit": source["head_commit"],
+        "source_observed_at": source["observed_at"],
+        "source_removal_inputs_sha256": source["removal_inputs_sha256"],
+        "source_generated_by": source["generated_by"],
+        "source_validate_ran": bool(source.get("validate_ran")),
+        "source_all_ok": bool(source.get("all_ok")),
+        "source_rehearsal": source,
+        "not_validation_of_head_commit": rehearsal["head_commit"],
+    }
+    return combined
+
+
+def carried_validation_problems(rehearsal: dict[str, Any]) -> list[str]:
+    """Hold a carried validation chain to its provenance. Carried steps must be exact copies of
+    the embedded source rehearsal and must not be mistaken for a validation of the new run."""
+    carried = carried_validation(rehearsal)
+    names = {s.get("step") for s in rehearsal.get("steps") or []}
+    validate_steps_present = bool({BASELINE_STEP, COMMIT_STEP, VALIDATE_STEP} & names)
+    if carried is None:
+        if not rehearsal.get("validate_ran") and validate_steps_present:
+            return ["removal rehearsal: validation-only steps are present without carried-validation provenance"]
+        return []
+    problems: list[str] = []
+    if rehearsal.get("validate_ran"):
+        problems.append("removal rehearsal: a run whose validate_ran is true also carries validation evidence forward")
+    source = carried.get("source_rehearsal")
+    if not isinstance(source, dict):
+        return ["removal rehearsal: carried validation evidence has no source rehearsal"]
+    for key, source_key in (("source_head_commit", "head_commit"), ("source_observed_at", "observed_at"), ("source_removal_inputs_sha256", "removal_inputs_sha256"), ("source_generated_by", "generated_by")):
+        if carried.get(key) != source.get(source_key):
+            problems.append(f"removal rehearsal: carried validation field {key} does not match its source rehearsal")
+    if not source.get("validate_ran") or carried.get("source_validate_ran") is not True:
+        problems.append("removal rehearsal: carried validation evidence comes from a rehearsal whose validate_ran is not true")
+    if carried.get("source_all_ok") != bool(source.get("all_ok")):
+        problems.append("removal rehearsal: carried validation field source_all_ok does not match its source rehearsal")
+    if carried.get("not_validation_of_head_commit") != rehearsal.get("head_commit"):
+        problems.append("removal rehearsal: carried validation evidence does not name the head it is not validation of")
+    wanted = list(CARRIED_VALIDATION_STEPS)
+    if carried.get("step_names") != wanted:
+        problems.append("removal rehearsal: carried validation evidence does not name the validation-only steps exactly")
+    source_by_name = {s.get("step"): s for s in source.get("steps") or []}
+    outer_by_name = {s.get("step"): s for s in rehearsal.get("steps") or []}
+    for name in wanted:
+        if outer_by_name.get(name) != source_by_name.get(name):
+            problems.append(f"removal rehearsal: carried step '{name}' is not byte-for-byte the source rehearsal's step")
+    if CARRIED_VALIDATION in source:
+        problems.append("removal rehearsal: carried validation evidence nests another carry instead of naming the original source")
+    return problems
+
+
 # --- report ---------------------------------------------------------------------------------------
 
 
@@ -765,20 +861,42 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
             "The steps are the runbook's 3 to 5.\n"
         )
         w("| Step | Expected | Observed | OK |\n|---|---|---|---|")
+        carried = carried_validation(reh) if not reh["validate_ran"] else None
+        carried_names = set(carried["step_names"]) if carried else set()
         for s in reh["steps"]:
-            w(f"| {s['step']} | {s['expect']} | `{json.dumps(s['observed'])}` | {_yes(s['ok'])} |")
+            label = f"{s['step']} (carried forward; not run here)" if s["step"] in carried_names else s["step"]
+            w(f"| {label} | {s['expect']} | `{json.dumps(s['observed'])}` | {_yes(s['ok'])} |")
         w("")
-        w(f"Every step as expected: {_yes(reh['all_ok'])}.\n")
+        if carried:
+            w(
+                f"Every step row as expected: {_yes(reh['all_ok'])}. For rows marked carried forward, 'as expected' "
+                "is a fact about the embedded source rehearsal named below, not about this mechanics-only retake.\n"
+            )
+        else:
+            w(f"Every step as expected: {_yes(reh['all_ok'])}.\n")
         if not reh["validate_ran"]:
             w("`make validate` was not part of this run.\n")
+            if carried:
+                names = ", ".join(f"`{name}`" for name in carried["step_names"])
+                w(
+                    f"The rows named {names} are carried byte-for-byte from the validation-bearing record this mechanics-only "
+                    f"retake replaced. They were observed at {carried['source_observed_at']} on commit "
+                    f"`{carried['source_head_commit']}` with removal-input digest `{carried['source_removal_inputs_sha256']}`; "
+                    f"that source rehearsal's `all_ok` was {'yes' if carried['source_all_ok'] else '**no**'}. They are not "
+                    f"validation of this rehearsal's commit `{carried['not_validation_of_head_commit']}`. Carrying them preserves "
+                    "the validation evidence the retake would otherwise make invisible; it does not make that evidence current, "
+                    "and it does not overwrite the completed negative rehearsal records under `docs/observations/waiver-rehearsal/`.\n"
+                )
         if any(s["step"] == BASELINE_STEP for s in reh["steps"]):
+            baseline_provenance = "which the carried source rehearsal's first step observed" if carried else "which the first step observed"
             w(
                 "The rule the validate step was read by (`docs/DECISIONS.md` D211): "
                 + ", ".join(f"`{t}`" for t in REQUIRED_SNAPSHOT_TESTS)
                 + " must fail; "
                 + ", ".join(f"`{t}`" for t in CONDITIONAL_SNAPSHOT_TESTS)
-                + " must fail if and only if it failed on the commit itself before the removal, which the first step "
-                "observed; no other test file may fail. `make validate` reads the record again by that rule.\n"
+                + " must fail if and only if it failed on the commit itself before the removal, "
+                + baseline_provenance
+                + "; no other test file may fail. `make validate` reads the record again by that rule.\n"
             )
         w(
             f"The removal edit this rehearsed has SHA-256 `{reh['removal_inputs_sha256']}` (the text of "
@@ -956,6 +1074,7 @@ def check(root: Path) -> int:
         problems.extend(f"github: {k} does not hold" for k, val in gh["verdict"].items() if not val)
     if reh:
         problems.extend(f"removal rehearsal: step '{s['step']}' was not as expected" for s in reh["steps"] if not s["ok"])
+        problems.extend(carried_validation_problems(reh))
         if waivers and reh["removal_inputs_sha256"] != removal_inputs_digest(root):
             problems.append("removal rehearsal: the removal edit changed since it was rehearsed; run `make waiver-followup-rehearse`")
         if waivers:
@@ -1026,7 +1145,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"history-waiver-followup: wrote {args.narrow}; narrowed probe (not a rehearsal; the record is untouched): {'holds' if probe['all_ok'] else 'DOES NOT HOLD'}.")
             return 0 if probe["all_ok"] else 1
         else:
+            previous = report.get("removal_rehearsal")
             report["removal_rehearsal"] = rehearse_removal(root, validate=args.validate, keep_log=args.keep_log)
+            if not args.validate:
+                report["removal_rehearsal"] = with_carried_validation(report["removal_rehearsal"], previous)
             ok = report["removal_rehearsal"]["all_ok"]
         write(root, report)
         print(f"history-waiver-followup: wrote {REPORT_JSON} and {REPORT_MD}; {args.command}: {'holds' if ok else 'DOES NOT HOLD'}.")
