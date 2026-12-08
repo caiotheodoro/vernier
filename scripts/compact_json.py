@@ -122,6 +122,8 @@ def compact_text(text: str) -> str:
     if isinstance(payload, dict) and isinstance(payload.get("standing_findings"), list):
         payload = dict(payload)
         payload["standing_findings"] = encode_standing_findings(payload["standing_findings"])
+    elif isinstance(payload, dict) and isinstance(payload.get("standing_findings"), dict):
+        decode_standing_findings(payload["standing_findings"])
     # `indent=0` keeps the line-oriented object shape reviewable while dropping indentation
     # whitespace. This is a representation compromise, not a lossy compression format.
     return json.dumps(payload, indent=0, sort_keys=True, separators=(",", ":")) + "\n"
