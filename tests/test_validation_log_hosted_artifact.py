@@ -196,8 +196,9 @@ def test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_
     entries = [e for e in manifest["objects"] if e.get("kind") == ea.HOSTED_VALIDATION_LOG]
     by_run = {str((e.get("run") or {}).get("id")): e for e in entries}
     # The three wave-sixteen artifacts the test was written against, plus later red-run
-    # artifacts accreted under D265/D267, D284 and D294: the archive grows by accretion and
-    # no entry is rewritten. The wave-twenty-one artifacts remain red evidence, not validation.
+    # artifacts accreted under D265/D267, D284, D294 and D308: the archive grows by accretion
+    # and no entry is rewritten. The wave-twenty-one and wave-twenty-two artifacts remain red
+    # evidence, not validation.
     assert sorted(by_run) == [
         "47569991540",
         "47571117296",
@@ -206,6 +207,7 @@ def test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_
         "47685294283",
         "47710021766",
         "47716097675",
+        "47742503708",
     ]
     expected_heads = {
         "47569991540": "724980b4f708adb4871bfb40861de0d93c1d53af",
@@ -215,6 +217,7 @@ def test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_
         "47685294283": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
         "47710021766": "6469fa7840d6bdb78c087f94a07c99e7e6a60634",
         "47716097675": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+        "47742503708": "186e405d145f3f3b142ad2335094414f607b0d23",
     }
     for run_id, head in expected_heads.items():
         entry = by_run[run_id]
@@ -224,7 +227,7 @@ def test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_
         assert entry["validation_log"]["provenance"]["rc"] == "2"
         assert entry["artifact"]["digest"] == "sha256:" + entry["sha256"]
     findings, held = ea.hosted_validation_log_errors(_REPO, manifest)
-    assert findings == [] and len(held) == 7
+    assert findings == [] and len(held) == 8
     index = (_REPO / ea.INDEX).read_text()
     assert "| 47571313754 | `e2aeade1dd32` |" in index and "| 2 | failure |" in index
 

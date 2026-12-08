@@ -1,4 +1,4 @@
-"""The completed wave-19 and first wave-21 post-delete negative records are preserved, classified and not greenwashed."""
+"""The completed post-delete negative records are preserved, classified and not greenwashed."""
 
 from __future__ import annotations
 
@@ -200,5 +200,5 @@ def test_the_negative_run_is_visible_in_the_older_rule_comparison_without_changi
     assert w21["floor-and-counterfactual"]["reading"] == "does not hold"
     assert w21["the_two_rules"] == "agree"
     assert wrd.W21_NEGATIVE in {e["path"] for e in record["evidence_files"]}
-    assert "preserved wave-19 and first wave-21 records" in record["summary"]["survivorship"]
+    assert "preserved wave-19, first wave-21, wave-22 and wave-23 records" in record["summary"]["survivorship"]
     assert record["summary"]["full_runs_that_hold_under_floor_and_counterfactual"] == 0

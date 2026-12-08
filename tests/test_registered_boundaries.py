@@ -1088,10 +1088,14 @@ _ONE_WORD_KEYS_LISTED_BEFORE_D188 = {
     "docs/R2-REHEARSAL.json": {"held"},
 }
 
-# D242 admitted the red-run rehearsal record in the gate's registry. These sentence-shaped keys contain
-# no underscore, so the lexical pin below treats them with the least-specific one-word keys; enter each
-# explicitly, with the admitting decision, rather than letting the registry admit them silently.
+# D242 admitted the red-run rehearsal record in the gate's registry, and D304 the heavyweight
+# environment contract. These one-word keys contain no underscore, so the lexical pin below treats
+# them with the least-specific one-word keys; enter each explicitly, with the admitting decision,
+# rather than letting the registry admit them silently.
 _ONE_WORD_KEY_ADMISSIONS_AFTER_D188 = {
+    "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json": {
+        "heavyweight": "D304",
+    },
     "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json": {
         "a contradictory same attempt is detected": "D242",
         "each refused wording example is refused": "D242",

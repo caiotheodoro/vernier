@@ -1,0 +1,275 @@
+{
+  "schema": "vernier.w23-verifier-integration-audit-input/1",
+  "source": {
+    "path": "/home/ubuntu/repos/hillclimb-notes/w23-reports/vernier-verifier.md",
+    "sha256": "a5a78bf21bb99793de740f7a859a8967e682a25bd5fe6543f604c450a780a901",
+    "bytes": 27731,
+    "note": "The wave-23 independent verifier report found on disk and treated as authoritative by the lane instruction. The report itself is outside the repository; these fields pin it rather than editing or quoting it wholesale."
+  },
+  "audited_integration_head": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+  "base_commit": "186e405d145f3f3b142ad2335094414f607b0d23",
+  "wave20_base_commit": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
+  "verdict": "needs-fix",
+  "range_facts": {
+    "commits": 24,
+    "merge_commits": 8,
+    "files_changed": 86,
+    "insertions": 7670,
+    "deletions": 446
+  },
+  "hosted_run": {
+    "id": 47786159957,
+    "head": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-07T09:03:38Z",
+    "updated_at": "2026-12-07T09:36:58Z",
+    "jobs": {
+      "history": "success",
+      "space": "failure",
+      "validate": "failure"
+    },
+    "validate_summary": {
+      "failed": 31,
+      "passed": 4048,
+      "skipped": 9,
+      "seconds": 1868.0
+    },
+    "artifact": {
+      "id": 16048120143,
+      "name": "validation-log-3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+      "digest_sha256": "48f6644e560f5c2330375dc26f1e66400f7dae6a57b8e2ed18e34b62c6d035e0",
+      "validate_log_sha256": "575ed4049cb427ce32181bf81f355bb60019f1f76eb82df9023400a66036b867",
+      "committed_in_evidence_archive_when_verified": false
+    },
+    "space_failure": {
+      "failing_step": "check_space_build",
+      "built_stats_sha256": "d3fda4089464921f6d290502b408138888bd3062b20e1799945f3d537b42e978",
+      "plan_stats_sha256": "14242789a1dcce743eedceed1b876f62f27969285257d91cbaf8362dfd5263fd",
+      "runner_node": "v22.23.5",
+      "runner_npm": "10.9.9",
+      "plan_node": "v24.22.2",
+      "plan_npm": "10.8.3"
+    }
+  },
+  "validate_failure_groups": [
+    {
+      "group": "boundary/registered-control debt",
+      "count": 15,
+      "test_files": [
+        "tests/test_boundary_adoption_package.py",
+        "tests/test_fuzz_registered_boundaries.py",
+        "tests/test_close_verifier_adversarial_audit.py",
+        "tests/test_w20_integration_audit.py",
+        "tests/test_registered_boundaries.py"
+      ],
+      "counts_by_file": {
+        "tests/test_boundary_adoption_package.py": 4,
+        "tests/test_fuzz_registered_boundaries.py": 6,
+        "tests/test_close_verifier_adversarial_audit.py": 2,
+        "tests/test_w20_integration_audit.py": 2,
+        "tests/test_registered_boundaries.py": 1
+      }
+    },
+    {
+      "group": "removal/runbook rehearsal currency",
+      "count": 5,
+      "test_files": [
+        "tests/test_history_waiver_followup.py",
+        "tests/test_history_waiver_owner.py"
+      ],
+      "counts_by_file": {
+        "tests/test_history_waiver_followup.py": 3,
+        "tests/test_history_waiver_owner.py": 2
+      }
+    },
+    {
+      "group": "stale availability/HF snapshots",
+      "count": 4,
+      "test_files": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "counts_by_file": {
+        "tests/test_check_release_metadata.py": 1,
+        "tests/test_hf_publish.py": 1,
+        "tests/test_snapshot_freshness.py": 2
+      }
+    },
+    {
+      "group": "held-run packet/report controls",
+      "count": 5,
+      "test_files": [
+        "tests/test_ci_held_owner_packet.py",
+        "tests/test_held_run_report_wording.py"
+      ],
+      "counts_by_file": {
+        "tests/test_ci_held_owner_packet.py": 3,
+        "tests/test_held_run_report_wording.py": 2
+      }
+    },
+    {
+      "group": "validation-log accretion control",
+      "count": 1,
+      "test_files": [
+        "tests/test_validation_log_hosted_artifact.py"
+      ],
+      "counts_by_file": {
+        "tests/test_validation_log_hosted_artifact.py": 1
+      }
+    },
+    {
+      "group": "postdelete-negative-evidence wording control",
+      "count": 1,
+      "test_files": [
+        "tests/test_postdelete_negative_evidence.py"
+      ],
+      "counts_by_file": {
+        "tests/test_postdelete_negative_evidence.py": 1
+      }
+    }
+  ],
+  "blocking_findings": [
+    {
+      "id": "B1",
+      "title": "exact-head hosted validation is red"
+    },
+    {
+      "id": "B2",
+      "title": "close-order execution remains incomplete and the new red run is unledgered"
+    },
+    {
+      "id": "B3",
+      "title": "integration-created/control-pin inconsistencies extend beyond the disclosed focused batch"
+    }
+  ],
+  "nonblocking_findings": [
+    {
+      "id": "N1",
+      "title": "the focused pytest claim lacks a reproducible command manifest"
+    },
+    {
+      "id": "N2",
+      "title": "mirror/alternates hygiene remains debt"
+    },
+    {
+      "id": "N3",
+      "title": "offline reproduction remains scoped"
+    },
+    {
+      "id": "N4",
+      "title": "whitespace noise is evidence-preserving"
+    },
+    {
+      "id": "N5",
+      "title": "positive local fixed points are not validation-green evidence"
+    }
+  ],
+  "integration_report_claims": {
+    "focused_batch": {
+      "passed": 211,
+      "failed": 7,
+      "command_manifest_present": false
+    },
+    "plausible_verifier_batch": {
+      "collected": 252,
+      "passed": 247,
+      "failed": 5
+    },
+    "diff_check_claim_needs_scope": true,
+    "pushed_head_unawaited_claim_now_time_stale": true
+  },
+  "close_order_facts": {
+    "next_required_phase": "post-delete-rehearsal",
+    "canonical_rehearsal_appended": "D262",
+    "next_free_decision_at_audited_head": "D311",
+    "wave23_run_in_ci_runs_when_verified": false,
+    "wave23_run_in_red_ledger_when_verified": false
+  },
+  "control_pin_findings": [
+    {
+      "id": "C1",
+      "title": "validation-log hosted-artifact census omitted the intentionally archived wave-22 run",
+      "file": "tests/test_validation_log_hosted_artifact.py",
+      "semantic_correction": "admit run 47742503708 as red evidence while preserving the accretion/no-rewrite rule"
+    },
+    {
+      "id": "C2",
+      "title": "one-word Boolean pin table omitted the heavyweight key admitted by D304",
+      "file": "tests/test_registered_boundaries.py",
+      "semantic_correction": "admit docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json key heavyweight with decision D304"
+    },
+    {
+      "id": "C3",
+      "title": "held-run wording pins still described the superseded rehearsal rather than the retaken artifact",
+      "file": "tests/test_held_run_report_wording.py",
+      "semantic_correction": "pin retain (1, 4), release (1, 4), withdraw (0, 4), name the two refusing gates, and reset the NOT-CLOSED zero-exit count"
+    },
+    {
+      "id": "C4",
+      "title": "postdelete negative-evidence wording omitted the composed wave-22 and wave-23 records",
+      "file": "tests/test_postdelete_negative_evidence.py",
+      "semantic_correction": "pin the generated survivorship sentence that names all four preserved negative records"
+    }
+  ],
+  "accepted_lane_heads": [
+    {
+      "decision": "D301",
+      "head": "6170f2b9f29d7e19f82ca99edd5d247a27e6d1ca",
+      "lane": "adversarial wave-22 audit"
+    },
+    {
+      "decision": "D302",
+      "head": "8cb62d87fc9817b18724e0bd6ea89ee9bdefb270",
+      "lane": "post-removal file-shape repair"
+    },
+    {
+      "decision": "D303",
+      "head": "d2b571a977c618af11b9e9e5059ab8ca8d43c30d",
+      "lane": "wave-20 audit provenance repair"
+    },
+    {
+      "decision": "D304",
+      "head": "5a6a3bac2eb25d81fa5baa7d7547742500e83404",
+      "lane": "heavyweight environment contract"
+    },
+    {
+      "decision": "D305",
+      "head": "ca2e142e3423b569358756fd2560a8e634983247",
+      "lane": "wave-22 negative owner composition"
+    },
+    {
+      "decision": "D307",
+      "head": "1cf032ce0e45eeeef090ad95c33ec4057a0aade2",
+      "lane": "heavy post-delete negative retake"
+    },
+    {
+      "decision": "D308",
+      "head": "c65775ed9007957fce0154ad7df3165b0fa48c9d",
+      "lane": "wave-22 red-run ledger/snapshot/close-chain lane"
+    },
+    {
+      "decision": "D309",
+      "head": "8c259d816db05a2eb76e26dcc6f5d7688cf98569",
+      "lane": "strict-red finalization"
+    }
+  ],
+  "reconciled_nonancestor_lane": {
+    "head": "132d7f61f2f8c43b90cf9ca3eeae3645e5457272",
+    "branch": "hillclimb/w23/vernier-w21audit-cloneprovenance-fixedpoint-repair",
+    "integration_treatment": "explicit manual reconciliation rather than merge",
+    "overlapping_surface": [
+      "scripts/w21_integration_audit.py",
+      "tests/test_w21_integration_audit.py",
+      "docs/observations/w21-integration-audit"
+    ]
+  },
+  "verifier_omissions_or_limits": [
+    "the exact focused-batch command and file manifest are absent, so the 211-pass/7-failure claim is not independently reproducible as written",
+    "the wave-23 hosted validation-log artifact was inspected by the verifier but is not yet committed evidence, so the detailed 31-failure taxonomy is not reproducible from repository bytes",
+    "the verifier's strongest deterministic and reproduction checks are offline-scoped and exclude the h2 raw-corpus and DINOv2 heavyweight halves",
+    "mirror/alternates hygiene is environmental provenance debt that the tree cannot settle by itself",
+    "positive static fixed points are not hosted validation evidence"
+  ]
+}
