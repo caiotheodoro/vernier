@@ -1041,7 +1041,7 @@ def _non_evidentiary_scratch_mention(line: str, words: str) -> bool:
     byte-string to archive, and inventing an absence reason would be false precision.
     """
     quoted = re.escape(words)
-    if "citation inventory" in line and "neither held nor declared not held" in line:
+    if "citation inventory" in line and ("neither held nor declared not held" in line or "remains unresolved" in line):
         return True
     return bool(
         re.search(rf"\bhas no\s+`{quoted}`", line)
@@ -1072,9 +1072,9 @@ def hosted_validation_log_backing(line: str, manifest: dict[str, Any]) -> list[s
 
     A bare `validate.log` inside such an artifact is not a local scratch file. It is backed
     when the same line names the artifact id GitHub assigned, the artifact zip's full digest,
-    or the report's unambiguous abbreviated zip digest. If the identifiers on one line resolve
-    to different artifacts, there is no backing: the line is ambiguous or inconsistent rather
-    than loosely matched.
+    the report's unambiguous abbreviated zip digest, or the full digest of the artifact's single
+    `validate.log` member. If the identifiers on one line resolve to different artifacts, there
+    is no backing: the line is ambiguous or inconsistent rather than loosely matched.
     """
     entries = [e for e in manifest["objects"] if e.get("kind") == HOSTED_VALIDATION_LOG]
     abbreviated = set(_ABBREVIATED_DIGEST.findall(line))
@@ -1088,6 +1088,9 @@ def hosted_validation_log_backing(line: str, manifest: dict[str, Any]) -> list[s
         if zip_sha and zip_sha in line:
             matched.add(obj)
         elif zip_sha and any(zip_sha.startswith(prefix) for prefix in abbreviated):
+            matched.add(obj)
+        member_sha = str((entry.get("validation_log") or {}).get("sha256") or "")
+        if member_sha and member_sha in line:
             matched.add(obj)
     return sorted(matched) if len(matched) == 1 else []
 

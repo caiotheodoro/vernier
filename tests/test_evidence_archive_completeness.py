@@ -256,6 +256,7 @@ def test_spelling_coverage_distinguishes_evidence_from_absence_and_inventory_men
         "A later clone reports that no `.git/objects/info/alternates` exists.\n"
         "The report says `.git/objects/info/alternates` is absent.\n"
         "- `.git/objects/info/alternates` and `validate.log` citation inventory remains neither held nor declared not held.\n"
+        "7. Evidence-citation inventory remains unresolved for cited paths such as `.git/objects/info/alternates` and `validate.log`; no semantic guess was made.\n"
         "The interrupted retake wrote `/tmp/boundary-adoption-w23.log`.\n"
     )
     assert ea.scratch_citation_lines(text) == {"/tmp/boundary-adoption-w23.log": ["The interrupted retake wrote `/tmp/boundary-adoption-w23.log`."]}
@@ -268,13 +269,14 @@ def test_hosted_validation_log_member_backing_requires_an_unambiguous_artifact_i
     object_two = f"{ea.OBJECTS}/{zip_two}.zip"
     manifest = {
         "objects": [
-            {"kind": ea.HOSTED_VALIDATION_LOG, "object": object_one, "sha256": zip_one, "artifact": {"id": 16000000001}},
-            {"kind": ea.HOSTED_VALIDATION_LOG, "object": object_two, "sha256": zip_two, "artifact": {"id": 16000000002}},
+            {"kind": ea.HOSTED_VALIDATION_LOG, "object": object_one, "sha256": zip_one, "artifact": {"id": 16000000001}, "validation_log": {"sha256": "a" * 64}},
+            {"kind": ea.HOSTED_VALIDATION_LOG, "object": object_two, "sha256": zip_two, "artifact": {"id": 16000000002}, "validation_log": {"sha256": "b" * 64}},
         ]
     }
     assert ea.hosted_validation_log_backing("The validation-log artifact is `16000000001`; the extracted `validate.log` is canonical.", manifest) == [object_one]
     assert ea.hosted_validation_log_backing(f"GitHub reports artifact digest `sha256:{zip_two}`. The extracted `validate.log` is canonical.", manifest) == [object_two]
     assert ea.hosted_validation_log_backing(f"The zip (`{zip_one[:8]}...`) contains only a `validate.log`.", manifest) == [object_one]
+    assert ea.hosted_validation_log_backing(f"Its inner `validate.log` has sha256 `{'a' * 64}` and the expected envelope.", manifest) == [object_one]
     assert ea.hosted_validation_log_backing("The extracted `validate.log` is canonical.", manifest) == []
     assert ea.hosted_validation_log_backing(f"Artifact `16000000001` is not digest `sha256:{zip_two}`; the extracted `validate.log` is ambiguous.", manifest) == []
 

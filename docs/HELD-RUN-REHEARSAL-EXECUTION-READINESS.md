@@ -159,5 +159,5 @@ The procedure pins these files byte for byte. A change in one regenerates this p
 | `scripts/dinov2_owner_decision.py` | `879405d44ee2b0df66794d345de2b2c8fc588987234f768ed9632f94c27c6b72` |
 | `scripts/check_ci_observations.py` | `f3dcce2a3d6e214eb754f9556e718521ef4d841e5f5abf0f66c52de0a06087e3` |
 | `scripts/dinov2_observations.py` | `054eb45c963feedf3824ba176461e3d6c78af8d7982ddae4a12c9530b1f74a45` |
-| `scripts/evidence_archive.py` | `e7783a1b657dae261d4e3d17940aaac41b45f3c8a7c827f1e71e168737a1ac33` |
+| `scripts/evidence_archive.py` | `6b720c3801fbc8313a6657a0ab7dc20d57f01078b9ee3eeb6e7267918b81080f` |
 | `scripts/check_dinov2_reextraction.py` | `4c9c237b30881aac94dc7408f3eba8bd87d887b5732ebdba87039f4b0bd9b99c` |
