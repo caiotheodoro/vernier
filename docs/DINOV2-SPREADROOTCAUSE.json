@@ -1,0 +1,174 @@
+{
+ "decision": "D324",
+ "freezing_machine": {
+  "feature_largest": 0.0,
+  "flags_of_interest": {
+   "amx_tile": false,
+   "avx": true,
+   "avx2": true,
+   "avx512_vnni": false,
+   "avx512bw": false,
+   "avx512f": false,
+   "avx512vl": false,
+   "fma": true,
+   "sse4_2": true
+  },
+  "in_the_comparison": false,
+  "machine": "Intel(R) Xeon(R) Processor",
+  "source": "docs/observations/dinov2-reextraction/freeze-machine-reextraction.json",
+  "why": "machine_spread reads differences above zero; the freezing machine reproduces its own features exactly"
+ },
+ "generated_by": "scripts/dinov2_spread_rootcause.py --write",
+ "kinds": {
+  "confidence": {
+   "across_the_classes": {
+    "largest_in_the_different_class_over_largest_in_the_equal_class": 2.63089897700448,
+    "smallest_in_the_different_class_over_largest_in_the_equal_class": 1.5075583838694822
+   },
+   "by_flag_class": {
+    "different_from_the_freezing_machines": {
+     "largest_over_smallest_within_the_class": 1.7451390308690373,
+     "machines_with_a_difference": [
+      "AMD EPYC 9V45 96-Core Processor",
+      "AMD EPYC 9V74 80-Core Processor",
+      "Intel(R) Xeon(R) 6975P-C"
+     ],
+     "per_machine_largest": {
+      "AMD EPYC 9V45 96-Core Processor": 1.1926198811185174e-05,
+      "AMD EPYC 9V74 80-Core Processor": 1.1926198811185174e-05,
+      "Intel(R) Xeon(R) 6975P-C": 2.0812875035303158e-05
+     }
+    },
+    "equal_to_the_freezing_machines": {
+     "largest_over_smallest_within_the_class": null,
+     "machines_with_a_difference": [
+      "AMD EPYC 7763 64-Core Processor"
+     ],
+     "per_machine_largest": {
+      "AMD EPYC 7763 64-Core Processor": 7.910936610344699e-06
+     }
+    }
+   },
+   "largest_over_smallest_all_machines": 2.63089897700448
+  },
+  "feature": {
+   "across_the_classes": {
+    "largest_in_the_different_class_over_largest_in_the_equal_class": 6.778947368421052,
+    "smallest_in_the_different_class_over_largest_in_the_equal_class": 4.610526315789474
+   },
+   "by_flag_class": {
+    "different_from_the_freezing_machines": {
+     "largest_over_smallest_within_the_class": 1.4703196347031964,
+     "machines_with_a_difference": [
+      "AMD EPYC 9V45 96-Core Processor",
+      "AMD EPYC 9V74 80-Core Processor",
+      "Intel(R) Xeon(R) 6975P-C"
+     ],
+     "per_machine_largest": {
+      "AMD EPYC 9V45 96-Core Processor": 5.221366882324219e-05,
+      "AMD EPYC 9V74 80-Core Processor": 5.221366882324219e-05,
+      "Intel(R) Xeon(R) 6975P-C": 7.677078247070312e-05
+     }
+    },
+    "equal_to_the_freezing_machines": {
+     "largest_over_smallest_within_the_class": null,
+     "machines_with_a_difference": [
+      "AMD EPYC 7763 64-Core Processor"
+     ],
+     "per_machine_largest": {
+      "AMD EPYC 7763 64-Core Processor": 1.1324882507324219e-05
+     }
+    }
+   },
+   "largest_over_smallest_all_machines": 6.778947368421052
+  }
+ },
+ "machines": {
+  "AMD EPYC 7763 64-Core Processor": {
+   "filed_under": [
+    "docs/observations/ci-runs-held"
+   ],
+   "flags_equal_the_freezing_machines": true,
+   "flags_of_interest": {
+    "amx_tile": false,
+    "avx": true,
+    "avx2": true,
+    "avx512_vnni": false,
+    "avx512bw": false,
+    "avx512f": false,
+    "avx512vl": false,
+    "fma": true,
+    "sse4_2": true
+   },
+   "runs": [
+    "46605091535"
+   ]
+  },
+  "AMD EPYC 9V45 96-Core Processor": {
+   "filed_under": [
+    "docs/observations/ci-runs"
+   ],
+   "flags_equal_the_freezing_machines": false,
+   "flags_of_interest": {
+    "amx_tile": false,
+    "avx": true,
+    "avx2": true,
+    "avx512_vnni": true,
+    "avx512bw": true,
+    "avx512f": true,
+    "avx512vl": true,
+    "fma": true,
+    "sse4_2": true
+   },
+   "runs": [
+    "46579251759"
+   ]
+  },
+  "AMD EPYC 9V74 80-Core Processor": {
+   "filed_under": [
+    "docs/observations/ci-runs"
+   ],
+   "flags_equal_the_freezing_machines": false,
+   "flags_of_interest": {
+    "amx_tile": false,
+    "avx": true,
+    "avx2": true,
+    "avx512_vnni": true,
+    "avx512bw": true,
+    "avx512f": true,
+    "avx512vl": true,
+    "fma": true,
+    "sse4_2": true
+   },
+   "runs": [
+    "46551917799"
+   ]
+  },
+  "Intel(R) Xeon(R) 6975P-C": {
+   "filed_under": [
+    "docs/observations/ci-runs"
+   ],
+   "flags_equal_the_freezing_machines": false,
+   "flags_of_interest": {
+    "amx_tile": true,
+    "avx": true,
+    "avx2": true,
+    "avx512_vnni": true,
+    "avx512bw": true,
+    "avx512f": true,
+    "avx512vl": true,
+    "fma": true,
+    "sse4_2": true
+   },
+   "runs": [
+    "46611510692"
+   ]
+  }
+ },
+ "rule": {
+  "headroom_max": 10.0,
+  "headroom_min": 5.0
+ },
+ "schema": "vernier.dinov2-spread-rootcause.v1",
+ "what_this_is": "Why the machines on file differ by more than HEADROOM_MIN when the held run is counted, computed from the committed re-extraction reports: each machine's SIMD flags of interest against the freezing machine's, the largest-over-smallest ratio within each flag class, and the ratio across the classes. It decides nothing; D324 is the entry."
+}

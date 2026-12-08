@@ -25,8 +25,9 @@ evidence has them committed here, unedited, and this gate (`make check-ci-observ
    the value; a tolerance loosened without a measurement fails it too; a replay difference
    near D129's bound, or any class change in any report, fails, which is D129's own condition
    for reopening.
-4. **An observation is committed once.** No two files under `docs/observations/` have the same
-   bytes, and a run's uploaded report is not filed under
+4. **An observation is committed once.** No two files with content under `docs/observations/`
+   have the same bytes (zero-byte captures carry no bytes to duplicate and are out of the
+   comparison, D324), and a run's uploaded report is not filed under
    `docs/observations/dinov2-reextraction/`, where no provenance record ties it to a commit.
 5. **A committed log excerpt is of a run the record lists** (D153). Each directory under
    `docs/observations/ci-logs/<run id>/` holds `excerpt.json` and the file it names. The run id

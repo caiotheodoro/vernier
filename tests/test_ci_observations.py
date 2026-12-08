@@ -223,6 +223,20 @@ def test_the_same_report_committed_twice_is_refused(tmp_path: Path) -> None:
     assert any(f"ci-run-{_RUN}-replay.json is a run's uploaded report" in f for f in findings), findings
 
 
+def test_two_empty_captures_are_not_a_duplicated_observation(tmp_path: Path) -> None:
+    """D324: zero-byte files carry no bytes to duplicate. Two unrelated empty captures pass;
+    an empty file beside a non-empty one is no collision either; content duplicates still refuse."""
+    _build(tmp_path)
+    observations = tmp_path / "docs" / "observations"
+    (observations / "waiver-rehearsal").mkdir(parents=True)
+    (observations / "waiver-rehearsal" / "a.out").write_bytes(b"")
+    (observations / "waiver-rehearsal" / "b.out").write_bytes(b"")
+    assert not any("are the same bytes" in f for f in _findings(tmp_path)), _findings(tmp_path)
+    source = tmp_path / cio.RUNS_DIR / _RUN / cio.REPLAY
+    _write(tmp_path / cio.DRIFT_DIR / "copy.json", source.read_text())
+    assert any("are the same bytes" in f for f in _findings(tmp_path))
+
+
 def test_a_kept_drift_report_counts_as_a_confidence_measurement(tmp_path: Path) -> None:
     _build(tmp_path)
     _write(tmp_path / cio.DRIFT_DIR / "ci-run-5-drift.json", {"files": {"data/p.json": {"size": {"largest_float_difference": 1.5e-4}}}})
