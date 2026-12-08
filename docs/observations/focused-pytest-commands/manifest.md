@@ -114,7 +114,7 @@ Files:
 - `tests/test_runbook_closeorder_conditional.py` (`5` static test functions, sha256 `66f4b4ea61055fedabb0e5995cbfdb0301e4ab19d296047a7cccdaa5f081f2b4`)
 - `tests/test_validation_log_hosted_artifact.py` (`7` static test functions, sha256 `3d4ccd374d670830ed7fc608813153464d561b8eeef3ea32b3f215977c90e0b8`)
 - `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `82b48f5273b5a6546f67a641a11e19cb95cac7103950ddfb6ffad8ca34f1ac3f`)
-- `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `2e7cac7c79c45174aaf6d534f648669472e2d7d2997b1e6e0fb646766880089f`)
+- `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `afc043eaa3ff278d2e068aedac3c0e338d8c65aeb4ba62d1564a81714809419e`)
 
 ### `w25-integration-composed-410-forward`
 
@@ -148,7 +148,7 @@ Files:
 - `tests/test_runbook_closeorder_conditional.py` (`5` static test functions, sha256 `66f4b4ea61055fedabb0e5995cbfdb0301e4ab19d296047a7cccdaa5f081f2b4`)
 - `tests/test_validation_log_hosted_artifact.py` (`7` static test functions, sha256 `3d4ccd374d670830ed7fc608813153464d561b8eeef3ea32b3f215977c90e0b8`)
 - `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `82b48f5273b5a6546f67a641a11e19cb95cac7103950ddfb6ffad8ca34f1ac3f`)
-- `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `2e7cac7c79c45174aaf6d534f648669472e2d7d2997b1e6e0fb646766880089f`)
+- `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `afc043eaa3ff278d2e068aedac3c0e338d8c65aeb4ba62d1564a81714809419e`)
 
 ### `w26-integration-affected-surface-recovered`
 
@@ -203,7 +203,7 @@ Files:
 - `tests/test_export_space_data.py` (`33` static test functions, sha256 `b5af5de5595a6660bcda353a51d11165e8c370610ddd17b4a6bb10c8346482c4`, result-head sha256 `b5af5de5595a6660bcda353a51d11165e8c370610ddd17b4a6bb10c8346482c4`, current equals result head: `true`)
 - `tests/test_postdelete_execution_readiness.py` (`34` static test functions, sha256 `c51cf4fbacf8e7871848cd3e37fb50eabc6d0acb499cf9bcff86bd4b98bb9fae`, result-head sha256 `c51cf4fbacf8e7871848cd3e37fb50eabc6d0acb499cf9bcff86bd4b98bb9fae`, current equals result head: `true`)
 - `tests/test_heldrun_rehearsal_execution_readiness.py` (`15` static test functions, sha256 `2a30db1d579e80de8a9f94e1a568fd5c33546a91dc1f0ad88465400209aca533`, result-head sha256 `2a30db1d579e80de8a9f94e1a568fd5c33546a91dc1f0ad88465400209aca533`, current equals result head: `true`)
-- `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `2e7cac7c79c45174aaf6d534f648669472e2d7d2997b1e6e0fb646766880089f`, result-head sha256 `beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e`, current equals result head: `false`)
+- `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `afc043eaa3ff278d2e068aedac3c0e338d8c65aeb4ba62d1564a81714809419e`, result-head sha256 `beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e`, current equals result head: `false`)
 
 ## Historical claims deliberately not reconstructed
 
