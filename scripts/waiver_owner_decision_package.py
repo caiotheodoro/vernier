@@ -277,6 +277,7 @@ def run_rows(root: Path, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         out.append({
             "id": run["id"], "what": run["what"], "source": run["source"], "narrowed": run["narrowed"],
             "rehearsed_commit": run["rehearsed_commit"], "said_then": run["said_then"], "pytest": run.get("pytest"),
+            "all_ok": run.get("all_ok"), "validation_carried_forward": run.get("validation_carried_forward"),
             "targets_failed": targets, "test_files_failed": files,
             "failed_steps": run.get("failed_steps"),
             "failed_steps_before_validate": run.get("failed_steps_before_validate"),
