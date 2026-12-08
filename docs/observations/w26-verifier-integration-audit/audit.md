@@ -39,7 +39,7 @@ Typecheck 411 files: **yes**; deterministic 21 generators plus one numeric check
 
 ## Close-order and structural debt
 
-the pure close order remains dependency-correct, but execution is stopped: archive closure, held-run rehearsal, red-ledger horizon, availability snapshot and registered-boundary retake debt are real and deliberately visible The pure close-order model has 0 violations and 0 push-table errors; close audit open items are `B2:held-run-history-rehearsal-stale, B3:registered-boundary-retake-incomplete`. No rehearsal, snapshot or ledger retake is executed here.
+the pure close order remains dependency-correct, but execution is stopped at the audited head: archive closure, held-run rehearsal, red-ledger horizon, availability snapshot and registered-boundary retake debt are historical verifier facts reproduced in the preserved logs. Wave-27 lanes repair some of that debt forward; current open items are derived separately and no repair is read as close execution The pure close-order model has 0 violations and 0 push-table errors; close audit open items are `B2:held-run-history-rehearsal-stale, B3:registered-boundary-retake-incomplete`. No rehearsal, snapshot or ledger retake is executed here.
 
 ## Evidence preservation
 
@@ -54,7 +54,7 @@ The two outside reports are present byte-for-byte: **yes**. The lane preserves 2
 - `N3:npm-dependency-audit-noise-remains-visible-and-is-not-clean-supply-chain-evidence`
 - `N4:local-mirror-hygiene-remains-environmental-debt-not-branch-evidence`
 - `N5:full-broad-validation-remains-intentionally-unrun-at-the-audited-head`
-- `W26-A1:wave26-reports-and-verifier-logs-are-noncanonically-preserved-not-evidence-archive-wave-closure`
+- `W26-A1:wave26-reports-and-verifier-logs-are-noncanonically-preserved-here-while-canonical-archive-closure-is-separate-record-completeness`
 - `W26-A2:strict-typecheck-positive-proof-is-environmentally-bound-to-a-reused-provisioned-python311-environment`
 - `W26-A3:positive-static-fixed-points-are-not-validation-green-evidence`
 

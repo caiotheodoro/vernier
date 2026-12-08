@@ -3,7 +3,7 @@
     "handoff_honesty": {
       "ci_runs_predates_integration_is_visible": true,
       "close_overclaim_found": false,
-      "evidence_archive_predates_integration_is_visible": false,
+      "evidence_archive_predates_integration_is_visible": true,
       "overclaim_phrases_found": [],
       "what": "This is a narrow semantic control, not a proof of honesty: while red close evidence is owed, a small list of explicit close/green claims is refused. An absent `predates` warning is reported as posture, never treated as an overclaim by itself."
     },
@@ -206,7 +206,7 @@
         "input_digest_relations": {
           "attack_lists": "matches",
           "candidates": "matches",
-          "fuzz_report": "matches",
+          "fuzz_report": "differs",
           "fuzzer": "matches",
           "gate": "differs",
           "survivors_report": "matches"
@@ -237,10 +237,10 @@
     "retake_incomplete": true,
     "rules_1_22_comparison": {
       "gate_differs_from_main": true,
-      "ids_missing_from_comparison": 0,
-      "ids_only_in_comparison": 0,
+      "ids_missing_from_comparison": 138,
+      "ids_only_in_comparison": 138,
       "mutant_rows": 1798,
-      "same_corpus_in_order": true
+      "same_corpus_in_order": false
     }
   },
   "schema": "vernier.close-verifier-adversarial-audit/2",

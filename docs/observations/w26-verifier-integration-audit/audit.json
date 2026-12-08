@@ -1,7 +1,9 @@
 {
   "close_order_dependency_and_structural_debt": {
     "archive_refusal_reproduced_in_verifier_log": true,
-    "classification": "the pure close order remains dependency-correct, but execution is stopped: archive closure, held-run rehearsal, red-ledger horizon, availability snapshot and registered-boundary retake debt are real and deliberately visible",
+    "classification": "the pure close order remains dependency-correct, but execution is stopped at the audited head: archive closure, held-run rehearsal, red-ledger horizon, availability snapshot and registered-boundary retake debt are historical verifier facts reproduced in the preserved logs. Wave-27 lanes repair some of that debt forward; current open items are derived separately and no repair is read as close execution",
+    "close_audit_b2_still_open": true,
+    "close_audit_b3_repaired_since_verifier_horizon": false,
     "close_audit_has_b2_and_b3": true,
     "close_audit_open_items": [
       "B2:held-run-history-rehearsal-stale",
@@ -258,7 +260,7 @@
     "N3:npm-dependency-audit-noise-remains-visible-and-is-not-clean-supply-chain-evidence",
     "N4:local-mirror-hygiene-remains-environmental-debt-not-branch-evidence",
     "N5:full-broad-validation-remains-intentionally-unrun-at-the-audited-head",
-    "W26-A1:wave26-reports-and-verifier-logs-are-noncanonically-preserved-not-evidence-archive-wave-closure",
+    "W26-A1:wave26-reports-and-verifier-logs-are-noncanonically-preserved-here-while-canonical-archive-closure-is-separate-record-completeness",
     "W26-A2:strict-typecheck-positive-proof-is-environmentally-bound-to-a-reused-provisioned-python311-environment",
     "W26-A3:positive-static-fixed-points-are-not-validation-green-evidence"
   ],
@@ -304,7 +306,7 @@
       "integration": true,
       "verifier": true
     },
-    "classification": "the two outside reports are preserved byte-for-byte as noncanonical lane evidence; preserving the false sentence is not endorsing it, and copying reports here is not evidence-archive wave closure",
+    "classification": "the two outside reports are preserved byte-for-byte as noncanonical lane evidence; preserving the false sentence is not endorsing it. Canonical archive objects may also exist because the separate wave-27 archive-completion lane filed them as record completeness; these lane copies are still not what closed the archive",
     "files": [
       {
         "byte_exact": true,

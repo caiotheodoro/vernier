@@ -11,7 +11,7 @@
     "retake_incomplete": true,
     "rules_1_22_same_corpus_in_order": true,
     "rules_mutant_rows": 1798,
-    "same_mutant_id_sequence_after_lossless_decode": true,
+    "same_mutant_id_sequence_after_lossless_decode": false,
     "standing_findings_decode_to_sorted_unique_rows": true
   },
   "close_order_semantics": {
@@ -293,14 +293,14 @@
   ],
   "wave24_red_evidence_accretion": {
     "archive_check_passed_in_verifier_input": true,
-    "classification": "wave-24 evidence accretion is complete under the archive's rules, but the archive gate remains internal-consistency evidence rather than green validation; the handoff carries no archive-predates warning because the archive record reaches this integration; that is record completeness only and must not be read as evidence completeness or green validation",
+    "classification": "wave-24 evidence accretion is complete under the archive's rules, but the archive gate remains internal-consistency evidence rather than green validation; the committed handoff openly says the archive predates this integration, so the pass must not be read as evidence completeness for the merged tree",
     "complete_under_archive_rules": true,
     "final_artifact_in_manifest_by_run": false,
     "final_artifact_rule15_refusal_recorded": true,
     "final_in_ci_runs": true,
     "final_in_red_ledger": true,
     "final_run_id": 48022881658,
-    "handoff_archive_predates_integration_visible": false,
+    "handoff_archive_predates_integration_visible": true,
     "preledger_artifact_in_manifest_by_digest": true,
     "preledger_artifact_in_manifest_by_run": true,
     "preledger_artifact_object_bytes_present": true,

@@ -13,7 +13,7 @@ This packet decides no owner question, closes no wave, archives no report and le
 ## Machine-checked surfaces
 
 - Negative evidence composed into close-chain owner dependencies: yes; generated markdown classified: yes.
-- Registered-boundary downstream retake incomplete: yes; stale digest artifacts: 3; postdelete mutant rows in the committed fuzz report: 17.
+- Registered-boundary downstream retake incomplete: yes; stale digest artifacts: 2; postdelete mutant rows in the committed fuzz report: 17.
 - Wave-20 red evidence still owed: no; runs not faithfully carried: none.
 - Pinned pre-removal operational-cascade observation still open: yes; check exit codes: owner_dossier_currency=0, postdelete_rehearsal_currency=1, runbook_rehearsal_currency=1, strict_red_ledger=1. Captured at `2026-12-07T06:13:26Z` on base `186e405d145f3f3b142ad2335094414f607b0d23`; not a live reading of this validating clone.
 - Post-removal negative record preserved as immutable input: `docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.json` at SHA-256 `54c773d3b78ab07c8899e368216ef6d3b6a38ac57e0889675cb49c1ce8c44be9`; the provenance repair pins cascade evidence rather than rewriting that negative record.

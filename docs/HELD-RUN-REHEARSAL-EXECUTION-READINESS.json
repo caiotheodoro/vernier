@@ -22,7 +22,7 @@
   },
   {
    "path": "scripts/waiver_owner_decision_package.py",
-   "sha256": "cf17d13ff5aef34595217b9c0d3a22edc3fca3005cb4888eeb1eefe61f814d37"
+   "sha256": "2e16ab6eaa78eb3e9433aa13cb29b42af90498c0ebf500083299267266e79f6a"
   },
   {
    "path": "scripts/close_chain.py",
