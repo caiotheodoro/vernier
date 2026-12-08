@@ -1,0 +1,222 @@
+{
+  "schema": "vernier.w24-verifier-integration-audit-input/1",
+  "source": {
+    "path": "/home/ubuntu/repos/hillclimb-notes/w24-reports/vernier-verifier.md",
+    "sha256": "f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6",
+    "bytes": 25552,
+    "note": "The wave-24 independent verifier report found on disk and treated as authoritative by the lane instruction. The report itself is outside the repository; these fields pin it rather than editing or quoting it wholesale."
+  },
+  "integration_report": {
+    "path": "/home/ubuntu/repos/hillclimb-notes/w24-reports/vernier-integration.md",
+    "sha256": "c8b6ddeb765a2c2bed043870f18054dd343dde70c9eefbe31d9e1c34d26c9efd",
+    "bytes": 20006,
+    "note": "The wave-24 integration report under audit, pinned for evidence-archive completeness checks. It is outside the repository and is not edited."
+  },
+  "audited_integration_head": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+  "base_commit": "3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312",
+  "wave20_base_commit": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
+  "verdict": "needs-fix",
+  "verified_at_utc": "2026-12-08T09:10Z",
+  "range_facts": {
+    "commits": 25,
+    "merge_commits": 7,
+    "files_changed": 50,
+    "insertions": 12235,
+    "deletions": 5648
+  },
+  "preledger_hosted_run": {
+    "id": 48016553768,
+    "head": "ea24883a2c5fe17b4dea75d368e1c04d4a1830b3",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-08T08:07:02Z",
+    "updated_at": "2026-12-08T08:40:05Z",
+    "jobs": {
+      "history": "success",
+      "space": "failure",
+      "validate": "failure"
+    },
+    "validate_summary": {
+      "failed": 18,
+      "passed": 4075,
+      "skipped": 9,
+      "seconds": 1806.39
+    },
+    "artifact": {
+      "id": 16150361086,
+      "digest_sha256": "f3ee70ce0c1d49cbae8e1fc2e10fee825e408fcc7a3170765e68d4268bfb2436",
+      "validate_log_sha256": "9d430977c7f2c119aed5134045c645dfcdedae3c9d960981882aecd1ee4d5c94",
+      "committed_in_evidence_archive_when_verified": false
+    },
+    "space_failure": {
+      "failing_step": "the built Space is the bytes the publish plan names",
+      "built_stats_sha256": "c1d79a16ab19853f7f2699d2ba099ee71571de2fa2f91c2481df0e97ea1ab63a",
+      "plan_stats_sha256": "14242789a1dcce743eedceed1b876f62f27969285257d91cbaf8362dfd5263fd",
+      "runner_node": "v22.23.5",
+      "runner_npm": "10.9.9",
+      "plan_node": "v24.22.2",
+      "plan_npm": "10.8.3"
+    }
+  },
+  "validate_failure_counts_by_file": {
+    "tests/test_ci_held_owner_packet.py": 8,
+    "tests/test_history_waiver_followup.py": 3,
+    "tests/test_history_waiver_owner.py": 2,
+    "tests/test_snapshot_freshness.py": 2,
+    "tests/test_check_release_metadata.py": 1,
+    "tests/test_hf_publish.py": 1,
+    "tests/test_heldrun_rehearsal_execution_readiness.py": 1
+  },
+  "final_head_run": {
+    "id": 48022881658,
+    "head": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+    "observed_at": "2026-12-08T09:10Z",
+    "status": "in_progress",
+    "jobs": {
+      "history": "success",
+      "space": "failure",
+      "validate": "in_progress"
+    },
+    "space_failure_same_byte_pin_and_environment_mismatch": true,
+    "consequence": "cannot become a green exact-head validation even if validate eventually passes",
+    "in_run_record_when_verified": false,
+    "in_red_ledger_when_verified": false
+  },
+  "blocking_findings": [
+    {
+      "id": "B1",
+      "title": "no green exact-head validation exists, and the current final-head run already cannot be green"
+    },
+    {
+      "id": "B2",
+      "title": "close-order execution remains correctly stopped"
+    },
+    {
+      "id": "B3",
+      "title": "wave-24 red evidence accretion is incomplete"
+    }
+  ],
+  "nonblocking_findings": [
+    {
+      "id": "N1",
+      "title": "focused pytest claims still lack exact command manifests"
+    },
+    {
+      "id": "N2",
+      "title": "mirror/alternates hygiene remains environmental debt"
+    },
+    {
+      "id": "N3",
+      "title": "heavyweight and slow scientific replay scope remains outside the offline pass"
+    },
+    {
+      "id": "N4",
+      "title": "whitespace noise is evidence preservation, not general cleanliness"
+    },
+    {
+      "id": "N5",
+      "title": "positive fixed points must not be cited as validation-green evidence"
+    }
+  ],
+  "accepted_lane_heads": [
+    {
+      "head": "75390920f216ac822690d7f4a9a3133166616bf1",
+      "lane": "heavyweight Boolean pin repair"
+    },
+    {
+      "head": "8125d58ebb869bb35af5230a350b518f95529a67",
+      "lane": "negative-evidence survivorship wording repair"
+    },
+    {
+      "head": "274c1de5424bdf209168c3d712ba61f039836384",
+      "lane": "validation-log accretion control repair"
+    },
+    {
+      "head": "a24787f460af0340ce3971d81b88b389fb43c195",
+      "lane": "held-run wording/count-pin repair"
+    },
+    {
+      "head": "1c0bcc8430ca5cc874e62eb260955eb6a4c95491",
+      "lane": "runbook close-order conditional evidence"
+    },
+    {
+      "head": "34f034c4f329aa912fcf20057046cda048fb6b44",
+      "lane": "hostile wave-23 verifier/integration audit"
+    },
+    {
+      "head": "add3d51128ef73c78b2ccc921837ebf45b2d3217",
+      "lane": "wave-23 red-run ledger/close-chain lane"
+    },
+    {
+      "head": "ad60a7672fb06db74c27c0c7ea6c02fa6c32a94b",
+      "lane": "registered-boundary downstream retake"
+    }
+  ],
+  "rejected_lane_heads": [
+    {
+      "head": "283aca131e5b0f15dfd01d939de76e4cdb4e7dd3",
+      "lane": "baseline/rules consistency repair",
+      "verifier_classification": "plausible and honest rejection as a conflicting duplicate representation; the accepted smaller reason-to-paths inversion is lossless"
+    },
+    {
+      "head": "3488200532c19464e22a365defb7c198c6b9d693",
+      "lane": "heavyweight post-delete rehearsal retake",
+      "verifier_classification": "correctly rejected as non-evidence because it carries no committed completed rehearsal outcome, wrapper exit or validation log for a new post-delete rehearsal"
+    }
+  ],
+  "close_order_facts": {
+    "next_required_phase": "post-delete-rehearsal",
+    "close_audit_open_item": "B2:held-run-history-rehearsal-stale",
+    "wave24_preledger_run_in_red_ledger_when_verified": true,
+    "wave24_preledger_artifact_archived_when_verified": false,
+    "evidence_archive_check_passed_when_verified": true,
+    "final_run_must_be_observed_recorded_archived_and_ledgered_once_finished": true
+  },
+  "boundary_retake_facts": {
+    "input_digests_all_match": true,
+    "retake_incomplete": false,
+    "baseline_same_corpus_in_order": true,
+    "rules_1_22_same_corpus_in_order": true,
+    "smaller_reason_inversion_lossless": true,
+    "procedural_only": true
+  },
+  "offline_scope_facts": {
+    "deterministic_generators_passed": 21,
+    "h6_prediction_replay_exact": true,
+    "mypy_source_files": 394,
+    "excluded_not_run": [
+      "h2-replay-S10k-U",
+      "h2-replay-S10k-S",
+      "dinov2-reextraction"
+    ],
+    "literal_check_reproduction_wrapper_not_independently_rerun": true
+  },
+  "integration_report_claims": {
+    "unmanifested_focused_batch_totals": [
+      {
+        "passed": 157
+      },
+      {
+        "passed": 298
+      }
+    ],
+    "verifier_focused_batch": {
+      "passed": 66,
+      "files": [
+        "tests/test_w23_verifier_integration_audit.py",
+        "tests/test_validation_log_hosted_artifact.py",
+        "tests/test_postdelete_negative_evidence.py",
+        "tests/test_held_run_report_wording.py",
+        "tests/test_boundary_adoption_package.py"
+      ]
+    }
+  },
+  "verifier_omissions_or_limits": [
+    "the integration report's 157-passed and 298-passed batch totals still lack exact executable command manifests",
+    "the final-head run was observed only while validate remained in progress; its already failed Space job is nonetheless enough to deny green exact-head validation",
+    "the verifier did not literally rerun make check-reproduction, although the deterministic pass covered every named reproduction step and the card exit-code behavior was checked directly",
+    "the deterministic offline pass excludes both h2 raw-corpus replays and DINOv2 re-extraction",
+    "mirror/alternates hygiene is environmental debt that this repository tree cannot settle by itself",
+    "positive static, typecheck, prose, archive and deterministic fixed points are not hosted validation-green evidence"
+  ]
+}
