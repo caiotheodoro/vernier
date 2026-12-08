@@ -2,7 +2,7 @@
   "authority_inputs": [
     {
       "path": "Makefile",
-      "sha256": "b1f88a78e71a0295a84bf313331c6b0817f66b3664fa369d89c313e958943bf7"
+      "sha256": "d61bfaee40daff827ec350a8cadeb431432877dda00691caf08de3747c3f088b"
     },
     {
       "path": "docs/observations/waiver-rehearsal/d178-full-run.json",
@@ -41,8 +41,20 @@
       "sha256": "35282c9c81bc1f3fa80f59457442cbb5f048ccc826fcfc269633a02a5993bafe"
     },
     {
+      "path": "docs/observations/waiver-rehearsal/w24-interrupted-run.json",
+      "sha256": "9a2c0dda568d3e2b719dd8c0a9af2e4ba58194613b87266c1c99b3d57cc76ac7"
+    },
+    {
+      "path": "docs/observations/waiver-rehearsal/w24-interrupted-harvest.json",
+      "sha256": "7f4b46105cbd97c5b9fe19fb1e6805e8544b5d0e4ec892ca687e5350532bd270"
+    },
+    {
+      "path": "docs/observations/waiver-rehearsal/w24-interrupted-status-before-heavy.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
       "path": "scripts/postdelete_execution_readiness.py",
-      "sha256": "9e0781df055320e5cf8860760b2e03e1294dd51a640456c6fd63a9494d4fae81"
+      "sha256": "04d30a10ce730bd13a691272bf10e281c2b1e29b219933c63cc30714115dea7c"
     },
     {
       "path": "scripts/waiver_rule_decision.py",
@@ -66,7 +78,7 @@
     },
     {
       "path": "scripts/postdelete_readiness_inputs.py",
-      "sha256": "cf532b4383de62a38ce573e72de4387f704053dfdc17387fe5cfb6a4d6c6eef0"
+      "sha256": "317df8f33c4cdf543d1ea9dba9029f84024c2c44a8773c39290b2766d035937d"
     },
     {
       "path": "scripts/secret_scan.py",
@@ -75,6 +87,10 @@
     {
       "path": "scripts/w21_interruption_evidence.py",
       "sha256": "3120b9e86af7d2366d9616dcdf85f9ad5eb0276414c1740d889029dce961316f"
+    },
+    {
+      "path": "scripts/w24_postdelete_interruption_evidence.py",
+      "sha256": "c985d184adc0e8d6c320c8a8908e22032f2c010ed997acee05c5f929f9434c8f"
     },
     {
       "path": "scripts/waiver_interruption_evidence.py",
@@ -206,7 +222,7 @@
   "dependency_contract": {
     "discovery": "the script inputs are the transitive closure of repository sibling imports reachable from the entry points; Makefile and the committed full-run evidence are explicit non-script inputs",
     "fixed_point": "`--write` regenerates twice, refuses if an authority input moves during either write, and admits the package only when the second write moves no output byte and the check is clean",
-    "input_count": 31,
+    "input_count": 35,
     "non_script_inputs": [
       "Makefile",
       "docs/observations/waiver-rehearsal/d178-full-run.json",
@@ -217,7 +233,10 @@
       "docs/observations/waiver-rehearsal/w21-second-interrupted-run.json",
       "docs/observations/waiver-rehearsal/w21-second-interrupted-harvest.json",
       "docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out",
-      "docs/observations/waiver-rehearsal/w21-second-interrupted-preflight.out"
+      "docs/observations/waiver-rehearsal/w21-second-interrupted-preflight.out",
+      "docs/observations/waiver-rehearsal/w24-interrupted-run.json",
+      "docs/observations/waiver-rehearsal/w24-interrupted-harvest.json",
+      "docs/observations/waiver-rehearsal/w24-interrupted-status-before-heavy.out"
     ],
     "outputs": [
       "docs/POSTDELETE-EXECUTION-READINESS.json",
@@ -657,7 +676,7 @@
     "the narrowed probe is not a rehearsal and says nothing about gates or test files it did not run",
     "the resource figures are a scheduling budget derived from committed historical evidence, not a measurement of the future run",
     "a successful rehearsal does not close the integration, validate the pushed candidate, ledger red hosted runs, decide the waiver owner question or decide any scientific question",
-    "this package does not execute the heavyweight rehearsals itself and does not convert the interrupted wave-20 attempt or the second wave-21 interrupted attempt into negative or positive completion evidence"
+    "this package does not execute the heavyweight rehearsals itself and does not convert the interrupted wave-20 attempt, the second wave-21 interrupted attempt or the wave-24 interrupted worker attempt into negative or positive completion evidence"
   ],
   "prior_interrupted_attempt": {
     "artifact": "docs/observations/waiver-rehearsal/w20-interrupted-run.json",
@@ -686,7 +705,8 @@
     "do not require check-hf-publish or check-release-metadata to pass before the rehearsal: the D211 expectation is exactly that those snapshot gates fail on the scratch post-removal tree",
     "do not execute either heavyweight rehearsal in a worker-only lane merely because this package exists; the scope gate is the integration checkout at final integration content",
     "do not count the preserved wave-20 terminated make output as a rehearsal outcome: it is interruption evidence only and neither excuses nor negatively completes the retake",
-    "do not count the preserved second wave-21 attempt as a rehearsal outcome: it is interruption evidence only and neither excuses nor negatively completes the retake"
+    "do not count the preserved second wave-21 attempt as a rehearsal outcome: it is interruption evidence only and neither excuses nor negatively completes the retake",
+    "do not count the preserved wave-24 worker attempt as a rehearsal outcome or current-content evidence: it is interruption evidence only at a wave-24 worker head and neither excuses nor negatively completes the retake"
   ],
   "resource_budget": {
     "disk": {
@@ -723,6 +743,7 @@
     "an interruption before the record is rewritten has no record to preserve; keep the external logs, restore any partial tracked write, and return to content rather than guessing",
     "the committed wave-20 interruption bytes are the canonical example of that rule: they are preserved byte-for-byte and are never folded into the run ledger as a completed negative rehearsal",
     "the committed second wave-21 interruption bytes \u2014 the harvest and copies \u2014 are another canonical example of that rule: they are preserved byte-for-byte and are never folded into the run ledger as a completed negative rehearsal",
+    "the committed wave-24 interruption bytes \u2014 the harvest and pre-heavy status copy \u2014 are a further canonical example: they are preserved byte-for-byte and are never folded into the run ledger as a completed negative rehearsal",
     "git restore is permitted only for the two uncommitted followup artifacts in the failure branch; never use reset, rebase or a pushed-history rewrite as rollback",
     "a failure observation committed under docs/observations/waiver-rehearsal/ is content and sends the close back to the content phase; it is never folded into the committed rehearsal record as a pass"
   ],
@@ -759,5 +780,25 @@
     "harvest_sha256": "c639f05e7f44c12f43132502cd89fef29cc6a78b5ce3886a4bc3ca7f2c6c63f5",
     "preservation_rule": "Keep this as interruption evidence; never count it as a completed DOES-NOT-HOLD run, a passed rehearsal, or a rehearsal outcome under either owner rule",
     "retake_consequence": "Harvesting this interruption is a precondition for an honest retake, not a substitute for the retake; the completed first wave-21 negative rehearsal remains separate negative evidence"
+  },
+  "wave24_interrupted_attempt": {
+    "artifact": "docs/observations/waiver-rehearsal/w24-interrupted-run.json",
+    "artifact_sha256": "9a2c0dda568d3e2b719dd8c0a9af2e4ba58194613b87266c1c99b3d57cc76ac7",
+    "attempt_head": "3488200532c19464e22a365defb7c198c6b9d693",
+    "classification": "interrupted_before_completion",
+    "completion_reading": "Neither a positive nor a negative completion; no completed record write is evidenced",
+    "contrast": "The wave-24 attempt is interruption evidence at worker-branch content only; it is not a rehearsal of the current integration content and not a completed negative result",
+    "evidence_kind": "interruption",
+    "harvest": "docs/observations/waiver-rehearsal/w24-interrupted-harvest.json",
+    "harvest_bytes": 9392,
+    "harvest_sha256": "7f4b46105cbd97c5b9fe19fb1e6805e8544b5d0e4ec892ca687e5350532bd270",
+    "harvested_at_utc": "2026-12-08T09:36:59Z",
+    "interruption_stage": "every scratch ref reaching the waived blob was deleted; no completed removal edit, scratch post-removal commit, validation record, or rewritten integration followup record is evidenced",
+    "preservation_rule": "Keep the harvest and empty pre-heavy status copy as interruption evidence; never count this attempt as a completed DOES-NOT-HOLD run, a passed rehearsal, or a rehearsal outcome under either owner rule",
+    "retake_consequence": "A future full post-delete rehearsal remains required in close order at the then-current content head; this interruption neither excuses nor negatively completes that retake",
+    "status_before": "docs/observations/waiver-rehearsal/w24-interrupted-status-before-heavy.out",
+    "status_before_bytes": 0,
+    "status_before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "worker_branch": "hillclimb/w24/vernier-HEAVY_ALLOWED-postdelete-rehearsal-retake-afterrepairs"
   }
 }

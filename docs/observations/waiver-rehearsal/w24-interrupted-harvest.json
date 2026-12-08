@@ -1,0 +1,241 @@
+{
+  "attempt_head_expected": "3488200532c19464e22a365defb7c198c6b9d693",
+  "external_paths": {
+    "scratch": {
+      "exists": true,
+      "kind": "directory",
+      "mtime_utc": "2026-12-08T07:07:26.189662Z",
+      "path": "/tmp/vernier-waiver-removal-ynau7lk2"
+    },
+    "status_before": {
+      "bytes": 0,
+      "exists": true,
+      "kind": "file",
+      "mtime_utc": "2026-12-08T07:07:13.198764Z",
+      "path": "/tmp/postdelete-status-before-heavy",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "harvested_at_utc": "2026-12-08T09:36:59Z",
+  "harvested_by": "python3 scripts/w24_postdelete_interruption_evidence.py --harvest",
+  "integration_tree": {
+    "followup_records": {
+      "docs/HISTORY-WAIVER-FOLLOWUP.json": {
+        "git_status_porcelain": "",
+        "head": {
+          "bytes": 9682,
+          "sha256": "2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484"
+        },
+        "worktree": {
+          "bytes": 9682,
+          "sha256": "2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484"
+        },
+        "worktree_matches_head": true
+      },
+      "docs/HISTORY-WAIVER-FOLLOWUP.md": {
+        "git_status_porcelain": "",
+        "head": {
+          "bytes": 11086,
+          "sha256": "e4f07de4df9b4a7bb4e43de65c20b1283a20504f454db566fa1c028094dde64e"
+        },
+        "worktree": {
+          "bytes": 11086,
+          "sha256": "e4f07de4df9b4a7bb4e43de65c20b1283a20504f454db566fa1c028094dde64e"
+        },
+        "worktree_matches_head": true
+      }
+    },
+    "git_head": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+    "root": "/home/ubuntu/repos/w25-shared-work/vernier-HEAVY_ALLOWED-postdelete-rehearsal-currentcontent-retake"
+  },
+  "preserved_copies": {
+    "status_before": {
+      "bytes": 0,
+      "exists": true,
+      "kind": "file",
+      "mtime_utc": "2026-12-08T09:36:59.311831Z",
+      "path": "/home/ubuntu/repos/w25-shared-work/vernier-HEAVY_ALLOWED-postdelete-rehearsal-currentcontent-retake/docs/observations/waiver-rehearsal/w24-interrupted-status-before-heavy.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "processes": {
+    "inspection": "scan /proc for a process whose cwd is inside the scratch tree, or exact argv entries naming history_waiver_followup.py together with rehearse-removal; no broad process control or signal is used",
+    "matching_rows": [
+      {
+        "cmdline": "git cat-file --batch-check",
+        "matched": "scratch-cwd",
+        "pid": 291912
+      },
+      {
+        "cmdline": "git check-ignore --no-index --stdin -z --verbose --non-matching",
+        "matched": "scratch-cwd",
+        "pid": 291916
+      },
+      {
+        "cmdline": "git cat-file --batch --filters",
+        "matched": "scratch-cwd",
+        "pid": 291919
+      }
+    ]
+  },
+  "schema": "vernier.w24_postdelete_interrupted_rehearsal_harvest/1",
+  "scratch": {
+    "exists": true,
+    "path": "/tmp/vernier-waiver-removal-ynau7lk2",
+    "remote": {
+      "config": {
+        "bytes": 66,
+        "exists": true,
+        "kind": "file",
+        "mtime_utc": "2026-12-08T07:07:19.242717Z",
+        "path": "/tmp/vernier-waiver-removal-ynau7lk2/remote.git/config",
+        "sha256": "dd548269913b6adbdfa7049170ea86850050cb762ea3b9c510a0b2986d2113e3"
+      },
+      "exists": true,
+      "git_head": "3488200532c19464e22a365defb7c198c6b9d693",
+      "head_file": {
+        "bytes": 27,
+        "exists": true,
+        "kind": "file",
+        "mtime_utc": "2026-12-08T07:07:21.556698Z",
+        "path": "/tmp/vernier-waiver-removal-ynau7lk2/remote.git/HEAD",
+        "sha256": "b33ce8bdf00d24dacb971550b06d83642864f817ad273ad2ecbfaca88db13fb0"
+      },
+      "packed_refs": {
+        "bytes": 23239,
+        "exists": true,
+        "kind": "file",
+        "mtime_utc": "2026-12-08T07:09:10.178842Z",
+        "path": "/tmp/vernier-waiver-removal-ynau7lk2/remote.git/packed-refs",
+        "sha256": "addcd457cf489a589e2d539450b54583a323b7b408f6094a64eb2eec6ac8cddd"
+      },
+      "refs_count": 228,
+      "under_test": "3488200532c19464e22a365defb7c198c6b9d693",
+      "waived_blob_reachable_from_any_ref": false,
+      "worker_branch_ref": "3488200532c19464e22a365defb7c198c6b9d693"
+    },
+    "top_level": {
+      "remote.git": {
+        "exists": true,
+        "kind": "directory",
+        "mtime_utc": "2026-12-08T07:09:10.179842Z",
+        "path": "/tmp/vernier-waiver-removal-ynau7lk2/remote.git"
+      },
+      "work": {
+        "exists": true,
+        "kind": "directory",
+        "mtime_utc": "2026-12-08T07:07:27.758649Z",
+        "path": "/tmp/vernier-waiver-removal-ynau7lk2/work"
+      }
+    },
+    "work": {
+      "branch": "under-test",
+      "exists": true,
+      "files": {
+        "docs/HISTORY-WAIVER-FOLLOWUP.json": {
+          "bytes": 9682,
+          "exists": true,
+          "kind": "file",
+          "mtime_utc": "2026-12-08T07:07:27.612651Z",
+          "path": "/tmp/vernier-waiver-removal-ynau7lk2/work/docs/HISTORY-WAIVER-FOLLOWUP.json",
+          "sha256": "2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484"
+        },
+        "docs/HISTORY-WAIVER-FOLLOWUP.md": {
+          "bytes": 11086,
+          "exists": true,
+          "kind": "file",
+          "mtime_utc": "2026-12-08T07:07:27.612651Z",
+          "path": "/tmp/vernier-waiver-removal-ynau7lk2/work/docs/HISTORY-WAIVER-FOLLOWUP.md",
+          "sha256": "e4f07de4df9b4a7bb4e43de65c20b1283a20504f454db566fa1c028094dde64e"
+        },
+        "docs/POSTDELETE-EXECUTION-READINESS.json": {
+          "bytes": 40565,
+          "exists": true,
+          "kind": "file",
+          "mtime_utc": "2026-12-08T07:07:27.627650Z",
+          "path": "/tmp/vernier-waiver-removal-ynau7lk2/work/docs/POSTDELETE-EXECUTION-READINESS.json",
+          "sha256": "784e7e157dccdbc8e9530ab30ab287519c903fe240b16003c0d8208f3a454940"
+        },
+        "docs/POSTDELETE-EXECUTION-READINESS.md": {
+          "bytes": 29089,
+          "exists": true,
+          "kind": "file",
+          "mtime_utc": "2026-12-08T07:07:27.628650Z",
+          "path": "/tmp/vernier-waiver-removal-ynau7lk2/work/docs/POSTDELETE-EXECUTION-READINESS.md",
+          "sha256": "70bd1695c055ecced3e4b526d599f66780973c4f79af40e2ca9f52ac2fc15acc"
+        },
+        "docs/patches/history-waiver-removal.patch": {
+          "bytes": 7364,
+          "exists": true,
+          "kind": "file",
+          "mtime_utc": "2026-12-08T07:07:27.713650Z",
+          "path": "/tmp/vernier-waiver-removal-ynau7lk2/work/docs/patches/history-waiver-removal.patch",
+          "sha256": "93b818efcfa4ec1f50ae94037e3dba5ea4bce975743b5153276826004aebbf67"
+        },
+        "space/public/data/stats.json": {
+          "bytes": 41772,
+          "exists": true,
+          "kind": "file",
+          "mtime_utc": "2026-12-08T07:07:27.752650Z",
+          "path": "/tmp/vernier-waiver-removal-ynau7lk2/work/space/public/data/stats.json",
+          "sha256": "d79f6ffffed509eea5d56c23e0edfd66effea6f54fb0768d81a29b2821d1d229"
+        }
+      },
+      "git_head": "3488200532c19464e22a365defb7c198c6b9d693",
+      "git_head_parents": [
+        "e208e5824e08ac166225e77080ce77c4f8fd675b"
+      ],
+      "git_metadata": {
+        "HEAD": {
+          "bytes": 27,
+          "exists": true,
+          "kind": "file",
+          "mtime_utc": "2026-12-08T07:07:27.457652Z",
+          "path": "/tmp/vernier-waiver-removal-ynau7lk2/work/.git/HEAD",
+          "sha256": "b33ce8bdf00d24dacb971550b06d83642864f817ad273ad2ecbfaca88db13fb0"
+        },
+        "index": {
+          "bytes": 119071,
+          "exists": true,
+          "kind": "file",
+          "mtime_utc": "2026-12-08T07:09:03.589894Z",
+          "path": "/tmp/vernier-waiver-removal-ynau7lk2/work/.git/index",
+          "sha256": "3aa4c54fd987a43cd01de14de74f1db726d89c92a9970f4f819d285356d8eb82"
+        }
+      },
+      "recent_log": [
+        {
+          "commit": "3488200532c19464e22a365defb7c198c6b9d693",
+          "committer_unixtime": 1796712913,
+          "subject": "postdelete-readiness: retake dependency pins before rehearsal"
+        },
+        {
+          "commit": "e208e5824e08ac166225e77080ce77c4f8fd675b",
+          "committer_unixtime": 1796712738,
+          "subject": "boundary: incorporate completed downstream retake"
+        },
+        {
+          "commit": "1e063bbc9bec740fb0fc3b15d1ecce63bb12b7b7",
+          "committer_unixtime": 1796711573,
+          "subject": "evidence-archive: complete wave-22 citation inventory controls"
+        },
+        {
+          "commit": "7f8985d70bb40cea766bb4665a187aba5691d760",
+          "committer_unixtime": 1796710710,
+          "subject": "held-run: align packet rehearsal pins with retaken evidence"
+        },
+        {
+          "commit": "6c55e8406c1ced26703ebfd46ec126ea850bd288",
+          "committer_unixtime": 1796710079,
+          "subject": "Merge remote-tracking branch 'origin/hillclimb/w24/vernier-heldrun-rehearsal-wording-countpins-repair' into hillclimb/w24/vernier-HEAVY_ALLOWED-postdelete-rehearsal-retake-afterrepairs"
+        }
+      ],
+      "refs_count": 230,
+      "status_porcelain": "",
+      "waived_blob_reachable_from_any_ref": false,
+      "worktree_clean": true
+    }
+  },
+  "waived_blob": "6369911b794d47a14b1fc47b3594b9a0767d5f87",
+  "worker_branch": "hillclimb/w24/vernier-HEAVY_ALLOWED-postdelete-rehearsal-retake-afterrepairs"
+}
