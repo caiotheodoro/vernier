@@ -1,4 +1,28 @@
-# vernier
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/mark-dark.svg">
+    <img src="docs/assets/mark-light.svg" alt="" width="73" height="72" align="absmiddle">
+  </picture>
+  &nbsp;vernier
+</h1>
+
+<p align="center"><strong>Error bars on a dataset vendor's quality claim.</strong><br>
+The cheaper distilled judge missed its target and ships as a labelled negative.</p>
+
+<p align="center">
+  <a href="https://github.com/caiotheodoro/vernier/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/caiotheodoro/vernier/ci.yml?branch=main&amp;label=validate&amp;style=flat-square&amp;labelColor=111111" alt="validate workflow status"></a>
+  <a href="https://doi.org/10.5281/zenodo.24453956"><img src="https://img.shields.io/badge/paper-10.5281%2Fzenodo.24453956-666660?style=flat-square&amp;labelColor=111111" alt="paper on Zenodo, all versions"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-666660?style=flat-square&amp;labelColor=111111" alt="license: Apache-2.0"></a>
+</p>
+
+<p align="center"><a href="#quickstart"><strong>Quickstart</strong></a> · <a href="#what-running-it-found">Findings</a> · <a href="#what-this-is-not">Limits</a> · <a href="#map">Map</a></p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+    <img src="docs/assets/hero-light.svg" alt="Illustration, not data: a ruler with one tall tick marked claim, and a shorter sliding scale below it marked measured. One pair of ticks lines up." width="880">
+  </picture>
+</p>
 
 **Putting error bars on a dataset vendor's quality claim — and re-running the judge behind
 it with an open model anyone can host.** Distilling that judge into something cheaper was
@@ -34,6 +58,15 @@ are actually buying.
 
 vernier measures the judge, then replaces it with something re-runnable.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/fig-prevalence-dark.svg">
+    <img src="docs/assets/fig-prevalence-light.svg" alt="The published prevalence for three corpora and two tasks, each beside the PPI++ estimate and iid interval measured against human gold. Every number is printed in the figure." width="880">
+  </picture>
+</p>
+
+Each published figure is one tick with no interval. Each measured value is a PPI++ estimate with its 95% iid interval against human gold, read from `data/wave4_analysis.json` (`make agreement` writes it). The intervals are not clustered, so each is a lower bound on the true width (`docs/DECISIONS.md` D039), and the gold set is smaller than the pre-registered one (D057/D058). Regenerate: `python3 scripts/make_readme_figure.py`.
+
 > **Status: results in, one item blocked.** The protocol is specified in
 > `docs/PRE-REGISTRATION.md` and froze before `src/` existed -- that ordering is the whole
 > point: a project auditing someone's unvalidated measurement does not get to improvise its
@@ -63,6 +96,16 @@ vernier measures the judge, then replaces it with something re-runnable.
 A measurement is not a result until you know its uncertainty and what a wrong answer costs.
 vernier does **not** claim Build AI's numbers are wrong. It claims nobody — including Build
 AI — currently knows how wrong they could be.
+
+## Quickstart
+
+```bash
+pip install -e ".[dev,data,stats,probes,judges,cloud]" -c constraints.txt
+make validate   # the gates CI runs: privacy, tests, types, stale prose, prose figures
+make card       # rebuild MEASUREMENT_CARD.json from the committed result files
+```
+
+None of these calls a judge. Judge runs need a self-hosted Qwen3-VL endpoint (`QWEN3VL_BASE_URL`); `docs/REPRODUCTION.md` has the rest.
 
 ## What this is not
 
@@ -179,5 +222,11 @@ $\hat{\rho}_w = 0.039\text{--}0.106$. Reviewed independently, numbers reproduced
 | The rung-1 probe, a published negative result | [`caiotheodoro/vernier-rung1-probe`](https://huggingface.co/caiotheodoro/vernier-rung1-probe) |
 | The writeup, with the argument and the charts | [caio.theodoro.dev](https://caio.theodoro.dev/blog/vernier-judge-errors-run-one-way) |
 | Everything above in one place | [collection](https://huggingface.co/collections/caiotheodoro/vernier-same-judge-same-6pp-on-2-hands-both-releases-6a9b1bc9fac182a7a2d9c997) |
+
+## Citation
+
+Cite the paper through `CITATION.cff`. Its DOI is in the Map above.
+
+## License
 
 Apache-2.0.
