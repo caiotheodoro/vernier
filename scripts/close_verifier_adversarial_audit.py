@@ -315,10 +315,17 @@ def boundary_surfaces(root: Path) -> dict[str, Any]:
 
 
 def held_run_packet(root: Path) -> dict[str, Any]:
-    """Freshness of the stored in-history rehearsal, without rerunning that rehearsal."""
+    """Freshness and exact input drift of the stored in-history rehearsal, without rerunning it."""
     findings, notes = held_packet.rehearsal_errors(root)
     rehearsal_path = root / held_packet.REHEARSAL
     stored = json.loads(rehearsal_path.read_text()) if rehearsal_path.is_file() else {}
+    drift = held_packet.rehearsal_input_drift(root, stored if stored else None)
+    keys = [phase.key for phase in close_chain.ORDER]
+    positions = {key: index for index, key in enumerate(keys, 1)}
+    phase = next((phase for phase in close_chain.ORDER if phase.key == "held-run-history-rehearsal"), None)
+    upstream = list(phase.requires) if phase is not None else []
+    position = positions.get("held-run-history-rehearsal")
+    audit_position = positions.get("close-verifier-adversarial-audit")
     return {
         "rehearsal_present": rehearsal_path.is_file(),
         "rehearsal_commit": stored.get("at_commit"),
@@ -326,8 +333,25 @@ def held_run_packet(root: Path) -> dict[str, Any]:
         "fresh": not findings,
         "finding_count": len(findings),
         "first_finding": findings[0] if findings else None,
+        "input_drift": drift,
+        "exact_input_drift_summary": {
+            "changed_program_inputs": drift["programs"]["changed"],
+            "added_program_inputs": drift["programs"]["added"],
+            "removed_program_inputs": drift["programs"]["removed"],
+            "changed_report_inputs": drift["report_files"]["changed"],
+            "added_report_inputs": drift["report_files"]["added"],
+            "removed_report_inputs": drift["report_files"]["removed"],
+        },
+        "execution_scope": {
+            "close_chain_phase_encoded": phase is not None,
+            "close_chain_position": position,
+            "upstream_rehearsal_preconditions": upstream,
+            "after_every_upstream_precondition": bool(position is not None and all(positions.get(key, len(keys) + 1) < position for key in upstream)),
+            "before_the_audit_that_reads_it": bool(position is not None and audit_position is not None and position < audit_position),
+            "heavy_rehearsal_rerun_by_this_audit": "no",
+        },
         "notes": notes,
-        "what": "Freshness is the packet's own input digest check. This audit does not run the multi-clone rehearsal; it reports whether the committed rehearsal is of the bytes here.",
+        "what": "Freshness and drift are the packet's own input digest checks. This audit does not run the multi-clone rehearsal; it reports whether the committed rehearsal is of the bytes here and where the close order permits its retake.",
     }
 
 
@@ -468,6 +492,18 @@ def render_md(report: dict[str, Any]) -> str:
         "## Focused freshness and consistency challenges",
         "",
         f"- Held-run in-history rehearsal fresh: {_yes_no(held['fresh'])}; findings: {held['finding_count']}.",
+        "- Exact held-run rehearsal input drift: changed program input(s) "
+        + (", ".join(f"`{path}`" for path in held["exact_input_drift_summary"]["changed_program_inputs"]) or "none")
+        + "; changed/added/removed report input(s) "
+        + "/".join(
+            str(len(held["exact_input_drift_summary"][kind]))
+            for kind in ("changed_report_inputs", "added_report_inputs", "removed_report_inputs")
+        )
+        + ".",
+        f"- Held-run retake close-order phase encoded: {_yes_no(held['execution_scope']['close_chain_phase_encoded'])}; "
+        f"after upstream precondition(s) {', '.join('`'+key+'`' for key in held['execution_scope']['upstream_rehearsal_preconditions'])}: "
+        f"{_yes_no(held['execution_scope']['after_every_upstream_precondition'])}; before the audit that reads it: "
+        f"{_yes_no(held['execution_scope']['before_the_audit_that_reads_it'])}; rerun by this audit: no.",
         f"- Boundary baseline corpus same as main report: {_yes_no(boundary['baseline_comparison']['same_corpus_in_order'])}; "
         f"rules-1-22 corpus same: {_yes_no(boundary['rules_1_22_comparison']['same_corpus_in_order'])}.",
         f"- Boundary adoption provenance current: {_yes_no(provenance['current'])}; relation: {provenance['relation']} "

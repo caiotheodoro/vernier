@@ -26,6 +26,8 @@ Start from `make close-chain-status`, not from memory: it names which records ar
 | `content` | `post-delete-rehearsal` | the removal rehearsal validates the tree the content phase left |
 | `post-delete-rehearsal` | `runbook-rehearsal` | the runbook rehearsal reads the post-delete rehearsal |
 | `runbook-rehearsal` | `waiver-owner-package` | the owner package is regenerated after the rehearsals it reads |
+| `waiver-owner-package` | `held-run-history-rehearsal` | the held-run multi-clone retake is not allowed to jump the upstream waiver rehearsals and owner package |
+| `held-run-history-rehearsal` | `close-verifier-adversarial-audit` | the cheap procedural audit is proven current after the rehearsal freshness it reports, before any head is exposed to hosted validation |
 | `waiver-owner-package` | `close-verifier-adversarial-audit` | the cheap procedural audit is proven current after the rehearsals, before any head is exposed to hosted validation |
 | `close-verifier-adversarial-audit` | `push-1` | the first pushed head validates with the adversarial close-evidence audit current |
 | `waiver-owner-package` | `push-1` | the first push carries the validate-held owner package |
@@ -66,27 +68,28 @@ Composed-order findings at render time: 0; `close_chain.violations` of the commi
 | 5 | `post-delete-rehearsal` | offline-write | `make waiver-followup-rehearse` | the phase command exits 0 and the records it retakes are of this head |
 | 6 | `runbook-rehearsal` | offline-write | `make waiver-runbook-rehearse` | the phase command exits 0 and the records it retakes are of this head |
 | 7 | `waiver-owner-package` | offline-write | `make waiver-owner-d149-d211` | the phase command exits 0 and the records it retakes are of this head |
-| 8 | `close-verifier-adversarial-audit` | offline-write | `make close-verifier-adversarial-audit` | the phase command exits 0 and the records it retakes are of this head |
-| 9 | `push-1` | push | `git push` | the validate-held records this push carries are of this head |
-| 10 | `snapshots` | network-read | `make space && make hf-plan && make availability` | the phase command exits 0 and the records it retakes are of this head |
-| 11 | `hf-plan-continuity` | offline-write | `make hf-plan-continuity` | the phase command exits 0 and the records it retakes are of this head |
-| 12 | `owner-decision-dossier` | offline-write | `make owner-decision-dossier` | the phase command exits 0 and the records it retakes are of this head |
-| 13 | `wait-finished-and-classified(push-1)` | hosted-gate | `(observe the hosted run; write nothing)` | every pushed head's hosted run has finished and each is classified; an unfinished run blocks, and a red one is owed to the ledger below rather than hidden |
-| 14 | `ci-runs-record` | network-read | `make close-runs-settlement-plan && make ci-runs-all BRANCH=<this branch> HEAD_SHA=<every owed closed head it prints> && make ci-runs-status` | only after the run of every pushed head has finished; retakes carry forward every branch the record names |
-| 15 | `ci-red-ledger` | network-read | `make ci-red-history-observe && make ci-red-history && make check-ci-red-history STRICT=1` | `make check-ci-red-history STRICT=1` exits 0; every finished non-success run is copied exactly once |
-| 16 | `close-verifier-adversarial-audit-after-ledger` | offline-write | `make close-verifier-adversarial-audit` | the audit is regenerated after the same ledger move; its own check exits 0 before settlement continues |
-| 17 | `close-runs-settled` | offline-gate | `make close-runs-preclose` | refuses while a red run is unledgered, a listed run is unfinished, or a closed head's run is in no record |
-| 18 | `close-integration-checklist` | offline-write | `make close-integration-checklist` | the ledger is settled and final: this regeneration is the only retake of the checklist in the walk, and nothing after it — the absence record, the stamp, or the close's own green-gated run-record retake — may change what it enumerates |
-| 19 | `privacy-absence` | offline-write | `make privacy-record-absence` | committed alone; `make check-privacy-receipt FRESH=1` passes here and only here |
-| 20 | `paper-stamp` | offline-write | `make paper-tables` | committed alone, immediately after the absence record |
-| 21 | `push-2-freshness-gate` | offline-gate | `make close-push-check PUSH=push-2` | `make close-push-check PUSH=push-2` exits 0; it writes nothing |
-| 22 | `push-2` | push | `git push` | `make close-push-check PUSH=push-2` exits 0: every validate-held record is of this head, including the post-snapshot owner dossier and availability snapshot; the ledger is settled behind it, the absence record and stamp are the last two content commits; the push starts a hosted run that owes the green gate |
-| 23 | `wait-completed-success(push-2)` | hosted-gate | `(observe the hosted run; write nothing)` | the newest candidate run is status `completed` AND conclusion `success`; every other answer is red or unfinished and refuses the close — `completed` alone is never green |
-| 24 | `ci-record-close` | network-read | `make ci-record-close BRANCH=<this branch> WAIT=<minutes>` | the green gate has already admitted this exact candidate head; the command itself refuses a red head |
-| 25 | `ci-record-close-stamp` | offline-write | `(the same command, its second commit)` | the phase command exits 0 and the records it retakes are of this head |
-| 26 | `push-3-freshness-gate` | offline-gate | `make close-push-check PUSH=push-3` | `make close-push-check PUSH=push-3` exits 0; it writes nothing |
-| 27 | `push-3` | push | `git push` | `make close-push-check PUSH=push-3` exits 0: both close commits exist and every close record stands; the closed head's own run remains owed to the next reading |
-| 28 | `closed` | offline-gate | `make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-close-verifier-adversarial-audit && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness && make check-close-integration-checklist` | every closed-head check exits 0; no claim is made about push-3's later hosted run |
+| 8 | `held-run-history-rehearsal` | offline-write | `(the exact two-commit procedure in docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.md)` | the phase command exits 0 and the records it retakes are of this head |
+| 9 | `close-verifier-adversarial-audit` | offline-write | `make close-verifier-adversarial-audit` | the phase command exits 0 and the records it retakes are of this head |
+| 10 | `push-1` | push | `git push` | the validate-held records this push carries are of this head |
+| 11 | `snapshots` | network-read | `make space && make hf-plan && make availability` | the phase command exits 0 and the records it retakes are of this head |
+| 12 | `hf-plan-continuity` | offline-write | `make hf-plan-continuity` | the phase command exits 0 and the records it retakes are of this head |
+| 13 | `owner-decision-dossier` | offline-write | `make owner-decision-dossier` | the phase command exits 0 and the records it retakes are of this head |
+| 14 | `wait-finished-and-classified(push-1)` | hosted-gate | `(observe the hosted run; write nothing)` | every pushed head's hosted run has finished and each is classified; an unfinished run blocks, and a red one is owed to the ledger below rather than hidden |
+| 15 | `ci-runs-record` | network-read | `make close-runs-settlement-plan && make ci-runs-all BRANCH=<this branch> HEAD_SHA=<every owed closed head it prints> && make ci-runs-status` | only after the run of every pushed head has finished; retakes carry forward every branch the record names |
+| 16 | `ci-red-ledger` | network-read | `make ci-red-history-observe && make ci-red-history && make check-ci-red-history STRICT=1` | `make check-ci-red-history STRICT=1` exits 0; every finished non-success run is copied exactly once |
+| 17 | `close-verifier-adversarial-audit-after-ledger` | offline-write | `make close-verifier-adversarial-audit` | the audit is regenerated after the same ledger move; its own check exits 0 before settlement continues |
+| 18 | `close-runs-settled` | offline-gate | `make close-runs-preclose` | refuses while a red run is unledgered, a listed run is unfinished, or a closed head's run is in no record |
+| 19 | `close-integration-checklist` | offline-write | `make close-integration-checklist` | the ledger is settled and final: this regeneration is the only retake of the checklist in the walk, and nothing after it — the absence record, the stamp, or the close's own green-gated run-record retake — may change what it enumerates |
+| 20 | `privacy-absence` | offline-write | `make privacy-record-absence` | committed alone; `make check-privacy-receipt FRESH=1` passes here and only here |
+| 21 | `paper-stamp` | offline-write | `make paper-tables` | committed alone, immediately after the absence record |
+| 22 | `push-2-freshness-gate` | offline-gate | `make close-push-check PUSH=push-2` | `make close-push-check PUSH=push-2` exits 0; it writes nothing |
+| 23 | `push-2` | push | `git push` | `make close-push-check PUSH=push-2` exits 0: every validate-held record is of this head, including the post-snapshot owner dossier and availability snapshot; the ledger is settled behind it, the absence record and stamp are the last two content commits; the push starts a hosted run that owes the green gate |
+| 24 | `wait-completed-success(push-2)` | hosted-gate | `(observe the hosted run; write nothing)` | the newest candidate run is status `completed` AND conclusion `success`; every other answer is red or unfinished and refuses the close — `completed` alone is never green |
+| 25 | `ci-record-close` | network-read | `make ci-record-close BRANCH=<this branch> WAIT=<minutes>` | the green gate has already admitted this exact candidate head; the command itself refuses a red head |
+| 26 | `ci-record-close-stamp` | offline-write | `(the same command, its second commit)` | the phase command exits 0 and the records it retakes are of this head |
+| 27 | `push-3-freshness-gate` | offline-gate | `make close-push-check PUSH=push-3` | `make close-push-check PUSH=push-3` exits 0; it writes nothing |
+| 28 | `push-3` | push | `git push` | `make close-push-check PUSH=push-3` exits 0: both close commits exist and every close record stands; the closed head's own run remains owed to the next reading |
+| 29 | `closed` | offline-gate | `make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-close-verifier-adversarial-audit && make check-paper-stamp && make waiver-chain-status && make check-ci-held-owner-packet && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness && make check-close-integration-checklist` | every closed-head check exits 0; no claim is made about push-3's later hosted run |
 
 ## Owed red evidence at render time
 

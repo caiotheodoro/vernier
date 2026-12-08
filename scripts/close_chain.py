@@ -58,6 +58,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping
 
+import ci_held_owner_packet as held_packet
 import close_verifier_audit_inputs as cva
 import owner_decision_dossier as odd
 
@@ -68,6 +69,15 @@ STATS = "space/public/data/stats.json"
 FOLLOWUP = ("docs/HISTORY-WAIVER-FOLLOWUP.json", "docs/HISTORY-WAIVER-FOLLOWUP.md")
 OWNER = ("docs/HISTORY-WAIVER-OWNER-CHECK.json", "docs/HISTORY-WAIVER-OWNER-CHECK.md")
 WAIVER_OWNER_PACKAGE = ("docs/WAIVER-OWNER-D149-D211.json", "docs/WAIVER-OWNER-D149-D211.md")
+# The measured in-history rehearsal, the packet that embeds it and its rendering. The artifact
+# receipt is an input, not an output: the offline retake must never re-observe or rewrite it.
+HELD_RUN_HISTORY_REHEARSAL = (held_packet.REHEARSAL, held_packet.RECORD, held_packet.RENDERING)
+HELD_RUN_HISTORY_REHEARSAL_READS = (
+    *held_packet.REHEARSAL_INPUT_FILES,
+    held_packet.RECEIPT,
+    "docs/observations/ci-runs/**",
+    "docs/observations/ci-runs-held/**",
+)
 OWNER_DOSSIER = (odd.RECORD, odd.RENDERED)
 # Every byte-pinned evidence input of the owner dossier, plus the rollback observations its
 # generator globs and the generator itself. `docs/PRIVACY-ABSENCE.json` is deliberately absent:
@@ -195,6 +205,11 @@ RECORDS: tuple[Record, ...] = (
         gate="make check-waiver-owner-d149-d211", why="reads the post-delete rehearsal's JSON and the waiver run/probe evidence byte for byte; the owner question stays NOT DECIDED",
     ),  # fmt: skip
     Record(
+        "held-run-history-rehearsal", HELD_RUN_HISTORY_REHEARSAL, HELD_RUN_HISTORY_REHEARSAL_READS,
+        gate="make check-ci-held-owner-packet",
+        why="the stored multi-clone rehearsal and packet are of the held/admitted report bytes, tolerance source, gate programs and dated artifact receipt; integration-moving facts are computed by the gate and deliberately not stored",
+    ),  # fmt: skip
+    Record(
         "owner-decision-dossier", OWNER_DOSSIER, OWNER_DOSSIER_READS,
         gate="make check-owner-decision-dossier", why="hash-pins the snapshot and owner evidence after those snapshots are retaken; the privacy absence record is a stable-field input, not byte-pinned, so the close has no hash circle",
     ),  # fmt: skip
@@ -251,7 +266,7 @@ RECORDS: tuple[Record, ...] = (
     ),  # fmt: skip
 )
 BY_RECORD = {r.key: r for r in RECORDS}
-VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "paper-read-accounts", "owner-decision-dossier", "hf-plan", "availability", "close-verifier-adversarial-audit")
+VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "held-run-history-rehearsal", "paper-read-accounts", "owner-decision-dossier", "hf-plan", "availability", "close-verifier-adversarial-audit")
 # The dated snapshots cannot be of HEAD before push-1. The owner dossier is retaken only after
 # those snapshots because it hash-pins them; before push-1 it is part of the content validation
 # state, not a record this order can have retaken.
@@ -317,6 +332,12 @@ WAIVER_OWNER_PACKAGE_PHASE = Phase(
     "waiver-owner-package", "make waiver-owner-d149-d211", WAIVER_OWNER_PACKAGE, retakes=("waiver-owner-package",), requires=("post-delete-rehearsal",),
     what="offline; regenerates the owner package after the post-delete rehearsal it reads. It decides nothing",
 )  # fmt: skip
+HELD_RUN_HISTORY_REHEARSAL_PHASE = Phase(
+    "held-run-history-rehearsal", "(the exact two-commit procedure in docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.md)",
+    (*HELD_RUN_HISTORY_REHEARSAL, *OWNER_DOSSIER), retakes=("held-run-history-rehearsal", "owner-decision-dossier"),
+    requires=("post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package"),
+    what="slow, offline, multi-clone; the measured retake happens only after the upstream waiver rehearsals and owner package stand, restores the packet and owner-dossier byte bindings together, and chooses no disposition",
+)  # fmt: skip
 AUDIT_PRE_PUSH_PHASE = Phase(
     "close-verifier-adversarial-audit", "make close-verifier-adversarial-audit", ADVERSARIAL_AUDIT, retakes=("close-verifier-adversarial-audit",),
     what="offline, seconds; prove the procedural audit is current before the first pushed head is asked to validate. It decides and ledgers nothing",
@@ -365,12 +386,12 @@ CLOSE_STAMP = Phase("ci-record-close-stamp", "(the same command, its second comm
 PUSH_CLOSED = Phase("push-3", "git push", push=True, requires=ALL_RECORDS, what="the closed head")
 CLOSED = Phase(
     "closed",
-    "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-close-verifier-adversarial-audit && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness && make check-close-integration-checklist",
+    "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-close-verifier-adversarial-audit && make check-paper-stamp && make waiver-chain-status && make check-ci-held-owner-packet && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness && make check-close-integration-checklist",
     requires=ALL_RECORDS, what="offline, writes nothing; every check exits 0 on the closed head (the last prints its run as owed: no commit records its own run)",
 )  # fmt: skip
 
 ORDER: tuple[Phase, ...] = (
-    CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, WAIVER_OWNER_PACKAGE_PHASE, AUDIT_PRE_PUSH_PHASE, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
+    CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, WAIVER_OWNER_PACKAGE_PHASE, HELD_RUN_HISTORY_REHEARSAL_PHASE, AUDIT_PRE_PUSH_PHASE, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
     OWNER_DOSSIER_PHASE, RUN_RECORD_PHASE, LEDGER_PHASE, AUDIT_AFTER_LEDGER_PHASE, RUNS_SETTLED, CHECKLIST_PHASE, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
 )  # fmt: skip
 
@@ -653,6 +674,21 @@ CONTROLS: tuple[Control, ...] = (
         ("`push-1` needs `waiver-owner-package`, which no earlier phase has taken", "`privacy-absence` needs `waiver-owner-package`, which no earlier phase has taken", "`waiver-owner-package` is never taken"),
     ),  # fmt: skip
     Control(
+        "heldrun-rehearsal-never-retaken", "the held-run packet's stale in-history rehearsal is carried into the close with no phase that retakes it",
+        tuple(p for p in ORDER if p.key != "held-run-history-rehearsal"),
+        ("`push-1` needs `held-run-history-rehearsal`, which no earlier phase has taken", "`privacy-absence` needs `held-run-history-rehearsal`, which no earlier phase has taken", "`held-run-history-rehearsal` is never taken"),
+    ),  # fmt: skip
+    Control(
+        "heldrun-rehearsal-before-upstream-rehearsals", "the held-run multi-clone retake is attempted before the post-delete/runbook rehearsals and waiver owner package it must follow",
+        _moved(ORDER, "held-run-history-rehearsal", "removal-patch"),
+        ("`held-run-history-rehearsal` needs `post-delete-rehearsal`, which no earlier phase has taken", "`held-run-history-rehearsal` needs `runbook-rehearsal`, which no earlier phase has taken", "`held-run-history-rehearsal` needs `waiver-owner-package`, which no earlier phase has taken"),
+    ),  # fmt: skip
+    Control(
+        "heldrun-rehearsal-after-the-audit-that-reads-it", "the pre-push procedural audit is rendered before the rehearsal it reports on, then presented as current",
+        _moved(ORDER, "held-run-history-rehearsal", "close-verifier-adversarial-audit"),
+        ("`push-1` needs `close-verifier-adversarial-audit`, which `held-run-history-rehearsal` made stale by writing docs/observations/held-run-owner-packet/history-rehearsal.json",),
+    ),  # fmt: skip
+    Control(
         "ledger-moved-artifacts-never-retaken", "the red ledger is retaken and the checklist/audit that render its evidence are left stale (the eighteenth verifier's blocking finding B2)",
         tuple(p for p in ORDER if p.key not in ("close-integration-checklist", "close-verifier-adversarial-audit-after-ledger")),
         ("`privacy-absence` needs `close-integration-checklist`, which no earlier phase has taken", "`close-verifier-adversarial-audit` does not stand at the end", "`close-integration-checklist` is never taken"),
@@ -788,6 +824,7 @@ def standings(root: Path) -> dict[str, list[str]]:
         ("waiver-owner-package", ("scripts/waiver_owner_decision_package.py", "--check")),
         ("paper-read-accounts", ("scripts/paper_rc_reconcile.py", "--accounts", "--close")),
         ("waiver-owner-package", ("scripts/waiver_owner_decision_package.py", "--check")),
+        ("held-run-history-rehearsal", ("scripts/ci_held_owner_packet.py", "--check")),
         ("owner-decision-dossier", ("scripts/owner_decision_dossier.py", "--check")),
         ("close-integration-checklist", ("scripts/close_integration_checklist.py", "check")),
         ("close-verifier-adversarial-audit", ("scripts/close_verifier_adversarial_audit.py", "--check")),

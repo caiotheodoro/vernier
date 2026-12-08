@@ -35,7 +35,9 @@ import check_ci_observations as ci_gate  # noqa: E402
 import ci_held_owner_packet as packet  # noqa: E402
 import close_chain as cc  # noqa: E402
 import dinov2_observations as obs  # noqa: E402
+import history_waiver_owner as waiver_rehearsals  # noqa: E402
 import owner_decision_dossier as dossier  # noqa: E402
+import waiver_owner_decision_package as waiver_package  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
 JSON_PATH = Path("docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json")
@@ -58,6 +60,8 @@ AUTHORITY_INPUTS = (
     "scripts/heldrun_rehearsal_execution_readiness.py",
     "scripts/ci_held_owner_packet.py",
     "scripts/owner_decision_dossier.py",
+    "scripts/history_waiver_owner.py",
+    "scripts/waiver_owner_decision_package.py",
     "scripts/close_chain.py",
     *packet.REHEARSAL_INPUT_FILES,
 )
@@ -142,6 +146,7 @@ REFUSAL_CONTROLS = [
     "refuse to start without git history, without a held run, without a v3 rehearsal marked NOT DECIDED, or after any owner disposition is written",
     "refuse to start when python3 is not Python 3.11, because the committed gates are developed and checked under that version",
     "refuse concurrent execution with a shell flock under .git; never run two multi-clone rehearsals together",
+    "refuse to start until the post-delete rehearsal, runbook rehearsal and waiver owner package all stand in the encoded close-chain order; this retake must not jump the upstream rehearsal queue even though it does not read those waiver artifacts byte for byte",
     "do not execute the heavy command from --write, --check or --preflight",
     "never use the network, never fetch the artifact again and never edit the receipt during the retake",
     "do not regenerate the owner dossier in the bootstrap commit: it byte-pins the rehearsal file that commit deliberately removes; its stale intermediate state is explicit and is repaired in the retake commit",
@@ -188,14 +193,30 @@ def _git(root: Path, *args: str) -> subprocess.CompletedProcess[str]:
 def close_order_position(root: Path) -> dict[str, Any]:
     keys = [phase.key for phase in cc.ORDER]
     positions = {key: index for index, key in enumerate(keys, 1)}
+    retake_key = "held-run-history-rehearsal"
     audit_key = "close-verifier-adversarial-audit"
     dossier_key = "owner-decision-dossier"
+    phase = next((phase for phase in cc.ORDER if phase.key == retake_key), None)
+    requires = list(phase.requires) if phase is not None else []
+    retake_position = positions.get(retake_key)
+    upstream_positions = {key: positions.get(key) for key in requires}
     return {
-        "existing_phase_for_this_retake": "yes" if "held-run-history-rehearsal" in keys else "no",
-        "integration_safe_insertion": "immediately before close-verifier-adversarial-audit, after final content",
+        "existing_phase_for_this_retake": "yes" if phase is not None else "no",
+        "integration_safe_insertion": (
+            "already encoded as close-chain phase `held-run-history-rehearsal`: after `waiver-owner-package` and immediately before `close-verifier-adversarial-audit`"
+            if phase is not None
+            else "immediately before close-verifier-adversarial-audit, after final content"
+        ),
+        "upstream_rehearsal_preconditions": requires,
+        "upstream_precondition_positions": upstream_positions,
+        "after_every_upstream_precondition": (
+            "yes" if phase is not None and retake_position is not None and all(positions.get(key, len(keys) + 1) < retake_position for key in requires) else "no"
+        ),
+        "before_the_audit_that_reads_it": "yes" if retake_position is not None and retake_position < int(positions.get(audit_key, 0)) else "no",
+        "held_run_history_rehearsal_position": retake_position,
         "why": (
             "the pre-push adversarial audit reads the rehearsal freshness, and the owner dossier byte-pins the rehearsal, packet and rendering; "
-            "the retake is independent of the post-delete, runbook, waiver-owner, snapshot and continuity artifacts that precede the dossier"
+            "the measured retake has no byte dependency on the waiver artifacts, but close execution is deliberately sequenced after the upstream post-delete and runbook rehearsals and the waiver owner package rather than allowing a second heavyweight path to jump the encoded order"
         ),
         "close_verifier_adversarial_audit_position": positions.get(audit_key),
         "owner_decision_dossier_position": positions.get(dossier_key),
@@ -273,6 +294,8 @@ def render_md(value: dict[str, Any]) -> str:
         "## Close-order position",
         "",
         f"Existing close-order phase for this retake: **{value['close_order_position']['existing_phase_for_this_retake']}**. Integration-safe insertion: **{value['close_order_position']['integration_safe_insertion']}**.",
+        "",
+        "Upstream rehearsal preconditions in the encoded order: " + ", ".join(f"`{key}`" for key in value["close_order_position"]["upstream_rehearsal_preconditions"]) + ".",
         "",
         value["close_order_position"]["why"] + ".",
         "",
@@ -352,9 +375,32 @@ def verify_stage(root: Path, *, kind: str) -> list[str]:
     return findings
 
 
+def upstream_rehearsal_precondition_problems(root: Path) -> dict[str, list[str]]:
+    """Why the upstream close-order records do not stand, by their own checks.
+
+    These are deliberately the upstream records' own lightweight freshness questions, not a rerun
+    of either rehearsal and not the whole close-chain status probe. The held-run retake remains
+    refused until all three stand because the close order now sequences it after them.
+    """
+    return {
+        "post-delete-rehearsal": waiver_rehearsals.post_delete_rehearsal_problems(root),
+        "runbook-rehearsal": waiver_rehearsals.runbook_rehearsal_problems(root),
+        "waiver-owner-package": waiver_package.check(root),
+    }
+
+
 def preflight(root: Path) -> tuple[list[str], list[str]]:
     findings: list[str] = []
     notes: list[str] = []
+    upstream = upstream_rehearsal_precondition_problems(root)
+    for key in ("post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package"):
+        problems = upstream[key]
+        if problems:
+            findings.append(
+                f"upstream close-order precondition `{key}` does not stand ({problems[0]}); retake the upstream rehearsal/package chain before this one"
+            )
+        else:
+            notes.append(f"upstream close-order precondition `{key}` stands")
     why_not_history = ci_gate.history_available(root)
     if why_not_history:
         findings.append(f"cannot rehearse here: {why_not_history}")

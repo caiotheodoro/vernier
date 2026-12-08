@@ -205,7 +205,7 @@ def _pre_rehearsal_commit_command() -> str:
 
 
 def _phase_excerpt() -> list[dict[str, Any]]:
-    wanted = ("content", "paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "push-1")
+    wanted = ("content", "paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "held-run-history-rehearsal", "close-verifier-adversarial-audit", "push-1")
     positions = {phase.key: index for index, phase in enumerate(cc.ORDER, 1)}
     return [
         {"position": positions[key], "phase": key, "command": next(p.command for p in cc.ORDER if p.key == key)}
@@ -364,17 +364,17 @@ def _cascades() -> dict[str, Any]:
         "postdelete_record_written": {
             "paths_changed": list(cc.FOLLOWUP),
             **cc.impact(list(cc.FOLLOWUP)),
-            "meaning": "the rehearsal output directly invalidates the runbook rehearsal, waiver owner package and owner dossier; the close order retakes only the first two before push-1 and leaves the dossier for its post-snapshot phase",
+            "meaning": "the rehearsal output directly invalidates the runbook rehearsal, waiver owner package and owner dossier; the close order retakes the first two, then the held-run phase restores the packet/dossier byte bindings before push-1 and the dossier is retaken again in its post-snapshot phase",
         },
         "runbook_record_written": {
             "paths_changed": list(cc.OWNER),
             **cc.impact(list(cc.OWNER)),
-            "meaning": "the runbook retake invalidates the owner dossier and the broad close tail; it does not require another post-delete rehearsal",
+            "meaning": "the runbook retake invalidates the owner dossier and the broad close tail; it does not require another post-delete rehearsal, but the held-run phase still restores the packet/dossier byte bindings before the pre-push audit",
         },
         "waiver_owner_package_written": {
             "paths_changed": list(cc.WAIVER_OWNER_PACKAGE),
             **cc.impact(list(cc.WAIVER_OWNER_PACKAGE)),
-            "meaning": "the owner package is an input to the owner dossier; the dossier remains stale until after the publish-plan, availability and continuity records",
+            "meaning": "the owner package is an input to the owner dossier; the held-run phase restores its packet byte bindings before push-1, and the final dossier remains to be retaken after the publish-plan, availability and continuity records",
         },
         "inside_the_scratch_removal": {
             "cascade_model": pdc.plan(),
@@ -639,7 +639,7 @@ def render_md(record: dict[str, Any]) -> str:
         lines.append(f"| {row['position']} | `{row['phase']}` | {command} |")
     lines += [
         "",
-        "The package covers the final-content preludes, the full post-delete rehearsal and the two cascade retakes before `push-1`. It then hands control back to `close_chain.py status`; it does not execute pushes, snapshots, owner decisions, privacy/stamp close phases or hosted-run waiting.",
+        "The package covers the final-content preludes, the full post-delete rehearsal and the two upstream cascade retakes. It then hands control back to `close_chain.py status` before the encoded held-run rehearsal and pre-push audit; it does not execute that rehearsal, pushes, snapshots, owner decisions, privacy/stamp close phases or hosted-run waiting.",
         "",
         "## Exact commands",
         "",

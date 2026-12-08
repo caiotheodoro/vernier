@@ -156,6 +156,8 @@ def order_control_failures() -> list[str]:
         out.append("the wide restart omits the post-snapshot owner-decision dossier retake")
     if not (wide.index("owner-decision-dossier") < wide.index("ci-runs-record") < wide.index("privacy-absence")):
         out.append("the owner-decision dossier is not retaken after the snapshots and before the privacy absence record")
+    if "held-run-history-rehearsal" not in wide or not (wide.index("waiver-owner-package") < wide.index("held-run-history-rehearsal") < wide.index("close-verifier-adversarial-audit") < wide.index("push-1")):
+        out.append("the wide restart does not retake the held-run rehearsal after the upstream waiver chain and before the pre-push audit")
     if green_gate_reason("completed", "success") is not None:
         out.append("completed+success is refused by the green gate")
     for status, conclusion in (("completed", "failure"), ("completed", None), ("completed", "cancelled"), ("in_progress", "success"), ("queued", None)):

@@ -336,6 +336,18 @@
   {
    "earlier": "waiver-owner-package",
    "holds": true,
+   "later": "held-run-history-rehearsal",
+   "why": "the held-run multi-clone retake is not allowed to jump the upstream waiver rehearsals and owner package"
+  },
+  {
+   "earlier": "held-run-history-rehearsal",
+   "holds": true,
+   "later": "close-verifier-adversarial-audit",
+   "why": "the cheap procedural audit is proven current after the rehearsal freshness it reports, before any head is exposed to hosted validation"
+  },
+  {
+   "earlier": "waiver-owner-package",
+   "holds": true,
    "later": "close-verifier-adversarial-audit",
    "why": "the cheap procedural audit is proven current after the rehearsals, before any head is exposed to hosted validation"
   },
@@ -634,6 +646,23 @@
    "what": "offline; regenerates the owner package after the post-delete rehearsal it reads. It decides nothing"
   },
   {
+   "command": "(the exact two-commit procedure in docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.md)",
+   "key": "held-run-history-rehearsal",
+   "kind": "offline-write",
+   "proceed_only_when": "the phase command exits 0 and the records it retakes are of this head",
+   "requires": [
+    "post-delete-rehearsal",
+    "runbook-rehearsal",
+    "waiver-owner-package"
+   ],
+   "retakes": [
+    "held-run-history-rehearsal",
+    "owner-decision-dossier"
+   ],
+   "step": 8,
+   "what": "slow, offline, multi-clone; the measured retake happens only after the upstream waiver rehearsals and owner package stand, restores the packet and owner-dossier byte bindings together, and chooses no disposition"
+  },
+  {
    "command": "make close-verifier-adversarial-audit",
    "key": "close-verifier-adversarial-audit",
    "kind": "offline-write",
@@ -642,7 +671,7 @@
    "retakes": [
     "close-verifier-adversarial-audit"
    ],
-   "step": 8,
+   "step": 9,
    "what": "offline, seconds; prove the procedural audit is current before the first pushed head is asked to validate. It decides and ledgers nothing"
   },
   {
@@ -656,11 +685,12 @@
     "post-delete-rehearsal",
     "runbook-rehearsal",
     "waiver-owner-package",
+    "held-run-history-rehearsal",
     "paper-read-accounts",
     "close-verifier-adversarial-audit"
    ],
    "retakes": [],
-   "step": 9,
+   "step": 10,
    "what": "the head the snapshots are taken on; its hosted run is red (the snapshots are stale on it) and is ledgered below"
   },
   {
@@ -675,7 +705,7 @@
     "hf-plan",
     "availability"
    ],
-   "step": 10,
+   "step": 11,
    "what": "network, read-only; both on the one pushed head, one commit of the four files"
   },
   {
@@ -689,7 +719,7 @@
    "retakes": [
     "hf-plan-continuity"
    ],
-   "step": 11,
+   "step": 12,
    "what": "offline; after the commit that holds the plan"
   },
   {
@@ -706,7 +736,7 @@
    "retakes": [
     "owner-decision-dossier"
    ],
-   "step": 12,
+   "step": 13,
    "what": "offline; after the snapshots it hash-pins. It decides nothing and does not byte-pin the privacy absence record, so the later absence rewrite cannot circle back into it"
   },
   {
@@ -716,7 +746,7 @@
    "proceed_only_when": "every pushed head's hosted run has finished and each is classified; an unfinished run blocks, and a red one is owed to the ledger below rather than hidden",
    "requires": [],
    "retakes": [],
-   "step": 13,
+   "step": 14,
    "what": ""
   },
   {
@@ -726,7 +756,7 @@
    "proceed_only_when": "only after the run of every pushed head has finished; retakes carry forward every branch the record names",
    "requires": [],
    "retakes": [],
-   "step": 14,
+   "step": 15,
    "what": "network, read-only; after the run of every pushed head has finished, so no run it lists can still end red. The retake carries forward every branch the committed record names and never fewer runs per branch than it had (D229): ALSO names only a branch the record does not, HEAD_SHA reads exact owed closed commits (D224), and a run committed evidence is filed under \u2014 a held run among them \u2014 refuses the write rather than drop"
   },
   {
@@ -738,7 +768,7 @@
    "retakes": [
     "ci-red-ledger"
    ],
-   "step": 15,
+   "step": 16,
    "what": "network, read-only, then offline; the whole-listing observation is taken at the content head before the ledger commit, the run record's finished red rows are copied second, and `make check-ci-red-history STRICT=1` passes before the ledger files are committed alone"
   },
   {
@@ -752,7 +782,7 @@
    "retakes": [
     "close-verifier-adversarial-audit"
    ],
-   "step": 16,
+   "step": 17,
    "what": "offline, seconds; the dependency-aware fixed-point retake after the run record and ledger move. The write is repeated by the target until a second rewrite moves no byte"
   },
   {
@@ -764,7 +794,7 @@
     "ci-red-ledger"
    ],
    "retakes": [],
-   "step": 17,
+   "step": 18,
    "what": "offline, writes nothing; refuses while a closed head's run is in no committed record, a listed run of a head pushed since the last close is unfinished, or a red one is not in the ledger (`docs/CLOSE-RUNS.md`)"
   },
   {
@@ -778,7 +808,7 @@
    "retakes": [
     "close-integration-checklist"
    ],
-   "step": 18,
+   "step": 19,
    "what": "offline; regenerates the walkable checklist after the ledger is settled, so the owed-red enumeration it carries is of the final ledger. Without this phase the ledger retake leaves the committed checklist stale with no step that retakes it"
   },
   {
@@ -792,6 +822,7 @@
     "post-delete-rehearsal",
     "runbook-rehearsal",
     "waiver-owner-package",
+    "held-run-history-rehearsal",
     "paper-read-accounts",
     "owner-decision-dossier",
     "hf-plan",
@@ -804,7 +835,7 @@
    "retakes": [
     "privacy-absence"
    ],
-   "step": 19,
+   "step": 20,
    "what": "committed alone; `make check-privacy-receipt FRESH=1` passes here and only here"
   },
   {
@@ -816,7 +847,7 @@
    "retakes": [
     "paper-stamp"
    ],
-   "step": 20,
+   "step": 21,
    "what": "committed alone"
   },
   {
@@ -826,7 +857,7 @@
    "proceed_only_when": "`make close-push-check PUSH=push-2` exits 0; it writes nothing",
    "requires": [],
    "retakes": [],
-   "step": 21,
+   "step": 22,
    "what": ""
   },
   {
@@ -840,6 +871,7 @@
     "post-delete-rehearsal",
     "runbook-rehearsal",
     "waiver-owner-package",
+    "held-run-history-rehearsal",
     "paper-read-accounts",
     "owner-decision-dossier",
     "hf-plan",
@@ -848,7 +880,7 @@
     "privacy-absence"
    ],
    "retakes": [],
-   "step": 22,
+   "step": 23,
    "what": "the head whose hosted run must end green in every job"
   },
   {
@@ -858,7 +890,7 @@
    "proceed_only_when": "the newest candidate run is status `completed` AND conclusion `success`; every other answer is red or unfinished and refuses the close \u2014 `completed` alone is never green",
    "requires": [],
    "retakes": [],
-   "step": 23,
+   "step": 24,
    "what": ""
   },
   {
@@ -870,7 +902,7 @@
    "retakes": [
     "ci-run-record"
    ],
-   "step": 24,
+   "step": 25,
    "what": "refuses unless the pushed head's run is green; first of its two commits"
   },
   {
@@ -882,7 +914,7 @@
    "retakes": [
     "paper-stamp"
    ],
-   "step": 25,
+   "step": 26,
    "what": ""
   },
   {
@@ -892,7 +924,7 @@
    "proceed_only_when": "`make close-push-check PUSH=push-3` exits 0; it writes nothing",
    "requires": [],
    "retakes": [],
-   "step": 26,
+   "step": 27,
    "what": ""
   },
   {
@@ -906,33 +938,7 @@
     "post-delete-rehearsal",
     "runbook-rehearsal",
     "waiver-owner-package",
-    "owner-decision-dossier",
-    "paper-read-accounts",
-    "hf-plan",
-    "availability",
-    "hf-plan-continuity",
-    "ci-red-ledger",
-    "close-verifier-adversarial-audit",
-    "close-integration-checklist",
-    "privacy-absence",
-    "paper-stamp",
-    "ci-run-record"
-   ],
-   "retakes": [],
-   "step": 27,
-   "what": "the closed head"
-  },
-  {
-   "command": "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-close-verifier-adversarial-audit && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness && make check-close-integration-checklist",
-   "key": "closed",
-   "kind": "offline-gate",
-   "proceed_only_when": "every closed-head check exits 0; no claim is made about push-3's later hosted run",
-   "requires": [
-    "space-stats",
-    "removal-patch",
-    "post-delete-rehearsal",
-    "runbook-rehearsal",
-    "waiver-owner-package",
+    "held-run-history-rehearsal",
     "owner-decision-dossier",
     "paper-read-accounts",
     "hf-plan",
@@ -947,6 +953,34 @@
    ],
    "retakes": [],
    "step": 28,
+   "what": "the closed head"
+  },
+  {
+   "command": "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-close-verifier-adversarial-audit && make check-paper-stamp && make waiver-chain-status && make check-ci-held-owner-packet && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness && make check-close-integration-checklist",
+   "key": "closed",
+   "kind": "offline-gate",
+   "proceed_only_when": "every closed-head check exits 0; no claim is made about push-3's later hosted run",
+   "requires": [
+    "space-stats",
+    "removal-patch",
+    "post-delete-rehearsal",
+    "runbook-rehearsal",
+    "waiver-owner-package",
+    "held-run-history-rehearsal",
+    "owner-decision-dossier",
+    "paper-read-accounts",
+    "hf-plan",
+    "availability",
+    "hf-plan-continuity",
+    "ci-red-ledger",
+    "close-verifier-adversarial-audit",
+    "close-integration-checklist",
+    "privacy-absence",
+    "paper-stamp",
+    "ci-run-record"
+   ],
+   "retakes": [],
+   "step": 29,
    "what": "offline, writes nothing; every check exits 0 on the closed head (the last prints its run as owed: no commit records its own run)"
   }
  ],
@@ -958,6 +992,7 @@
   "post-delete-rehearsal",
   "runbook-rehearsal",
   "waiver-owner-package",
+  "held-run-history-rehearsal",
   "close-verifier-adversarial-audit",
   "push-1",
   "snapshots",
