@@ -383,11 +383,13 @@ def control_pin_surface(root: Path, found: dict[str, Any]) -> dict[str, Any]:
         "C1": {
             "archive_has_wave22_run": 47742503708 in hosted_runs,
             "archive_has_wave23_run": 47786159957 in hosted_runs,
+            "archive_has_wave24_preledger_run": 48016553768 in hosted_runs,
             "archive_hosted_log_count": len(hosted_entries),
             "test_names_wave22_run": '"47742503708"' in validation_test,
             "test_names_wave23_run": '"47786159957"' in validation_test,
-            "test_holds_nine_entries": "len(held) == 9" in validation_test,
-            "corrected": 47742503708 in hosted_runs and 47786159957 in hosted_runs and len(hosted_entries) == 9 and '"47742503708"' in validation_test and '"47786159957"' in validation_test and "len(held) == 9" in validation_test,
+            "test_names_wave24_preledger_run": '"48016553768"' in validation_test,
+            "test_holds_ten_entries": "len(held) == 10" in validation_test,
+            "corrected": 47742503708 in hosted_runs and 47786159957 in hosted_runs and 48016553768 in hosted_runs and len(hosted_entries) == 10 and '"47742503708"' in validation_test and '"47786159957"' in validation_test and '"48016553768"' in validation_test and "len(held) == 10" in validation_test,
         },
         "C2": {
             "gate_admits_heavyweight_key": "heavyweight" in boundary_gate.DATED_BOOLEANS["docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json"],

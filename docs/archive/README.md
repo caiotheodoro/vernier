@@ -277,6 +277,7 @@ below is the workflow run's, not a validation verdict typed here.
 | 47716097675 | `57f460fb3a80` | `validation-log-57f460fb3a802855eb807810be62fdbbe6125ee1` | 2 | failure | [`23258519e71f`](objects/23258519e71f1f2734bbc2d759a9473933d5876a6d031878f487aea10cbf7898.zip) | 2026-12-07T00:52:04Z |
 | 47742503708 | `186e405d145f` | `validation-log-186e405d145f3f3b142ad2335094414f607b0d23` | 2 | failure | [`99dcc2275642`](objects/99dcc2275642b6c9b4fba63140662b9be87c5877b5db174019b0c0911c182519.zip) | 2026-12-07T06:12:07Z |
 | 47786159957 | `3c3e7ecb1538` | `validation-log-3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312` | 2 | failure | [`48f6644e560f`](objects/48f6644e560f5c2330375dc26f1e66400f7dae6a57b8e2ed18e34b62c6d035e0.zip) | 2026-12-08T05:57:26Z |
+| 48016553768 | `ea24883a2c5f` | `validation-log-ea24883a2c5fe17b4dea75d368e1c04d4a1830b3` | 2 | failure | [`f3ee70ce0c1d`](objects/f3ee70ce0c1d49cbae8e1fc2e10fee825e408fcc7a3170765e68d4268bfb2436.zip) | 2026-12-08T09:26:38Z |
 
 ## Cited and not held
 
