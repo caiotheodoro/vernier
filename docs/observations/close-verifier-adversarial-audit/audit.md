@@ -8,7 +8,7 @@ The audit is procedural. It decides no owner question, closes no wave and moves 
 - Independent close-chain status in the verifier excerpt: exit 2, 7 records not of the checkout, next `post-delete-rehearsal`.
 - Red evidence owed by the committed run record/ledger: no.
 - Close overclaim found by the handoff control: no (yes means red evidence is owed and an explicit close/green claim on the control list is present).
-- Current handoff staleness posture visible in the run-record block / archive block: yes / yes.
+- Current handoff staleness posture visible in the run-record block / archive block: no / no.
 
 | Run | Head | In run record | In red ledger | Faithfully carried |
 |---:|---|---|---|---|
@@ -19,7 +19,7 @@ The audit is procedural. It decides no owner question, closes no wave and moves 
 
 ## Focused freshness and consistency challenges
 
-- Held-run in-history rehearsal fresh: yes; findings: 0.
+- Held-run in-history rehearsal fresh: no; findings: 1.
 - Boundary baseline corpus same as main report: no; rules-1-22 corpus same: no.
 - Boundary adoption provenance current: yes; relation: differs (disclosed immutable-history difference, not itself an incomplete retake); input digests all match: no.
 - Owner-decision dossier is a close-chain record: yes; cascade gap: no.
@@ -27,6 +27,7 @@ The audit is procedural. It decides no owner question, closes no wave and moves 
 
 ## Open procedural items derived from this tree
 
+- `B2:held-run-history-rehearsal-stale`
 - `B3:registered-boundary-retake-incomplete`
 
 ## Limits
