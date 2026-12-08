@@ -216,7 +216,7 @@
       "purpose": "Forward executable command over the seventeen test files that constitute the wave-25 integration changed-test surface at its base-to-final diff; it is not presented as the verifier historical invocation.",
       "result_observation": null,
       "selection_provenance": "canonical forward reconstruction derived from the base-to-final git diff; not the historical verifier invocation, not byte-provenance for its run, and no historical 377-passed result is attached",
-      "static_test_function_count": 305,
+      "static_test_function_count": 309,
       "test_files": [
         {
           "bytes": 14742,
@@ -255,10 +255,10 @@
           "static_test_function_count": 19
         },
         {
-          "bytes": 66038,
+          "bytes": 72379,
           "path": "tests/test_evidence_archive.py",
-          "sha256": "d842576a36760c337bb456af064608f55b7b51fc2b7fce2ba275f5bdf5551984",
-          "static_test_function_count": 50
+          "sha256": "82a3362e6ce19d3827e3c63912d9b2b50a63f3d0ab42d3227df39e8c3faf76f2",
+          "static_test_function_count": 54
         },
         {
           "bytes": 26151,
@@ -315,9 +315,9 @@
           "static_test_function_count": 9
         },
         {
-          "bytes": 12024,
+          "bytes": 12094,
           "path": "tests/test_w24_verifier_integration_audit.py",
-          "sha256": "beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e",
+          "sha256": "feba7199bf50e11da4ebc71fd22d11ca671edc9ba013e4b11e58835d154df911",
           "static_test_function_count": 9
         }
       ]
@@ -358,7 +358,7 @@
       "purpose": "Forward executable command over the seventeen wave-25 changed test files plus tests/test_export_space_data.py, one explicit eighteen-file hypothesis consistent with the numerical gap and with the report separately naming that file as 33 passed; it is not presented as the historical composed invocation.",
       "result_observation": null,
       "selection_provenance": "canonical forward reconstruction using the locally derived numerical reconciliation 377 plus 33 equals 410; not the historical integration invocation, not byte-provenance for its run, and no historical 410-passed result is attached",
-      "static_test_function_count": 338,
+      "static_test_function_count": 342,
       "test_files": [
         {
           "bytes": 14742,
@@ -397,10 +397,10 @@
           "static_test_function_count": 19
         },
         {
-          "bytes": 66038,
+          "bytes": 72379,
           "path": "tests/test_evidence_archive.py",
-          "sha256": "d842576a36760c337bb456af064608f55b7b51fc2b7fce2ba275f5bdf5551984",
-          "static_test_function_count": 50
+          "sha256": "82a3362e6ce19d3827e3c63912d9b2b50a63f3d0ab42d3227df39e8c3faf76f2",
+          "static_test_function_count": 54
         },
         {
           "bytes": 26151,
@@ -463,9 +463,9 @@
           "static_test_function_count": 9
         },
         {
-          "bytes": 12024,
+          "bytes": 12094,
           "path": "tests/test_w24_verifier_integration_audit.py",
-          "sha256": "beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e",
+          "sha256": "feba7199bf50e11da4ebc71fd22d11ca671edc9ba013e4b11e58835d154df911",
           "static_test_function_count": 9
         }
       ]

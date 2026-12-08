@@ -475,7 +475,7 @@
     }
   ],
   "wave24_evidence_accretion_sufficiency": {
-    "classification": "wave-24 accretion is sufficient under the archive's rules because the served pre-ledger zip is byte-exact, the final noncanonical log is refused rather than laundered, and wave-24 citations resolve; it remains internal evidence accounting, not green validation, and wave-25 report/log accretion is future close debt rather than a wave-25 integration defect",
+    "classification": "wave-24 accretion is sufficient under the archive's rules because the served pre-ledger zip is byte-exact, the final noncanonical log is refused rather than laundered, and wave-24 citations resolve; it remains internal evidence accounting, not green validation, and wave-25 canonical report accretion is present as record completeness, not validation",
     "complete_enough_for_wave24_accounting": true,
     "final_run_artifact_outcome": "refused-rule15",
     "final_run_noncanonical_log_not_archived": true,

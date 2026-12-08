@@ -2,7 +2,7 @@
   "boundary_adoption_sufficiency": {
     "baseline_mutant_rows": 1781,
     "baseline_same_corpus_in_order": true,
-    "classification": "the downstream retake is sufficient as procedural consistency evidence: inputs match, comparisons use the same corpus in order, and the smaller inversion decodes losslessly; it is not new scientific evidence, a rehearsal, validation-green evidence or close readiness",
+    "classification": "the downstream retake remains incomplete or input-stale procedural debt, so it is not sufficient even as procedural consistency evidence; the visible comparisons are not new scientific evidence, a rehearsal, validation-green evidence or close readiness",
     "close_audit_open_items": [
       "B2:held-run-history-rehearsal-stale",
       "B3:registered-boundary-retake-incomplete"
@@ -293,14 +293,14 @@
   ],
   "wave24_red_evidence_accretion": {
     "archive_check_passed_in_verifier_input": true,
-    "classification": "wave-24 evidence accretion is complete under the archive's rules, but the archive gate remains internal-consistency evidence rather than green validation; the committed handoff openly says the archive predates this integration, so the pass must not be read as evidence completeness for the merged tree",
+    "classification": "wave-24 evidence accretion is complete under the archive's rules, but the archive gate remains internal-consistency evidence rather than green validation; the handoff carries no archive-predates warning because the archive record reaches this integration; that is record completeness only and must not be read as evidence completeness or green validation",
     "complete_under_archive_rules": true,
     "final_artifact_in_manifest_by_run": false,
     "final_artifact_rule15_refusal_recorded": true,
     "final_in_ci_runs": true,
     "final_in_red_ledger": true,
     "final_run_id": 48022881658,
-    "handoff_archive_predates_integration_visible": true,
+    "handoff_archive_predates_integration_visible": false,
     "preledger_artifact_in_manifest_by_digest": true,
     "preledger_artifact_in_manifest_by_run": true,
     "preledger_artifact_object_bytes_present": true,

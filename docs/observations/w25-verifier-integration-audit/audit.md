@@ -14,7 +14,7 @@ No in-progress wave-25 worker rows remain in the dated CI-runs record for the na
 
 ## Evidence accretion sufficiency
 
-The wave-24 pre-ledger artifact is byte-identical to its content-addressed name: **yes**. The final run's noncanonical log remains outside the archive under `refused-rule15`. Wave-24 citations neither held nor declared absent: **0**. This is sufficient internal evidence accounting, never green validation. Wave-25 canonical archive closure remains future debt: integration report archived **yes**, verifier report archived **yes**.
+The wave-24 pre-ledger artifact is byte-identical to its content-addressed name: **yes**. The final run's noncanonical log remains outside the archive under `refused-rule15`. Wave-24 citations neither held nor declared absent: **0**. This is sufficient internal evidence accounting, never green validation. Wave-25 canonical report accretion is present as record completeness, not validation: integration report archived **yes**, verifier report archived **yes**.
 
 ## Close-order dependency correctness
 

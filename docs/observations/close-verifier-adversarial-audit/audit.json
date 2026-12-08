@@ -3,7 +3,7 @@
     "handoff_honesty": {
       "ci_runs_predates_integration_is_visible": true,
       "close_overclaim_found": false,
-      "evidence_archive_predates_integration_is_visible": true,
+      "evidence_archive_predates_integration_is_visible": false,
       "overclaim_phrases_found": [],
       "what": "This is a narrow semantic control, not a proof of honesty: while red close evidence is owed, a small list of explicit close/green claims is refused. An absent `predates` warning is reported as posture, never treated as an overclaim by itself."
     },
