@@ -47,6 +47,8 @@ status lines. For what is true now, read `docs/HANDOFF.md`.
 | 24 | integration report | `hillclimb/w24-integrated-vernier` | `e4e4588b8c37f099ebd2997a7b29e67968bc5acc` | [`c8b6ddeb765a`](objects/c8b6ddeb765a2c2bed043870f18054dd343dde70c9eefbe31d9e1c34d26c9efd.md) | 20006 | `3500f52e34e0` |
 | 25 | independent verifier report | `hillclimb/w25-integrated-vernier` | `b4f11d827b61c192adc3b5fddb030d969a6268ed` | [`01d057edefdf`](objects/01d057edefdfe2d92dd39539ea9378a88ad85e0552e322b991a3919beb6e6c71.md) | 21351 | `a9f5ec0ef8b0` |
 | 25 | integration report | `hillclimb/w25-integrated-vernier` | `b4f11d827b61c192adc3b5fddb030d969a6268ed` | [`f55996ecc7e8`](objects/f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff.md) | 16310 | `a9f5ec0ef8b0` |
+| 26 | independent verifier report | `hillclimb/w26-integrated-vernier` | `408fc4f6f8317791549c630a36b35492d2ce1251` | [`0b8377736746`](objects/0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8.md) | 25679 | `408fc4f6f831` |
+| 26 | integration report | `hillclimb/w26-integrated-vernier` | `408fc4f6f8317791549c630a36b35492d2ce1251` | [`b4ee25c2cf53`](objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md) | 13408 | `408fc4f6f831` |
 | 4 | independent verifier report | `hillclimb/w4-integrated-vernier` | `a6693f4818f8cc3fb3ce149d5de0e0a0acc75aa8` | [`00afc84f00c8`](objects/00afc84f00c8e556282f84a6f9070d3646131ee9d119dabc42e494db3767a2d6.md) | 8900 | `fdcdbc8366c0` |
 | 5 | independent verifier report | `hillclimb/w5-integrated-vernier` | `fdcdbc8366c04e8bf7588632831a3e9494dc8b32` | [`c906419f3ba1`](objects/c906419f3ba1a8656588f42929af4686455af8e2da1513936d719f287e618488.md) | 8873 | `fdcdbc8366c0` |
 | 5 | integration report | `hillclimb/w5-integrated-vernier` | `fdcdbc8366c04e8bf7588632831a3e9494dc8b32` | [`b73bede91b49`](objects/b73bede91b497c1fde4230bf4a4517dee6dbc8ee1d3362171f069f6a22cac841.md) | 16354 | `fdcdbc8366c0` |
@@ -88,7 +90,8 @@ Closed says the record is complete; how the run ended is in its own column.
 | 22 | `186e405d145f` | independent verifier report, integration report | 3 / 3 | 47742503708 completed / failure | closed |
 | 23 | `3c3e7ecb1538` | independent verifier report, integration report | 2 / 2 | 47786159957 completed / failure | closed |
 | 24 | `e4e4588b8c37` | independent verifier report, integration report | 11 / 11 | 48022881658 completed / failure | closed |
-| 25 | `b4f11d827b61` | independent verifier report, integration report | 12 / 12 | none observed | open: no finished run on the commit it is about is observed |
+| 25 | `b4f11d827b61` | independent verifier report, integration report | 12 / 12 | 48050750295 completed / failure | closed |
+| 26 | `408fc4f6f831` | independent verifier report, integration report | 2 / 2 | none observed | open: no finished run on the commit it is about is observed |
 
 **A closed wave is a complete record, not a chain of green commits.**
 Listed per wave: the observed runs on the wave's own branch, on a commit other than the one its
@@ -119,6 +122,7 @@ keeps the red runs the run record listed.
 - wave 23: no such run is observed.
 - wave 24: 1 such run(s) observed: 48016553768 on `ea24883a2c5f` (`failure`).
 - wave 25: no such run is observed.
+- wave 26: no such run is observed.
 
 ## What each report is, and the runs it names
 
@@ -154,6 +158,8 @@ keeps the red runs the run record listed.
 - **wave 24 integration report**, [`c8b6ddeb765a`](objects/c8b6ddeb765a2c2bed043870f18054dd343dde70c9eefbe31d9e1c34d26c9efd.md): SHA-256 `c8b6ddeb765a2c2bed043870f18054dd343dde70c9eefbe31d9e1c34d26c9efd`, source file name `vernier-integration.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 11 workflow run(s); 11 have an observation below.
 - **wave 25 independent verifier report**, [`01d057edefdf`](objects/01d057edefdfe2d92dd39539ea9378a88ad85e0552e322b991a3919beb6e6c71.md): SHA-256 `01d057edefdfe2d92dd39539ea9378a88ad85e0552e322b991a3919beb6e6c71`, source file name `vernier-verifier.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 1 workflow run(s); 1 have an observation below.
 - **wave 25 integration report**, [`f55996ecc7e8`](objects/f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff.md): SHA-256 `f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff`, source file name `vernier-integration.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 12 workflow run(s); 12 have an observation below.
+- **wave 26 independent verifier report**, [`0b8377736746`](objects/0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8.md): SHA-256 `0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8`, source file name `vernier-verifier.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 2 workflow run(s); 2 have an observation below.
+- **wave 26 integration report**, [`b4ee25c2cf53`](objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md): SHA-256 `b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1`, source file name `vernier-integration.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 2 workflow run(s); 2 have an observation below.
 - **wave 4 independent verifier report**, [`00afc84f00c8`](objects/00afc84f00c8e556282f84a6f9070d3646131ee9d119dabc42e494db3767a2d6.md): SHA-256 `00afc84f00c8e556282f84a6f9070d3646131ee9d119dabc42e494db3767a2d6`, source file name `vernier.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 2 workflow run(s); 2 have an observation below.
 - **wave 5 independent verifier report**, [`c906419f3ba1`](objects/c906419f3ba1a8656588f42929af4686455af8e2da1513936d719f287e618488.md): SHA-256 `c906419f3ba1a8656588f42929af4686455af8e2da1513936d719f287e618488`, source file name `vernier.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 9 workflow run(s); 9 have an observation below.
 - **wave 5 integration report**, [`b73bede91b49`](objects/b73bede91b497c1fde4230bf4a4517dee6dbc8ee1d3362171f069f6a22cac841.md): SHA-256 `b73bede91b497c1fde4230bf4a4517dee6dbc8ee1d3362171f069f6a22cac841`, source file name `vernier-integration.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 21 workflow run(s); 21 have an observation below.
@@ -175,6 +181,8 @@ column on one line is held by the gate.
 
 | Cited by | As (the report's words) | Line | File name | Object | Bytes | Archived (UTC) |
 |---|---|---|---|---|---|---|
+| wave 26 independent verifier report [`0b8377736746`](objects/0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8.md) | `/home/ubuntu/.devin-files/devin-remote-0.37.179-overflows-1000/shell-71a666-9d30fc921576a712/content.txt` | 19 | `content.txt` | [`2553e7b889a3`](objects/2553e7b889a34691255268164ad3c242cffd37ae91ddddef519ac640f0dddb19.txt) | 1933 | 2026-12-08T18:37:01Z |
+| wave 26 independent verifier report [`0b8377736746`](objects/0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8.md) | `/tmp/w26-final-focused-pytest.log` | 18 | `w26-final-focused-pytest.log` | [`4fdc0b9af1a8`](objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log) | 31188 | 2026-12-08T18:37:00Z |
 | wave 19 independent verifier report [`22c007ae2475`](objects/22c007ae2475949f0e5013db51e5c9a6b3b7d8aaa13ceda06d66465ae4f89ff2.md) | `/tmp/w19-full-pytest.log` | 13 | `w19-full-pytest.log` | [`d5cfe8a50f51`](objects/d5cfe8a50f5146886113e76c53c299a5bd89ede07b30fc9f7b9039358ba747a6.log) | 2140 | 2026-12-06T18:01:54Z |
 | wave 19 integration report [`48e2c8eddc67`](objects/48e2c8eddc672334b28231becd30640337b5f7109a6d0d18f14f9c3f3eb810ba.md) | `/tmp/w19-full-pytest.log` | 91 | `w19-full-pytest.log` | [`d5cfe8a50f51`](objects/d5cfe8a50f5146886113e76c53c299a5bd89ede07b30fc9f7b9039358ba747a6.log) | 2140 | 2026-12-06T18:01:54Z |
 | wave 20 independent verifier report [`2da171197b1b`](objects/2da171197b1ba608dc013f9cadb4b8a91226d743c5357f5bc7f9b38a32cb8061.md) | `/tmp/w20-full-pytest.log` | 14 | `w20-full-pytest.log` | [`47a689431f47`](objects/47a689431f471dce32d327fc7defe2e4b0f5ccb77a2ec124533b2b8cf8db91b5.log) | 1902 | 2026-12-06T20:47:28Z |
@@ -335,7 +343,7 @@ answered at the time shown. A run a report calls unfinished or does not conclude
 | 46601886945 | `hillclimb/w5-integrated-vernier` | `41240cc2fb99` | completed / failure | space: the built Space is the bytes the publish plan names; validate: Run make validate | [`39c98edacd7e`](objects/39c98edacd7ee3a71d809498bcf04d25c86804fe1a5a5bbe47b21cec4bb4e6b7.json) | 2026-12-01T10:45:16Z | `b73bede91b49` |
 | 46601927069 | `hillclimb/w5-integrated-vernier` | `af09baa4ce43` | completed / failure | space: the built Space is the bytes the publish plan names; validate: Run make validate | [`f7b50563dba3`](objects/f7b50563dba370c3bab5f8dc9df2af693b742a853a3ecd01d788d179cdf4964b.json) | 2026-12-01T10:45:17Z | `b73bede91b49` |
 | 46602143342 | `hillclimb/w5-integrated-vernier` | `26b95d28bb93` | completed / failure | validate: Run make validate | [`301c62ee3f96`](objects/301c62ee3f96dbd86e7bfa0f66138669812a09ffcd642b11cb30a3b3b162f3b2.json) | 2026-12-01T10:45:19Z | `b73bede91b49` |
-| 46605091535 | `hillclimb/w5-integrated-vernier` | `49975583f786` | completed / success | none | [`c4d35256bd5a`](objects/c4d35256bd5aea09bba6288f6ac142c43907dfacac803858ea3d646f660208a3.json) | 2026-12-01T10:45:20Z | `becd66c7becd`, `32b1c0f880fa`, `e2337d29279f`, `447453fc75ab`, `34cb66e26a9b`, `2f001234ef6d`, `b10e57f50ee9`, `c906419f3ba1`, `b73bede91b49`, `a5ac974c0e1a`, `7878119dec0a` |
+| 46605091535 | `hillclimb/w5-integrated-vernier` | `49975583f786` | completed / success | none | [`c4d35256bd5a`](objects/c4d35256bd5aea09bba6288f6ac142c43907dfacac803858ea3d646f660208a3.json) | 2026-12-01T10:45:20Z | `becd66c7becd`, `32b1c0f880fa`, `e2337d29279f`, `447453fc75ab`, `34cb66e26a9b`, `2f001234ef6d`, `b10e57f50ee9`, `0b8377736746`, `b4ee25c2cf53`, `c906419f3ba1`, `b73bede91b49`, `a5ac974c0e1a`, `7878119dec0a` |
 | 46609274616 | `hillclimb/w5-integrated-vernier` | `e750efb67683` | completed / failure | validate: Run make validate | [`a61aaca00ec5`](objects/a61aaca00ec5623f9956ffae9e21cdce0ebd3c60570eb215cd55ddca099977e6.json) | 2026-12-01T10:44:54Z | `c906419f3ba1`, `b73bede91b49`, `6dee0bc96fcd` |
 | 46611425464 | `hillclimb/w5-integrated-vernier` | `baf0258841be` | completed / failure | space: the built Space is the bytes the publish plan names; validate: Run make validate | [`604f03c89f61`](objects/604f03c89f611584613cdf3c2e1fe218874841fea2430c4703af8393000f1640.json) | 2026-12-01T10:44:05Z | `c906419f3ba1`, `b73bede91b49`, `6dee0bc96fcd` |
 | 46611510692 | `hillclimb/w5-integrated-vernier` | `fdcdbc8366c0` | completed / success | none | [`a65bb15482b9`](objects/a65bb15482b98581b449b54c639a8ac4a14fc5e6cf26cdfbb4b649874ce674aa.json) | 2026-12-01T10:44:07Z | `c906419f3ba1`, `b73bede91b49`, `6dee0bc96fcd` |
@@ -422,6 +430,7 @@ answered at the time shown. A run a report calls unfinished or does not conclude
 | 48035060925 | `hillclimb/w25/vernier-adversarial-w24-verifier-integration-audit` | `a6cf8803c6a9` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`96bd5418af9c`](objects/96bd5418af9cd96f6c939cae60a6a4e8da971446af7b26d362d450f59ecb8f0a.json) | 2026-12-08T12:56:24Z | `f55996ecc7e8` |
 | 48035780718 | `hillclimb/w25/vernier-wave24-redtest-18failure-triage-repair` | `39bcbc5bd2dd` | completed / failure | space: the built Space is the bytes the publish plan names | [`ab341ed08435`](objects/ab341ed0843546e5939ca5f6bf480ab343300a9e90849c1523508ff0594080c4.json) | 2026-12-08T12:56:30Z | `f55996ecc7e8` |
 | 48038376107 | `hillclimb/w25/vernier-heldrun-ownerpacket-inhistory-rehearsal-repair` | `e237ba030605` | completed / failure | space: the built Space is the bytes the publish plan names | [`9e5aacd6d28c`](objects/9e5aacd6d28c41ec989059d144ffb63e88d2004585be0c454adbf0026be4503e.json) | 2026-12-08T12:56:35Z | `f55996ecc7e8` |
+| 48050750295 | `hillclimb/w25-integrated-vernier` | `b4f11d827b61` | completed / failure | space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log) | [`5fac90de60bd`](objects/5fac90de60bd882f7625b3033b7eb1076c5017bf1465ed3642719e9d5e038473.json) | 2026-12-08T18:35:57Z | `0b8377736746`, `b4ee25c2cf53` |
 
 ## Lines of a report that call a run unfinished, and how the run ended
 
@@ -737,6 +746,8 @@ could not have said how it ended.
 - **wave 19 independent verifier report** [`22c007ae2475`](objects/22c007ae2475949f0e5013db51e5c9a6b3b7d8aaa13ceda06d66465ae4f89ff2.md) about `7f300c3aa5ce`: Run 47676804292 on `7f300c3aa5ce` (`hillclimb/w20/vernier-hf-space-zendodo-snapshot-execution-readiness`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log). Observation [`78791b496c55`](objects/78791b496c55b47cead73a724bc3f02c9487c4e44f0c5a64e8339132905794bf.json), taken 2026-12-06T20:47:17Z.
 - **wave 19 integration report** [`48e2c8eddc67`](objects/48e2c8eddc672334b28231becd30640337b5f7109a6d0d18f14f9c3f3eb810ba.md) about `7f300c3aa5ce`: Run 47676804292 on `7f300c3aa5ce` (`hillclimb/w20/vernier-hf-space-zendodo-snapshot-execution-readiness`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log). Observation [`78791b496c55`](objects/78791b496c55b47cead73a724bc3f02c9487c4e44f0c5a64e8339132905794bf.json), taken 2026-12-06T20:47:17Z.
 - **wave 23 integration report** [`2b0529cea72c`](objects/2b0529cea72c9413b4650a34ce9c84b3a0da9e0ac8342c62093ee21314881f62.md) about `3c3e7ecb1538`: Run 47786159957 on `3c3e7ecb1538` (`hillclimb/w23-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log). Observation [`13110559f6fb`](objects/13110559f6fb48d76f71abdf4349eab2338f2d3063fe19e77692874bf297c679.json), taken 2026-12-08T05:56:53Z.
+- **wave 25 independent verifier report** [`01d057edefdf`](objects/01d057edefdfe2d92dd39539ea9378a88ad85e0552e322b991a3919beb6e6c71.md) about `b4f11d827b61`: Run 48050750295 on `b4f11d827b61` (`hillclimb/w25-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log). Observation [`5fac90de60bd`](objects/5fac90de60bd882f7625b3033b7eb1076c5017bf1465ed3642719e9d5e038473.json), taken 2026-12-08T18:35:57Z.
+- **wave 25 integration report** [`f55996ecc7e8`](objects/f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff.md) about `b4f11d827b61`: Run 48050750295 on `b4f11d827b61` (`hillclimb/w25-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names; validate: make validate (self-attributing validation log). Observation [`5fac90de60bd`](objects/5fac90de60bd882f7625b3033b7eb1076c5017bf1465ed3642719e9d5e038473.json), taken 2026-12-08T18:35:57Z.
 - **wave 6 integration report** [`edd1b789545d`](objects/edd1b789545d19d0ffce18eac1d2e54d61f2235c1c9c951d902c0592fd090128.md) about `c96135c127d0`: Run 46649749234 on `c96135c127d0` (`hillclimb/w6-integrated-vernier`): completed / failure; failed steps: validate: Run make validate. Observation [`d76994eac5f8`](objects/d76994eac5f8aa4c567008c7264603a4671f9efecd7a73c78ed7daf924f8f8d1.json), taken 2026-12-02T04:13:04Z.
 - **wave 8 independent verifier report** [`a5ac974c0e1a`](objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md) about `7a4da8d5ff00`: Run 46890228866 on `7a4da8d5ff00` (`hillclimb/w9/vernier-r2-conflict-decision-tooling`): completed / success; failed steps: none. Observation [`225ed8e6f490`](objects/225ed8e6f4902a7393d94aa3e04943669984d7477748ad1be75cadc71c77bf28.json), taken 2026-12-02T21:35:03Z.
 - **wave 8 integration report** [`7878119dec0a`](objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md) about `7a4da8d5ff00`: Run 46870554235 on `7a4da8d5ff00` (`hillclimb/w8-integrated-vernier`): completed / success; failed steps: none. Observation [`9d735fdd4e98`](objects/9d735fdd4e98e406012ee1c2c68e38204db5b7d4c535a04178e826834f61cd65.json), taken 2026-12-02T12:55:32Z.
@@ -2731,6 +2742,21 @@ as served 2026-12-08T12:56:35Z).
 ```
 ```
 
+Run 48050750295 on `b4f11d827b61`, job `space`: the 0 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 253 lines and 20769 bytes (SHA-256 `f77fc46db26567eff810014e27cf42e4732a1f01e6bf813cfb2f96863e3b7d32`,
+as served 2026-12-08T18:35:57Z).
+
+```
+```
+
+Run 48050750295 on `b4f11d827b61`, job `validate`: the 1 line(s) matching
+`(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)` of a log of 1253 lines and 152571 bytes (SHA-256 `a5a04c93660d47896e370d35ed44481929100cfe49f33e1362900e962bc498fa`,
+as served 2026-12-08T18:35:57Z).
+
+```
+1162: 2026-12-08T11:34:38.0215459Z make: *** [Makefile:689: check-ci-observations] Error 1
+```
+
 ## Artifacts the observed runs uploaded
 
 Names and digests as GitHub listed them. The files are not copied here: a run's reports, when
@@ -2879,3 +2905,5 @@ committed, are under `docs/observations/ci-runs/` and held by `make check-ci-obs
 | 48035780718 | `validation-log-39bcbc5bd2dd98da1b6a827f9ec09a29ffcff86d` | 5286 | `sha256:665b6777f12212b09b890ab33005dbcfc8c3f6ad3b72760ab32ed71d668c5ea7` | 2027-03-08T10:03:49Z |
 | 48038376107 | `ci-provenance-e237ba03060509d9f0d541050f1ea085d8db3d63` | 8228 | `sha256:dd078b7c1d1d08d74775cfae726d58f71244e892e693f953348c36bdff090d1b` | 2027-03-08T10:18:44Z |
 | 48038376107 | `validation-log-e237ba03060509d9f0d541050f1ea085d8db3d63` | 5289 | `sha256:7a1d6b030ccd40fe83fc9efaf33f897c8b699f86a0a5fd029ab23c417586d058` | 2027-03-08T10:18:44Z |
+| 48050750295 | `ci-provenance-b4f11d827b61c192adc3b5fddb030d969a6268ed` | 8230 | `sha256:2097200a9bf68f51185e70e1bfbfa20473795b846def48dbcc4c6094f48edde9` | 2027-03-08T11:32:30Z |
+| 48050750295 | `validation-log-b4f11d827b61c192adc3b5fddb030d969a6268ed` | 1536 | `sha256:4b5c3992ba1b066c3ba56e7c28305fdc94b338a1562f7651c9e2c14942adf30f` | 2027-03-08T11:32:30Z |

@@ -1,0 +1,22 @@
+===vernier
+## hillclimb/w26-integrated-vernier...origin/hillclimb/w25-integrated-vernier [ahead 30]
+408fc4f integration: type wave-26 spread-rootcause test
+3d384c8 integration: rebind owner dossier after publish-plan continuity
+4c235db integration: cover publish-plan retake continuity
+5ffb2ff integration: retake publish plan for wave-26 statistics
+===malha
+## hillclimb/w26-integrated-malha...origin/hillclimb/w25-integrated-malha [ahead 41]
+f2254c0cd refresh arxiv preflight for integration addendum
+880e36b0b refresh arxiv package for integration addendum
+236e117d3 refresh provenance for integration addendum
+85eb1b7e1 document wave-26 external-evidence reconciliation
+===lacuna
+60595eb804421df3
+## hillclimb/w26-integrated-lacuna...origin/hillclimb/w26-integrated-lacuna
+60595eb Resolve wave-26 integration collisions and capacity boundary
+2970f34 Merge commit '40d5a8898d0529267e038c81832c71e0346fb45f' into hillclimb/w26-integrated-lacuna
+bce53b9 Merge commit '265f5e6d5faebdf890b63e2e8e3e99853002dbeb' into hillclimb/w26-integrated-lacuna
+2a68198 Merge commit '5245eea69f10c9d34d10330bace258cc421102be' into hillclimb/w26-integrated-lacuna
+procs
+      04:18 bash -c cd /home/ubuntu/repos/w26-shared-work/vernier-integrator && export PYTHONPATH=$PWD PATH=/home/ubuntu/repos/w26-shared-work/vernier-HEAVY_ALLOWED-postdelete-environment-torch-rehearsal/.venv/bin:$PATH; python3 -m pytest -q -p no:cacheprovider $(cat /tmp/changedtests) tests/test_dinov2_tolerances.py tests/test_dinov2_owner_decision.py tests/test_owner_decision_dossier.py tests/test_owner_publication_cascade.py tests/test_ci_held_owner_packet.py tests/test_export_space_data.py tests/test_postdelete_execution_readiness.py tests/test_heldrun_rehearsal_execution_readiness.py tests/test_w24_verifier_integration_audit.py > /tmp/w26-final-focused-pytest.log 2>&1; echo rc=$?; tail -35 /tmp/w26-final-focused-pytest.log
+/dev/root       124G  109G   16G  88% /
