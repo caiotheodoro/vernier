@@ -683,6 +683,120 @@ def test_the_words_for_an_unfinished_run_include_github_s_own_spelling() -> None
         assert not ea._UNFINISHED.search(phrase), phrase
 
 
+def test_a_wave_completion_observation_is_explicit_exact_and_not_report_backing(repo: tuple[Path, str, str], tmp_path: Path) -> None:
+    root, sha, integration = repo
+    run_c = 46000000009
+    # One role alone is not a wave-completion filing, and neither is a run of another commit.
+    with pytest.raises(SystemExit, match="one report of each role"):
+        ea.file_observation(root, _api_run(run_c, sha), for_object=None, closes_wave=1)
+    verifier = _second_report(root, tmp_path, sha, f"verifier, head {sha[:7]}; run {RUN_A} is in the record.\n")
+    wrong_commit = _api_run(run_c, "1" * 40)
+    with pytest.raises(SystemExit, match="head commit"):
+        ea.file_observation(root, wrong_commit, for_object=None, closes_wave=1)
+
+    rel = ea.file_observation(root, _api_run(run_c, sha, conclusion="failure"), for_object=None, closes_wave=1)
+    entry = next(e for e in _manifest(root)["objects"] if e["object"] == rel)
+    assert entry["backs"] == [] and entry["closes_wave"] == 1
+    assert set(entry["closure_for"]) == {integration, verifier}
+    body = json.loads((root / rel).read_text())
+    assert ea.closure_filing_errors(_manifest(root), entry, body) == []
+    (root / ea.INDEX).write_text(ea.render(root, _manifest(root)))
+    assert _findings(root) == []
+    assert "## Wave-completion observations" in (root / ea.INDEX).read_text()
+    # It closes the record without pretending either report named the run.
+    closure = next(c for c in ea.wave_closure(root, _manifest(root)) if c["wave"] == 1)
+    assert closure["state"] == ea.CLOSED and str(run_c) in {r["id"] for r in closure["runs_on_commit"]}
+    assert any(str(run_c) in runs for _report, runs in ea.unnamed_runs_on_commit(root, _manifest(root)))
+    # Removing one side of the explicit filing is a gate failure, not silent backing.
+    manifest = _manifest(root)
+    entry = next(e for e in manifest["objects"] if e["object"] == rel)
+    entry["closure_for"] = [integration]
+    _rewrite(root, manifest)
+    assert any("wave-completion filing is invalid" in finding and "one report of each role" in finding for finding in _findings(root))
+
+
+def test_completion_listing_observes_finished_exact_head_runs_and_skips_unfinished_or_known(repo: tuple[Path, str, str], tmp_path: Path) -> None:
+    root, sha, _ = repo
+    _second_report(root, tmp_path, sha, f"verifier, head {sha[:7]}; run {RUN_A} is in the record.\n")
+    run_c, run_d, run_e = 46000000010, 46000000011, 46000000012
+    asked: list[int] = []
+
+    def listed(branch: str, commit: str) -> list[dict[str, Any]]:
+        assert branch == "integrated" and commit == sha
+        return [
+            {"id": run_c, "status": "completed", "conclusion": "failure"},
+            {"id": run_d, "status": "in_progress", "conclusion": None},
+            {"id": run_e, "status": "completed", "conclusion": None},
+        ]
+
+    def observe(run_id: int) -> str:
+        asked.append(run_id)
+        return ea.file_observation(root, _api_run(run_id, sha, conclusion="failure"), for_object=None, closes_wave=1)
+
+    done, missing = ea.observe_completion_runs(root, wave=1, branch="integrated", commit=sha, log_lines=None, list_runs=listed, observe=observe)
+    assert asked == [run_c] and missing == [] and any(f"run {run_c} observed for wave-1 completion" in line for line in done)
+    assert str(run_c) in ea._observations(root, _manifest(root))
+    # A second pass writes nothing and asks nothing for the observation already held.
+    done, missing = ea.observe_completion_runs(root, wave=1, branch="integrated", commit=sha, log_lines=None, list_runs=listed, observe=observe)
+    assert asked == [run_c] and done == [] and missing == []
+
+
+def test_close_wave_completion_listing_closes_a_run_the_reports_could_not_name(repo: tuple[Path, str, str], tmp_path: Path) -> None:
+    root, sha, _ = repo
+    _handoff(root)
+    later = _commit(root, "wave-two-head")
+    run_c = 46000000013
+    branch = f"hillclimb/w2-integrated-{ea.PROJECT}"
+    reports = tmp_path / "completion-reports"
+    reports.mkdir()
+    integration = reports / f"{ea.PROJECT}-integration.md"
+    verifier = reports / f"{ea.PROJECT}-verifier.md"
+    integration.write_text(f"integration of wave 2 at {later}; the hosted run had not finished when written.\n")
+    verifier.write_text(f"verifier of wave 2 at {later}; no finished hosted run is named here.\n")
+    files = [(integration, ea.ROLES[0]), (verifier, ea.ROLES[1])]
+
+    def listed(given_branch: str, commit: str) -> list[dict[str, Any]]:
+        assert given_branch == branch and commit == later
+        return [{"id": run_c, "status": "completed", "conclusion": "failure"}]
+
+    def observe_completion(run_id: int) -> str:
+        body = _api_run(run_id, later, conclusion="failure")
+        body["run"]["head_branch"] = branch
+        return ea.file_observation(root, body, for_object=None, closes_wave=2)
+
+    done, still_open = ea.close_wave(
+        root,
+        wave=2,
+        files=files,
+        branch=None,
+        commit=None,
+        log_lines=None,
+        completion_runs=listed,
+        observe_completion=observe_completion,
+        now="2026-01-03T00:00:00Z",
+    )
+    assert still_open == [] and any(f"run {run_c} observed for wave-2 completion" in line for line in done)
+    closure = next(c for c in ea.wave_closure(root, _manifest(root)) if c["wave"] == 2)
+    assert closure["state"] == ea.CLOSED and closure["runs_on_commit"] == [{"id": str(run_c), "status": "completed", "conclusion": "failure"}]
+    assert (root / ea.INDEX).read_text() == ea.render(root, _manifest(root))
+    assert "## Wave-completion observations" in (root / ea.INDEX).read_text()
+    entry = next(e for e in _manifest(root)["objects"] if e["kind"] == ea.RUN and e["title"] == f"run {run_c}")
+    assert entry["backs"] == [] and len(entry["closure_for"]) == 2
+
+
+def test_listing_runs_on_a_commit_reads_pages_until_githubs_count() -> None:
+    asked: list[str] = []
+
+    def get(url: str) -> tuple[int, Any]:
+        asked.append(url)
+        page = int(url.rsplit("page=", 1)[1])
+        batch = [{"id": 46000000020 + page}] if page == 1 else []
+        return 200, {"total_count": 1, "workflow_runs": batch}
+
+    assert len(ea.list_runs_on_commit("integrated", "a" * 40, get=get)) == 1
+    assert len(asked) == 1 and "branch=integrated" in asked[0] and f"head_sha={'a' * 40}" in asked[0]
+
+
 # --- this repository ------------------------------------------------------------------------
 
 

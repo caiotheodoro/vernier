@@ -42,7 +42,7 @@
   },
   {
    "path": "scripts/evidence_archive.py",
-   "sha256": "6b720c3801fbc8313a6657a0ab7dc20d57f01078b9ee3eeb6e7267918b81080f"
+   "sha256": "2fab0fb408993d8ee87f4a090e77f876d86178f9dcbebf7bfc0260b8b3d48a80"
   },
   {
    "path": "scripts/check_dinov2_reextraction.py",

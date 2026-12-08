@@ -1604,6 +1604,23 @@
       "title": "run 48050750295"
     },
     {
+      "backs": [],
+      "bytes": 7929,
+      "closes_wave": 26,
+      "closure_for": [
+        "docs/archive/objects/0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8.md",
+        "docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md"
+      ],
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/d115a524a4a749499ff89d63ea0ab3a4b542535de807501f9eaa2d98b7147500.json",
+      "sha256": "d115a524a4a749499ff89d63ea0ab3a4b542535de807501f9eaa2d98b7147500",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/48100204170",
+        "retrieved_utc": "2026-12-08T18:49:17Z"
+      },
+      "title": "run 48100204170"
+    },
+    {
       "archived": {
         "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
         "utc": "2026-12-04T02:00:55Z"
