@@ -8707,7 +8707,6 @@ Written on `hillclimb/w26/vernier-ciobservations-heldrun-refusal-rootcause-repai
 **Frozen and privacy posture.** This lane edits no file under `docs/PRE-REGISTRATION.md`, `docs/PREREG-V2.md`, `docs/PREREG-V2.md.sha256`, `docs/RUBRIC.md`, `data/membership/`, `data/labels/`, or any frozen label/tool input. `docs/private/` is absent in this checkout and no private content was read or copied. No external publication action is taken.
 
 **Reversal.** Revert this lane's commits. The zero-byte refinement, the root-cause record, the tests, the statistics retake and this entry leave together; the byte comparison then refuses the two empty captures again and the reopening is again unwritten. Reversal does not admit the held run, does not move a tolerance, and decides no owner, waiver, publication or close question.
-||||||| b4f11d8
 
 ## D325 — Wave-25 N2 is repaired forward by executing full strict typecheck in a reused pinned Python 3.11 environment and machine-pinning its environment boundary (2026-12-08 UTC)
 
