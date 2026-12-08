@@ -136,6 +136,25 @@ def test_lane_accounting_fixed_point_mirror_and_frozen_surfaces_are_derived(repo
     assert mirror["w21_audit_uses_pinned_derivation"] is True
     assert mirror["object_present_absent_regression_present"] is True
     assert mirror["mirror_hygiene_debt_solved_by_tree"] is False
+    assert mirror["repair_receipt_valid_nonforce_exact_ref_evidence"] is True
+    assert mirror["wave23_wave24_refs_missing_in_mirror_before_repair"] is True
+    assert mirror["wave23_wave24_refs_same_after_repair"] is True
+    assert mirror["strict_self_contained_alternates_control_present"] is True
+    assert mirror["malformed_or_duplicate_alternates_are_errors"] is True
+    assert mirror["exact_ref_repair_control_present"] is True
+    assert mirror["mirror_alternates_controls_hardened"] is True
+    assert "shared objects remain a boundary" in mirror["classification"]
+
+    focused = report["focused_pytest_command_manifests"]
+    assert focused["machine_generated_executable_manifests_current"] is True
+    assert focused["wave24_exact_command_is_executable_reconstruction"] is True
+    assert focused["wave24_static_test_function_count"] == 66
+    assert focused["wave24_recorded_pass_count"] == 66
+    assert focused["wave24_command_not_literal_verifier_shell_claim"] is True
+    assert focused["lane_batches_are_single_file_commands_without_result_claims"] is True
+    assert focused["unreconstructed_historical_totals"] == [157, 298]
+    assert focused["unreconstructed_historical_totals_visible"] is True
+    assert "repaired forward" in focused["classification"]
 
     frozen = report["frozen_inputs"]
     assert frozen["changed_between_wave20_base_and_audited_head"] == []
@@ -163,13 +182,15 @@ def test_the_input_pin_attacks_are_detected() -> None:
         assert audit.input_problems(found), attack
 
 
-def test_open_items_keep_red_close_boundary_mirror_and_scope_debt_visible(report: dict[str, Any]) -> None:
+def test_open_items_keep_red_close_and_scope_debt_visible_without_reopened_n1_n2(report: dict[str, Any]) -> None:
     open_items = report["open_items"]
     assert "B1:exact-wave23-head-hosted-validation-red-cannot-be-made-green-retroactively" in open_items
     assert "B2:close-order-execution-still-stopped-before-post-delete-rehearsal" in open_items
     assert "B2:wave23-red-run-not-yet-observed-recorded-archived-and-ledgered-in-the-lawful-phase" not in open_items
     assert "B3:registered-boundary-adoption-retake-incomplete" not in open_items
-    assert "N1:focused-pytest-command-manifest-absent" in open_items
-    assert "N2:mirror-alternates-hygiene-remains-environmental-debt" in open_items
+    assert "N1:focused-pytest-command-manifest-absent" not in open_items
+    assert "N2:mirror-alternates-hygiene-remains-environmental-debt" not in open_items
+    assert "N3:offline-reproduction-removes-no-heavyweight-scope-limit" in open_items
+    assert "N5:positive-static-fixed-points-are-not-validation-green-evidence" in open_items
     assert "V1:wave23-validation-log-artifact-not-yet-committed-so-detailed-31-failure-taxonomy-is-input-backed-not-tree-backed" not in open_items
     assert "B3:mechanical-control-pin-inconsistencies-remain" not in open_items

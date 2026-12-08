@@ -197,6 +197,32 @@
     "what": "these rows compare the verifier's baseline findings with the current lane tree; correction of a stale pin is not close progress and does not make hosted validation green"
   },
   "decides": "nothing. This is procedural audit evidence; it decides no owner, waiver, held-run, publication or close question",
+  "focused_pytest_command_manifests": {
+    "batch_ids": [
+      "w24-independent-verifier-repair-boundary",
+      "w25-clone-mirror-provenance",
+      "w25-focused-pytest-command-manifest",
+      "w25-mirror-ref-repair",
+      "w25-w23-verifier-integration-audit"
+    ],
+    "check_problems": [],
+    "classification": "N1 is repaired forward by generated executable command manifests; the 157/298-passed historical integration-report totals remain explicitly non-executable because their exact selections were never recorded",
+    "generator_present": true,
+    "input_present": true,
+    "lane_batches_are_single_file_commands_without_result_claims": true,
+    "machine_generated_executable_manifests_current": true,
+    "manifest_json_present": true,
+    "manifest_md_present": true,
+    "unreconstructed_historical_totals": [
+      157,
+      298
+    ],
+    "unreconstructed_historical_totals_visible": true,
+    "wave24_command_not_literal_verifier_shell_claim": true,
+    "wave24_exact_command_is_executable_reconstruction": true,
+    "wave24_recorded_pass_count": 66,
+    "wave24_static_test_function_count": 66
+  },
   "frozen_inputs": {
     "changed_between_wave20_base_and_audited_head": [],
     "frozen_inputs_unchanged_in_integration_range": true,
@@ -371,11 +397,21 @@
     "what": "the first eight lane heads are checked as git ancestry; the ninth is checked as a disclosure/reconciliation surface because object absence in one clone is not evidence"
   },
   "mirror_and_object_provenance": {
-    "classification": "the wave-21 audit fixed point no longer depends on incidental clone objects, but mirror/alternates synchronization remains environmental provenance debt and is not repaired by this packet",
+    "classification": "the tree still cannot prove a mutable mirror's future state, but the exact wave-23/wave-24 mirror debt is repaired in a committed non-force receipt and the alternates/provenance controls now refuse malformed, duplicated or falsely self-contained clone evidence; shared objects remain a boundary, not scientific success evidence",
     "clone_incidental_object_presence_outside_fixed_point": true,
+    "exact_ref_repair_control_present": true,
+    "malformed_or_duplicate_alternates_are_errors": true,
+    "mirror_alternates_controls_hardened": true,
     "mirror_hygiene_debt_solved_by_tree": false,
     "object_present_absent_regression_present": true,
-    "w21_audit_uses_pinned_derivation": true
+    "repair_receipt_path": "docs/observations/clone-mirror-hygiene/w25-wave23-wave24-exact-ref-repair.json",
+    "repair_receipt_present": true,
+    "repair_receipt_problems": [],
+    "repair_receipt_valid_nonforce_exact_ref_evidence": true,
+    "strict_self_contained_alternates_control_present": true,
+    "w21_audit_uses_pinned_derivation": true,
+    "wave23_wave24_refs_missing_in_mirror_before_repair": true,
+    "wave23_wave24_refs_same_after_repair": true
   },
   "negative_rehearsal_interpretation": {
     "classification": "both records are completed negative evidence; the wave-22 torch/typecheck rows are provisioning defects, while independent content/procedural failures and the wave-23 validation failures are not excused",
@@ -455,17 +491,18 @@
     "B2:close-order-execution-still-stopped-before-post-delete-rehearsal",
     "W24-O1:space-publish-plan-byte-pin-drift-not-repaired-in-this-lane",
     "W24-O2:removal-runbook-stale-snapshot-and-held-run-packet-validation-debt-remains",
-    "N1:focused-pytest-command-manifest-absent",
-    "N2:mirror-alternates-hygiene-remains-environmental-debt",
     "N3:offline-reproduction-removes-no-heavyweight-scope-limit",
     "N4:evidence-preserving-whitespace-noise-remains-scoped-not-cleaned",
     "N5:positive-static-fixed-points-are-not-validation-green-evidence"
   ],
   "positive_evidence_boundaries": {
+    "environmental_receipts_are_not_validation_or_future_mirror_proofs": true,
     "first_eight_accepted_lane_heads_are_ancestors": true,
+    "focused_pytest_command_manifests_current": true,
     "frozen_inputs_unchanged_in_integration_range": true,
     "these_are_not_hosted_validation_green": true,
-    "w21_clone_provenance_fixedpoint_hardened": true
+    "w21_clone_provenance_fixedpoint_hardened": true,
+    "wave23_wave24_exact_mirror_refs_repaired_in_receipt": true
   },
   "schema": "vernier.w23-verifier-integration-audit/1",
   "smallest_corrections_implemented_in_this_lane": {

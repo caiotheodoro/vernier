@@ -31,7 +31,9 @@ _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import check_registered_boundaries as boundary_gate  # noqa: E402
+import focused_pytest_command_manifest as focused_manifest  # noqa: E402
 import held_run_report_wording as held_wording  # noqa: E402
+import mirror_ref_repair as mirror_repair  # noqa: E402
 
 INPUT = "docs/observations/w23-verifier-integration-audit/w23-verifier-input.json"
 OUT_JSON = "docs/observations/w23-verifier-integration-audit/audit.json"
@@ -49,6 +51,11 @@ EXPECTED_BLOCKING = {"B1", "B2", "B3"}
 EXPECTED_NONBLOCKING = {"N1", "N2", "N3", "N4", "N5"}
 HELD_PIN = '"retain": (1, 4), "release": (1, 4), "withdraw": (0, 4)'
 SURVIVORSHIP_PIN = "preserved wave-19, first wave-21, wave-22 and wave-23 records"
+MIRROR_REPAIR_RECEIPT = "docs/observations/clone-mirror-hygiene/w25-wave23-wave24-exact-ref-repair.json"
+INTEGRATED_REFS = (
+    "refs/heads/hillclimb/w23-integrated-vernier",
+    "refs/heads/hillclimb/w24-integrated-vernier",
+)
 EXPECTED_ACCEPTED_HEADS = (
     "6170f2b9f29d7e19f82ca99edd5d247a27e6d1ca",
     "8cb62d87fc9817b18724e0bd6ea89ee9bdefb270",
@@ -420,15 +427,130 @@ def control_pin_surface(root: Path, found: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def focused_pytest_manifest_surface(root: Path) -> dict[str, Any]:
+    """Whether N1 is repaired forward without inventing the missing historical selections."""
+    problems = focused_manifest.check(root)
+    record: dict[str, Any] = {}
+    if not problems:
+        record = focused_manifest.build(root)
+    batches = {row["id"]: row for row in record.get("batches", [])}
+    wave24 = batches.get("w24-independent-verifier-repair-boundary", {})
+    expected_files = [
+        "tests/test_w23_verifier_integration_audit.py",
+        "tests/test_validation_log_hosted_artifact.py",
+        "tests/test_postdelete_negative_evidence.py",
+        "tests/test_held_run_report_wording.py",
+        "tests/test_boundary_adoption_package.py",
+    ]
+    command = wave24.get("command") or {}
+    result = wave24.get("result_observation") or {}
+    lane_batches = [row for row in record.get("batches", []) if str(row.get("id")).startswith("w25-")]
+    historical = record.get("unreconstructed_historical_claims") or []
+    exact_wave24_command = command.get("argv") == ["python3.11", "-m", "pytest", "-q", *expected_files]
+    historical_visible = sorted(row.get("claimed_passed") for row in historical) == [157, 298] and all("exact test selection" in str(row.get("reason")) for row in historical)
+    current = (
+        not problems
+        and exact_wave24_command
+        and wave24.get("static_test_function_count") == 66
+        and result.get("passed") == 66
+        and result.get("passed_equals_static_test_function_count") is True
+        and len(lane_batches) == 4
+        and all(len(row.get("test_files") or []) == 1 for row in lane_batches)
+        and all(row.get("result_observation") is None for row in lane_batches)
+        and historical_visible
+    )
+    return {
+        "generator_present": (root / "scripts/focused_pytest_command_manifest.py").is_file(),
+        "input_present": (root / focused_manifest.INPUT).is_file(),
+        "manifest_json_present": (root / focused_manifest.OUT_JSON).is_file(),
+        "manifest_md_present": (root / focused_manifest.OUT_MD).is_file(),
+        "check_problems": problems,
+        "batch_ids": sorted(batches),
+        "wave24_exact_command_is_executable_reconstruction": exact_wave24_command,
+        "wave24_static_test_function_count": wave24.get("static_test_function_count"),
+        "wave24_recorded_pass_count": result.get("passed"),
+        "wave24_command_not_literal_verifier_shell_claim": "not a claim about the verifier's literal shell line" in str(result.get("command_provenance")),
+        "lane_batches_are_single_file_commands_without_result_claims": len(lane_batches) == 4 and all(len(row.get("test_files") or []) == 1 and row.get("result_observation") is None for row in lane_batches),
+        "unreconstructed_historical_totals": sorted(row.get("claimed_passed") for row in historical),
+        "unreconstructed_historical_totals_visible": historical_visible,
+        "machine_generated_executable_manifests_current": current,
+        "classification": (
+            "N1 is repaired forward by generated executable command manifests; the 157/298-passed historical integration-report totals remain explicitly non-executable because their exact selections were never recorded"
+            if current else
+            "focused pytest command manifests are absent, stale or still permit an unexecutable historical claim to be silently reused"
+        ),
+    }
+
+
 def mirror_and_fixedpoint_surface(root: Path) -> dict[str, Any]:
     script = (root / "scripts/w21_integration_audit.py").read_text()
     tests = (root / "tests/test_w21_integration_audit.py").read_text()
+    clone_script = (root / "scripts/clone_mirror_provenance.py").read_text()
+    clone_tests = (root / "tests/test_clone_mirror_provenance.py").read_text()
+    repair_script_path = root / "scripts/mirror_ref_repair.py"
+    repair_tests_path = root / "tests/test_mirror_ref_repair.py"
+    repair_script = repair_script_path.read_text() if repair_script_path.exists() else ""
+    repair_tests = repair_tests_path.read_text() if repair_tests_path.exists() else ""
+    receipt_path = root / MIRROR_REPAIR_RECEIPT
+    receipt: dict[str, Any] = {}
+    receipt_problems = ["receipt missing"]
+    if receipt_path.exists():
+        receipt = _load_json(root, MIRROR_REPAIR_RECEIPT)
+        receipt_problems = mirror_repair.receipt_problems(receipt)
+    rows = receipt.get("refs") or {}
+    expected_heads = {
+        "refs/heads/hillclimb/w23-integrated-vernier": AUDITED_HEAD,
+        "refs/heads/hillclimb/w24-integrated-vernier": "e4e4588b8c37f099ebd2997a7b29e67968bc5acc",
+    }
+    exact_rows_present = set(rows) == set(expected_heads)
+    before_missing = exact_rows_present and all(rows[ref]["before"]["state"] == "missing_in_mirror" for ref in expected_heads)
+    after_same_exact = exact_rows_present and all(
+        rows[ref]["after"]["state"] == "same"
+        and rows[ref]["after"]["mirror"] == expected_heads[ref]
+        and rows[ref]["after"]["remote"] == expected_heads[ref]
+        for ref in expected_heads
+    )
+    receipt_valid = (
+        receipt_path.exists()
+        and not receipt_problems
+        and receipt.get("execute") is True
+        and receipt.get("after_all_same") is True
+        and before_missing
+        and after_same_exact
+        and all(rows[ref]["outcome"] in {"repaired_exact_ref", "already_same"} for ref in expected_heads)
+        and (receipt.get("fetch") or {}).get("returncode") == 0
+    )
+    strict_self_contained_control = "--require-self-contained" in clone_script and "shared_object_alternates_refused" in clone_script and "shared_object_alternates_refused" in clone_tests
+    malformed_alternates_control = "object_alternate_not_directory" in clone_script and "object_alternate_duplicate" in clone_script and "object_alternate_not_directory" in clone_tests and "object_alternate_duplicate" in clone_tests
+    exact_repair_control = (
+        "force_flag_used" in repair_script
+        and "--no-tags" in repair_script
+        and "cmd = [\"git\", \"--git-dir\", str(mirror), \"fetch\", \"--no-tags\", remote_url, *refspecs]" in repair_script
+        and "refspecs = [f\"{ref}:{ref}\" for ref in planned]" in repair_script
+        and "test_divergent_existing_mirror_ref_is_not_overwritten" in repair_tests
+        and "test_remote_missing_ref_is_refused_and_not_invented" in repair_tests
+    )
+    controls_hardened = strict_self_contained_control and malformed_alternates_control and exact_repair_control
     return {
         "w21_audit_uses_pinned_derivation": "pinned_object_present_derivation" in script,
         "object_present_absent_regression_present": "object-present" in tests and "object-absent" in tests and "present_row == absent_row" in tests,
         "clone_incidental_object_presence_outside_fixed_point": "rejected_head_object_present_in_this_clone" in tests,
         "mirror_hygiene_debt_solved_by_tree": False,
-        "classification": "the wave-21 audit fixed point no longer depends on incidental clone objects, but mirror/alternates synchronization remains environmental provenance debt and is not repaired by this packet",
+        "repair_receipt_path": MIRROR_REPAIR_RECEIPT,
+        "repair_receipt_present": receipt_path.exists(),
+        "repair_receipt_problems": receipt_problems,
+        "wave23_wave24_refs_missing_in_mirror_before_repair": before_missing,
+        "wave23_wave24_refs_same_after_repair": after_same_exact,
+        "repair_receipt_valid_nonforce_exact_ref_evidence": receipt_valid,
+        "strict_self_contained_alternates_control_present": strict_self_contained_control,
+        "malformed_or_duplicate_alternates_are_errors": malformed_alternates_control,
+        "exact_ref_repair_control_present": exact_repair_control,
+        "mirror_alternates_controls_hardened": controls_hardened,
+        "classification": (
+            "the tree still cannot prove a mutable mirror's future state, but the exact wave-23/wave-24 mirror debt is repaired in a committed non-force receipt and the alternates/provenance controls now refuse malformed, duplicated or falsely self-contained clone evidence; shared objects remain a boundary, not scientific success evidence"
+            if receipt_valid and controls_hardened else
+            "the wave-21 audit fixed point no longer depends on incidental clone objects, but mirror/alternates synchronization remains environmental provenance debt and is not repaired by this packet"
+        ),
     }
 
 
@@ -460,6 +582,8 @@ def build(root: Path) -> dict[str, Any]:
     close_red = close_and_red_surface(root, found)
     boundary = boundary_surface(root)
     controls = control_pin_surface(root, found)
+    focused_commands = focused_pytest_manifest_surface(root)
+    mirror_surface = mirror_and_fixedpoint_surface(root)
     record: dict[str, Any] = {
         "schema": SCHEMA,
         "generated_by": "python3 scripts/w23_verifier_integration_audit.py --write",
@@ -480,7 +604,8 @@ def build(root: Path) -> dict[str, Any]:
         "negative_rehearsal_interpretation": negative_rehearsal_surface(root),
         "control_pin_reconciliation": controls,
         "accepted_and_reconciled_lanes": integration_range_surface(root, found),
-        "mirror_and_object_provenance": mirror_and_fixedpoint_surface(root),
+        "focused_pytest_command_manifests": focused_commands,
+        "mirror_and_object_provenance": mirror_surface,
         "frozen_inputs": frozen_surface(root),
     }
     open_items = [
@@ -494,8 +619,12 @@ def build(root: Path) -> dict[str, Any]:
     open_items.extend([
         "W24-O1:space-publish-plan-byte-pin-drift-not-repaired-in-this-lane",
         "W24-O2:removal-runbook-stale-snapshot-and-held-run-packet-validation-debt-remains",
-        "N1:focused-pytest-command-manifest-absent",
-        "N2:mirror-alternates-hygiene-remains-environmental-debt",
+    ])
+    if not focused_commands["machine_generated_executable_manifests_current"]:
+        open_items.append("N1:focused-pytest-command-manifest-absent")
+    if not (mirror_surface["repair_receipt_valid_nonforce_exact_ref_evidence"] and mirror_surface["mirror_alternates_controls_hardened"]):
+        open_items.append("N2:mirror-alternates-hygiene-remains-environmental-debt")
+    open_items.extend([
         "N3:offline-reproduction-removes-no-heavyweight-scope-limit",
         "N4:evidence-preserving-whitespace-noise-remains-scoped-not-cleaned",
         "N5:positive-static-fixed-points-are-not-validation-green-evidence",
@@ -519,6 +648,9 @@ def build(root: Path) -> dict[str, Any]:
         "first_eight_accepted_lane_heads_are_ancestors": record["accepted_and_reconciled_lanes"]["all_eight_accepted_heads_are_ancestors"],
         "frozen_inputs_unchanged_in_integration_range": record["frozen_inputs"]["frozen_inputs_unchanged_in_integration_range"],
         "w21_clone_provenance_fixedpoint_hardened": record["mirror_and_object_provenance"]["w21_audit_uses_pinned_derivation"],
+        "focused_pytest_command_manifests_current": focused_commands["machine_generated_executable_manifests_current"],
+        "wave23_wave24_exact_mirror_refs_repaired_in_receipt": mirror_surface["repair_receipt_valid_nonforce_exact_ref_evidence"],
+        "environmental_receipts_are_not_validation_or_future_mirror_proofs": True,
         "these_are_not_hosted_validation_green": True,
     }
     return record
@@ -540,6 +672,8 @@ def render_md(record: dict[str, Any]) -> str:
     negative = record["negative_rehearsal_interpretation"]
     controls = record["control_pin_reconciliation"]
     lanes = record["accepted_and_reconciled_lanes"]
+    focused = record["focused_pytest_command_manifests"]
+    mirror = record["mirror_and_object_provenance"]
     lines = [
         "# Wave-23 integration/verifier hostile audit",
         "",
@@ -557,6 +691,8 @@ def render_md(record: dict[str, Any]) -> str:
         f"- Boundary adoption: retake incomplete: {_yesno(boundary['retake_incomplete'])}; all input digests match: {_yesno(boundary['input_digests_all_match'])}; stale adoption artifact(s): {', '.join(f'`{x}`' for x in boundary['w20_stale_gate_digest_artifacts'])}.",
         f"- Negative rehearsals: " + "; ".join(f"{row['wave']} is `{row['reading']}` with failed steps {row['failed_steps']}" for row in negative["records"]) + ". Provisioning classification never becomes success evidence.",
         f"- Accepted/reconciled lanes: first eight accepted heads all ancestors: {_yesno(lanes['all_eight_accepted_heads_are_ancestors'])}; manual ninth-lane reconciliation disclosed: {_yesno(lanes['manual_reconciliation_disclosed_in_d310'])}.",
+        f"- Focused command manifests: machine-generated executable manifests current: {_yesno(focused['machine_generated_executable_manifests_current'])}; unreconstructable historical totals still visible: {_yesno(focused['unreconstructed_historical_totals_visible'])}. {focused['classification']}",
+        f"- Mirror/alternates hygiene: exact wave-23/wave-24 ref repair receipt valid: {_yesno(mirror['repair_receipt_valid_nonforce_exact_ref_evidence'])}; hardened controls present: {_yesno(mirror['mirror_alternates_controls_hardened'])}. {mirror['classification']}",
         "",
         "## Mechanical control pins",
         "",
@@ -571,7 +707,9 @@ def render_md(record: dict[str, Any]) -> str:
     lines.extend(f"- `{item}`" for item in record["open_items"])
     lines += [
         "",
-        "## Verifier omissions or limits",
+        "## Verifier omissions or limits at the pinned input time",
+        "",
+        "These bullets are historical properties of the pinned verifier/input evidence. Later repair-forward controls do not rewrite them; in particular, the absence of exact historical command selections cannot be retroactively cured, and mutable mirror state still cannot be proved by tree bytes alone.",
         "",
     ]
     lines.extend(f"- {item}" for item in record["verifier_omissions_or_limits"])

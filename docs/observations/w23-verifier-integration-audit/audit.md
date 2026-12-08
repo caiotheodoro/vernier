@@ -14,6 +14,8 @@ The pinned verifier input is `docs/observations/w23-verifier-integration-audit/w
 - Boundary adoption: retake incomplete: no; all input digests match: yes; stale adoption artifact(s): .
 - Negative rehearsals: wave-22 is `completed negative rehearsal` with failed steps ['apply-removal after the deletion', 'post-delete cascade', 'make -k validate on the committed tree the removal leaves']; wave-23-retake is `completed negative rehearsal` with failed steps ['make -k validate on the committed tree the removal leaves']. Provisioning classification never becomes success evidence.
 - Accepted/reconciled lanes: first eight accepted heads all ancestors: yes; manual ninth-lane reconciliation disclosed: yes.
+- Focused command manifests: machine-generated executable manifests current: yes; unreconstructable historical totals still visible: yes. N1 is repaired forward by generated executable command manifests; the 157/298-passed historical integration-report totals remain explicitly non-executable because their exact selections were never recorded
+- Mirror/alternates hygiene: exact wave-23/wave-24 ref repair receipt valid: yes; hardened controls present: yes. the tree still cannot prove a mutable mirror's future state, but the exact wave-23/wave-24 mirror debt is repaired in a committed non-force receipt and the alternates/provenance controls now refuse malformed, duplicated or falsely self-contained clone evidence; shared objects remain a boundary, not scientific success evidence
 
 ## Mechanical control pins
 
@@ -28,13 +30,13 @@ The pinned verifier input is `docs/observations/w23-verifier-integration-audit/w
 - `B2:close-order-execution-still-stopped-before-post-delete-rehearsal`
 - `W24-O1:space-publish-plan-byte-pin-drift-not-repaired-in-this-lane`
 - `W24-O2:removal-runbook-stale-snapshot-and-held-run-packet-validation-debt-remains`
-- `N1:focused-pytest-command-manifest-absent`
-- `N2:mirror-alternates-hygiene-remains-environmental-debt`
 - `N3:offline-reproduction-removes-no-heavyweight-scope-limit`
 - `N4:evidence-preserving-whitespace-noise-remains-scoped-not-cleaned`
 - `N5:positive-static-fixed-points-are-not-validation-green-evidence`
 
-## Verifier omissions or limits
+## Verifier omissions or limits at the pinned input time
+
+These bullets are historical properties of the pinned verifier/input evidence. Later repair-forward controls do not rewrite them; in particular, the absence of exact historical command selections cannot be retroactively cured, and mutable mirror state still cannot be proved by tree bytes alone.
 
 - the exact focused-batch command and file manifest are absent, so the 211-pass/7-failure claim is not independently reproducible as written
 - the wave-23 hosted validation-log artifact was inspected by the verifier but is not yet committed evidence, so the detailed 31-failure taxonomy is not reproducible from repository bytes

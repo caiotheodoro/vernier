@@ -1,0 +1,215 @@
+{
+  "batches": [
+    {
+      "command": {
+        "argv": [
+          "python3.11",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_w23_verifier_integration_audit.py",
+          "tests/test_validation_log_hosted_artifact.py",
+          "tests/test_postdelete_negative_evidence.py",
+          "tests/test_held_run_report_wording.py",
+          "tests/test_boundary_adoption_package.py"
+        ],
+        "shell": "python3.11 -m pytest -q tests/test_w23_verifier_integration_audit.py tests/test_validation_log_hosted_artifact.py tests/test_postdelete_negative_evidence.py tests/test_held_run_report_wording.py tests/test_boundary_adoption_package.py",
+        "working_directory": "repository root"
+      },
+      "evidence_excerpt": "focused pytest batch `tests/test_w23_verifier_integration_audit.py tests/test_validation_log_hosted_artifact.py tests/test_postdelete_negative_evidence.py tests/test_held_run_report_wording.py tests/test_boundary_adoption_package.py` \u2014 **66 passed** in 8.00s",
+      "evidence_source": "w24-independent-verifier",
+      "execution_boundary": "an executable command manifest only; no pass is claimed unless result_observation names an authoritative recorded execution",
+      "id": "w24-independent-verifier-repair-boundary",
+      "purpose": "Executable reconstruction of the five-file focused repair/boundary pytest selection the wave-24 independent verifier explicitly names.",
+      "result_observation": {
+        "command_provenance": "the file selection is explicit in the authoritative report; the argv is a canonical reconstruction, not a claim about the verifier's literal shell line",
+        "failed": 0,
+        "passed": 66,
+        "passed_equals_static_test_function_count": true,
+        "scope": "completed independent verifier batch at the wave-24 integration head",
+        "source": "w24-independent-verifier",
+        "status": "passed"
+      },
+      "static_test_function_count": 66,
+      "test_files": [
+        {
+          "bytes": 11196,
+          "path": "tests/test_w23_verifier_integration_audit.py",
+          "sha256": "3e27095361cfb171c251b3fd74b84a14b055b58837d3072745380bba7de53f14",
+          "static_test_function_count": 9
+        },
+        {
+          "bytes": 11372,
+          "path": "tests/test_validation_log_hosted_artifact.py",
+          "sha256": "a87f462fb5c7f62cf48ad580625f6bc61579d0878c66ae665707a83fa3e19bee",
+          "static_test_function_count": 7
+        },
+        {
+          "bytes": 11964,
+          "path": "tests/test_postdelete_negative_evidence.py",
+          "sha256": "e0e9e165eb5621682a80190549e9069aa2ca315b6304e1e44dfe2cba17c6a511",
+          "static_test_function_count": 14
+        },
+        {
+          "bytes": 8284,
+          "path": "tests/test_held_run_report_wording.py",
+          "sha256": "f70a68d6bebd5c9517f54bdbecde1b516cb84db659187ea2c7253020530e74c1",
+          "static_test_function_count": 17
+        },
+        {
+          "bytes": 23422,
+          "path": "tests/test_boundary_adoption_package.py",
+          "sha256": "f72f40d4c8aba32636425c4b7a676082b79b71e1b85725e9cf70048e0b6de0af",
+          "static_test_function_count": 19
+        }
+      ]
+    },
+    {
+      "command": {
+        "argv": [
+          "python3.11",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_focused_pytest_command_manifest.py"
+        ],
+        "shell": "python3.11 -m pytest -q tests/test_focused_pytest_command_manifest.py",
+        "working_directory": "repository root"
+      },
+      "evidence_excerpt": "lane-local focused control surface; no historical execution claim",
+      "evidence_source": "w25-lane-control",
+      "execution_boundary": "an executable command manifest only; no pass is claimed unless result_observation names an authoritative recorded execution",
+      "id": "w25-focused-pytest-command-manifest",
+      "purpose": "Focused single-file test command for the machine-generated command-manifest control implemented in this wave-25 lane.",
+      "result_observation": null,
+      "static_test_function_count": 9,
+      "test_files": [
+        {
+          "bytes": 6795,
+          "path": "tests/test_focused_pytest_command_manifest.py",
+          "sha256": "2f587bc2e16acf2e26237ee208b85ff344b5375cbaf4f631e94eef4d87c6482e",
+          "static_test_function_count": 9
+        }
+      ]
+    },
+    {
+      "command": {
+        "argv": [
+          "python3.11",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_clone_mirror_provenance.py"
+        ],
+        "shell": "python3.11 -m pytest -q tests/test_clone_mirror_provenance.py",
+        "working_directory": "repository root"
+      },
+      "evidence_excerpt": "lane-local focused control surface; no historical execution claim",
+      "evidence_source": "w25-lane-control",
+      "execution_boundary": "an executable command manifest only; no pass is claimed unless result_observation names an authoritative recorded execution",
+      "id": "w25-clone-mirror-provenance",
+      "purpose": "Focused single-file test command for the existing clone/mirror provenance control and its wave-25 hardening rows.",
+      "result_observation": null,
+      "static_test_function_count": 24,
+      "test_files": [
+        {
+          "bytes": 14742,
+          "path": "tests/test_clone_mirror_provenance.py",
+          "sha256": "7a0546a89238af19894d46393f4556f234c7c6721481e363a21b9cb32924b3e6",
+          "static_test_function_count": 24
+        }
+      ]
+    },
+    {
+      "command": {
+        "argv": [
+          "python3.11",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_mirror_ref_repair.py"
+        ],
+        "shell": "python3.11 -m pytest -q tests/test_mirror_ref_repair.py",
+        "working_directory": "repository root"
+      },
+      "evidence_excerpt": "lane-local focused control surface; no historical execution claim",
+      "evidence_source": "w25-lane-control",
+      "execution_boundary": "an executable command manifest only; no pass is claimed unless result_observation names an authoritative recorded execution",
+      "id": "w25-mirror-ref-repair",
+      "purpose": "Focused single-file test command for the exact-ref mirror repair control implemented in this wave-25 lane.",
+      "result_observation": null,
+      "static_test_function_count": 9,
+      "test_files": [
+        {
+          "bytes": 9759,
+          "path": "tests/test_mirror_ref_repair.py",
+          "sha256": "a24335a83a89f6fc3f7e2a2b30243a97f68337279c832707301b8dd9abb8bbb4",
+          "static_test_function_count": 9
+        }
+      ]
+    },
+    {
+      "command": {
+        "argv": [
+          "python3.11",
+          "-m",
+          "pytest",
+          "-q",
+          "tests/test_w23_verifier_integration_audit.py"
+        ],
+        "shell": "python3.11 -m pytest -q tests/test_w23_verifier_integration_audit.py",
+        "working_directory": "repository root"
+      },
+      "evidence_excerpt": "lane-local focused control surface; no historical execution claim",
+      "evidence_source": "w25-lane-control",
+      "execution_boundary": "an executable command manifest only; no pass is claimed unless result_observation names an authoritative recorded execution",
+      "id": "w25-w23-verifier-integration-audit",
+      "purpose": "Focused single-file test command for the wave-23 verifier/integration audit fixed point after its wave-25 N1/N2 reconciliation.",
+      "result_observation": null,
+      "static_test_function_count": 9,
+      "test_files": [
+        {
+          "bytes": 11196,
+          "path": "tests/test_w23_verifier_integration_audit.py",
+          "sha256": "3e27095361cfb171c251b3fd74b84a14b055b58837d3072745380bba7de53f14",
+          "static_test_function_count": 9
+        }
+      ]
+    }
+  ],
+  "decides": "nothing. These are executable focused-test commands and provenance boundaries, not validation-green evidence",
+  "generated_by": "python3 scripts/focused_pytest_command_manifest.py --write",
+  "historical_boundary": "the wave-24 integration report's 157-passed and 298-passed totals remain non-executable historical claims because their exact selections were not recorded; this manifest does not invent those selections",
+  "input": {
+    "path": "docs/observations/focused-pytest-commands/batches.input.json",
+    "sha256": "6e0db83e0ff42750b6e134ac2da2dc3869a920f50890f97e7b6972e7684b5734"
+  },
+  "interpreter_contract": "argv[0] is python3.11; provisioning that interpreter and dependencies is required but is never itself test-success evidence",
+  "schema": "vernier.focused-pytest-command-manifest/1",
+  "source_documents": {
+    "w24-independent-verifier": {
+      "authority": "wave-24 independent verifier report",
+      "bytes": 25552,
+      "path": "/home/ubuntu/repos/hillclimb-notes/w24-reports/vernier-verifier.md",
+      "sha256": "f76c3f85bcaf88a2e8447dd3b86e506b0fa911e5e9f04429c3fb37a08e2a79d6"
+    },
+    "w25-lane-control": {
+      "authority": "lane-local control definitions; no historical execution claim",
+      "bytes": null,
+      "path": "this repository's wave-25 focusedcommand/mirror/alternates hygiene lane",
+      "sha256": null
+    }
+  },
+  "unreconstructed_historical_claims": [
+    {
+      "claimed_passed": 157,
+      "reason": "the report gave a pass total and surface names but no exact test selection or executable command manifest; reconstructing one now would invent evidence",
+      "source": "wave-24 integration report, as audited by the wave-24 independent verifier"
+    },
+    {
+      "claimed_passed": 298,
+      "reason": "the report gave a pass total and surface names but no exact test selection or executable command manifest; reconstructing one now would invent evidence",
+      "source": "wave-24 integration report, as audited by the wave-24 independent verifier"
+    }
+  ]
+}
