@@ -349,7 +349,7 @@ SNAPSHOTS = Phase(
 )  # fmt: skip
 CONTINUITY_PHASE = Phase("hf-plan-continuity", "make hf-plan-continuity", CONTINUITY, retakes=("hf-plan-continuity",), requires=("hf-plan",), what="offline; after the commit that holds the plan")
 OWNER_DOSSIER_PHASE = Phase(
-    "owner-decision-dossier", "make owner-decision-dossier", OWNER_DOSSIER, retakes=("owner-decision-dossier",), requires=("waiver-owner-package", "hf-plan", "availability", "hf-plan-continuity"),
+    "owner-decision-dossier", "make owner-decision-dossier", OWNER_DOSSIER, retakes=("owner-decision-dossier",), requires=("waiver-owner-package", "held-run-history-rehearsal", "hf-plan", "availability", "hf-plan-continuity"),
     what="offline; after the snapshots it hash-pins. It decides nothing and does not byte-pin the privacy absence record, so the later absence rewrite cannot circle back into it",
 )  # fmt: skip
 RUN_RECORD_PHASE = Phase(
@@ -676,7 +676,7 @@ CONTROLS: tuple[Control, ...] = (
     Control(
         "heldrun-rehearsal-never-retaken", "the held-run packet's stale in-history rehearsal is carried into the close with no phase that retakes it",
         tuple(p for p in ORDER if p.key != "held-run-history-rehearsal"),
-        ("`push-1` needs `held-run-history-rehearsal`, which no earlier phase has taken", "`privacy-absence` needs `held-run-history-rehearsal`, which no earlier phase has taken", "`held-run-history-rehearsal` is never taken"),
+        ("`push-1` needs `held-run-history-rehearsal`, which no earlier phase has taken", "`owner-decision-dossier` needs `held-run-history-rehearsal`, which no earlier phase has taken", "`privacy-absence` needs `held-run-history-rehearsal`, which no earlier phase has taken", "`held-run-history-rehearsal` is never taken"),
     ),  # fmt: skip
     Control(
         "heldrun-rehearsal-before-upstream-rehearsals", "the held-run multi-clone retake is attempted before the post-delete/runbook rehearsals and waiver owner package it must follow",
@@ -687,6 +687,16 @@ CONTROLS: tuple[Control, ...] = (
         "heldrun-rehearsal-after-the-audit-that-reads-it", "the pre-push procedural audit is rendered before the rehearsal it reports on, then presented as current",
         _moved(ORDER, "held-run-history-rehearsal", "close-verifier-adversarial-audit"),
         ("`push-1` needs `close-verifier-adversarial-audit`, which `held-run-history-rehearsal` made stale by writing docs/observations/held-run-owner-packet/history-rehearsal.json",),
+    ),  # fmt: skip
+    Control(
+        "heldrun-rehearsal-after-the-dossier-that-binds-it", "the multi-clone rehearsal is retaken after the post-snapshot owner dossier that byte-pins its packet and rehearsal",
+        _moved(ORDER, "held-run-history-rehearsal", "owner-decision-dossier"),
+        ("`push-1` needs `held-run-history-rehearsal`, which no earlier phase has taken", "`owner-decision-dossier` needs `held-run-history-rehearsal`, which no earlier phase has taken"),
+    ),  # fmt: skip
+    Control(
+        "snapshots-retaken-after-the-owner-dossier", "the dated snapshots are retaken again after the owner dossier and continuity record that byte-pin them",
+        _inserted(ORDER, Phase("snapshots-again", "make space && make hf-plan && make availability", (*PLAN, *AVAILABILITY), retakes=("hf-plan", "availability"), requires=("space-stats",), pushed=True), "owner-decision-dossier"),
+        ("`owner-decision-dossier` does not stand at the end: `snapshots-again` wrote docs/HF-PUBLISH-PLAN.json", "`hf-plan-continuity` does not stand at the end: `snapshots-again` wrote docs/HF-PUBLISH-PLAN.json", "`privacy-absence` needs `owner-decision-dossier`, which `snapshots-again` made stale"),
     ),  # fmt: skip
     Control(
         "ledger-moved-artifacts-never-retaken", "the red ledger is retaken and the checklist/audit that render its evidence are left stale (the eighteenth verifier's blocking finding B2)",

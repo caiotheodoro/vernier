@@ -39,17 +39,19 @@ Each was applied to a scratch copy of `docs/observations/`, `docs/CI-RUNS.json` 
 
 | disposition | gate findings | `make check-ci-observations` exits | ends with NOT CLOSED | `make check-ci-observations-admit-held` exits | held after | admitted after |
 |---|---|---|---|---|---|---|
-| `retain` | 0 | 0 | yes | 1 | 46605091535 | 3 run(s) |
-| `release` | 1 | 1 | no | 1 | none | 4 run(s) |
-| `withdraw` | 0 | 0 | no | 0 | none | 3 run(s) |
+| `retain` | 1 | 1 | no | 1 | 46605091535 | 3 run(s) |
+| `release` | 2 | 1 | no | 1 | none | 4 run(s) |
+| `withdraw` | 1 | 1 | no | 1 | none | 3 run(s) |
 
 ### `retain`
 
 Nothing moves: the reports stay under docs/observations/ci-runs-held/.
 
-The gate raises no finding.
+The gate's findings:
 
-Its last line: `check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164).`
+- docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out, docs/observations/waiver-rehearsal/w24-interrupted-status-before-heavy.out are the same bytes: an observation is committed once, where its kind is filed
+
+Its last line: `check-ci-observations: REFUSING, 1 finding(s).`
 
 What the rule then reads:
 
@@ -67,8 +69,9 @@ Each held run is filed under docs/observations/ci-runs/ and docs/observations/ci
 The gate's findings:
 
 - FEATURE_ABS_TOL: the 4 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry
+- docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out, docs/observations/waiver-rehearsal/w24-interrupted-status-before-heavy.out are the same bytes: an observation is committed once, where its kind is filed
 
-Its last line: `check-ci-observations: REFUSING, 1 finding(s).`
+Its last line: `check-ci-observations: REFUSING, 2 finding(s).`
 
 What the rule then reads:
 
@@ -101,9 +104,11 @@ From scripts/dinov2_owner_decision.py::_rehearse, the rehearsal docs/DINOV2-OWNE
 
 The directory docs/observations/ci-runs-held/ is removed and nothing is filed in its place: the reports leave the tree.
 
-The gate raises no finding.
+The gate's findings:
 
-Its last line: `check-ci-observations: the committed CI reports agree with docs/CI-RUNS.json, with their commits and with the tolerances set from them.`
+- docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out, docs/observations/waiver-rehearsal/w24-interrupted-status-before-heavy.out are the same bytes: an observation is committed once, where its kind is filed
+
+Its last line: `check-ci-observations: REFUSING, 1 finding(s).`
 
 What the rule then reads:
 

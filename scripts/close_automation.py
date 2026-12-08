@@ -1,9 +1,9 @@
 """Operate the close without turning a finished red hosted run into a green one.
 
     python3 scripts/close_automation.py recovery-plan             # offline: the order after a red candidate
-    python3 scripts/close_automation.py run-snapshots --branch B  # NETWORK: phase 9, resumable; publishes nothing
-    python3 scripts/close_automation.py run-phase10 --branch B    # NETWORK: phases 10-15, resumable
-    python3 scripts/close_automation.py close-candidate --branch B  # NETWORK: phases 16-19, resumable
+    python3 scripts/close_automation.py run-snapshots --branch B  # NETWORK: the snapshot phase, resumable; publishes nothing
+    python3 scripts/close_automation.py run-phase10 --branch B    # NETWORK: the post-snapshot privacy tail, resumable
+    python3 scripts/close_automation.py close-candidate --branch B  # NETWORK: the candidate/closed-head tail, resumable
 
 The wave-15 close was continued by a temporary shell script whose polling loop stopped when a
 run's status became `completed`, without looking at its conclusion. That is correct only as a
@@ -229,7 +229,7 @@ SNAPSHOT_COMMIT_MESSAGE = "integration: retake publish plan and availability sna
 
 
 def snapshot_steps(branch: str, remote: str) -> tuple[Step, ...]:
-    """Phase 9 as one atomic, resumable operation.
+    """The close order's snapshot phase as one atomic, resumable operation.
 
     The conceptual close order already says `make space && make hf-plan && make availability`
     and one commit of the four snapshot files. This is the operational form of that sentence:
@@ -280,14 +280,17 @@ def phase10_steps(
     runs: int,
     include_owner_dossier: bool = True,
 ) -> tuple[Step, ...]:
-    """Phases 10-15 of the close as idempotent automation steps.
+    """The post-snapshot close tail as idempotent automation steps.
 
-    The owner dossier is regenerated in an initial or wide pass, immediately after the snapshot
-    continuity phase it hash-pins. In a narrow red-candidate recovery it must already be current;
-    the step is then a no-write gate, because silently regenerating it would mean the repair was
-    not the narrow repair the operator classified. The ledger-dependent close checklist and
-    adversarial audit are regenerated immediately after the ledger in both passes, before the
-    privacy tail; the two pushes are separately behind `close-push-check` admission gates.
+    Publish-plan continuity and then the owner dossier are regenerated in an initial or wide
+    pass, in exactly the dependency order the dossier hash-pins; the held-run packet gate is a
+    no-write precondition because the dossier byte-pins the rehearsal, packet and rendering.
+    In a narrow red-candidate recovery all three must already be current; the steps are then
+    no-write gates, because silently regenerating either downstream record would mean the repair
+    was not the narrow repair the operator classified.
+    The ledger-dependent close checklist and adversarial audit are regenerated immediately after
+    the ledger in both passes, before the privacy tail; the two pushes are separately behind
+    `close-push-check` admission gates.
     The ledger step itself is the strict tail in order: a whole-listing live observation at
     the content head, then the offline copy from the run record, then the strict ledger gate,
     all before the ledger/page commit that the strict horizon must see as record-only.
@@ -297,9 +300,24 @@ def phase10_steps(
         observe.append(f"ALSO={' '.join(sorted(set(also)))}")
     if head_shas:
         observe.append(f"HEAD_SHA={' '.join(head_shas)}")
+    heldrun_gate = Step(
+        "held-run-history-rehearsal-current",
+        (("make", "check-ci-held-owner-packet"),),
+        kind="commands",
+    )
     owner_steps: tuple[Step, ...]
     if include_owner_dossier:
         owner_steps = (
+            heldrun_gate,
+            Step(
+                "hf-plan-continuity",
+                (
+                    ("make", "hf-plan-continuity"),
+                    ("make", "check-hf-plan-continuity", "FRESH=1"),
+                ),
+                cc.CONTINUITY,
+                "integration: retake publish-plan continuity after snapshots",
+            ),
             Step(
                 "owner-decision-dossier",
                 (("make", "owner-decision-dossier"),),
@@ -309,6 +327,12 @@ def phase10_steps(
         )
     else:
         owner_steps = (
+            heldrun_gate,
+            Step(
+                "hf-plan-continuity-current",
+                (("make", "check-hf-plan-continuity", "FRESH=1"),),
+                kind="commands",
+            ),
             Step(
                 "owner-decision-dossier-current",
                 (("make", "check-owner-decision-dossier"),),
@@ -373,7 +397,7 @@ def closed_head_commands() -> tuple[tuple[str, ...], ...]:
 
 
 def candidate_steps(branch: str, *, remote: str, wait_minutes: float) -> tuple[Step, ...]:
-    """Phases 16-19. The close command is idempotent and is never called for a red candidate."""
+    """The candidate/closed-head tail. The close command is idempotent and is never called for a red candidate."""
     return (
         Step(
             "ci-record-close",
@@ -638,7 +662,7 @@ class CloseAutomation:
         return report
 
     def run_snapshots(self, *, remote: str = "origin", resume: bool = False) -> dict[str, Any]:
-        """Phase 9: both dated snapshots on the pushed head, one exact commit, then the byte check.
+        """Both dated snapshots on the pushed head, one exact commit, then the byte check.
 
         The pushed-head equality precondition applies only to a fresh start. An interrupted
         step is resumed under the state machine instead: requiring equality there would make a
@@ -661,7 +685,7 @@ class CloseAutomation:
         resume: bool = False,
         wide_restart: bool = False,
     ) -> dict[str, Any]:
-        """Wait for the first pushed head to finish, then execute phases 10-15 in order.
+        """Wait for the first pushed head to finish, then execute the post-snapshot tail in close-chain order.
 
         The first head is allowed to be red — usually it is — but the conclusion is recorded and
         the ledger phase is what carries it. No red outcome is relabelled or treated as green.
@@ -749,7 +773,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="mode", required=True)
     plan = sub.add_parser("recovery-plan", help="offline: print the forward order after a red candidate")
     plan.add_argument("--wide-fix", action="store_true")
-    snap = sub.add_parser("run-snapshots", help="NETWORK, read-only probes plus one local commit: phase 9 with its byte fixed point")
+    snap = sub.add_parser("run-snapshots", help="NETWORK, read-only probes plus one local commit: the snapshot phase with its byte fixed point")
     snap.add_argument("--branch", required=True)
     snap.add_argument("--remote", default="origin")
     snap.add_argument("--resume", action="store_true", help="restore only the interrupted step's declared generated files and retry")

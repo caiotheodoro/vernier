@@ -45,7 +45,7 @@ places where a step silently undoes an earlier one:
 | 10 | `push-1` | `git push` | - | `space-stats`, `removal-patch`, `post-delete-rehearsal`, `runbook-rehearsal`, `waiver-owner-package`, `held-run-history-rehearsal`, `paper-read-accounts`, `close-verifier-adversarial-audit` | the head the snapshots are taken on; its hosted run is red (the snapshots are stale on it) and is ledgered below |
 | 11 | `snapshots` | `make space && make hf-plan && make availability` | `hf-plan`, `availability` | `space-stats` | HEAD pushed, no commit since; network, read-only; both on the one pushed head, one commit of the four files |
 | 12 | `hf-plan-continuity` | `make hf-plan-continuity` | `hf-plan-continuity` | `hf-plan` | offline; after the commit that holds the plan |
-| 13 | `owner-decision-dossier` | `make owner-decision-dossier` | `owner-decision-dossier` | `waiver-owner-package`, `hf-plan`, `availability`, `hf-plan-continuity` | offline; after the snapshots it hash-pins. It decides nothing and does not byte-pin the privacy absence record, so the later absence rewrite cannot circle back into it |
+| 13 | `owner-decision-dossier` | `make owner-decision-dossier` | `owner-decision-dossier` | `waiver-owner-package`, `held-run-history-rehearsal`, `hf-plan`, `availability`, `hf-plan-continuity` | offline; after the snapshots it hash-pins. It decides nothing and does not byte-pin the privacy absence record, so the later absence rewrite cannot circle back into it |
 | 14 | `ci-runs-record` | `make close-runs-settlement-plan && make ci-runs-all BRANCH=<this branch> HEAD_SHA=<every owed closed head it prints> && make ci-runs-status` | - | - | network, read-only; after the run of every pushed head has finished, so no run it lists can still end red. The retake carries forward every branch the committed record names and never fewer runs per branch than it had (D229): ALSO names only a branch the record does not, HEAD_SHA reads exact owed closed commits (D224), and a run committed evidence is filed under — a held run among them — refuses the write rather than drop |
 | 15 | `ci-red-ledger` | `make ci-red-history-observe && make ci-red-history && make check-ci-red-history STRICT=1` | `ci-red-ledger` | - | network, read-only, then offline; the whole-listing observation is taken at the content head before the ledger commit, the run record's finished red rows are copied second, and `make check-ci-red-history STRICT=1` passes before the ledger files are committed alone |
 | 16 | `close-verifier-adversarial-audit-after-ledger` | `make close-verifier-adversarial-audit` | `close-verifier-adversarial-audit` | `ci-red-ledger` | offline, seconds; the dependency-aware fixed-point retake after the run record and ledger move. The write is repeated by the target until a second rewrite moves no byte |
@@ -151,6 +151,7 @@ Each is walked by `violations` and must be refused with the lines shown; `check`
   - `waiver-owner-package` is never taken
 - **`heldrun-rehearsal-never-retaken`**: the held-run packet's stale in-history rehearsal is carried into the close with no phase that retakes it.
   - `push-1` needs `held-run-history-rehearsal`, which no earlier phase has taken
+  - `owner-decision-dossier` needs `held-run-history-rehearsal`, which no earlier phase has taken
   - `privacy-absence` needs `held-run-history-rehearsal`, which no earlier phase has taken
   - `held-run-history-rehearsal` is never taken
 - **`heldrun-rehearsal-before-upstream-rehearsals`**: the held-run multi-clone retake is attempted before the post-delete/runbook rehearsals and waiver owner package it must follow.
@@ -159,6 +160,13 @@ Each is walked by `violations` and must be refused with the lines shown; `check`
   - `held-run-history-rehearsal` needs `waiver-owner-package`, which no earlier phase has taken
 - **`heldrun-rehearsal-after-the-audit-that-reads-it`**: the pre-push procedural audit is rendered before the rehearsal it reports on, then presented as current.
   - `push-1` needs `close-verifier-adversarial-audit`, which `held-run-history-rehearsal` made stale by writing docs/observations/held-run-owner-packet/history-rehearsal.json
+- **`heldrun-rehearsal-after-the-dossier-that-binds-it`**: the multi-clone rehearsal is retaken after the post-snapshot owner dossier that byte-pins its packet and rehearsal.
+  - `push-1` needs `held-run-history-rehearsal`, which no earlier phase has taken
+  - `owner-decision-dossier` needs `held-run-history-rehearsal`, which no earlier phase has taken
+- **`snapshots-retaken-after-the-owner-dossier`**: the dated snapshots are retaken again after the owner dossier and continuity record that byte-pin them.
+  - `owner-decision-dossier` does not stand at the end: `snapshots-again` wrote docs/HF-PUBLISH-PLAN.json after it
+  - `hf-plan-continuity` does not stand at the end: `snapshots-again` wrote docs/HF-PUBLISH-PLAN.json after it
+  - `privacy-absence` needs `owner-decision-dossier`, which `snapshots-again` made stale by writing docs/HF-PUBLISH-PLAN.json
 - **`ledger-moved-artifacts-never-retaken`**: the red ledger is retaken and the checklist/audit that render its evidence are left stale (the eighteenth verifier's blocking finding B2).
   - `privacy-absence` needs `close-integration-checklist`, which no earlier phase has taken
   - `close-verifier-adversarial-audit` does not stand at the end: `ci-runs-record` wrote docs/CI-RUNS.json after it

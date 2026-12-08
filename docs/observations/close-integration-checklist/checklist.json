@@ -382,6 +382,12 @@
    "why": "the dossier hash-pins the snapshots and is retaken after them"
   },
   {
+   "earlier": "held-run-history-rehearsal",
+   "holds": true,
+   "later": "owner-decision-dossier",
+   "why": "the dossier byte-pins the held-run rehearsal, packet and rendering, so the final dossier retake may not precede the rehearsal record it binds"
+  },
+  {
    "earlier": "owner-decision-dossier",
    "holds": true,
    "later": "ci-runs-record",
@@ -729,6 +735,7 @@
    "proceed_only_when": "the phase command exits 0 and the records it retakes are of this head",
    "requires": [
     "waiver-owner-package",
+    "held-run-history-rehearsal",
     "hf-plan",
     "availability",
     "hf-plan-continuity"

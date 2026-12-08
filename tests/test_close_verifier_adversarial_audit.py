@@ -372,9 +372,20 @@ def test_the_input_pin_attacks_are_detected() -> None:
 
 def test_the_dossier_cascade_row_is_derived_not_asserted() -> None:
     cascade = audit.build(_REPO)["owner_decision_dossier_cascade"]
-    expected = bool(cascade["close_chain_records_whose_files_the_dossier_reads"] and not cascade["represented_as_a_close_chain_record"])
+    expected = bool(
+        not cascade["represented_as_a_close_chain_record"]
+        or cascade["input_records_missing_from_the_final_dossier_dependency_closure"]
+        or cascade["phases_after_the_final_dossier_that_rewrite_its_inputs"]
+    )
     assert cascade["cascade_gap"] is expected
     assert cascade["dossier_outputs"] == sorted([dossier.RECORD, dossier.RENDERED])
+    assert cascade["phases_that_write_the_dossier"] == ["held-run-history-rehearsal", "owner-decision-dossier"]
+    assert cascade["final_dossier_phase"] == "owner-decision-dossier"
+    assert cascade["input_rewrites_between_the_first_and_final_dossier_writes"] == ["snapshots", "hf-plan-continuity"]
+    assert cascade["phases_after_the_final_dossier_that_rewrite_its_inputs"] == []
+    dependencies = set(cascade["close_chain_records_whose_files_the_dossier_reads"])
+    assert set(cascade["input_records_in_the_final_dossier_dependency_closure"]) == dependencies
+    assert cascade["input_records_missing_from_the_final_dossier_dependency_closure"] == []
 
 
 def test_the_packet_cannot_join_the_registered_boundary_surface_by_accident() -> None:

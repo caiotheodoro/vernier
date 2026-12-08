@@ -157,6 +157,8 @@ def test_wide_red_candidate_recovery_restarts_the_whole_close_order_with_the_sam
 def test_operational_steps_are_in_the_close_order_and_close_writes_are_declared_for_resume() -> None:
     before = ca.phase10_steps("integration/test", remote="origin", also=[], head_shas=[], runs=10)
     assert [step.key for step in before] == [
+        "held-run-history-rehearsal-current",
+        "hf-plan-continuity",
         "owner-decision-dossier",
         "ci-runs-record",
         "ci-red-ledger",
@@ -172,6 +174,10 @@ def test_operational_steps_are_in_the_close_order_and_close_writes_are_declared_
     assert [step.key for step in after] == ["ci-record-close", "push-3-freshness-gate", "push-3", "closed"]
     assert after[0].writes == (cc.RUN_RECORD[0], cc.RUN_RECORD[1], cc.HANDOFF, cc.STAMP)
     assert after[0].kind == "close-command"
+    canonical = [phase.key for phase in cc.ORDER]
+    operational_positions = [canonical.index(step.key) for step in (*before, *after) if step.key in canonical]
+    assert operational_positions == sorted(operational_positions)
+    assert canonical.index("hf-plan-continuity") < canonical.index("owner-decision-dossier") < canonical.index("privacy-absence")
 
 
 def test_the_automation_never_pushes_a_candidate_or_closed_head_with_stale_close_records() -> None:
@@ -179,7 +185,16 @@ def test_the_automation_never_pushes_a_candidate_or_closed_head_with_stale_close
     are separate steps, and the push step is physically after the admission gate in the controller."""
     before = ca.phase10_steps("integration/test", remote="origin", also=[], head_shas=[], runs=10)
     keys = [step.key for step in before]
-    assert keys.index("owner-decision-dossier") < keys.index("privacy-absence") < keys.index("paper-stamp") < keys.index("push-2-freshness-gate") < keys.index("push-2")
+    assert keys.index("held-run-history-rehearsal-current") < keys.index("hf-plan-continuity") < keys.index("owner-decision-dossier") < keys.index("privacy-absence") < keys.index("paper-stamp") < keys.index("push-2-freshness-gate") < keys.index("push-2")
+    heldrun = before[keys.index("held-run-history-rehearsal-current")]
+    assert heldrun.commands == (("make", "check-ci-held-owner-packet"),) and heldrun.kind == "commands" and heldrun.writes == ()
+    continuity = before[keys.index("hf-plan-continuity")]
+    assert continuity.commands == (
+        ("make", "hf-plan-continuity"),
+        ("make", "check-hf-plan-continuity", "FRESH=1"),
+    )
+    assert continuity.writes == cc.CONTINUITY
+    assert continuity.commit_message == "integration: retake publish-plan continuity after snapshots"
     assert keys.index("ci-red-ledger") < keys.index("close-verifier-adversarial-audit-after-ledger") < keys.index("close-runs-settled") < keys.index("privacy-absence")
     ledger = before[keys.index("ci-red-ledger")]
     assert ledger.commands == (
@@ -293,15 +308,17 @@ def test_recovery_cannot_restart_without_a_forward_fix_commit(repo: Path) -> Non
     _git(repo, "add", "fix.txt")
     _git(repo, "commit", "-q", "-m", "fix the red candidate")
     automation.run_phase10(timeout_minutes=1)
-    assert calls[0][:2] == ("make", "check-owner-decision-dossier")
-    assert [argv[:2] for argv in calls[1:6]] == [
+    assert calls[0][:2] == ("make", "check-ci-held-owner-packet")
+    assert calls[1] == ("make", "check-hf-plan-continuity", "FRESH=1")
+    assert calls[2][:2] == ("make", "check-owner-decision-dossier")
+    assert [argv[:2] for argv in calls[3:8]] == [
         ("make", "ci-runs-all"),
         ("make", "ci-runs-status"),
         ("make", "ci-red-history-observe"),
         ("make", "ci-red-history"),
         ("make", "check-ci-red-history"),
     ]
-    assert calls[5][2:] == ("STRICT=1",)
+    assert calls[7][2:] == ("STRICT=1",)
     assert calls[-1][:2] == ("git", "push")
 
 
@@ -321,8 +338,11 @@ def test_a_wide_recovery_regenerates_the_post_snapshot_owner_dossier(repo: Path)
     _git(repo, "add", "fix.txt")
     _git(repo, "commit", "-q", "-m", "repair through the wide order")
     automation.run_phase10(timeout_minutes=1, wide_restart=True)
-    assert calls[0][:2] == ("make", "owner-decision-dossier")
-    assert calls[1][:2] == ("make", "ci-runs-all")
+    assert calls[0][:2] == ("make", "check-ci-held-owner-packet")
+    assert calls[1][:2] == ("make", "hf-plan-continuity")
+    assert calls[2] == ("make", "check-hf-plan-continuity", "FRESH=1")
+    assert calls[3][:2] == ("make", "owner-decision-dossier")
+    assert calls[4][:2] == ("make", "ci-runs-all")
 
 
 def test_interrupted_generation_resumes_by_restoring_only_declared_files(repo: Path) -> None:

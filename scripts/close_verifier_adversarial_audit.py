@@ -356,28 +356,58 @@ def held_run_packet(root: Path) -> dict[str, Any]:
 
 
 def owner_dossier_cascade(root: Path) -> dict[str, Any]:
-    """Whether the close order can cascade inputs of the owner-decision dossier into it."""
+    """Whether the close order cascades inputs of the owner-decision dossier into its final retake."""
     inputs = {rel for rel, _role in dossier.FIXED_EVIDENCE}
     outputs = {dossier.RECORD, dossier.RENDERED}
     represented_as_record = any(output in record.files for record in close_chain.RECORDS for output in outputs)
-    dependencies = {}
+    dependencies: dict[str, list[str]] = {}
     for record in close_chain.RECORDS:
         overlap = sorted(set(record.files) & inputs)
         if overlap:
             dependencies[record.key] = overlap
-    phases_after_inputs = []
-    if represented_as_record:
-        dossier_phase = next((phase for phase in close_chain.ORDER if outputs & set(phase.writes)), None)
-        if dossier_phase is not None:
-            at = close_chain.ORDER.index(dossier_phase)
-            phases_after_inputs = [phase.key for phase in close_chain.ORDER[at + 1 :] if set(phase.writes) & inputs]
+
+    # `Phase.requires` names records, while `Phase.retakes` names the records that phase takes.
+    # Inverting that relation gives the close chain's record-level dependency edges without
+    # inventing a second ordering model.
+    record_requires: dict[str, set[str]] = {}
+    for phase in close_chain.ORDER:
+        for key in phase.retakes:
+            record_requires.setdefault(key, set()).update(phase.requires)
+
+    def dependency_closure(keys: set[str]) -> set[str]:
+        closure: set[str] = set()
+        pending = list(keys)
+        while pending:
+            key = pending.pop()
+            if key in closure:
+                continue
+            closure.add(key)
+            pending.extend(record_requires.get(key, set()) - closure)
+        return closure
+
+    writer_indexes = [index for index, phase in enumerate(close_chain.ORDER) if outputs & set(phase.writes)]
+    writer_phases = [close_chain.ORDER[index].key for index in writer_indexes]
+    final_phase = close_chain.ORDER[writer_indexes[-1]] if writer_indexes else None
+    final_requires = dependency_closure(set(final_phase.requires)) if final_phase is not None else set()
+    missing_dependencies = sorted(set(dependencies) - final_requires)
+    between_first_and_final: list[str] = []
+    phases_after_final: list[str] = []
+    if writer_indexes:
+        first, final = writer_indexes[0], writer_indexes[-1]
+        between_first_and_final = [phase.key for phase in close_chain.ORDER[first + 1 : final] if set(phase.writes) & inputs]
+        phases_after_final = [phase.key for phase in close_chain.ORDER[final + 1 :] if set(phase.writes) & inputs]
     return {
         "dossier_outputs": sorted(outputs),
         "represented_as_a_close_chain_record": represented_as_record,
         "close_chain_records_whose_files_the_dossier_reads": dependencies,
-        "phases_after_the_dossier_that_rewrite_its_inputs": phases_after_inputs,
-        "cascade_gap": bool(dependencies and not represented_as_record),
-        "what": "A gap means a close-chain phase can rewrite evidence the dossier hashes while no close-chain record retakes or requires the dossier. It says nothing about which redesign is right.",
+        "phases_that_write_the_dossier": writer_phases,
+        "final_dossier_phase": final_phase.key if final_phase is not None else None,
+        "input_records_in_the_final_dossier_dependency_closure": sorted(set(dependencies) & final_requires),
+        "input_records_missing_from_the_final_dossier_dependency_closure": missing_dependencies,
+        "input_rewrites_between_the_first_and_final_dossier_writes": between_first_and_final,
+        "phases_after_the_final_dossier_that_rewrite_its_inputs": phases_after_final,
+        "cascade_gap": bool(not represented_as_record or missing_dependencies or phases_after_final),
+        "what": "The held-run rehearsal phase may rewrite the dossier only as scaffold for its two-commit byte restoration; the post-snapshot owner-dossier phase is the final retake. A gap means an input-writing close record is outside that final phase's transitive dependency closure or a later phase can rewrite dossier input evidence after it. Rewrites between the scaffold and the final retake are the reason the final retake exists, not by themselves a gap.",
     }
 
 
