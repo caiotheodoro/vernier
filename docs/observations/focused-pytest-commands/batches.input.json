@@ -142,9 +142,107 @@
         "tests/test_w23_verifier_integration_audit.py",
         "tests/test_w24_verifier_integration_audit.py"
       ]
+    },
+    {
+      "evidence_excerpt": "The integrator's exact composition, recovered from harvested process text rather than from the report, is the 15 changed test files plus nine named additional files; the independent rerun produced exactly 23 failed, 551 passed, with the same failure positions as the harvested integration log.",
+      "evidence_source": "w26-independent-verifier",
+      "execution_pinning": {
+        "mode": "post-hoc-composition-recovery",
+        "pinned_before_execution": false,
+        "provenance": "The composition survived only as volatile machine-local process residue when the independent verifier harvested it; this manifest row is a post-hoc pin of that recovered composition, not a pre-execution pin.",
+        "residue_source": "volatile machine-local process display residue and /tmp/changedtests, as harvested and reported by the wave-26 independent verifier"
+      },
+      "id": "w26-integration-affected-surface-recovered",
+      "interpreter": "python3.11",
+      "observed_invocation_residue": {
+        "boundary": "Volatile process-display residue copied after the fact; not a pre-execution pin, not a committed integration-time invocation record, and not independent proof of the execution environment",
+        "extracted_bash_command": "cd /home/ubuntu/repos/w26-shared-work/vernier-integrator && export PYTHONPATH=$PWD PATH=/home/ubuntu/repos/w26-shared-work/vernier-HEAVY_ALLOWED-postdelete-environment-torch-rehearsal/.venv/bin:$PATH; python3 -m pytest -q -p no:cacheprovider $(cat /tmp/changedtests) tests/test_dinov2_tolerances.py tests/test_dinov2_owner_decision.py tests/test_owner_decision_dossier.py tests/test_owner_publication_cascade.py tests/test_ci_held_owner_packet.py tests/test_export_space_data.py tests/test_postdelete_execution_readiness.py tests/test_heldrun_rehearsal_execution_readiness.py tests/test_w24_verifier_integration_audit.py > /tmp/w26-final-focused-pytest.log 2>&1; echo rc=$?; tail -35 /tmp/w26-final-focused-pytest.log",
+        "pytest_invocation": "python3 -m pytest -q -p no:cacheprovider $(cat /tmp/changedtests) tests/test_dinov2_tolerances.py tests/test_dinov2_owner_decision.py tests/test_owner_decision_dossier.py tests/test_owner_publication_cascade.py tests/test_ci_held_owner_packet.py tests/test_export_space_data.py tests/test_postdelete_execution_readiness.py tests/test_heldrun_rehearsal_execution_readiness.py tests/test_w24_verifier_integration_audit.py",
+        "residue_line": "      04:18 bash -c cd /home/ubuntu/repos/w26-shared-work/vernier-integrator && export PYTHONPATH=$PWD PATH=/home/ubuntu/repos/w26-shared-work/vernier-HEAVY_ALLOWED-postdelete-environment-torch-rehearsal/.venv/bin:$PATH; python3 -m pytest -q -p no:cacheprovider $(cat /tmp/changedtests) tests/test_dinov2_tolerances.py tests/test_dinov2_owner_decision.py tests/test_owner_decision_dossier.py tests/test_owner_publication_cascade.py tests/test_ci_held_owner_packet.py tests/test_export_space_data.py tests/test_postdelete_execution_readiness.py tests/test_heldrun_rehearsal_execution_readiness.py tests/test_w24_verifier_integration_audit.py > /tmp/w26-final-focused-pytest.log 2>&1; echo rc=$?; tail -35 /tmp/w26-final-focused-pytest.log",
+        "residue_line_sha256": "9e56f121777189744dd0947ebb0158a0ed65fe847c87bb005d5142c5df182bae",
+        "source_line": 21,
+        "source_path": "/home/ubuntu/.devin-files/devin-remote-0.37.179-overflows-1000/shell-71a666-9d30fc921576a712/content.txt"
+      },
+      "purpose": "Executable canonical command over the exact 24-file wave-26 affected-surface composition recovered by the independent verifier from surviving machine-local residue; it preserves the historical red observation without claiming the integrator literal invocation or a pre-execution pin.",
+      "pytest_args": [
+        "-q"
+      ],
+      "recovered_composition": {
+        "boundary": "Post-hoc verifier copy of the surviving volatile composition; the newline-joined test_files in this row must reproduce these bytes exactly",
+        "bytes": 946,
+        "sha256": "0d0f778d2d81d8736023a338251fda7bd927944862e0e8a5be444e5828d4c53a",
+        "source_path": "/tmp/w26-verifier-checks/exact-focused-tests.txt"
+      },
+      "result_observation": {
+        "collected": 574,
+        "failed": 23,
+        "failure_positions": [
+          195,
+          196,
+          253,
+          254,
+          266,
+          330,
+          331,
+          334,
+          338,
+          339,
+          340,
+          439,
+          460,
+          468,
+          470,
+          472,
+          474,
+          475,
+          476,
+          477,
+          479,
+          569,
+          570
+        ],
+        "head_sha": "408fc4f6f8317791549c630a36b35492d2ce1251",
+        "passed": 551,
+        "scope": "independent verifier rerun at the wave-26 integration head",
+        "source": "w26-independent-verifier",
+        "status": "failed"
+      },
+      "selection_provenance": "exact file composition recovered by the wave-26 independent verifier from surviving volatile process residue; not the historical integrator invocation, not pinned before the original run, and no historical literal shell line or historical pre-execution pin is claimed",
+      "test_files": [
+        "tests/test_ci_observations.py",
+        "tests/test_close_automation.py",
+        "tests/test_close_chain.py",
+        "tests/test_close_integration_checklist.py",
+        "tests/test_close_verifier_adversarial_audit.py",
+        "tests/test_dinov2_spread_rootcause.py",
+        "tests/test_focused_pytest_command_manifest.py",
+        "tests/test_heavyweight_environment_contract.py",
+        "tests/test_history_waiver_followup.py",
+        "tests/test_replay_scope_provenance.py",
+        "tests/test_runbook_closeorder_conditional.py",
+        "tests/test_snapshot_claims.py",
+        "tests/test_w23_verifier_integration_audit.py",
+        "tests/test_w25_verifier_integration_audit.py",
+        "tests/test_wave25run_48050750295_harvest.py",
+        "tests/test_dinov2_tolerances.py",
+        "tests/test_dinov2_owner_decision.py",
+        "tests/test_owner_decision_dossier.py",
+        "tests/test_owner_publication_cascade.py",
+        "tests/test_ci_held_owner_packet.py",
+        "tests/test_export_space_data.py",
+        "tests/test_postdelete_execution_readiness.py",
+        "tests/test_heldrun_rehearsal_execution_readiness.py",
+        "tests/test_w24_verifier_integration_audit.py"
+      ]
     }
   ],
-  "schema": "vernier.focused-pytest-command-batches-input/2",
+  "historical_invocation_boundaries": [
+    {
+      "reason": "the invocation was not committed or pinned before execution; the exact residual bash command is preserved only as post-hoc volatile process-display residue in observed_invocation_residue, so no pre-execution invocation provenance is claimed",
+      "source": "wave-26 integration final affected-surface run"
+    }
+  ],
+  "schema": "vernier.focused-pytest-command-batches-input/3",
   "source_documents": {
     "w24-independent-verifier": {
       "authority": "wave-24 independent verifier report",
@@ -169,6 +267,12 @@
       "bytes": null,
       "path": "this repository's wave-25 focusedcommand/mirror/alternates hygiene lane",
       "sha256": null
+    },
+    "w26-independent-verifier": {
+      "authority": "wave-26 independent verifier report",
+      "bytes": 25679,
+      "path": "/home/ubuntu/repos/hillclimb-notes/w26-reports/vernier-verifier.md",
+      "sha256": "0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8"
     }
   },
   "unreconstructed_historical_claims": [

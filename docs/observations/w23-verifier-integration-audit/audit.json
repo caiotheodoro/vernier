@@ -208,7 +208,8 @@
       "w25-integration-composed-410-forward",
       "w25-mirror-ref-repair",
       "w25-verifier-changed-test-surface-forward",
-      "w25-w23-verifier-integration-audit"
+      "w25-w23-verifier-integration-audit",
+      "w26-integration-affected-surface-recovered"
     ],
     "check_problems": [],
     "classification": "N1 is repaired forward by generated executable command manifests; the 157/298/410-passed historical integration-report totals remain explicitly non-executable because their exact selections were never recorded",
