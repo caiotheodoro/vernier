@@ -96,7 +96,7 @@ def test_check_fixed_point_passes_on_committed_evidence() -> None:
 
 def test_run_is_in_the_red_ledger() -> None:
     ledger = json.loads((ROOT / "docs/CI-RED-HISTORY.json").read_text(encoding="utf-8"))
-    entries = [r for r in ledger["red_runs"] if str(r.get("id")) == str(harvest.RUN_ID) or str((r.get("run") or {}).get("id")) == str(harvest.RUN_ID)]
+    entries = [r for r in ledger["red_runs"] if str(r.get("run_id") or r.get("id") or (r.get("run") or {}).get("id")) == str(harvest.RUN_ID)]
     assert entries, "run 48050750295 is not in the append-only red ledger"
     entry = entries[0]
     assert entry.get("conclusion") == "failure"

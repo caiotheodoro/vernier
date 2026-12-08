@@ -313,7 +313,8 @@ def check(root: Path) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", nargs="?", default="--check", choices=["validation-artifact-outcome", "--check"])
+    parser.add_argument("command", nargs="?", default=None, choices=["validation-artifact-outcome"])
+    parser.add_argument("--check", action="store_true", help="offline fixed point over the committed outcome (the default)")
     args = parser.parse_args(argv)
     root = _ROOT
     if args.command == "validation-artifact-outcome":
