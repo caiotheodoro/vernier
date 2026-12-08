@@ -195,6 +195,82 @@ def test_the_wave22_strict_tail_count_is_recomputed_at_the_reports_own_head() ->
     assert wording.strict_tail_count_problems(unpinned, _REPO) == []
 
 
+def test_the_wave26_diffcheck_observation_is_recomputed_and_grouped() -> None:
+    observation = wording.diff_check_observation(_REPO, wording.WAVE26_BASE, wording.WAVE26_HEAD)
+    assert observation["exit_code"] == 2
+    assert observation["finding_count"] == 36
+    assert observation["parse_complete"] is True
+    assert observation["message_counts"] == {"trailing whitespace": 36}
+    by_file = {row["path"]: row["finding_count"] for row in observation["files"]}
+    assert by_file == {
+        "docs/archive/objects/f55996ecc7e8036055f71304f480430935f0e49dc9db658666284f1d89b5cfff.md": 6,
+        "docs/observations/w25-verifier-integration-audit/verifier-logs/deterministic.log": 1,
+        "docs/observations/w25-verifier-integration-audit/verifier-logs/deterministic2.log": 1,
+        "docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log": 28,
+    }
+
+
+def test_every_wave26_diffcheck_file_is_independently_byte_pinned() -> None:
+    artifact = wording.build_wave26_diffcheck_artifact(_REPO)
+    assert artifact["all_files_with_findings_byte_pinned_evidence"] is True
+    assert artifact["verifier_input"]["sha256"] == wording.WAVE26_VERIFIER_SHA256
+    assert artifact["verifier_input"]["integration_report_sha256"] == wording.WAVE26_INTEGRATION_REPORT_SHA256
+    mechanisms = {row["byte_pin"]["pinning_mechanism"] for row in artifact["file_evidence"]}
+    assert mechanisms == {
+        "content-addressed archive object filename",
+        "wave-25 verifier-log accretion manifest",
+        "post-delete rehearsal record log_sha256",
+    }
+    assert all(row["byte_pin"]["checks"] for row in artifact["file_evidence"])
+
+
+def test_the_wave26_false_blanket_diffcheck_claim_is_recomputed_and_refused(ledger: dict[str, Any]) -> None:
+    report = (
+        f"Base: `{wording.WAVE26_BASE}`\n"
+        f"Final integration head: `{wording.WAVE26_HEAD}`\n\n"
+        f"{wording.WAVE26_DIFF_CHECK_FALSE_CLAIM}\n"
+    )
+    problems = wording.wording_problems(report, ledger, _REPO)
+    assert any("blanket positive `git diff --check` claim is false" in problem for problem in problems)
+
+
+def test_generated_exact_diffcheck_wording_passes_at_the_pinned_range(ledger: dict[str, Any]) -> None:
+    artifact = wording.build_wave26_diffcheck_artifact(_REPO)
+    report = (
+        f"Base: `{wording.WAVE26_BASE}`\n"
+        f"Final integration head: `{wording.WAVE26_HEAD}`\n\n"
+        f"{artifact['generated_wording']}\n"
+    )
+    assert wording.wording_problems(report, ledger, _REPO) == []
+
+
+def test_a_wrong_diffcheck_exit_or_count_is_refused(ledger: dict[str, Any]) -> None:
+    artifact = wording.build_wave26_diffcheck_artifact(_REPO)
+    wrong_count = str(artifact["generated_wording"]).replace("36 whitespace findings", "35 whitespace findings", 1)
+    report = f"Base: `{wording.WAVE26_BASE}`\nFinal integration head: `{wording.WAVE26_HEAD}`\n\n{wrong_count}\n"
+    problems = wording.wording_problems(report, ledger, _REPO)
+    assert any("finding count is 36" in problem and "not 35" in problem for problem in problems)
+    wrong_exit = str(artifact["generated_wording"]).replace("exits 2", "exits 1", 1)
+    report = f"Base: `{wording.WAVE26_BASE}`\nFinal integration head: `{wording.WAVE26_HEAD}`\n\n{wrong_exit}\n"
+    problems = wording.wording_problems(report, ledger, _REPO)
+    assert any("exit code is 2" in problem and "not 1" in problem for problem in problems)
+
+
+def test_an_unscoped_positive_diffcheck_claim_is_refused_even_before_recomputation(ledger: dict[str, Any]) -> None:
+    problems = wording.wording_problems(wording.WAVE26_DIFF_CHECK_FALSE_CLAIM, ledger, _REPO)
+    assert any("not machine-scoped" in problem for problem in problems)
+
+
+def test_metalinguistic_criticism_of_the_false_diffcheck_claim_is_not_a_fresh_claim(ledger: dict[str, Any]) -> None:
+    text = "The verifier identified `git diff --check b4f11d8..HEAD` passed as a false claim that successor reports must correct."
+    assert wording.diff_check_problems(text, _REPO) == []
+    assert wording.wording_problems(text, ledger, _REPO) == []
+
+
+def test_the_wave26_diffcheck_artifact_is_current() -> None:
+    assert wording.diffcheck_artifact_problems(_REPO) == []
+
+
 def test_the_self_test_passes_on_the_committed_artifact(ledger: dict[str, Any]) -> None:
     assert wording.self_test(ledger) == []
 
@@ -225,6 +301,14 @@ def test_the_cli_lint_exit_codes(tmp_path: Path) -> None:
     good.write_text("This report makes no hosted-run claim.\n", encoding="utf-8")
     result = subprocess.run([PYTHON, str(_REPO / "scripts" / "integration_report_wording.py"), "--lint-report", str(good)], capture_output=True, text=True)
     assert result.returncode == 0
+    false_diff = tmp_path / "false-diff.md"
+    false_diff.write_text(
+        f"Base: `{wording.WAVE26_BASE}`\nFinal integration head: `{wording.WAVE26_HEAD}`\n\n{wording.WAVE26_DIFF_CHECK_FALSE_CLAIM}\n",
+        encoding="utf-8",
+    )
+    result = subprocess.run([PYTHON, str(_REPO / "scripts" / "integration_report_wording.py"), "--lint-report", str(false_diff)], capture_output=True, text=True)
+    assert result.returncode == 1
+    assert "blanket positive `git diff --check` claim is false" in result.stdout
 
 
 def test_the_make_target_is_discoverable_but_not_part_of_validate() -> None:

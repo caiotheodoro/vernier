@@ -12,10 +12,12 @@ This module keeps that class visible without editing any report. Reports live ou
 repository; the control is therefore a linter and a generator of replacement wording, not a
 rewrite tool and not a gate on anybody's prose:
 
-    python3 scripts/integration_report_wording.py --summary             # canonical generated wording
-    python3 scripts/integration_report_wording.py --run-block FILE      # exact block from an observation record
-    python3 scripts/integration_report_wording.py --lint-report FILE    # refuse contradicted/imprecise claims
-    python3 scripts/integration_report_wording.py --self-test           # labelled negatives must fail
+    python3 scripts/integration_report_wording.py --summary                     # canonical generated wording
+    python3 scripts/integration_report_wording.py --run-block FILE              # exact block from an observation record
+    python3 scripts/integration_report_wording.py --lint-report FILE            # refuse contradicted/imprecise claims
+    python3 scripts/integration_report_wording.py --diff-check-block BASE HEAD  # exact whitespace wording
+    python3 scripts/integration_report_wording.py --check-diff-check-artifact   # pinned wave-26 scope evidence
+    python3 scripts/integration_report_wording.py --self-test                   # labelled negatives must fail
 
 `--summary` is generated from committed artifacts where it quotes counts: the latest red-ledger
 observation in `docs/CI-RED-HISTORY.json` and the executable green gate in
@@ -36,16 +38,23 @@ sentence is explicitly time-bounded, and it says what the observation cannot cov
   `--run-block` therefore requires a machine-readable observation record with an explicit
   `observed_at`; it refuses a record whose observation time is merely copied from `created_at`;
 - a strict-red tail count contradicted by `git rev-list` at the report's own pinned final
-  integration head, so a later moving HEAD cannot make a historically correct count look stale.
+  integration head, so a later moving HEAD cannot make a historically correct count look stale;
+- a blanket positive `git diff --check` claim contradicted by recomputation at the report's own
+  pinned base/head. Nonzero whitespace output must be reported by exact exit/finding scope. The
+  control never rewrites whitespace in byte-preserved evidence; `--diff-check-block BASE HEAD`
+  generates exact successor wording, and the wave-26 artifact independently checks whether each
+  file carrying findings is byte-pinned evidence.
 
 The control is deliberately conservative and small. A report can pass by saying nothing about
-hosted runs at all; passing therefore means no detected contradiction or false precision, not
-that the report is complete. Completeness remains the integration report author's obligation.
+hosted runs or whitespace checks at all; passing therefore means no detected contradiction or
+false precision, not that the report is complete. Completeness remains the integration report
+author's obligation.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -78,6 +87,19 @@ WAVE19_CREATION_TIME_CLAIM = (
 # The wave-22 report's last sentence was careful about close and hosted redness, but still used
 # "sound" as a branch adjective. The verifier's lint did not catch the intervening adjective.
 WAVE22_SOUND_PROCEDURAL_CLAIM = "This is a sound procedural integration, not a close."
+# The wave-26 report's blanket whitespace sentence was false at its own pinned head: the raw
+# command exits nonzero because byte-preserved evidence carries trailing whitespace. The claim is
+# carried as a labelled negative; neither the report nor the evidence bytes are rewritten here.
+WAVE26_DIFF_CHECK_FALSE_CLAIM = "`git diff --check b4f11d8..HEAD` passed."
+WAVE26_BASE = "b4f11d827b61c192adc3b5fddb030d969a6268ed"
+WAVE26_HEAD = "408fc4f6f8317791549c630a36b35492d2ce1251"
+WAVE26_VERIFIER_SHA256 = "0b837773674660d1bf1c59769201b6ed1dc12caeb7cdd99d41f6d418513321a8"
+WAVE26_VERIFIER_BYTES = 25679
+WAVE26_INTEGRATION_REPORT_SHA256 = "b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1"
+WAVE26_INTEGRATION_REPORT_BYTES = 13408
+DIFFCHECK_SCHEMA = "vernier.integration-report-diffcheck/1"
+DIFFCHECK_ARTIFACT_JSON = Path("docs/observations/integration-report-wording/wave26-diffcheck.json")
+DIFFCHECK_ARTIFACT_MD = Path("docs/observations/integration-report-wording/wave26-diffcheck.md")
 
 _UNFINISHED = r"(?:in[_ -]?progress|queued|requested|waiting|pending)"
 _TEMPORAL_BINDING = re.compile(
@@ -412,6 +434,459 @@ def _historical_unfinished_transition(segment: str) -> bool:
     return completion is not None
 
 
+def _sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _valid_diff_rev(value: str) -> bool:
+    return bool(re.fullmatch(r"(?:[0-9a-f]{7,40}|HEAD)", value))
+
+
+def diff_check_observation(root: Path, base: str, head: str) -> dict[str, Any]:
+    """Recompute `git diff --check` for two commits and parse its whitespace findings.
+
+    The output pairs each `path:line: message.` header with the offending added line. This
+    parser keeps both halves so a nonzero result cannot be reduced to a vague "noisy" claim.
+    """
+    if not _valid_diff_rev(base) or not _valid_diff_rev(head):
+        raise ValueError(f"diff-check revisions must be lowercase hex abbreviations or HEAD, got {base!r} and {head!r}")
+    completed = subprocess.run(
+        ["git", "-C", str(root), "diff", "--check", base, head],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    findings: list[dict[str, Any]] = []
+    unparsed: list[str] = []
+    lines = completed.stdout.splitlines()
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        match = re.match(r"^(?P<path>.+):(?P<line>[0-9]+): (?P<message>.+)\.$", line)
+        if match and index + 1 < len(lines) and lines[index + 1].startswith("+"):
+            findings.append(
+                {
+                    "path": match.group("path"),
+                    "line": int(match.group("line")),
+                    "message": match.group("message"),
+                    "added_line": lines[index + 1],
+                }
+            )
+            index += 2
+            continue
+        if line.strip():
+            unparsed.append(line)
+        index += 1
+
+    counts_by_file: dict[str, int] = {}
+    counts_by_message: dict[str, int] = {}
+    for finding in findings:
+        path = str(finding["path"])
+        message = str(finding["message"])
+        counts_by_file[path] = counts_by_file.get(path, 0) + 1
+        counts_by_message[message] = counts_by_message.get(message, 0) + 1
+    file_rows = [
+        {"path": path, "finding_count": counts_by_file[path]}
+        for path in sorted(counts_by_file)
+    ]
+    return {
+        "schema": "vernier.diff-check-observation/1",
+        "base": base,
+        "head": head,
+        "command": f"git diff --check {base}..{head}",
+        "exit_code": completed.returncode,
+        "stderr": completed.stderr,
+        "stdout_sha256": _sha256_bytes(completed.stdout.encode("utf-8")),
+        "finding_count": len(findings),
+        "findings": findings,
+        "files": file_rows,
+        "message_counts": {key: counts_by_message[key] for key in sorted(counts_by_message)},
+        "unparsed_output_lines": unparsed,
+        "parse_complete": not unparsed,
+        "clean": completed.returncode == 0 and not findings and not completed.stdout and not completed.stderr,
+    }
+
+
+def byte_pin_status(root: Path, rel: str) -> dict[str, Any]:
+    """Independently recognized byte-pinning evidence for a file named by diff output.
+
+    This is intentionally narrow. It recognizes content-addressed archive objects, the wave-25
+    verifier-log accretion manifest, and validate logs whose sibling rehearsal record carries a
+    `log_sha256`. A negative result is not an accusation that the file is not evidence; it only
+    means this control cannot independently prove the byte pin and therefore cannot use the
+    evidence-preservation explanation itself.
+    """
+    path = root / rel
+    data = path.read_bytes()
+    actual = _sha256_bytes(data)
+    checks: list[dict[str, Any]] = []
+
+    archive = re.fullmatch(r"docs/archive/objects/([0-9a-f]{64})\.md", rel)
+    if archive:
+        expected = archive.group(1)
+        checks.append(
+            {
+                "mechanism": "content-addressed archive object filename",
+                "pin_file": rel,
+                "expected_sha256": expected,
+                "matches": actual == expected,
+            }
+        )
+
+    verifier_prefix = "docs/observations/w25-verifier-integration-audit/verifier-logs/"
+    if rel.startswith(verifier_prefix) and ".." not in Path(rel).parts:
+        manifest_rel = "docs/observations/w25-verifier-integration-audit/verifier-log-accretion.json"
+        manifest_path = root / manifest_rel
+        if manifest_path.is_file():
+            try:
+                manifest: Any = json.loads(manifest_path.read_text(encoding="utf-8"))
+                rows = manifest.get("files") if isinstance(manifest, dict) else None
+                if isinstance(rows, list):
+                    basename = rel[len(verifier_prefix) :]
+                    for row in rows:
+                        if isinstance(row, dict) and row.get("file") == basename and isinstance(row.get("sha256"), str):
+                            checks.append(
+                                {
+                                    "mechanism": "wave-25 verifier-log accretion manifest",
+                                    "pin_file": manifest_rel,
+                                    "expected_sha256": row["sha256"],
+                                    "matches": actual == row["sha256"],
+                                }
+                            )
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                checks.append(
+                    {
+                        "mechanism": "wave-25 verifier-log accretion manifest",
+                        "pin_file": manifest_rel,
+                        "expected_sha256": None,
+                        "matches": False,
+                    }
+                )
+
+    rehearsal = re.fullmatch(
+        r"docs/observations/waiver-rehearsal/(postdelete-failed-[0-9a-f]+-[0-9]{8}T[0-9]{6}Z)\.validate\.log",
+        rel,
+    )
+    if rehearsal:
+        record_rel = f"docs/observations/waiver-rehearsal/{rehearsal.group(1)}.json"
+        record_path = root / record_rel
+        if record_path.is_file():
+            try:
+                record: Any = json.loads(record_path.read_text(encoding="utf-8"))
+                expected_values: list[str] = []
+                rehearsal_steps = record.get("removal_rehearsal", {}).get("steps") if isinstance(record, dict) else None
+                if isinstance(rehearsal_steps, list):
+                    for step in rehearsal_steps:
+                        if not isinstance(step, dict) or not str(step.get("step", "")).startswith("make -k validate"):
+                            continue
+                        observed = step.get("observed")
+                        if isinstance(observed, dict) and isinstance(observed.get("log_sha256"), str):
+                            expected_values.append(observed["log_sha256"])
+                for expected in sorted(set(expected_values)):
+                    checks.append(
+                        {
+                            "mechanism": "post-delete rehearsal record log_sha256",
+                            "pin_file": record_rel,
+                            "expected_sha256": expected,
+                            "matches": actual == expected,
+                        }
+                    )
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                checks.append(
+                    {
+                        "mechanism": "post-delete rehearsal record log_sha256",
+                        "pin_file": record_rel,
+                        "expected_sha256": None,
+                        "matches": False,
+                    }
+                )
+
+    matched = next((check for check in checks if check["matches"] is True), None)
+    return {
+        "path": rel,
+        "bytes": len(data),
+        "sha256": actual,
+        "byte_pinned_evidence": matched is not None,
+        "pinning_mechanism": matched["mechanism"] if matched else None,
+        "checks": checks,
+    }
+
+
+def diff_check_file_evidence(root: Path, observation: dict[str, Any]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for file_row in observation.get("files") or []:
+        if not isinstance(file_row, dict) or not isinstance(file_row.get("path"), str):
+            continue
+        rel = file_row["path"]
+        rows.append(
+            {
+                "path": rel,
+                "finding_count": file_row.get("finding_count"),
+                "byte_pin": byte_pin_status(root, rel),
+            }
+        )
+    return rows
+
+
+def diff_check_generated_wording(observation: dict[str, Any], file_evidence: list[dict[str, Any]]) -> str:
+    """Exact replacement wording for a report, generated from the recomputed observation."""
+    command = observation["command"]
+    exit_code = observation["exit_code"]
+    finding_count = observation["finding_count"]
+    if observation["clean"]:
+        return f"`{command}` exits {exit_code} with no whitespace findings."
+    files = "; ".join(
+        f"`{row['path']}` ({row['finding_count']})"
+        for row in file_evidence
+    )
+    messages = ", ".join(
+        f"{message}: {count}"
+        for message, count in (observation.get("message_counts") or {}).items()
+    )
+    message_detail = f" ({messages})" if messages else ""
+    pinned = [row for row in file_evidence if (row.get("byte_pin") or {}).get("byte_pinned_evidence") is True]
+    if file_evidence and len(pinned) == len(file_evidence):
+        pin_sentence = "Every file carrying a finding is independently byte-pinned evidence; those bytes are not normalized."
+    elif pinned:
+        pin_sentence = "Only the files whose byte-pin checks pass may be described as byte-pinned evidence; the rest remain raw findings."
+    else:
+        pin_sentence = "This control could not independently byte-pin the files carrying findings, so an evidence-preservation explanation is not licensed by the whitespace observation alone."
+    return (
+        f"`{command}` exits {exit_code} with {finding_count} whitespace findings{message_detail} "
+        f"across {len(file_evidence)} files: {files}. {pin_sentence} This is a scoped whitespace "
+        "observation only, not validation evidence, and it does not authorize rewriting byte-preserved "
+        "evidence to silence the command."
+    )
+
+
+def build_wave26_diffcheck_artifact(root: Path) -> dict[str, Any]:
+    observation = diff_check_observation(root, WAVE26_BASE, WAVE26_HEAD)
+    evidence = diff_check_file_evidence(root, observation)
+    return {
+        "schema": DIFFCHECK_SCHEMA,
+        "purpose": "machine evidence behind the wave-26 verifier's false diff-check finding and replacement wording for successor reports",
+        "range": {"base": WAVE26_BASE, "head": WAVE26_HEAD},
+        "verifier_input": {
+            "path": "/home/ubuntu/repos/hillclimb-notes/w26-reports/vernier-verifier.md",
+            "sha256": WAVE26_VERIFIER_SHA256,
+            "bytes": WAVE26_VERIFIER_BYTES,
+            "finding": "N1",
+            "false_claim": WAVE26_DIFF_CHECK_FALSE_CLAIM,
+            "integration_report_path": "/home/ubuntu/repos/hillclimb-notes/w26-reports/vernier-integration.md",
+            "integration_report_sha256": WAVE26_INTEGRATION_REPORT_SHA256,
+            "integration_report_bytes": WAVE26_INTEGRATION_REPORT_BYTES,
+            "boundary": "the outside verifier and integration reports are cited as evidence and are not rewritten",
+        },
+        "observation": observation,
+        "file_evidence": evidence,
+        "all_files_with_findings_byte_pinned_evidence": bool(evidence)
+        and all((row.get("byte_pin") or {}).get("byte_pinned_evidence") is True for row in evidence),
+        "generated_wording": diff_check_generated_wording(observation, evidence),
+        "preservation_rule": "No evidence file is whitespace-normalized to make a blanket check pass; correctness is achieved by exact scoping, not by rewriting bytes",
+    }
+
+
+def render_diffcheck_markdown(artifact: dict[str, Any]) -> str:
+    observation = artifact["observation"]
+    lines = [
+        "# Wave-26 integration `git diff --check` observation",
+        "",
+        "Generated by `scripts/integration_report_wording.py --write-diff-check-artifact`; do not hand-edit.",
+        "",
+        f"- Base: `{artifact['range']['base']}`",
+        f"- Head: `{artifact['range']['head']}`",
+        f"- Command: `{observation['command']}`",
+        f"- Exit code: `{observation['exit_code']}`",
+        f"- Parsed whitespace findings: `{observation['finding_count']}`",
+        f"- Parse complete: `{str(observation['parse_complete']).lower()}`",
+        "",
+        "## Findings by file",
+        "",
+        "| File | Findings | Independent byte-pin mechanism | Pin matches |",
+        "|---|---:|---|---|",
+    ]
+    for row in artifact["file_evidence"]:
+        pin = row["byte_pin"]
+        lines.append(
+            f"| `{row['path']}` | {row['finding_count']} | {pin['pinning_mechanism'] or 'not independently recognized'} "
+            f"| {str(pin['byte_pinned_evidence']).lower()} |"
+        )
+    lines.extend(
+        [
+            "",
+            "## Replacement wording for successor reports",
+            "",
+            artifact["generated_wording"],
+            "",
+            "## Boundary",
+            "",
+            artifact["preservation_rule"]
+            + ". The false outside report sentence is carried in the JSON artifact as a labelled negative; neither outside report bytes nor evidence-file bytes are edited by this control.",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def write_diffcheck_artifact(root: Path) -> tuple[Path, Path]:
+    artifact = build_wave26_diffcheck_artifact(root)
+    json_text = json.dumps(artifact, indent=2, sort_keys=True) + "\n"
+    md_text = render_diffcheck_markdown(artifact)
+    json_path = root / DIFFCHECK_ARTIFACT_JSON
+    md_path = root / DIFFCHECK_ARTIFACT_MD
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json_text, encoding="utf-8")
+    md_path.write_text(md_text, encoding="utf-8")
+    return json_path, md_path
+
+
+def diffcheck_artifact_problems(root: Path) -> list[str]:
+    try:
+        artifact = build_wave26_diffcheck_artifact(root)
+    except (OSError, ValueError, RuntimeError, json.JSONDecodeError) as exc:
+        return [f"cannot rebuild the wave-26 diff-check artifact: {exc}"]
+    expected = {
+        DIFFCHECK_ARTIFACT_JSON: json.dumps(artifact, indent=2, sort_keys=True) + "\n",
+        DIFFCHECK_ARTIFACT_MD: render_diffcheck_markdown(artifact),
+    }
+    problems: list[str] = []
+    for rel, text in expected.items():
+        path = root / rel
+        if not path.is_file():
+            problems.append(f"{rel} is missing")
+        elif path.read_text(encoding="utf-8") != text:
+            problems.append(f"{rel} is not the current machine-generated wave-26 diff-check artifact")
+    return problems
+
+
+def _report_base_and_head(text: str) -> tuple[str | None, str | None]:
+    def field(names: tuple[str, ...]) -> str | None:
+        for name in names:
+            match = re.search(rf"(?im)^\s*-?\s*{re.escape(name)}:\s*([^\n]*)", text)
+            if match:
+                hexes = re.findall(r"(?<![0-9a-f])[0-9a-f]{7,40}(?![0-9a-f])", match.group(1).lower())
+                if hexes:
+                    return str(hexes[0])
+        return None
+
+    return field(("Base",)), field(("Final integration head", "Final pushed head", "Final evidence head"))
+
+
+def _explicit_diff_range(segment: str, report_head: str | None) -> tuple[str | None, str | None]:
+    match = re.search(r"\b([0-9a-f]{7,40})\.\.([0-9a-f]{7,40}|HEAD)\b", segment, re.IGNORECASE)
+    if match is None:
+        return None, None
+    base = match.group(1).lower()
+    head = match.group(2)
+    if head.upper() == "HEAD":
+        if report_head is None:
+            return base, None
+        return base, report_head
+    return base, head.lower()
+
+
+def _metalinguistic_diff_check(segment: str) -> bool:
+    lower = segment.lower()
+    markers = (
+        "false claim",
+        "falsely claimed",
+        "did not pass",
+        "does not pass",
+        "was wrong",
+        "is wrong",
+        "verifier report",
+        "must be corrected",
+        "labelled negative",
+        "labeled negative",
+        "says it passed",
+    )
+    marked = any(mark in segment for mark in ("`", "“", "”", '"', "'"))
+    return marked and any(marker in lower for marker in markers)
+
+
+def _explicitly_scoped_diff_command(segment: str) -> bool:
+    match = re.search(r"\bgit\s+diff\s+--check\b(?P<tail>[^`.;!?]*)", segment, re.IGNORECASE)
+    if match is None:
+        return False
+    tail = match.group("tail")
+    return "--cached" in tail or bool(re.search(r"\s--\s+", tail))
+
+
+def diff_check_problems(text: str, root: Path) -> list[str]:
+    """Recompute and lint exact `git diff --check` claims in an integration report.
+
+    A blanket positive whitespace claim must be machine-scoped to the report's pinned base/head
+    (or an explicit range) and must survive recomputation. A nonzero report must carry the exact
+    exit/count it states. Explicitly path-scoped commands are outside this blanket-range control.
+    """
+    report_base, report_head = _report_base_and_head(text)
+    positive_re = re.compile(r"\b(?:passed|passes|clean|zero whitespace findings|no whitespace findings)\b", re.IGNORECASE)
+    negative_re = re.compile(r"\b(?:exits?|fails?|failed|reports?|returns?)\b", re.IGNORECASE)
+    problems: list[str] = []
+    cache: dict[tuple[str, str], dict[str, Any]] = {}
+
+    def observation(base: str, head: str) -> dict[str, Any]:
+        key = (base, head)
+        if key not in cache:
+            cache[key] = diff_check_observation(root, base, head)
+        return cache[key]
+
+    for segment in _segments(text):
+        if not re.search(r"\bgit\s+diff\s+--check\b", segment, re.IGNORECASE):
+            continue
+        if _metalinguistic_diff_check(segment) or _explicitly_scoped_diff_command(segment):
+            continue
+        positive_match = None
+        for match in positive_re.finditer(segment):
+            if not _near_negation_or_criticism(segment, match.start()):
+                positive_match = match
+                break
+        negative = bool(negative_re.search(segment))
+        if positive_match is None and not negative:
+            continue
+        explicit_base, explicit_head = _explicit_diff_range(segment, report_head)
+        base = explicit_base or report_base
+        head = explicit_head or report_head
+        lower = segment.lower()
+        count_match = re.search(r"\b(\d+)\s+(?:trailing[-\s]whitespace\s+|whitespace\s+)?findings?\b", lower)
+        exit_match = re.search(r"\bexits?\s+(?:with\s+)?(?:code\s+)?(\d+)\b", lower)
+        if base is None or head is None:
+            if positive_match is not None:
+                problems.append(
+                    "a positive `git diff --check` claim is not machine-scoped: pin the report base/head, name an explicit range, or use an explicitly path-scoped command"
+                )
+            elif count_match or exit_match:
+                problems.append("an exact nonzero `git diff --check` claim cannot be recomputed because the report does not pin a base and final head")
+            continue
+        try:
+            observed = observation(base, head)
+        except ValueError as exc:
+            problems.append(f"the `git diff --check` claim cannot be recomputed: {exc}")
+            continue
+        if observed["exit_code"] not in (0, 2) or not observed["parse_complete"]:
+            problems.append(
+                f"the `git diff --check` claim cannot be recomputed cleanly for `{base}..{head}`: exit {observed['exit_code']}, parse_complete={observed['parse_complete']}"
+            )
+            continue
+        if positive_match is not None and not observed["clean"]:
+            problems.append(
+                f"a blanket positive `git diff --check` claim is false for `{base}..{head}`: the recomputed command exits {observed['exit_code']} "
+                f"with {observed['finding_count']} whitespace findings; use exact nonzero scoping or a narrower path-scoped command"
+            )
+        if negative:
+            if observed["clean"]:
+                problems.append(f"a nonzero `git diff --check` claim is false for `{base}..{head}`: the recomputed command is clean")
+            if exit_match and int(exit_match.group(1)) != int(observed["exit_code"]):
+                problems.append(
+                    f"the stated `git diff --check` exit code is {observed['exit_code']} for `{base}..{head}`, not {exit_match.group(1)}"
+                )
+            if count_match and int(count_match.group(1)) != int(observed["finding_count"]):
+                problems.append(
+                    f"the stated `git diff --check` finding count is {observed['finding_count']} for `{base}..{head}`, not {count_match.group(1)}"
+                )
+    return sorted(set(problems))
+
+
 def _run_ids(segment: str) -> list[int]:
     return [int(match.group(1)) for match in _RUN_ID.finditer(segment)]
 
@@ -472,7 +947,7 @@ def strict_tail_count_problems(text: str, root: Path) -> list[str]:
     return sorted(set(problems))
 
 
-def wording_problems(text: str, ledger: dict[str, Any]) -> list[str]:
+def wording_problems(text: str, ledger: dict[str, Any], root: Path | None = None) -> list[str]:
     """Semantic precision problems in a report. A control, not a style rule."""
     problems: list[str] = []
     rows = red_attempts(ledger)
@@ -577,6 +1052,8 @@ def wording_problems(text: str, ledger: dict[str, Any]) -> list[str]:
                         f"the committed red ledger records run {run_id} attempt {key[1]} as `{row['conclusion']}`; "
                         "a green/success claim needs a different attempt and its own exact evidence"
                     )
+    if re.search(r"\bgit\s+diff\s+--check\b", text, re.IGNORECASE):
+        problems.extend(diff_check_problems(text, root or _REPO_ROOT))
     return sorted(set(problems))
 
 
@@ -596,6 +1073,11 @@ def self_test(ledger: dict[str, Any]) -> list[str]:
         ),
         ("wave-19 creation-time-as-observation", WAVE19_CREATION_TIME_CLAIM),
         ("wave-22 sound-procedural-integration", WAVE22_SOUND_PROCEDURAL_CLAIM),
+        ("wave-26 blanket diff-check pass", WAVE26_DIFF_CHECK_FALSE_CLAIM),
+        (
+            "wave-26 scoped false diff-check pass",
+            f"Base: `{WAVE26_BASE}`\nFinal integration head: `{WAVE26_HEAD}`\n\n{WAVE26_DIFF_CHECK_FALSE_CLAIM}",
+        ),
     ):
         if not wording_problems(text, ledger):
             failures.append(f"{name} is not refused")
@@ -631,10 +1113,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--summary", action="store_true", help="print canonical precise wording generated from committed evidence")
     parser.add_argument("--run-block", metavar="FILE", type=Path, help="print exact run wording generated from a hosted-run observation JSON record")
     parser.add_argument("--lint-report", metavar="FILE", type=Path, help="refuse imprecise or contradicted hosted-run wording in FILE")
+    parser.add_argument("--diff-check-block", nargs=2, metavar=("BASE", "HEAD"), help="print exact recomputed whitespace wording for a commit range")
+    parser.add_argument("--write-diff-check-artifact", action="store_true", help="write the pinned wave-26 diff-check observation artifacts")
+    parser.add_argument("--check-diff-check-artifact", action="store_true", help="check the pinned wave-26 diff-check observation artifacts")
     parser.add_argument("--self-test", action="store_true", help="the control refuses its labelled negatives")
     args = parser.parse_args(argv)
-    if not (args.summary or args.run_block or args.lint_report or args.self_test):
-        parser.error("one of --summary, --run-block, --lint-report, --self-test is required")
+    if not (args.summary or args.run_block or args.lint_report or args.diff_check_block or args.write_diff_check_artifact or args.check_diff_check_artifact or args.self_test):
+        parser.error("one of --summary, --run-block, --lint-report, --diff-check-block, --write/check-diff-check-artifact, --self-test is required")
     ledger = load_red_ledger(args.root)
     shape = red_ledger_problems(ledger)
     if shape:
@@ -655,6 +1140,30 @@ def main(argv: list[str] | None = None) -> int:
         except (OSError, json.JSONDecodeError, ValueError) as exc:
             print(f"integration-report-wording: REFUSING to render the run block: {exc}", file=sys.stderr)
             status = 2
+    if args.diff_check_block:
+        try:
+            base, head = args.diff_check_block
+            observed = diff_check_observation(args.root, base, head)
+            evidence = diff_check_file_evidence(args.root, observed)
+            print(diff_check_generated_wording(observed, evidence))
+        except (OSError, ValueError) as exc:
+            print(f"integration-report-wording: REFUSING to render the diff-check block: {exc}", file=sys.stderr)
+            status = 2
+    if args.write_diff_check_artifact:
+        try:
+            json_path, md_path = write_diffcheck_artifact(args.root)
+            print(f"wrote {json_path.relative_to(args.root)} and {md_path.relative_to(args.root)}")
+        except (OSError, ValueError, RuntimeError, json.JSONDecodeError) as exc:
+            print(f"integration-report-wording: REFUSING to write the diff-check artifact: {exc}", file=sys.stderr)
+            status = 2
+    if args.check_diff_check_artifact:
+        artifact_failures = diffcheck_artifact_problems(args.root)
+        if artifact_failures:
+            for line in artifact_failures:
+                print(f"integration-report-wording: REFUSING: {line}")
+            status = 1
+        else:
+            print("integration-report-wording: wave-26 diff-check artifacts are current and byte-pin scoped")
     if args.self_test:
         failures = self_test(ledger)
         if failures:
@@ -671,7 +1180,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"integration-report-wording: REFUSING: {line}")
             status = 1
         else:
-            print("integration-report-wording: no imprecise or contradicted hosted-run/strict-tail wording detected")
+            print("integration-report-wording: no imprecise or contradicted hosted-run/strict-tail/diff-check wording detected")
     return status
 
 
