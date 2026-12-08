@@ -1092,6 +1092,11 @@ _ONE_WORD_KEYS_LISTED_BEFORE_D188 = {
 # no underscore, so the lexical pin below treats them with the least-specific one-word keys; enter each
 # explicitly, with the admitting decision, rather than letting the registry admit them silently.
 _ONE_WORD_KEY_ADMISSIONS_AFTER_D188 = {
+    # D304 admitted `heavyweight` as environment-provisioning classification evidence: it says
+    # whether a declared validation dependency is heavyweight, never whether scientific content passed.
+    "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json": {
+        "heavyweight": "D304",
+    },
     "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json": {
         "a contradictory same attempt is detected": "D242",
         "each refused wording example is refused": "D242",
