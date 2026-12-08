@@ -8,17 +8,17 @@ The audited range recomputes as 33 commits, 8 merges, 95 files, 12345 insertions
 
 ## Red hosted validation posture
 
-All ten named wave-25 worker runs are faithfully carried in the red ledger as failure/cancelled rows: **yes**; none is green. The strict ledger facts match the verifier: **no**.
+All ten named wave-25 worker runs are faithfully carried in the red ledger as failure/cancelled rows: **yes**; none is green. The verifier-horizon strict-ledger observation is still preserved in the append-only ledger: **yes**. The horizon has since advanced by red-only accretion: **yes** (added runs: 48050750295).
 
-No in-progress wave-25 worker rows remain in the dated CI-runs record for the named runs.
+No in-progress wave-25 worker rows remain in the dated CI-runs record for the named runs: the horizon skew the verifier saw is resolved by accretion, with 9 dated rows now completed consistently with the ledger **yes** (absent from the dated record: 48033828604).
 
 ## Evidence accretion sufficiency
 
-The wave-24 pre-ledger artifact is byte-identical to its content-addressed name: **yes**. The final run's noncanonical log remains outside the archive under `refused-rule15`. Wave-24 citations neither held nor declared absent: **0**. This is sufficient internal evidence accounting, never green validation. Wave-25 canonical archive closure remains future debt: integration report archived **yes**, verifier report archived **yes**.
+The wave-24 pre-ledger artifact is byte-identical to its content-addressed name: **yes**. The final run's noncanonical log remains outside the archive under `refused-rule15`. Wave-24 citations neither held nor declared absent: **0**. This is sufficient internal evidence accounting, never green validation. Wave-25 report objects are now accreted byte-for-byte: integration report archived **yes**, verifier report archived **yes**, digests equal their content-addressed filenames **yes**; canonical wave-25 closure remains open close debt because **2** validate-log citations are neither held nor declared not held.
 
 ## Close-order dependency correctness
 
-The pure close-order model has 0 violations and 0 push-table errors. The held-run rehearsal is after every declared upstream record **yes** and before the pre-push audit **yes**. The owner dossier is rebound with the rehearsal and again after snapshots; no rehearsal is executed or claimed by this audit.
+The pure close-order model has 0 violations and 0 push-table errors. The held-run rehearsal is after every declared upstream record **yes** and before the pre-push audit **yes**. The owner dossier is rebound with the rehearsal and again after snapshots; no rehearsal is executed or claimed by this audit. The verifier-horizon close-audit item `B2:held-run-history-rehearsal-stale` remains open; items accreted since the horizon: B3:registered-boundary-retake-incomplete.
 
 ## Conflicting lane rejection
 
@@ -43,7 +43,7 @@ The lane preserves 23 verifier check logs byte-for-byte (18609 bytes), all diges
 - `B1:no-green-exact-head-validation-exists-or-can-exist-for-the-integrated-lineage`
 - `B2:close-execution-remains-stopped-before-post-delete-rehearsal-with-rehearsal-snapshot-debt`
 - `W25-A1:wave24-archive-completeness-is-internal-evidence-accounting-not-validation-green`
-- `W25-A2:older-ci-runs-in-progress-rows-are-horizon-skew-not-current-green-or-close-record-completion`
+- `W25-A2:dated-ci-runs-rows-are-now-completion-consistent-with-the-red-ledger-which-is-still-not-close-order-run-record-completion`
 - `W25-A3:wave25-report-and-run-evidence-are-not-yet-canonically-archive-closed`
 - `N1:wave25-410-and-verifier-377-historical-invocations-remain-unreconstructed-though-forward-commands-are-pinned`
 - `N2:full-strict-typecheck-remains-environmentally-unverified-in-both-directions`

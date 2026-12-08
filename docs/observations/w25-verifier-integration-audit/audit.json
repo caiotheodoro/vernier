@@ -1,6 +1,11 @@
 {
   "close_order_dependency_correctness": {
-    "classification": "the accepted order is dependency-correct as a pure model: the held-run retake is after all three upstream waiver/owner records and before the audit that reads it, while the owner dossier is deliberately rebound once with the rehearsal and again after dated snapshots; this procedural evidence does not execute the stale rehearsal or advance close execution",
+    "classification": "the accepted order is dependency-correct as a pure model: the held-run retake is after all three upstream waiver/owner records and before the audit that reads it, while the owner dossier is deliberately rebound once with the rehearsal and again after dated snapshots; this procedural evidence does not execute the stale rehearsal or advance close execution; the close audit now also carries B3:registered-boundary-retake-incomplete in addition to the verifier-horizon item \u2014 debt visibility accreted since the horizon, not a contradiction of the verifier's close facts and not rehearsal execution",
+    "close_audit_horizon_item_still_open": true,
+    "close_audit_items_accreted_since_horizon": [
+      "B3:registered-boundary-retake-incomplete"
+    ],
+    "close_audit_open_item_at_verifier_horizon": "B2:held-run-history-rehearsal-stale",
     "close_audit_open_items": [
       "B2:held-run-history-rehearsal-stale",
       "B3:registered-boundary-retake-incomplete"
@@ -14,7 +19,7 @@
     ],
     "heldrun_no_retake_claim_boundary_present": true,
     "input_next_required_phase": "post-delete-rehearsal",
-    "matches_verifier_close_facts": false,
+    "matches_verifier_close_facts": true,
     "owner_dossier_also_has_post_snapshot_phase": true,
     "owner_dossier_retaken_with_rehearsal": true,
     "positions": {
@@ -122,8 +127,84 @@
     "all_ten_worker_runs_in_red_ledger": true,
     "any_worker_run_green": false,
     "ci_runs_record_observed_at": "2026-12-08T12:47:23Z",
-    "classification": "all ten named wave-25 worker validations are red or cancelled in the later strict ledger, so none is hosted-green evidence; two in-progress rows in the older dated CI-runs record are horizon skew superseded by that ledger, not contradictory current status and not close-order run-record completion",
+    "classification": "all ten named wave-25 worker validations are red or cancelled in the later strict ledger, so none is hosted-green evidence; the in-progress horizon skew the verifier saw in the older dated CI-runs record has since been resolved by accretion: the record now carries the worker runs as completed with the same failure/cancelled conclusions as the strict ledger, which is evidence accretion rather than horizon skew, not contradictory current status and not close-order run-record completion; the strict-ledger horizon has since lawfully advanced by red-only accretion (runs 48050750295 added with non-green conclusions), which is further red evidence preserved rather than a contradiction of the verifier horizon",
     "dated_ci_record_rows_superseded_by_later_red_ledger": [],
+    "dated_ci_record_wave25_completion_rows": [
+      {
+        "branch": "hillclimb/w25/vernier-runbook-rehearsal-closeorder-conditional",
+        "completed_consistent_with_ledger": true,
+        "conclusion": "failure",
+        "ledger_conclusion": "failure",
+        "run_id": 48029939878,
+        "status": "completed"
+      },
+      {
+        "branch": "hillclimb/w25/vernier-redartifact-48016553768-archive-accretion",
+        "completed_consistent_with_ledger": true,
+        "conclusion": "failure",
+        "ledger_conclusion": "failure",
+        "run_id": 48032109432,
+        "status": "completed"
+      },
+      {
+        "branch": "hillclimb/w25/vernier-space-publishplan-bytepin-environmentdrift-repair",
+        "completed_consistent_with_ledger": true,
+        "conclusion": "cancelled",
+        "ledger_conclusion": "cancelled",
+        "run_id": 48032364451,
+        "status": "completed"
+      },
+      {
+        "branch": "hillclimb/w25/vernier-HEAVY_ALLOWED-postdelete-rehearsal-currentcontent-retake",
+        "completed_consistent_with_ledger": true,
+        "conclusion": "failure",
+        "ledger_conclusion": "failure",
+        "run_id": 48033924029,
+        "status": "completed"
+      },
+      {
+        "branch": "hillclimb/w25/vernier-focusedcommand-mirror-alternates-hygiene",
+        "completed_consistent_with_ledger": true,
+        "conclusion": "failure",
+        "ledger_conclusion": "failure",
+        "run_id": 48034135756,
+        "status": "completed"
+      },
+      {
+        "branch": "hillclimb/w25/vernier-finalrun-48022881658-completion-ledger-endgame",
+        "completed_consistent_with_ledger": true,
+        "conclusion": "failure",
+        "ledger_conclusion": "failure",
+        "run_id": 48034662097,
+        "status": "completed"
+      },
+      {
+        "branch": "hillclimb/w25/vernier-adversarial-w24-verifier-integration-audit",
+        "completed_consistent_with_ledger": true,
+        "conclusion": "failure",
+        "ledger_conclusion": "failure",
+        "run_id": 48035060925,
+        "status": "completed"
+      },
+      {
+        "branch": "hillclimb/w25/vernier-wave24-redtest-18failure-triage-repair",
+        "completed_consistent_with_ledger": true,
+        "conclusion": "failure",
+        "ledger_conclusion": "failure",
+        "run_id": 48035780718,
+        "status": "completed"
+      },
+      {
+        "branch": "hillclimb/w25/vernier-heldrun-ownerpacket-inhistory-rehearsal-repair",
+        "completed_consistent_with_ledger": true,
+        "conclusion": "failure",
+        "ledger_conclusion": "failure",
+        "run_id": 48038376107,
+        "status": "completed"
+      }
+    ],
+    "dated_ci_record_wave25_rows_completed_consistent_with_ledger": true,
+    "dated_ci_record_wave25_rows_present": 9,
     "integrated_final_head_run_present_in_ledger": true,
     "latest_observation": {
       "observed_at": "2026-12-08T12:54:27Z",
@@ -135,7 +216,11 @@
       "taken_at_commit": "b50feef2a9161e6f191cc1a16016099d9b25e297",
       "unfinished": []
     },
-    "matches_verifier_strict_red_facts": false,
+    "matches_verifier_strict_red_facts": true,
+    "post_horizon_added_run_ids": [
+      48050750295
+    ],
+    "post_horizon_additions_all_red": true,
     "runs": [
       {
         "branch": "hillclimb/w25/vernier-space-publishplan-bytepin-environmentdrift-repair",
@@ -277,6 +362,11 @@
         "ledger_head": "39bcbc5bd2dd98da1b6a827f9ec09a29ffcff86d",
         "run_id": 48035780718
       }
+    ],
+    "strict_red_horizon_advanced_since_verifier": true,
+    "verifier_horizon_observation_preserved_in_ledger": true,
+    "wave25_worker_runs_absent_from_dated_record": [
+      48033828604
     ]
   },
   "input": {
@@ -385,7 +475,7 @@
     "B1:no-green-exact-head-validation-exists-or-can-exist-for-the-integrated-lineage",
     "B2:close-execution-remains-stopped-before-post-delete-rehearsal-with-rehearsal-snapshot-debt",
     "W25-A1:wave24-archive-completeness-is-internal-evidence-accounting-not-validation-green",
-    "W25-A2:older-ci-runs-in-progress-rows-are-horizon-skew-not-current-green-or-close-record-completion",
+    "W25-A2:dated-ci-runs-rows-are-now-completion-consistent-with-the-red-ledger-which-is-still-not-close-order-run-record-completion",
     "W25-A3:wave25-report-and-run-evidence-are-not-yet-canonically-archive-closed",
     "N1:wave25-410-and-verifier-377-historical-invocations-remain-unreconstructed-though-forward-commands-are-pinned",
     "N2:full-strict-typecheck-remains-environmentally-unverified-in-both-directions",
@@ -475,7 +565,7 @@
     }
   ],
   "wave24_evidence_accretion_sufficiency": {
-    "classification": "wave-24 accretion is sufficient under the archive's rules because the served pre-ledger zip is byte-exact, the final noncanonical log is refused rather than laundered, and wave-24 citations resolve; it remains internal evidence accounting, not green validation, and wave-25 report/log accretion is future close debt rather than a wave-25 integration defect",
+    "classification": "wave-24 accretion is sufficient under the archive's rules because the served pre-ledger zip is byte-exact, the final noncanonical log is refused rather than laundered, and wave-24 citations resolve; it remains internal evidence accounting, not green validation; the wave-25 integration and verifier report objects have since been accreted into the archive byte-for-byte, while canonical wave-25 closure stays open because validate-log citations are neither held nor declared not held \u2014 remaining close debt, not a wave-25 integration defect",
     "complete_enough_for_wave24_accounting": true,
     "final_run_artifact_outcome": "refused-rule15",
     "final_run_noncanonical_log_not_archived": true,
@@ -485,8 +575,12 @@
     "wave24_citation_rows": 1,
     "wave24_citations_neither_held_nor_declared_not_held": 0,
     "wave24_validate_log_artifact_backings": 2,
+    "wave25_canonical_archive_closure_still_open": true,
     "wave25_integration_report_archived": true,
     "wave25_report_accretion_due_now": false,
+    "wave25_report_object_digests_equal_filenames": true,
+    "wave25_report_objects_accreted_since_audit": true,
+    "wave25_validate_log_citations_neither_held_nor_declared_not_held": 2,
     "wave25_verifier_report_archived": true
   }
 }
