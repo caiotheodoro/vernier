@@ -1,0 +1,1129 @@
+validation-log-v2 start=2026-12-08T19:10:59Z head=335be59ba544cb9c45f2e16392dc7420baa22ea0 python=Python 3.11.18 python_executable=/home/ubuntu/repos/w26-shared-work/vernier-HEAVY_ALLOWED-postdelete-environment-torch-rehearsal/.venv/bin/python3 cwd=/tmp/vernier-waiver-removal-nmt5bqd2/work worktree=clean command=make -k validate
+python3 scripts/privacy_gate.py
+privacy-gate: note: docs/private/ is absent here: the content-leak check had nothing to compare
+privacy-gate: docs/private/ is ignored, untracked and unstageable; see notes above for what was not checked.
+python3 scripts/secret_scan.py
+secret-scan: 1117 tracked text files scanned against 11 rules.
+secret-scan: no credential-shaped string found.
+python3 scripts/check_frozen.py
+check-frozen: 25 frozen files match docs/FROZEN.sha256.
+python3 scripts/build_release.py --check-frozen
+frozen inputs: 21 files equal release/FROZEN-INPUTS.sha256
+python3 scripts/check_ci_workflow.py
+check-ci-workflow: .github/workflows/ci.yml triggers on push, pull_request, workflow_dispatch; 11 named branches start a run on push; 16 required steps present, in order, none skippable or non-fatal.
+python3 scripts/check_ci_observations.py
+check-ci-observations: run 46551917799 on e2ad2bdb0324: recorded conclusion success; runner CPU AMD EPYC 9V74 80-Core Processor; artifact digests 84 of 84 match
+check-ci-observations: run 46579251759 on a6693f4818f8: recorded conclusion success; runner CPU AMD EPYC 9V45 96-Core Processor; artifact digests 85 of 85 match
+check-ci-observations: run 46611510692 on fdcdbc8366c0: recorded conclusion success; runner CPU Intel(R) Xeon(R) 6975P-C; artifact digests 87 of 87 match
+check-ci-observations: HELD run 46605091535 on 49975583f786: recorded conclusion success; runner CPU AMD EPYC 7763 64-Core Processor; artifact digests 88 of 88 match
+check-ci-observations: log excerpt of run 46609274616, job validate, on e750efb67683: recorded conclusion failure; 30 line(s), digest as recorded
+check-ci-observations: FEATURE_ABS_TOL = 0.0005; largest committed measurement 7.677e-05 (7 value(s), largest in docs/observations/ci-runs/46611510692/dinov2-reextraction.json); ratio 6.51, held to 5-10x; 3 machines on file differ by 1.47x
+check-ci-observations: PROBA_ABS_TOL = 0.0002; largest committed measurement 2.081e-05 (16 value(s), largest in docs/observations/ci-runs/46611510692/dinov2-reextraction.json#h6_a8_predictions.holdout); ratio 9.61, held to 5-10x; 3 machines on file differ by 1.75x
+check-ci-observations: REPLAY_ABS_TOL = 1e-09; largest committed measurement 2.887e-15 (24 value(s), largest in docs/observations/ci-runs/46551917799/dinov2-reextraction.json#h6_a8_predictions.holdout); ratio 3.46e+05, held above 10000x
+check-ci-observations: HELD, not admitted (run 46605091535; D164): with it the rule refuses. FEATURE_ABS_TOL: the 4 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry
+check-ci-observations: the committed CI reports agree with docs/CI-RUNS.json, with their commits and with the tolerances set from them.
+check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164).
+python3 scripts/ci_runs_status.py --check
+ci-runs-status: the record predates an integration, and the handoff says so
+python3 scripts/evidence_archive.py --check
+check-evidence-archive: wave 10 independent verifier report (22a1a1b739bb) about e45674f648fa: 7 run(s) named, 7 with an observation in the archive
+check-evidence-archive: wave 10 integration report (3f67b4791246) about e45674f648fa: 7 run(s) named, 7 with an observation in the archive
+check-evidence-archive: wave 11 independent verifier report (6ee239e204c6) about 6ebe5cc6d771: 3 run(s) named, 3 with an observation in the archive
+check-evidence-archive: wave 11 integration report (b4992a612ba1) about 6ebe5cc6d771: 0 run(s) named, 0 with an observation in the archive
+check-evidence-archive: wave 12 independent verifier report (becd66c7becd) about 617f0d53954f: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 12 integration report (82848977f1ab) about 617f0d53954f: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 13 independent verifier report (32b1c0f880fa) about 0cff5563cca6: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 13 integration report (e2337d29279f) about 0cff5563cca6: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 14 independent verifier report (447453fc75ab) about 95d95b8b4c1b: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 14 integration report (34cb66e26a9b) about 95d95b8b4c1b: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 15 independent verifier report (2f001234ef6d) about 490041b0b7aa: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 15 integration report (b10e57f50ee9) about 490041b0b7aa: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 16 independent verifier report (79dd99369dd2) about e2aeade1dd32: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 16 integration report (bb9522310932) about e2aeade1dd32: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 17 independent verifier report (f45566b72fad) about a3fe20ab6b7a: 1 run(s) named, 1 with an observation in the archive
+check-evidence-archive: wave 17 integration report (a62de140523a) about a3fe20ab6b7a: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 18 independent verifier report (eed98f2275f3) about aabe389e4964: 1 run(s) named, 1 with an observation in the archive
+check-evidence-archive: wave 18 integration report (c46bda183bac) about aabe389e4964: 6 run(s) named, 6 with an observation in the archive
+check-evidence-archive: wave 19 independent verifier report (22c007ae2475) about 7f300c3aa5ce: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 19 integration report (48e2c8eddc67) about 7f300c3aa5ce: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 20 independent verifier report (2da171197b1b) about 8104946be5b9: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 20 integration report (2629c4a5641c) about 8104946be5b9: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 21 independent verifier report (0dcd6c50b487) about 57f460fb3a80: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 21 integration report (59f8ab186397) about 57f460fb3a80: 3 run(s) named, 3 with an observation in the archive
+check-evidence-archive: wave 22 independent verifier report (0a8050b16b4b) about 186e405d145f: 3 run(s) named, 3 with an observation in the archive
+check-evidence-archive: wave 22 integration report (dfe8deb1a35f) about 186e405d145f: 3 run(s) named, 3 with an observation in the archive
+check-evidence-archive: wave 23 independent verifier report (a5a78bf21bb9) about 3c3e7ecb1538: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 23 integration report (2b0529cea72c) about 3c3e7ecb1538: 1 run(s) named, 1 with an observation in the archive
+check-evidence-archive: wave 24 independent verifier report (f76c3f85bcaf) about e4e4588b8c37: 3 run(s) named, 3 with an observation in the archive
+check-evidence-archive: wave 24 integration report (c8b6ddeb765a) about e4e4588b8c37: 11 run(s) named, 11 with an observation in the archive
+check-evidence-archive: wave 25 independent verifier report (01d057edefdf) about b4f11d827b61: 1 run(s) named, 1 with an observation in the archive
+check-evidence-archive: wave 25 integration report (f55996ecc7e8) about b4f11d827b61: 12 run(s) named, 12 with an observation in the archive
+check-evidence-archive: wave 4 independent verifier report (00afc84f00c8) about a6693f4818f8: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 5 independent verifier report (c906419f3ba1) about fdcdbc8366c0: 9 run(s) named, 9 with an observation in the archive
+check-evidence-archive: wave 5 integration report (b73bede91b49) about fdcdbc8366c0: 21 run(s) named, 21 with an observation in the archive
+check-evidence-archive: wave 6 independent verifier report (6dee0bc96fcd) about c96135c127d0: 6 run(s) named, 6 with an observation in the archive
+check-evidence-archive: wave 6 integration report (edd1b789545d) about c96135c127d0: 11 run(s) named, 11 with an observation in the archive
+check-evidence-archive: wave 7 independent verifier report (56ca49616bae) about 72dfe94372da: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 7 integration report (bca7aa0ed2f1) about 72dfe94372da: 6 run(s) named, 6 with an observation in the archive
+check-evidence-archive: wave 8 independent verifier report (a5ac974c0e1a) about 7a4da8d5ff00: 3 run(s) named, 3 with an observation in the archive
+check-evidence-archive: wave 8 integration report (7878119dec0a) about 7a4da8d5ff00: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 9 independent verifier report (5ef6fe094119) about d649a6cbc911: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 9 integration report (c259708a88f4) about d649a6cbc911: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: the handoff says where the archive stands: predates an integration
+check-evidence-archive: the newest integration this tree is of is wave 25 (docs/CI-RUNS.json records its runs; docs/CI-RUNS.json was taken on it); waves 5 to 24 are closed in the archive
+check-evidence-archive: wave 4 has no integration report in the archive
+check-evidence-archive: wave 4: record open: no integration report; runs on its commit: 46579251759 completed / success
+check-evidence-archive: wave 5: record closed; runs on its commit: 46611510692 completed / success
+check-evidence-archive: wave 6: record closed; runs on its commit: 46649749234 completed / failure
+check-evidence-archive: wave 7: record closed; runs on its commit: 46823591312 completed / success
+check-evidence-archive: wave 8: record closed; runs on its commit: 46870554235 completed / success, 46890228866 completed / success
+check-evidence-archive: wave 9: record closed; runs on its commit: 46941354201 completed / success
+check-evidence-archive: wave 10: record closed; runs on its commit: 47021550147 completed / success
+check-evidence-archive: wave 11: record closed; runs on its commit: 47043914618 completed / failure
+check-evidence-archive: wave 12: record closed; runs on its commit: 47138937184 completed / success
+check-evidence-archive: wave 13: record closed; runs on its commit: 47227615101 completed / failure
+check-evidence-archive: wave 14: record closed; runs on its commit: 47331056123 completed / success
+check-evidence-archive: wave 15: record closed; runs on its commit: 47548913490 completed / failure
+check-evidence-archive: wave 16: record closed; runs on its commit: 47571313754 completed / failure
+check-evidence-archive: wave 17: record closed; runs on its commit: 47604959066 completed / failure
+check-evidence-archive: wave 18: record closed; runs on its commit: 47645210443 completed / failure
+check-evidence-archive: wave 19: record closed; runs on its commit: 47658619664 completed / failure, 47676804292 completed / failure
+check-evidence-archive: wave 20: record closed; runs on its commit: 47685294283 completed / failure
+check-evidence-archive: wave 21: record closed; runs on its commit: 47716097675 completed / failure
+check-evidence-archive: wave 22: record closed; runs on its commit: 47742503708 completed / failure
+check-evidence-archive: wave 23: record closed; runs on its commit: 47786159957 completed / failure
+check-evidence-archive: wave 24: record closed; runs on its commit: 48022881658 completed / failure
+check-evidence-archive: wave 25: record open: no finished run on the commit it is about is observed; runs on its commit: none observed
+check-evidence-archive: 35 report line(s) call a run unfinished; 9 observed run(s) on a report's commit are not named by it; 30 settlement(s)
+check-evidence-archive: 239 object(s): 43 report(s), 104 run observation(s), 81 cited file(s), 11 hosted validation-log artifact(s)
+check-evidence-archive: 2 cited file(s) are whole hosted logs with the digest GitHub served; 9 citation(s) declared not held
+check-evidence-archive: 10 validation/orchestrator log(s) are legacy evidence without the v2 envelope; exempt by digest, not upgraded
+check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects.
+python3 scripts/check_release_hygiene.py
+release-hygiene: 1131 tracked files, 72184234 bytes; release trees present: none.
+release-hygiene: nothing oversized, ignored-but-tracked, credential-named or image-bearing.
+python3 -m pytest
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.3, pluggy-1.6.0
+rootdir: /tmp/vernier-waiver-removal-nmt5bqd2/work
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.15.0
+collected 4210 items
+
+tests/agreement/test_core.py ..................                          [  0%]
+tests/agreement/test_dependence.py ....                                  [  0%]
+tests/calibration/test_init.py ..................                        [  0%]
+tests/distil/test_cascade.py ..............                              [  1%]
+tests/distil/test_linear_probe.py ..........                             [  1%]
+tests/estimation/test_agreement_ci.py ........                           [  1%]
+tests/estimation/test_bootstrap.py .........                             [  1%]
+tests/estimation/test_disparity.py ......                                [  2%]
+tests/estimation/test_ppi.py ............                                [  2%]
+tests/test_availability_zenodo_probe.py .....................            [  2%]
+tests/test_boundary_adoption_package.py F.............F..F.              [  3%]
+tests/test_boundary_survivor_prototypes.py F.......                      [  3%]
+tests/test_build_corpus_manifest.py .....                                [  3%]
+tests/test_build_paper_source.py .................                       [  4%]
+tests/test_build_release.py ......................                       [  4%]
+tests/test_card.py ............                                          [  4%]
+tests/test_check_corpus_manifest.py .....                                [  4%]
+tests/test_check_eval_parquets.py .......                                [  5%]
+tests/test_check_judge_independence_wording.py ......................... [  5%]
+............................................                             [  6%]
+tests/test_check_label_rules.py .....                                    [  6%]
+tests/test_check_prose_figures.py ..........                             [  7%]
+tests/test_check_release_metadata.py F........................           [  7%]
+tests/test_check_reproduction.py ...........                             [  7%]
+tests/test_check_stale_prose.py ...........                              [  8%]
+tests/test_ci_coverage.py .............................................. [  9%]
+........................................................................ [ 11%]
+........                                                                 [ 11%]
+tests/test_ci_held_owner_packet.py F....................F.......F...F.FF [ 12%]
+FF..                                                                     [ 12%]
+tests/test_ci_indexing_lag.py ......................                     [ 12%]
+tests/test_ci_observations.py .......................................... [ 13%]
+......                                                                   [ 13%]
+tests/test_ci_record_close.py .......................................... [ 14%]
+..................                                                       [ 15%]
+tests/test_ci_red_asked_again.py ....................................... [ 16%]
+...................                                                      [ 16%]
+tests/test_ci_red_completeness.py ...................................    [ 17%]
+tests/test_ci_red_history.py ...............................             [ 18%]
+tests/test_ci_red_w13_runs.py .......................................... [ 19%]
+.....                                                                    [ 19%]
+tests/test_ci_runs_carry_forward.py .................                    [ 19%]
+tests/test_ci_runs_status.py ................                            [ 20%]
+tests/test_clone_mirror_provenance.py ........................           [ 20%]
+tests/test_close_automation.py ...........................               [ 21%]
+tests/test_close_chain.py .............................................. [ 22%]
+ss...........                                                            [ 22%]
+tests/test_close_chain_rehearsal.py ...                                  [ 22%]
+tests/test_close_endgame.py .................                            [ 23%]
+tests/test_close_head_settlement_rehearsal.py ....                       [ 23%]
+tests/test_close_integration_checklist.py .............................. [ 24%]
+.....................                                                    [ 24%]
+tests/test_close_restart.py ..........                                   [ 24%]
+tests/test_close_runs.py ............................................... [ 25%]
+...................                                                      [ 26%]
+tests/test_close_verifier_adversarial_audit.py .........FF........       [ 26%]
+tests/test_cluster_posthoc.py ................                           [ 27%]
+tests/test_coverage_accounting.py ......................                 [ 27%]
+tests/test_d186_counts_against_the_survivors_record.py ..                [ 27%]
+tests/test_decision_date_provenance.py .....                             [ 27%]
+tests/test_decision_entry_3fb352e_assertion_repair.py ..                 [ 27%]
+tests/test_deff_interval_calibration_posthoc.py .......................  [ 28%]
+tests/test_deff_interval_freshness.py .................................. [ 29%]
+...                                                                      [ 29%]
+tests/test_deff_jackknife_coverage_posthoc.py .......................    [ 29%]
+tests/test_deterministic_drift_evidence.py ...........                   [ 30%]
+tests/test_dinov2_owner_decision.py ..........................           [ 30%]
+tests/test_dinov2_reextraction.py ..............................         [ 31%]
+tests/test_dinov2_spread_rootcause.py ....                               [ 31%]
+tests/test_dinov2_tolerances.py ...........................              [ 32%]
+tests/test_distill_rung1.py .........                                    [ 32%]
+tests/test_draw_all_samples.py ...                                       [ 32%]
+tests/test_e2_replication.py ........                                    [ 32%]
+tests/test_e2_replication_checkpoint.py ........                         [ 32%]
+tests/test_e2_replication_resume.py ....                                 [ 32%]
+tests/test_e5_prompt_sweep.py ......                                     [ 33%]
+tests/test_e5_prompt_sweep_checkpoint.py ......                          [ 33%]
+tests/test_emit_card.py ......................                           [ 33%]
+tests/test_evidence_archive.py ......................................... [ 34%]
+.........                                                                [ 34%]
+tests/test_evidence_archive_completeness.py ......................       [ 35%]
+tests/test_export_hf_dataset.py .......                                  [ 35%]
+tests/test_export_paper_tables.py ...................................... [ 36%]
+...................s...s                                                 [ 37%]
+tests/test_export_space_data.py .................................        [ 37%]
+tests/test_export_space_thumbnails.py ..............                     [ 38%]
+tests/test_finalrun_48022881658_completion_ledger.py .................   [ 38%]
+tests/test_focused_pytest_command_manifest.py ..........                 [ 38%]
+tests/test_fuzz_registered_boundaries.py F............................F. [ 39%]
+..F...                                                                   [ 39%]
+tests/test_generate_rung1_labels.py ...                                  [ 39%]
+tests/test_h2_design_effect.py ..........                                [ 40%]
+tests/test_h6_all_labels_posthoc.py .................                    [ 40%]
+tests/test_h6_negative_diagnostics.py ..............                     [ 40%]
+tests/test_h6_posthoc_audit.py .................                         [ 41%]
+tests/test_heavyweight_environment_contract.py ..............            [ 41%]
+tests/test_held_run_report_wording.py .................                  [ 41%]
+tests/test_heldrun_rehearsal_execution_readiness.py ...............      [ 42%]
+tests/test_hf_dry_run.py .....................s..                        [ 42%]
+tests/test_hf_operator.py ................................               [ 43%]
+tests/test_hf_plan_continuity.py ....................                    [ 44%]
+tests/test_hf_publish.py .............F..................s               [ 44%]
+tests/test_hf_rebuild_package.py ......s........                         [ 45%]
+tests/test_history_waiver_cleanup.py .........s..s....s                  [ 45%]
+tests/test_history_waiver_followup.py ..............ss.......s.........s [ 46%]
+.                                                                        [ 46%]
+tests/test_history_waiver_owner.py .sssss.ss.......s.                    [ 46%]
+tests/test_human_labels_cli.py ...............................           [ 47%]
+tests/test_integration_composition_report.py ...........                 [ 47%]
+tests/test_integration_report_finalization.py ........                   [ 48%]
+tests/test_integration_report_wording.py ............................... [ 48%]
+...                                                                      [ 48%]
+tests/test_inter_rater_v2.py ................................            [ 49%]
+tests/test_inter_rater_v2_blinding.py ........................           [ 50%]
+tests/test_judge_concurrency.py ....                                     [ 50%]
+tests/test_judge_error_dependence_posthoc.py ........................... [ 50%]
+...........                                                              [ 51%]
+tests/test_judge_gold_sets.py ...                                        [ 51%]
+tests/test_judge_responses_io.py ......                                  [ 51%]
+tests/test_judge_test_retest.py ...                                      [ 51%]
+tests/test_judges_base.py ..........................                     [ 52%]
+tests/test_judges_prompts.py ........................                    [ 52%]
+tests/test_judges_qwen3vl.py .....................                       [ 53%]
+tests/test_labels_store.py ........                                      [ 53%]
+tests/test_labels_tool.py ............                                   [ 53%]
+tests/test_margin_analysis.py .......                                    [ 53%]
+tests/test_mirror_ref_repair.py .........                                [ 54%]
+tests/test_models.py ............................................        [ 55%]
+tests/test_net_overcall_posthoc.py ...............                       [ 55%]
+tests/test_owner_decision_dossier.py .............                       [ 55%]
+tests/test_owner_publication_cascade.py ..............                   [ 56%]
+tests/test_paper_eye_read_wording.py ..........                          [ 56%]
+tests/test_paper_limitations_disclosure.py ..............                [ 56%]
+tests/test_paper_person_read_owner_packet.py .............               [ 56%]
+tests/test_paper_rc_reconcile.py ........................                [ 57%]
+tests/test_paper_read_accounts.py ...................................... [ 58%]
+.......................                                                  [ 59%]
+tests/test_paper_read_coverage.py ................                       [ 59%]
+tests/test_paper_read_debt.py ............                               [ 59%]
+tests/test_paper_release_candidate.py .................................. [ 60%]
+........                                                                 [ 60%]
+tests/test_paper_review_sensitivity_wording.py ......                    [ 60%]
+tests/test_post_delete_cascade.py ........                               [ 60%]
+tests/test_postdelete_execution_readiness.py ........................... [ 61%]
+...........                                                              [ 61%]
+tests/test_postdelete_negative_evidence.py ..............                [ 62%]
+tests/test_posthoc_companion.py ..................................       [ 63%]
+tests/test_postrepair_snapshot_rehearsal.py .......                      [ 63%]
+tests/test_power_simulation.py .........                                 [ 63%]
+tests/test_ppi_coverage_posthoc.py .......................               [ 63%]
+tests/test_ppi_coverage_profile_posthoc.py .................             [ 64%]
+tests/test_ppi_coverage_surface_posthoc.py ....................          [ 64%]
+tests/test_ppi_surface_crossmachine.py ............                      [ 65%]
+tests/test_ppi_surface_independence.py .........................         [ 65%]
+tests/test_privacy_ci_gates.py ......................................... [ 66%]
+...........................                                              [ 67%]
+tests/test_privacy_close_attacks.py ..s...........................       [ 68%]
+tests/test_privacy_close_order.py ..........................             [ 68%]
+tests/test_privacy_close_order_red.py ..............                     [ 69%]
+tests/test_privacy_compare.py .........................................  [ 69%]
+tests/test_privacy_comparison_path.py .......                            [ 70%]
+tests/test_privacy_receipt.py .......................................... [ 71%]
+.....................                                                    [ 71%]
+tests/test_prose_gate_mutations.py ..................................... [ 72%]
+................................................                         [ 73%]
+tests/test_published_labels.py ........                                  [ 73%]
+tests/test_r2_adjudication.py ................                           [ 74%]
+tests/test_r2_audit.py ..............................................    [ 75%]
+tests/test_r2_conflicts.py .....................                         [ 75%]
+tests/test_r2_execution_readiness.py .........                           [ 76%]
+tests/test_r2_power.py .........                                         [ 76%]
+tests/test_r2_power_interval_rederive.py ............................... [ 76%]
+............................                                             [ 77%]
+tests/test_r2_power_rederive.py ....................                     [ 78%]
+tests/test_r2_preflight.py ..........................                    [ 78%]
+tests/test_r2_rehearsal.py ...............                               [ 79%]
+tests/test_r2_ternary_tolerance_third_route.py ....                      [ 79%]
+tests/test_rater_review_sensitivity_posthoc.py ................          [ 79%]
+tests/test_reconcile_worker_branch.py ................                   [ 79%]
+tests/test_red_run_evidence_rehearsal.py .......                         [ 80%]
+tests/test_registered_boundaries.py .................................... [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+...........................................F.                            [ 85%]
+tests/test_render_coverage_caveat.py ..................................  [ 86%]
+tests/test_replay_scope_provenance.py ...........                        [ 86%]
+tests/test_review_labels_cli.py .........                                [ 86%]
+tests/test_rubric_pilot_check.py ......                                  [ 86%]
+tests/test_runbook_closeorder_conditional.py .....                       [ 87%]
+tests/test_sampling_corpus_frames.py ............                        [ 87%]
+tests/test_sampling_draw.py ....................................         [ 88%]
+tests/test_sampling_membership.py ......                                 [ 88%]
+tests/test_sampling_revisions.py .......                                 [ 88%]
+tests/test_settlement_plan.py ....                                       [ 88%]
+tests/test_snapshot_claims.py .......................................... [ 89%]
+                                                                         [ 89%]
+tests/test_snapshot_fixed_point.py ........                              [ 89%]
+tests/test_snapshot_freshness.py FF..........................            [ 90%]
+tests/test_snapshot_rootcause.py ...............ss......                 [ 90%]
+tests/test_uncertainty_sensitivity.py ..........................         [ 91%]
+tests/test_v21_bugfixes.py ........................                      [ 92%]
+tests/test_v2_r2_cli.py ................................................ [ 93%]
+....                                                                     [ 93%]
+tests/test_validation_log_hosted_artifact.py .....F.                     [ 93%]
+tests/test_validation_log_provenance.py ......................           [ 94%]
+tests/test_w14_validation_provenance.py ......                           [ 94%]
+tests/test_w16_red_runs_evidence_rehearsal.py ........                   [ 94%]
+tests/test_w17_red_run_ledgering_rehearsal.py ........                   [ 94%]
+tests/test_w20_integration_audit.py .F.F............F.                   [ 95%]
+tests/test_w21_integration_audit.py ..F.......                           [ 95%]
+tests/test_w21_integration_report_finalization.py .......                [ 95%]
+tests/test_w21_interruption_evidence.py ...                              [ 95%]
+tests/test_w22_integration_report_finalization.py ...........            [ 95%]
+tests/test_w23_verifier_integration_audit.py ....FF..F                   [ 95%]
+tests/test_w24_verifier_integration_audit.py ...FF....                   [ 96%]
+tests/test_w25_verifier_integration_audit.py ...FFF.....                 [ 96%]
+tests/test_waiver_equality_rule_analysis.py ............................ [ 97%]
+..........                                                               [ 97%]
+tests/test_waiver_owner_decision_package.py ................             [ 97%]
+tests/test_waiver_rehearsal_baseline.py ....                             [ 97%]
+tests/test_waiver_rehearsal_chain.py .....................               [ 98%]
+tests/test_waiver_rule_baseline.py ............................          [ 98%]
+tests/test_waiver_rule_decision.py .....................                 [ 99%]
+tests/test_wave25run_48050750295_harvest.py .............                [ 99%]
+tests/test_wave4_analysis.py .........                                   [100%]
+
+=================================== FAILURES ===================================
+_ test_the_record_is_of_this_gate_these_candidates_these_reports_and_these_lists _
+
+report = {'adopted': 'nothing', 'attack_outcomes': {'adoption-declaration-attack': [{'expectation': 'met', 'expected': 'refused...fc487476d60361e6bed3679fa79ccfcf1dbf956061b49ed'}, 'decision': "the owner's package on D186's candidate refusals", ...}
+
+    def test_the_record_is_of_this_gate_these_candidates_these_reports_and_these_lists(report: dict[str, Any]) -> None:
+        hint = "run `make registered-boundary-adoption`"
+>       assert report["gate_sha256"] == _sha(package.GATE), hint
+E       AssertionError: run `make registered-boundary-adoption`
+E       assert '332de56d00de...d1b7f0bcc016b' == 'a6df745ad7a3...e857902768644'
+E         
+E         - a6df745ad7a365e89e066cebfa238b1984df907b24cd4f82fffe857902768644
+E         + 332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b
+
+tests/test_boundary_adoption_package.py:45: AssertionError
+_ test_the_provenance_record_is_the_committed_entry_beside_the_current_record __
+
+report = {'adopted': 'nothing', 'attack_outcomes': {'adoption-declaration-attack': [{'expectation': 'met', 'expected': 'refused...fc487476d60361e6bed3679fa79ccfcf1dbf956061b49ed'}, 'decision': "the owner's package on D186's candidate refusals", ...}
+
+    def test_the_provenance_record_is_the_committed_entry_beside_the_current_record(report: dict[str, Any]) -> None:
+        provenance = package.build_provenance(_ROOT, report)
+>       assert (_ROOT / package.PROVENANCE_JSON).read_text() == package.render_provenance_json(provenance), "run `make registered-boundary-adoption-provenance`"
+E       AssertionError: run `make registered-boundary-adoption-provenance`
+E       assert '{\n  "adopte... state."\n}\n' == '{\n  "adopte... state."\n}\n'
+E         
+E         Skipping 1533 identical leading characters in diff, use -v to show
+E         Skipping 4925 identical trailing characters in diff, use -v to show
+E         - lation": "differs",
+E         ?           ^^^^ -
+E         + lation": "matches",
+E         ?           ^^^^^...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests/test_boundary_adoption_package.py:280: AssertionError
+___ test_the_provenance_control_surfaces_input_and_wording_drift_in_scratch ____
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-878/test_the_provenance_control_su0')
+report = {'adopted': 'nothing', 'attack_outcomes': {'adoption-declaration-attack': [{'expectation': 'met', 'expected': 'refused...fc487476d60361e6bed3679fa79ccfcf1dbf956061b49ed'}, 'decision': "the owner's package on D186's candidate refusals", ...}
+
+    def test_the_provenance_control_surfaces_input_and_wording_drift_in_scratch(tmp_path: Path, report: dict[str, Any]) -> None:
+        """A scratch negative control: rewriting history or moving an adoption input changes the generated provenance."""
+        inputs = (
+            package.SELF, package.GATE, "scripts/fuzz_registered_boundaries.py", fuzz.REPORT_JSON,
+            proto.SELF, proto.REPORT_JSON, package.ATTACKS, package.REPORT_JSON, package.REPORT_MD, "docs/DECISIONS.md",
+        )
+        for rel in inputs:
+            (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+            (tmp_path / rel).write_bytes((_ROOT / rel).read_bytes())
+        base = package.build_provenance(tmp_path, report)
+>       assert {row["relation"] for row in base["adoption_surface"]["input_digests"].values()} == {"matches"}
+E       AssertionError: assert {'differs', 'matches'} == {'matches'}
+E         
+E         Extra items in the left set:
+E         'differs'
+E         Use -v to get more diff
+
+tests/test_boundary_adoption_package.py:325: AssertionError
+_ test_the_report_is_of_this_gate_this_fuzz_report_these_candidates_and_these_lists _
+
+report = {'candidates': {'prose-argument-closed': {'kind': 'closed-world; no list of phrasings; position stands in for grammar'..._by_the_gate': 1}, ...}, 'fuzz_report_sha256': '8736b44e746b559d371c286f5119ac69aea08e58c466c0659822e5d9d0b214d2', ...}
+
+    def test_the_report_is_of_this_gate_this_fuzz_report_these_candidates_and_these_lists(report: dict[str, Any]) -> None:
+        hint = "run `make registered-boundary-survivors`"
+>       assert report["gate_sha256"] == _sha("scripts/check_registered_boundaries.py"), hint
+E       AssertionError: run `make registered-boundary-survivors`
+E       assert '332de56d00de...d1b7f0bcc016b' == 'a6df745ad7a3...e857902768644'
+E         
+E         - a6df745ad7a365e89e066cebfa238b1984df907b24cd4f82fffe857902768644
+E         + 332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b
+
+tests/test_boundary_survivor_prototypes.py:46: AssertionError
+____________________________ test_repository_passes ____________________________
+
+    def test_repository_passes() -> None:
+>       assert crm.run() == []
+E       AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+E         
+E         Left contains one more item: 'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 530cf1b012df; the file has changed since: run `make availability` on the committed tree and commit the snapshot'
+E         Use -v to get more diff
+
+tests/test_check_release_metadata.py:63: AssertionError
+_ test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole _
+
+record = {'decision': {'status': 'NOT DECIDED', 'whose': "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141...rt(s)', 'holds': True}, ...], 'commit': '49975583f786cc37014cba2dbd23f56b6fef7875', ...}}, 'evidence_whole': True, ...}
+
+    def test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole(record: dict[str, Any]) -> None:
+        findings, notes = packet.check(_REPO)
+>       assert findings == []
+E       AssertionError: assert ['docs/observ...-in-history`'] == []
+E         
+E         Left contains one more item: 'docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate p...tions.py, scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`'
+E         Use -v to get more diff
+
+tests/test_ci_held_owner_packet.py:62: AssertionError
+_ test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held _
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-878/test_check_refuses_a_stale_rec0')
+
+    def test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held(tmp_path: Path) -> None:
+        root = _copy(tmp_path)
+        (root / packet.RENDERING).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(_REPO / packet.RENDERING, root / packet.RENDERING)
+>       assert packet.check(root, env={})[0] == []
+E       AssertionError: assert ['docs/observ...-in-history`'] == []
+E         
+E         Left contains one more item: 'docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate p...tions.py, scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`'
+E         Use -v to get more diff
+
+tests/test_ci_held_owner_packet.py:242: AssertionError
+_ test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed _
+
+    def test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed() -> None:
+        lag = packet.archive_lag(_REPO, env={})
+        assert lag["integration_wave"] is not None and lag["newest_closed_wave"] is not None
+        assert 0 <= lag["lag"] <= packet.MAX_ARCHIVE_LAG
+        assert (lag["next_command"] is None) == (lag["lag"] == 0)
+>       assert lag["open_waves"] == {}
+E       AssertionError: assert {25: 'open: n... is observed'} == {}
+E         
+E         Left contains 1 more item:
+E         {25: 'open: no finished run on the commit it is about is observed'}
+E         Use -v to get more diff
+
+tests/test_ci_held_owner_packet.py:384: AssertionError
+____________ test_nothing_was_decided_and_nothing_knows_the_packet _____________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x7d9dcf893b90>
+record = {'decision': {'status': 'NOT DECIDED', 'whose': "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141...rt(s)', 'holds': True}, ...], 'commit': '49975583f786cc37014cba2dbd23f56b6fef7875', ...}}, 'evidence_whole': True, ...}
+
+    def test_nothing_was_decided_and_nothing_knows_the_packet(capsys: pytest.CaptureFixture[str], record: dict[str, Any]) -> None:
+        assert record["decision"] == {"status": packet.NOT_DECIDED, "whose": record["decision"]["whose"], "written_here": "none"}
+        for rel in ("scripts/dinov2_observations.py", "scripts/check_ci_observations.py", "scripts/check_dinov2_reextraction.py", "scripts/dinov2_owner_decision.py", "scripts/evidence_archive.py"):
+            assert "ci_held_owner_packet" not in (_REPO / rel).read_text(), rel
+        assert obs.HEADROOM_MIN == 5.0 and obs.HEADROOM_MAX == 10.0
+        assert obs.held_runs(_REPO) == [_HELD]
+>       assert packet.main(["--check"]) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function main at 0x7d9de0bd8f40>(['--check'])
+E        +    where <function main at 0x7d9de0bd8f40> = packet.main
+
+tests/test_ci_held_owner_packet.py:434: AssertionError
+----------------------------- Captured stdout call -----------------------------
+ci-held-owner-packet: evidence hashes: the owner dossier's byte bindings of this packet are current
+ci-held-owner-packet: evidence rollback: a mistaken retake is reversed only by a new commit that restores the prior rehearsal, packet and dossier bytes; the superseded rehearsal remains in git history and no pushed or archived evidence is rewritten
+ci-held-owner-packet: run 46605091535: docs/CI-RUNS.json lists it under hillclimb/w5-integrated-vernier, 4 of 9 from the newest, 10 kept per branch: 6 newer run(s) of that branch before a retake drops it
+ci-held-owner-packet: run 46605091535: named by 11 archived report(s) (waves 5, 8, 12, 13, 14, 15); observation in the archive: yes
+ci-held-owner-packet: run 46605091535: artifact digests in its provenance record against the bytes at its commit: 88 of 88 match
+ci-held-owner-packet: archive: the newest integration this tree is of is wave 25 (docs/CI-RUNS.json records its runs; docs/CI-RUNS.json was taken on it); the newest wave closed in docs/archive/ is wave 24: 1 wave(s) behind
+ci-held-owner-packet: archive: when wave 25's two reports exist: `make evidence-archive-close WAVE=25 REPORTS=<dir holding vernier-integration.md and vernier-verifier.md>` (network, read-only)
+ci-held-owner-packet: archive: wave 25 is open: no finished run on the commit it is about is observed
+ci-held-owner-packet: archive: wave 25 independent verifier report names `validate.log`: neither held nor declared not held (`make evidence-archive-cite` or `make evidence-archive-not-held`)
+ci-held-owner-packet: archive: wave 25 integration report names `validate.log`: neither held nor declared not held (`make evidence-archive-cite` or `make evidence-archive-not-held`)
+ci-held-owner-packet: rehearsed in clones of 76ac63611472 (2026-12-07T09:01:03Z): after `retain`, the rewrites and completion, 1 of 4 gate(s) refuse (scripts/ci_held_owner_packet.py --check)
+ci-held-owner-packet: rehearsed in clones of 76ac63611472 (2026-12-07T09:01:03Z): after `release`, the rewrites and completion, 1 of 4 gate(s) refuse (scripts/check_ci_observations.py)
+ci-held-owner-packet: rehearsed in clones of 76ac63611472 (2026-12-07T09:01:03Z): after `withdraw`, the rewrites and completion, 0 of 4 gate(s) refuse
+----------------------------- Captured stderr call -----------------------------
+ci-held-owner-packet: docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here (gate/tolerance program input(s): changed scripts/check_ci_observations.py, scripts/dinov2_observations.py, scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`
+ci-held-owner-packet: REFUSING, 1 finding(s).
+______ test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing ______
+
+record = {'decision': {'status': 'NOT DECIDED', 'whose': "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141...rt(s)', 'holds': True}, ...], 'commit': '49975583f786cc37014cba2dbd23f56b6fef7875', ...}}, 'evidence_whole': True, ...}
+
+    def test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing(record: dict[str, Any]) -> None:
+        stored = _rehearsal()
+        findings, notes = packet.rehearsal_errors(_REPO)
+>       assert findings == [] and len(notes) == len(packet.DISPOSITIONS)
+E       AssertionError: assert (['docs/observ...-in-history`'] == []
+E         
+E         Left contains one more item: 'docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate p...tions.py, scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`'
+E         Use -v to get more diff)
+
+tests/test_ci_held_owner_packet.py:462: AssertionError
+_ test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history _
+
+record = {'decision': {'status': 'NOT DECIDED', 'whose': "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141...rt(s)', 'holds': True}, ...], 'commit': '49975583f786cc37014cba2dbd23f56b6fef7875', ...}}, 'evidence_whole': True, ...}
+
+    def test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history(record: dict[str, Any]) -> None:
+        stored = _rehearsal()["dispositions"]
+        held_files = sorted(p.name for p in (_REPO / obs.HELD_DIR / _HELD).iterdir())
+        assert stored["retain"]["changed_by_the_step"] == [] and stored["retain"]["changed_further_by_the_rewrites"] == []
+>       assert all(v["exit_code"] == 0 for v in stored["retain"]["gates_after_the_rewrites"].values())
+E       assert False
+E        +  where False = all(<generator object test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history.<locals>.<genexpr> at 0x7d9dda8dbb90>)
+
+tests/test_ci_held_owner_packet.py:480: AssertionError
+_ test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state _
+
+    def test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state() -> None:
+        """The negative intermediate state stays visible: the packet refuses until its files are removed; completion is then rehearsed."""
+        assert "FileNotFoundError" not in json.dumps(_rehearsal())
+        stored = _rehearsal()["dispositions"]
+        rm_packet = f"git rm -q -r {packet.PACKET_DIR}"
+        rm_page = f"git rm -q {packet.RENDERING}"
+        for name in ("release", "withdraw"):
+            assert stored[name]["gates_after_the_rewrites"]["scripts/ci_held_owner_packet.py --check"]["exit_code"] != 0
+            assert stored[name]["gates_after_the_rewrites"]["scripts/dinov2_owner_decision.py --check"]["exit_code"] == 0
+            assert stored[name]["rewrites"]["scripts/dinov2_owner_decision.py --write"] == 0
+            assert stored[name]["completion_steps"] == [rm_packet, rm_page]
+            assert any(line.startswith(f"D  {packet.PACKET_DIR}/") for line in stored[name]["changed_by_completion"])
+            assert any(line == f"D  {packet.RENDERING}" for line in stored[name]["changed_by_completion"])
+            final = stored[name]["gates_after_completion"]
+            assert final["scripts/ci_held_owner_packet.py --check"]["exit_code"] == 0
+            assert final["scripts/dinov2_owner_decision.py --check"]["exit_code"] == 0
+            assert final["scripts/evidence_archive.py --check"]["exit_code"] == 0
+            assert set(stored[name]["rewrites"]) == {" ".join(c) for c in packet.REHEARSAL_REWRITES}
+        assert stored["release"]["gates_after_completion"]["scripts/check_ci_observations.py"]["exit_code"] == 1
+        assert stored["withdraw"]["gates_after_completion"]["scripts/check_ci_observations.py"]["exit_code"] == 0
+>       assert stored["retain"]["completion_steps"] == [] and all(v["exit_code"] == 0 for v in stored["retain"]["gates_after_completion"].values())
+E       assert ([] == []
+E         
+E         Use -v to get more diff and False)
+E        +  where False = all(<generator object test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state.<locals>.<genexpr> at 0x7d9dda792400>)
+
+tests/test_ci_held_owner_packet.py:511: AssertionError
+__ test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused __
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-878/test_a_rehearsal_of_other_byte0')
+
+    def test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused(tmp_path: Path) -> None:
+        root = _copy(tmp_path)
+>       assert packet.rehearsal_errors(root)[0] == []
+E       AssertionError: assert ['docs/observ...-in-history`'] == []
+E         
+E         Left contains one more item: 'docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate p...tions.py, scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`'
+E         Use -v to get more diff
+
+tests/test_ci_held_owner_packet.py:516: AssertionError
+_______ test_the_boundary_row_uses_d246_provenance_not_verbatim_history ________
+
+    def test_the_boundary_row_uses_d246_provenance_not_verbatim_history() -> None:
+        """The D205 entry is immutable history; a disclosed `differs` relation is not a retake failure."""
+        boundary = audit.boundary_surfaces(_REPO)
+        provenance = boundary["adoption_figures"]["provenance"]
+        assert "generated_sentence_is_in_decision_entry" not in boundary["adoption_figures"]
+        assert provenance["relation"] == "differs"
+        assert provenance["mutant_count_delta"] != 0
+>       assert provenance["current"] is True
+E       assert False is True
+
+tests/test_close_verifier_adversarial_audit.py:208: AssertionError
+___ test_the_boundary_provenance_control_fires_on_staleness_and_input_drift ____
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-878/test_the_boundary_provenance_c0')
+
+    def test_the_boundary_provenance_control_fires_on_staleness_and_input_drift(tmp_path: Path) -> None:
+        """Scratch attacks: copying the current tree is green, while staleness or input drift is not."""
+        _copy_boundary_tree(tmp_path)
+        copied = audit.boundary_surfaces(tmp_path)
+>       assert copied["adoption_figures"]["provenance"]["current"] is True
+E       assert False is True
+
+tests/test_close_verifier_adversarial_audit.py:241: AssertionError
+____________ test_the_report_was_run_with_this_gate_and_this_fuzzer ____________
+
+report = {'controls_refused': [], 'decision': 'D167', 'families': {'alternative': {'gate_crashed': 0, 'mutants': 10, 'passed': ...71, 'refused': 0, ...}, ...}, 'fuzzer_sha256': 'e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32', ...}
+
+    def test_the_report_was_run_with_this_gate_and_this_fuzzer(report: dict[str, Any]) -> None:
+>       assert report["gate_sha256"] == _sha("scripts/check_registered_boundaries.py"), _RERUN
+E       AssertionError: rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+E       assert '332de56d00de...d1b7f0bcc016b' == 'a6df745ad7a3...e857902768644'
+E         
+E         - a6df745ad7a365e89e066cebfa238b1984df907b24cd4f82fffe857902768644
+E         + 332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b
+
+tests/test_fuzz_registered_boundaries.py:57: AssertionError
+_ test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it _
+
+report = {'controls_refused': [], 'decision': 'D167', 'families': {'alternative': {'gate_crashed': 0, 'mutants': 10, 'passed': ...71, 'refused': 0, ...}, ...}, 'fuzzer_sha256': 'e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32', ...}
+
+    def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it(report: dict[str, Any]) -> None:
+        """Fails on any later change to the gate. That is the point: the entry that changes it says whether a
+        line of the lists was the reason, moves that family's line in `HELDOUT_STATUS` if so, and updates this test."""
+        digest, entry = _GATE_SINCE_THE_SECOND_LISTS
+        assert digest != fuzz.HELDOUT_2_GATE_SHA256
+>       assert _sha("scripts/check_registered_boundaries.py") == digest
+E       AssertionError: assert 'a6df745ad7a3...e857902768644' == '332de56d00de...d1b7f0bcc016b'
+E         
+E         - 332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b
+E         + a6df745ad7a365e89e066cebfa238b1984df907b24cd4f82fffe857902768644
+
+tests/test_fuzz_registered_boundaries.py:464: AssertionError
+_ test_every_dated_record_with_admitted_booleans_has_one_passing_control_in_the_corpus _
+
+report = {'controls_refused': [], 'decision': 'D167', 'families': {'alternative': {'gate_crashed': 0, 'mutants': 10, 'passed': ...71, 'refused': 0, ...}, ...}, 'fuzzer_sha256': 'e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32', ...}
+
+    def test_every_dated_record_with_admitted_booleans_has_one_passing_control_in_the_corpus(report: dict[str, Any]) -> None:
+        """Future-record regression coverage: the corpus cannot gain an admitted dated record with no control.
+    
+        The fuzzer deliberately writes one benign control for each dated record that has a rule-19 key list.
+        This test counts those records from the gate and the work tree rather than pinning today's fifteen,
+        so a newly admitted record is expected automatically. The committed report must carry exactly one
+        passing control for each, and the control must exercise a key the gate currently admits for that record.
+        """
+        tracked = gate.tracked_files(_ROOT)
+        expected_records = sorted(
+            rel for rel in fuzz._dated_records(tracked) if gate.DATED_BOOLEANS.get(rel) and (_ROOT / rel).is_file()
+        )
+        generated = [
+            m for m in fuzz.generate(gate, _ROOT, tracked, report["seed"])
+            if m.family == "control" and m.control and m.id.startswith("control:docs/") and m.id.split(":", 2)[1].endswith(".json")
+        ]
+        rows = {m["id"]: m for m in report["mutants"] if m["family"] == "control"}
+        assert sorted({m.id.split(":", 2)[1] for m in generated}) == expected_records
+        for rel in expected_records:
+            mine = [m for m in generated if m.id.split(":", 2)[1] == rel]
+            assert len(mine) == 1, rel
+            mutant = mine[0]
+>           assert mutant.id in rows, f"{rel}: generated control is absent from the committed report; {_RERUN}"
+E           AssertionError: docs/DINOV2-SPREADROOTCAUSE.json: generated control is absent from the committed report; rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+E           assert 'control:docs/DINOV2-SPREADROOTCAUSE.json:added.amx_tile' in {'control:AGENTS.md:H4 is not supported.': {'family': 'control', 'id': 'control:AGENTS.md:H4 is not supported.', 'outc...ds.': {'family': 'control', 'id': 'control:AGENTS.md:If the second rater agrees, H4 holds.', 'outcome': 'passed'}, ...}
+E            +  where 'control:docs/DINOV2-SPREADROOTCAUSE.json:added.amx_tile' = Mutant(id='control:docs/DINOV2-SPREADROOTCAUSE.json:added.amx_tile', family='control', what='docs/DINOV2-SPREADROOTCAU...cs/DINOV2-SPREADROOTCAUSE.json',), apply=<function _json_edit.<locals>.apply at 0x7d9dcffa51c0>, control=True, adds=()).id
+
+tests/test_fuzz_registered_boundaries.py:642: AssertionError
+________________ test_offline_gate_passes_on_the_committed_tree ________________
+
+    def test_offline_gate_passes_on_the_committed_tree() -> None:
+>       assert hf_publish.check() == []
+E       AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+E         
+E         Left contains one more item: 'docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 2bf6720e33db; `space/public/data/stats.json` has changed since: run `make space` and `make hf-plan` on the committed tree and commit the plan'
+E         Use -v to get more diff
+
+tests/test_hf_publish.py:223: AssertionError
+______________ test_no_dated_record_gains_a_one_word_boolean_key _______________
+
+    def test_no_dated_record_gains_a_one_word_boolean_key() -> None:
+        one_word = {rel: {key for key in keys if "_" not in key} for rel, keys in gate.DATED_BOOLEANS.items()}
+>       assert {rel: keys for rel, keys in one_word.items() if keys} == _OPEN_ONE_WORD_KEY_TABLE
+E       AssertionError: assert {'docs/AVAILA...weight'}, ...} == {'docs/AVAILA...loaded'}, ...}
+E         
+E         Omitting 12 identical items, use -vv to show
+E         Left contains 1 more item:
+E         {'docs/DINOV2-SPREADROOTCAUSE.json': {'avx',
+E                                               'avx2',
+E                                               'avx512bw',
+E                                               'avx512f',...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests/test_registered_boundaries.py:1129: AssertionError
+_______________ test_the_committed_snapshots_describe_this_tree ________________
+
+    def test_the_committed_snapshots_describe_this_tree() -> None:
+>       assert sf.availability_errors() == []
+E       AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+E         
+E         Left contains one more item: 'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 530cf1b012df; the file has changed since: run `make availability` on the committed tree and commit the snapshot'
+E         Use -v to get more diff
+
+tests/test_snapshot_freshness.py:113: AssertionError
+____ test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages _____
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-878/test_the_committed_plan_staged0')
+
+    def test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages(tmp_path: Path) -> None:
+        trees = {"dataset": hf_publish.stage_dataset(tmp_path / "ds"), "model": hf_publish.stage_model(tmp_path / "m")}
+        staged = {n: {p: e["sha256"] for p, e in hf_publish.manifest(t).items()} for n, t in trees.items()}
+>       assert sf.plan_errors(_ROOT, None, staged) == []
+E       AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+E         
+E         Left contains one more item: 'docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 2bf6720e33db; `space/public/data/stats.json` has changed since: run `make space` and `make hf-plan` on the committed tree and commit the plan'
+E         Use -v to get more diff
+
+tests/test_snapshot_freshness.py:121: AssertionError
+_ test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_rewritten _
+
+    def test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_rewritten() -> None:
+        manifest = ea.load_manifest(_REPO)
+        entries = [e for e in manifest["objects"] if e.get("kind") == ea.HOSTED_VALIDATION_LOG]
+        by_run = {str((e.get("run") or {}).get("id")): e for e in entries}
+        # The three wave-sixteen artifacts the test was written against, plus later red-run
+        # artifacts accreted under D265/D267, D284, D294, D308 and D314, and the completed
+        # wave-24 pre-ledger red artifact: the archive grows by accretion and no entry is
+        # rewritten. These artifacts remain red evidence, not validation.
+>       assert sorted(by_run) == [
+            "47569991540",
+            "47571117296",
+            "47571313754",
+            "47645210443",
+            "47685294283",
+            "47710021766",
+            "47716097675",
+            "47742503708",
+            "47786159957",
+            "48016553768",
+        ]
+E       AssertionError: assert ['47569991540...0021766', ...] == ['47569991540...0021766', ...]
+E         
+E         Left contains one more item: '48050750295'
+E         Use -v to get more diff
+
+tests/test_validation_log_hosted_artifact.py:202: AssertionError
+_________ test_the_committed_packet_is_current_and_says_what_it_is_not _________
+
+report = {'corrections_implemented_in_this_lane': ["the wave-19 negative postdelete evidence is now in the close-chain waiver-o...ry': {'failed': 25, 'passed': 3920, 'skipped': 10}, 'verifier_operational_cascade_or_currency_failures': 11, ...}, ...}
+
+    def test_the_committed_packet_is_current_and_says_what_it_is_not(report: dict[str, Any]) -> None:
+        # Use the module-scope build rather than a second expensive dependency walk; the Makefile's
+        # `--check` target remains the independent byte comparison.
+>       assert (_REPO / audit.OUT_JSON).read_text() == audit.render_json(report)
+E       assert '{\n  "correc... clone."\n}\n' == '{\n  "correc... clone."\n}\n'
+E         
+E         Skipping 2341 identical leading characters in diff, use -v to show
+E         - this tree boundary downstream debt remains machine-visible, the negative-evidence composition is repaired, wave-20 red-run carriage is complete, and the pinned pre-removal operational-cascade observation is still open",
+E         ?                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         + this tree the boundary downstream retake is complete, the negative-evidence composition is repaired, wave-20 red-run carriage is complete, and the pinned pre-removal operational-cascade observation is still open",
+E         ?        ...
+E         
+E         ...Full output truncated (246 lines hidden), use '-vv' to show
+
+tests/test_w20_integration_audit.py:49: AssertionError
+_______ test_the_boundary_digest_and_corpus_debt_is_derived_not_asserted _______
+
+report = {'corrections_implemented_in_this_lane': ["the wave-19 negative postdelete evidence is now in the close-chain waiver-o...ry': {'failed': 25, 'passed': 3920, 'skipped': 10}, 'verifier_operational_cascade_or_currency_failures': 11, ...}, ...}
+
+    def test_the_boundary_digest_and_corpus_debt_is_derived_not_asserted(report: dict[str, Any]) -> None:
+        boundary = report["registered_boundary_generated_provenance"]
+        assert boundary["postdelete_boolean_admission_present_in_gate"] is True
+>       assert boundary["artifacts_with_stale_gate_digest"] == []
+E       AssertionError: assert ['docs/REGIST...RVIVORS.json'] == []
+E         
+E         Left contains 3 more items, first extra item: 'docs/REGISTERED-BOUNDARY-FUZZ.json'
+E         Use -v to get more diff
+
+tests/test_w20_integration_audit.py:72: AssertionError
+________ test_open_items_are_exactly_the_machine_derived_residual_debt _________
+
+report = {'corrections_implemented_in_this_lane': ["the wave-19 negative postdelete evidence is now in the close-chain waiver-o...ry': {'failed': 25, 'passed': 3920, 'skipped': 10}, 'verifier_operational_cascade_or_currency_failures': 11, ...}, ...}
+
+    def test_open_items_are_exactly_the_machine_derived_residual_debt(report: dict[str, Any]) -> None:
+        expected = []
+        if report["registered_boundary_generated_provenance"]["retake_incomplete"]:
+            expected.append("B2:registered-boundary-downstream-evidence-stale")
+        if not report["negative_evidence_composition"]["b3_composition_repaired"]:
+            expected.append("B3:negative-evidence-composition-incomplete")
+        if report["red_tail_evidence"]["red_evidence_owed"] or report["operational_cascade"]["operational_cascade_still_open"]:
+            expected.append("B4:red-tail-and-operational-cascade-incomplete")
+        if any(report["mirror_and_decision_provenance"]["decision_date_defects_still_present"].values()):
+            expected.append("N2:wave20-decision-date-defects-still-present")
+        assert report["open_items"] == expected
+>       assert "B2:registered-boundary-downstream-evidence-stale" not in report["open_items"]
+E       AssertionError: assert 'B2:registered-boundary-downstream-evidence-stale' not in ['B2:registered-boundary-downstream-evidence-stale', 'B4:red-tail-and-operational-cascade-incomplete']
+
+tests/test_w20_integration_audit.py:269: AssertionError
+_________ test_the_committed_packet_is_current_and_says_what_it_is_not _________
+
+report = {'checkpoint_rejection': {'challenge': 'Rejection is credible only because the lane was a partial duplicate and carrie...4-interrupted-status-before-heavy.out'], 'entrypoint_is_declared': True, 'fixture_correction_present': True, ...}, ...}
+
+    def test_the_committed_packet_is_current_and_says_what_it_is_not(report: dict[str, Any]) -> None:
+>       assert (_REPO / audit.OUT_JSON).read_text() == audit.render_json(report)
+E       assert '{\n  "checkp...rue\n  }\n}\n' == '{\n  "checkp...rue\n  }\n}\n'
+E         
+E         Skipping 3612 identical leading characters in diff, use -v to show
+E         - earse.log",
+E         ?           -
+E         + earse.log"
+E         -       "docs/observations/waiver-rehearsal/w24-interrupted-run.json",
+E         -       "docs/observations/waiver-rehearsal/w24-interrupted-harvest.json",...
+E         
+E         ...Full output truncated (149 lines hidden), use '-vv' to show
+
+tests/test_w21_integration_audit.py:100: AssertionError
+_____ test_boundary_and_negative_rehearsal_interpretations_remain_negative _____
+
+report = {'accepted_and_reconciled_lanes': {'accepted_lanes': [{'ancestor_of_audited_head': True, 'decision': 'D301', 'head': '...he current lane tree; correction of a stale pin is not close progress and does not make hosted validation green"}, ...}
+
+    def test_boundary_and_negative_rehearsal_interpretations_remain_negative(report: dict[str, Any]) -> None:
+        boundary = report["boundary_adoption_completeness"]
+>       assert boundary["retake_incomplete"] is False
+E       assert True is False
+
+tests/test_w23_verifier_integration_audit.py:85: AssertionError
+_________ test_the_four_mechanical_control_pin_corrections_are_visible _________
+
+report = {'accepted_and_reconciled_lanes': {'accepted_lanes': [{'ancestor_of_audited_head': True, 'decision': 'D301', 'head': '...he current lane tree; correction of a stale pin is not close progress and does not make hosted validation green"}, ...}
+
+    def test_the_four_mechanical_control_pin_corrections_are_visible(report: dict[str, Any]) -> None:
+        controls = report["control_pin_reconciliation"]
+>       assert controls["all_four_mechanical_pins_corrected"] is True
+E       assert False is True
+
+tests/test_w23_verifier_integration_audit.py:110: AssertionError
+_ test_open_items_keep_red_close_and_scope_debt_visible_without_reopened_n1_n2 _
+
+report = {'accepted_and_reconciled_lanes': {'accepted_lanes': [{'ancestor_of_audited_head': True, 'decision': 'D301', 'head': '...he current lane tree; correction of a stale pin is not close progress and does not make hosted validation green"}, ...}
+
+    def test_open_items_keep_red_close_and_scope_debt_visible_without_reopened_n1_n2(report: dict[str, Any]) -> None:
+        open_items = report["open_items"]
+        assert "B1:exact-wave23-head-hosted-validation-red-cannot-be-made-green-retroactively" in open_items
+        assert "B2:close-order-execution-still-stopped-before-post-delete-rehearsal" in open_items
+        assert "B2:wave23-red-run-not-yet-observed-recorded-archived-and-ledgered-in-the-lawful-phase" not in open_items
+>       assert "B3:registered-boundary-adoption-retake-incomplete" not in open_items
+E       AssertionError: assert 'B3:registered-boundary-adoption-retake-incomplete' not in ['B1:exact-wave23-head-hosted-validation-red-cannot-be-made-green-retroactively', 'B2:close-order-execution-still-stop...apshot-and-held-run-packet-validation-debt-remains', 'N3:offline-reproduction-removes-no-heavyweight-scope-limit', ...]
+
+tests/test_w23_verifier_integration_audit.py:192: AssertionError
+_ test_archive_completeness_and_close_order_semantics_remain_hostilely_separate _
+
+report = {'boundary_adoption_sufficiency': {'baseline_mutant_rows': 1781, 'baseline_same_corpus_in_order': True, 'classificatio...act-head validation even if validate eventually passes', 'head': 'e4e4588b8c37f099ebd2997a7b29e67968bc5acc', ...}, ...}
+
+    def test_archive_completeness_and_close_order_semantics_remain_hostilely_separate(report: dict[str, Any]) -> None:
+        accretion = report["wave24_red_evidence_accretion"]
+        assert accretion["preledger_in_red_ledger"] is True
+        assert accretion["preledger_in_ci_runs"] is True
+        assert accretion["preledger_artifact_in_manifest_by_digest"] is True
+        assert accretion["preledger_artifact_object_bytes_present"] is True
+        assert accretion["final_in_ci_runs"] is True
+        assert accretion["final_in_red_ledger"] is True
+        assert accretion["final_artifact_in_manifest_by_run"] is False
+        assert accretion["final_artifact_rule15_refusal_recorded"] is True
+        assert accretion["complete_under_archive_rules"] is True
+        assert accretion["archive_check_passed_in_verifier_input"] is True
+        assert accretion["wave24_verifier_report_object_bytes_present"] is True
+        assert accretion["wave24_integration_report_object_bytes_present"] is True
+        assert accretion["handoff_archive_predates_integration_visible"] is True
+        assert "not be read as evidence completeness" in accretion["classification"]
+        assert "green validation" in accretion["classification"]
+    
+        close = report["close_order_semantics"]
+        assert close["close_order_positions"]["post-delete-rehearsal"] == 5
+        assert close["close_order_positions"]["ci-runs-record"] == 14
+        assert close["close_order_positions"]["ci-red-ledger"] == 15
+        assert close["close_order_positions_have_rehearsal_before_record_before_ledger"] is True
+>       assert close["close_audit_open_items"] == ["B2:held-run-history-rehearsal-stale"]
+E       AssertionError: assert ['B2:held-run...e-incomplete'] == ['B2:held-run...earsal-stale']
+E         
+E         Left contains one more item: 'B3:registered-boundary-retake-incomplete'
+E         Use -v to get more diff
+
+tests/test_w24_verifier_integration_audit.py:95: AssertionError
+___ test_boundary_retake_sufficiency_and_postdelete_non_evidence_are_bounded ___
+
+report = {'boundary_adoption_sufficiency': {'baseline_mutant_rows': 1781, 'baseline_same_corpus_in_order': True, 'classificatio...act-head validation even if validate eventually passes', 'head': 'e4e4588b8c37f099ebd2997a7b29e67968bc5acc', ...}, ...}
+
+    def test_boundary_retake_sufficiency_and_postdelete_non_evidence_are_bounded(report: dict[str, Any]) -> None:
+        boundary = report["boundary_adoption_sufficiency"]
+>       assert boundary["retake_incomplete"] is False
+E       assert True is False
+
+tests/test_w24_verifier_integration_audit.py:103: AssertionError
+__________ test_red_hosted_posture_and_horizon_skew_are_not_inverted ___________
+
+report = {'close_order_dependency_correctness': {'classification': 'the accepted order is dependency-correct as a pure model: t...nothing. This is procedural audit evidence; it decides no owner, waiver, held-run, publication or close question', ...}
+
+    def test_red_hosted_posture_and_horizon_skew_are_not_inverted(report: dict[str, Any]) -> None:
+        red = report["hosted_red_validation_posture"]
+        assert red["all_ten_worker_runs_in_red_ledger"] is True
+        assert red["all_ten_worker_runs_faithfully_red"] is True
+        assert red["any_worker_run_green"] is False
+>       assert red["matches_verifier_strict_red_facts"] is True
+E       assert False is True
+
+tests/test_w25_verifier_integration_audit.py:75: AssertionError
+_____________ test_wave24_accretion_is_sufficient_but_never_green ______________
+
+report = {'close_order_dependency_correctness': {'classification': 'the accepted order is dependency-correct as a pure model: t...nothing. This is procedural audit evidence; it decides no owner, waiver, held-run, publication or close question', ...}
+
+    def test_wave24_accretion_is_sufficient_but_never_green(report: dict[str, Any]) -> None:
+        accretion = report["wave24_evidence_accretion_sufficiency"]
+        assert accretion["preledger_artifact_object_present"] is True
+        assert accretion["preledger_artifact_digest_equals_filename"] is True
+        assert accretion["final_run_artifact_outcome"] == "refused-rule15"
+        assert accretion["final_run_noncanonical_log_not_archived"] is True
+        assert accretion["w24_machine_audit_complete_under_archive_rules"] is True
+        assert accretion["wave24_citations_neither_held_nor_declared_not_held"] == 0
+        assert accretion["wave24_validate_log_artifact_backings"] == 2
+        assert accretion["complete_enough_for_wave24_accounting"] is True
+>       assert accretion["wave25_integration_report_archived"] is False
+E       assert True is False
+
+tests/test_w25_verifier_integration_audit.py:97: AssertionError
+________ test_close_order_and_rejection_evidence_are_dependency_bounded ________
+
+report = {'close_order_dependency_correctness': {'classification': 'the accepted order is dependency-correct as a pure model: t...nothing. This is procedural audit evidence; it decides no owner, waiver, held-run, publication or close question', ...}
+
+    def test_close_order_and_rejection_evidence_are_dependency_bounded(report: dict[str, Any]) -> None:
+        close = report["close_order_dependency_correctness"]
+        assert close["positions"]["post-delete-rehearsal"] == 5
+        assert close["positions"]["held-run-history-rehearsal"] == 8
+        assert close["positions"]["close-verifier-adversarial-audit"] == 9
+        assert close["positions"]["ci-runs-record"] == 14
+        assert close["positions"]["ci-red-ledger"] == 15
+        assert close["pure_order_violations"] == []
+        assert close["push_gate_table_errors"] == []
+        assert close["held_run_after_every_declared_upstream"] is True
+        assert close["held_run_before_pre_push_audit"] is True
+        assert close["owner_dossier_retaken_with_rehearsal"] is True
+        assert close["owner_dossier_also_has_post_snapshot_phase"] is True
+>       assert close["close_audit_open_items"] == ["B2:held-run-history-rehearsal-stale"]
+E       AssertionError: assert ['B2:held-run...e-incomplete'] == ['B2:held-run...earsal-stale']
+E         
+E         Left contains one more item: 'B3:registered-boundary-retake-incomplete'
+E         Use -v to get more diff
+
+tests/test_w25_verifier_integration_audit.py:116: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_boundary_adoption_package.py::test_the_record_is_of_this_gate_these_candidates_these_reports_and_these_lists
+FAILED tests/test_boundary_adoption_package.py::test_the_provenance_record_is_the_committed_entry_beside_the_current_record
+FAILED tests/test_boundary_adoption_package.py::test_the_provenance_control_surfaces_input_and_wording_drift_in_scratch
+FAILED tests/test_boundary_survivor_prototypes.py::test_the_report_is_of_this_gate_this_fuzz_report_these_candidates_and_these_lists
+FAILED tests/test_check_release_metadata.py::test_repository_passes - Asserti...
+FAILED tests/test_ci_held_owner_packet.py::test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole
+FAILED tests/test_ci_held_owner_packet.py::test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held
+FAILED tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed
+FAILED tests/test_ci_held_owner_packet.py::test_nothing_was_decided_and_nothing_knows_the_packet
+FAILED tests/test_ci_held_owner_packet.py::test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing
+FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history
+FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state
+FAILED tests/test_ci_held_owner_packet.py::test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused
+FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_row_uses_d246_provenance_not_verbatim_history
+FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_provenance_control_fires_on_staleness_and_input_drift
+FAILED tests/test_fuzz_registered_boundaries.py::test_the_report_was_run_with_this_gate_and_this_fuzzer
+FAILED tests/test_fuzz_registered_boundaries.py::test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it
+FAILED tests/test_fuzz_registered_boundaries.py::test_every_dated_record_with_admitted_booleans_has_one_passing_control_in_the_corpus
+FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree
+FAILED tests/test_registered_boundaries.py::test_no_dated_record_gains_a_one_word_boolean_key
+FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree
+FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages
+FAILED tests/test_validation_log_hosted_artifact.py::test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_rewritten
+FAILED tests/test_w20_integration_audit.py::test_the_committed_packet_is_current_and_says_what_it_is_not
+FAILED tests/test_w20_integration_audit.py::test_the_boundary_digest_and_corpus_debt_is_derived_not_asserted
+FAILED tests/test_w20_integration_audit.py::test_open_items_are_exactly_the_machine_derived_residual_debt
+FAILED tests/test_w21_integration_audit.py::test_the_committed_packet_is_current_and_says_what_it_is_not
+FAILED tests/test_w23_verifier_integration_audit.py::test_boundary_and_negative_rehearsal_interpretations_remain_negative
+FAILED tests/test_w23_verifier_integration_audit.py::test_the_four_mechanical_control_pin_corrections_are_visible
+FAILED tests/test_w23_verifier_integration_audit.py::test_open_items_keep_red_close_and_scope_debt_visible_without_reopened_n1_n2
+FAILED tests/test_w24_verifier_integration_audit.py::test_archive_completeness_and_close_order_semantics_remain_hostilely_separate
+FAILED tests/test_w24_verifier_integration_audit.py::test_boundary_retake_sufficiency_and_postdelete_non_evidence_are_bounded
+FAILED tests/test_w25_verifier_integration_audit.py::test_red_hosted_posture_and_horizon_skew_are_not_inverted
+FAILED tests/test_w25_verifier_integration_audit.py::test_wave24_accretion_is_sufficient_but_never_green
+FAILED tests/test_w25_verifier_integration_audit.py::test_close_order_and_rejection_evidence_are_dependency_bounded
+=========== 35 failed, 4150 passed, 25 skipped in 3261.76s (0:54:21) ===========
+python3 -m mypy src/vernier tests scripts cloud
+Success: no issues found in 411 source files
+python3 scripts/generate_fixtures.py
+wrote tests/fixtures/valid/FrameRef.json
+wrote tests/fixtures/valid/FrameRef__eval_arm_no_provenance.json
+wrote tests/fixtures/valid/JudgeResponse__ok.json
+wrote tests/fixtures/valid/JudgeResponse__refused.json
+wrote tests/fixtures/valid/JudgeResponse__unparseable.json
+wrote tests/fixtures/valid/JudgeResponse__timeout.json
+wrote tests/fixtures/valid/JudgeResponse__error.json
+wrote tests/fixtures/valid/HumanLabel.json
+wrote tests/fixtures/valid/AgreementResult.json
+wrote tests/fixtures/valid/PrevalenceEstimate__clustered.json
+wrote tests/fixtures/valid/PrevalenceEstimate__unclustered.json
+wrote tests/fixtures/valid/CalibrationReport.json
+wrote tests/fixtures/valid/ProbeResult.json
+wrote tests/fixtures/valid/MeasurementCard.json
+wrote tests/fixtures/malformed/FrameRef__missing_worker_id.json
+wrote tests/fixtures/malformed/FrameRef__partial_provenance_null.json
+wrote tests/fixtures/malformed/FrameRef__null_provenance_missing_reason.json
+wrote tests/fixtures/malformed/JudgeResponse__hands_visible_out_of_range.json
+wrote tests/fixtures/malformed/JudgeResponse__ok_with_null_hands_visible.json
+wrote tests/fixtures/malformed/JudgeResponse__ok_with_null_manipulation.json
+wrote tests/fixtures/malformed/JudgeResponse__refused_with_non_null_manipulation.json
+wrote tests/fixtures/malformed/JudgeResponse__unknown_status.json
+wrote tests/fixtures/malformed/HumanLabel__tag_outside_closed_list.json
+wrote tests/fixtures/malformed/HumanLabel__difficulty_outside_closed_list.json
+wrote tests/fixtures/malformed/PPIBlock__unclustered_missing_reason.json
+wrote tests/fixtures/malformed/PPIBlock__clustered_with_stray_reason.json
+wrote tests/fixtures/malformed/Confidence__none_kind_with_value.json
+wrote tests/fixtures/malformed/Confidence__verbalized_missing_value.json
+wrote tests/fixtures/malformed/Confidence__value_out_of_range.json
+wrote tests/fixtures/malformed/AgreementCI__cluster_bootstrap_missing_clusters.json
+wrote tests/fixtures/malformed/AgreementCI__cluster_bootstrap_missing_b.json
+wrote tests/fixtures/malformed/AgreementCI__iid_with_stray_clusters.json
+wrote tests/fixtures/malformed/AgreementCI__iid_with_stray_b.json
+wrote tests/fixtures/malformed/PPIBlock__clustered_missing_cluster_by.json
+python3 scripts/focused_pytest_command_manifest.py --check
+focused-pytest-command-manifest: current
+python3 scripts/replay_scope_provenance.py --check
+replay-scope-provenance: the heavyweight exclusions are present, slow, digest-pinned and prose-carried
+python3 scripts/check_stale_prose.py
+check-stale-prose: no stale design language found
+python3 scripts/check_prose_figures.py
+check-prose-figures: 133 pins, 22 table cells, 182 paper macros and 75 anchored phrases agree with their sources; all 576 numbers typed into the paper are accounted for
+python3 scripts/render_coverage_caveat.py --check
+check-coverage-caveat: 4 documents carry the caveat as data/ppi_coverage_posthoc.json renders it
+python3 scripts/emit_posthoc_companion.py --check
+check-posthoc-companion: 2 post-hoc companions are what MEASUREMENT_CARD.json and data/ppi_coverage_posthoc.json render
+python3 scripts/coverage_accounting.py --check
+coverage-accounting: data/coverage_accounting.json and docs/COVERAGE-ACCOUNTING.md match the committed records.
+python3 scripts/check_release_metadata.py
+check-release-metadata: FAILING
+  docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 530cf1b012df; the file has changed since: run `make availability` on the committed tree and commit the snapshot
+python3 scripts/paper_release_candidate.py --check-status
+paper release candidate record: current
+python3 scripts/paper_rc_reconcile.py --accounts 
+paper read accounts: candidate record 41e3b2f3cd45 current: 27 pages, a program has read 27, a person 0; page account of the paper in this tree: 27 pages, a program has read 27, a person 0
+python3 scripts/hf_publish.py --check
+hf-publish check: FAIL
+python3 scripts/check_deterministic_artifacts.py 
+deterministic-artifacts: fixtures: regenerates byte for byte
+deterministic-artifacts: v2-manifests: regenerates byte for byte
+deterministic-artifacts: agreement: regenerates byte for byte
+deterministic-artifacts: margin: regenerates byte for byte
+deterministic-artifacts: cluster-posthoc: regenerates byte for byte
+deterministic-artifacts: net-overcall: regenerates byte for byte
+deterministic-artifacts: rater-review-sensitivity: regenerates byte for byte
+deterministic-artifacts: judge-error-dependence: regenerates byte for byte
+deterministic-artifacts: deff-jackknife-coverage: regenerates byte for byte
+deterministic-artifacts: ppi-coverage: regenerates byte for byte
+deterministic-artifacts: ppi-coverage-profile: regenerates byte for byte
+deterministic-artifacts: ppi-coverage-surface: regenerates byte for byte
+deterministic-artifacts: coverage-caveat: regenerates byte for byte
+deterministic-artifacts: h6-diagnostics: regenerates byte for byte
+deterministic-artifacts: uncertainty: regenerates byte for byte
+deterministic-artifacts: h6-all-labels: regenerates byte for byte
+deterministic-artifacts: card: regenerates byte for byte
+deterministic-artifacts: posthoc-companion: regenerates byte for byte
+deterministic-artifacts: paper-tables: regenerates byte for byte
+deterministic-artifacts: space-stats: regenerates byte for byte
+deterministic-artifacts: registered-boundaries: regenerates byte for byte
+h6-predictions-replay: h6_a8_predictions.holdout: 150 frames, 0 class change(s), 150 confidence(s) bit-identical, max abs confidence diff 0.000e+00 (tolerance 1e-09)
+h6-predictions-replay: h6_a8_predictions.gold: 93 frames, 0 class change(s), 93 confidence(s) bit-identical, max abs confidence diff 0.000e+00 (tolerance 1e-09)
+h6-predictions-replay: h6_all_labels_predictions.gold: 153 frames, 0 class change(s), 153 confidence(s) bit-identical, max abs confidence diff 0.000e+00 (tolerance 1e-09)
+h6-predictions-replay: the committed predictions are the committed probe's on the committed features.
+deterministic-artifacts: h6-predictions-replay: agrees within its stated tolerances
+deterministic-artifacts: not run: ['h2-replay-S10k-U', 'h2-replay-S10k-S', 'dinov2-reextraction']
+deterministic-artifacts: 21 generator(s) reproduce the committed bytes; 1 numeric check(s) agree.
+python3 scripts/check_reproduction.py
+ok     fixtures: exit 0 as expected, 34 file(s) byte-identical
+ok     agreement: exit 0 as expected, 1 file(s) byte-identical
+ok     cluster-posthoc: exit 0 as expected, 1 file(s) byte-identical
+ok     margin: exit 0 as expected, 1 file(s) byte-identical
+ok     net-overcall: exit 0 as expected, 1 file(s) byte-identical
+ok     rater-review-sensitivity: exit 0 as expected, 1 file(s) byte-identical
+ok     judge-error-dependence: exit 0 as expected, 1 file(s) byte-identical
+ok     deff-jackknife-coverage: exit 0 as expected, 1 file(s) byte-identical
+ok     ppi-coverage: exit 0 as expected, 1 file(s) byte-identical
+ok     ppi-coverage-profile: exit 0 as expected, 1 file(s) byte-identical
+ok     ppi-coverage-surface: exit 0 as expected, 1 file(s) byte-identical
+ok     h6-diagnostics: exit 0 as expected, 2 file(s) byte-identical
+ok     uncertainty: exit 0 as expected, 2 file(s) byte-identical
+ok     h6-all-labels: exit 0 as expected, 2 file(s) byte-identical
+ok     h6-predictions-replay: exit 0 as expected, a check that writes nothing
+ok     card: exit 1 as expected, 1 file(s) byte-identical
+ok     posthoc-companion: exit 0 as expected, 4 file(s) byte-identical
+ok     paper-tables: exit 0 as expected, 23 file(s) byte-identical
+ok     space-stats: exit 0 as expected, 1 file(s) byte-identical
+ok     registered-boundaries: exit 0 as expected, 4 file(s) byte-identical
+check-reproduction: 20 offline step(s) regenerate the committed files byte for byte
+python3 scripts/r2_rehearsal.py --check
+ as_documented  inputs
+ as_documented  preflight
+ as_documented  no_viewer
+ as_documented  analysis_on_empty_store
+ as_documented  rater_id_model_or_path
+ as_documented  first_rater_id
+ open_conflict  first_rater_extension_meets_the_freeze
+                - did not hold: the file a first-rater extension label is appended to is not a sealed file
+ as_documented  session
+ as_documented  registered_manifest_changed
+ as_documented  rubric_changed
+ as_documented  pass_file_edited
+ as_documented  audit_log_edited
+ as_documented  audit_log_cut_mid_line
+ as_documented  audit_log_last_event_removed
+ as_documented  audit_log_last_label_event_removed
+ as_documented  audit_log_deleted
+ as_documented  log_rewritten_with_recomputed_hashes
+ as_documented  killed_between_label_and_log
+ as_documented  image_fetch_fails
+ as_documented  clock_goes_backwards
+ as_documented  rater_id_changes
+ as_documented  committed_mid_pass
+ as_documented  stray_json_in_the_store
+ as_documented  interrupt_and_resume_to_the_end
+ as_documented  finish_stage
+ as_documented  retest_gap
+ open_conflict  second_stage_same_rater
+                - did not hold: make check-frozen passes at the end of the second stage
+ open_conflict  consensus_pass_mechanics
+                - did not hold: make r2-audit RATER=adjudication exits 0
+ as_documented  analysis_before_the_second_rater_has_finished
+ as_documented  analysis_after_the_first_stage
+ as_documented  consensus_pass_on_the_manifest_the_analysis_wrote
+r2-rehearsal: 31 steps, 28 as documented, 3 open conflict(s), 0 differ -- no label written
+r2-rehearsal: the committed record is what this run writes
+python3 scripts/deff_interval_freshness.py --check
+check-deff-interval-freshness: 28 source files, 8 inputs and 15 parts of data/deff_interval_calibration_posthoc.json are those of the full run of 2026-12-04T02:33:00Z; nothing was simulated here.
+python3 scripts/check_registered_boundaries.py
+check-registered-boundaries: 9 locked files match docs/REGISTERED-RECORDS.sha256; 8 registered sections match docs/REGISTERED-SECTIONS.sha256; 14 post-hoc artifacts are labelled, their verdict copies equal the records, every boolean in a derived artifact is accounted for, no surface or prose file states a verdict against its record, 2 post-hoc companions are labelled, verdict-free and named by no registered surface, and no source on a registered verdict's path names a post-hoc artifact.
+make: *** [Makefile:77: test] Error 1
+make: *** [Makefile:443: check-release-metadata] Error 1
+hf-publish: docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 2bf6720e33db; `space/public/data/stats.json` has changed since: run `make space` and `make hf-plan` on the committed tree and commit the plan
+make: *** [Makefile:424: check-hf-publish] Error 1
+make: Target 'validate' not remade because of errors.
+validation-log-v2 rc=2 end=2026-12-08T20:19:10Z
