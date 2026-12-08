@@ -5,6 +5,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any, cast
 
 _REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO / "scripts"))
@@ -15,8 +16,8 @@ import dinov2_spread_rootcause as rc  # noqa: E402
 _RECORD = _REPO / rc.RECORD
 
 
-def _load() -> dict:
-    return json.loads(_RECORD.read_text())
+def _load() -> dict[str, Any]:
+    return cast(dict[str, Any], json.loads(_RECORD.read_text()))
 
 
 def test_the_record_is_what_the_committed_reports_give_now() -> None:
