@@ -406,7 +406,7 @@ def test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stan
     if rehearsal:
         assert rehearsal["all_ok"] and all(s["ok"] for s in rehearsal["steps"])
         if secret_scan.HISTORY_WAIVERS:
-            assert rehearsal["removal_inputs_sha256"] == hwf.removal_inputs_digest(_REPO), "run `make waiver-followup-rehearse`"
+            assert hwf.removal_inputs_match(_REPO, rehearsal["removal_inputs_sha256"], rehearsal["head_commit"]), "run `make waiver-followup-rehearse`"
         if not rehearsal["validate_ran"]:
             carried = hwf.carried_validation(rehearsal)
             assert carried is not None, "a mechanics-only committed record must carry its validation evidence forward explicitly"

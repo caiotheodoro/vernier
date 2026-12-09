@@ -87,6 +87,33 @@ def test_the_runbook_is_read_as_printed_and_nothing_outside_it_is() -> None:
 
 
 @_needs_waiver
+def test_line_number_drift_is_not_a_removal_edit_change_but_changed_removed_lines_are(tmp_path: Path) -> None:
+    """The exact patch digest is provenance, not the equality relation. A hunk header moves when
+    unrelated lines are added above the waiver; the removal operation does not. The comparison
+    authenticates the recorded exact digest at its own commit before asking whether the removed
+    and added lines are the same now."""
+    for path in (hwc.SCAN_PATH, hwc.PRIVACY_DOC, hwc.HANDOFF_DOC):
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(_REPO / path, tmp_path / path)
+    _git(tmp_path, "init", "-q")
+    rehearsed_head = _commit(tmp_path, "the removal inputs as rehearsed")
+    recorded = hwf.removal_inputs_digest(tmp_path)
+
+    scan = tmp_path / hwc.SCAN_PATH
+    shifted = scan.read_text().replace("from __future__ import annotations\n", "from __future__ import annotations\n\n" + "# line-number drift\n" * 10, 1)
+    assert shifted != scan.read_text()
+    scan.write_text(shifted)
+    _commit(tmp_path, "unrelated lines above the waiver")
+    assert hwf.removal_inputs_digest(tmp_path) != recorded  # the hunk headers moved
+    assert hwf.removal_inputs_match(tmp_path, recorded, rehearsed_head)  # the removal edit did not
+    assert not hwf.removal_inputs_match(tmp_path, "0" * 64, rehearsed_head)  # a forged exact digest is not authenticated
+
+    scan.write_text(scan.read_text().replace("line=219,", "line=220,", 1))
+    _commit(tmp_path, "a real change inside the waiver table")
+    assert not hwf.removal_inputs_match(tmp_path, recorded, rehearsed_head)
+
+
+@_needs_waiver
 def test_the_committed_runbook_sends_the_owner_through_the_preflight_and_names_only_real_targets() -> None:
     commands = hwo.current_runbook(_REPO)
     assert sorted(commands) == ["1", "2", "3", "4", "5", "6", hwo.RESTORE]
@@ -310,7 +337,7 @@ def test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_print
     assert rehearsal["worktree_clean"]
     if secret_scan.HISTORY_WAIVERS:
         assert rehearsal["runbook_sha256"] == hwo.runbook_digest(hwo.current_runbook(_REPO)), "run `make waiver-runbook-rehearse`"
-        assert rehearsal["removal_inputs_sha256"] == hwf.removal_inputs_digest(_REPO), "run `make waiver-runbook-rehearse`"
+        assert hwf.removal_inputs_match(_REPO, rehearsal["removal_inputs_sha256"], rehearsal["head_commit"]), "run `make waiver-runbook-rehearse`"
     preflight = record["preflight"]
     if preflight:
         assert preflight["go"] and preflight["remote_read"] and not preflight["checks_failed"]

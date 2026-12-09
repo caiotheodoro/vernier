@@ -90,9 +90,65 @@ def _sha256(text: str) -> str:
 
 
 def removal_inputs_digest(root: Path) -> str:
-    """One digest over the edit `apply-removal` would make: the patch text. It moves when the
-    scan's table, the two doc passages or the removal's own wording move."""
+    """One provenance digest over the exact patch text `apply-removal` would write.
+
+    The exact text includes unified-diff hunk line numbers. It therefore also moves when an
+    unrelated edit above the waiver shifts those line numbers. Records keep this exact digest as
+    provenance; staleness comparisons use `removal_inputs_match`, which first authenticates that
+    digest against the rehearsal commit and then compares the edit itself."""
     return _sha256(hwc.build_patch(root, secret_scan.HISTORY_WAIVERS))
+
+
+def patch_change_digest(patch: str) -> str:
+    """Digest the removal operation inside a unified patch: its added and removed lines, in order,
+    per file. File names and the signalled content are load-bearing; hunk positions and unchanged
+    context lines are not. This is the distinction the exact patch digest cannot make."""
+    changes: list[dict[str, str]] = []
+    path = ""
+    for line in patch.splitlines():
+        if line.startswith("diff --git a/") and " b/" in line:
+            path = line.removeprefix("diff --git a/").split(" b/", 1)[0]
+        elif line.startswith(("--- ", "+++ ", "@@")):
+            continue
+        elif line.startswith(("+", "-")):
+            changes.append({"file": path, "line": line})
+    return _sha256(json.dumps(changes, separators=(",", ":")))
+
+
+def _patch_at_commit(root: Path, commit: str) -> str:
+    """The patch `apply-removal` would have rendered at `commit`, read through git rather than
+    from the work tree. A missing file or an edit input the current remover cannot find is an
+    error: it means the record cannot be authenticated as the same edit, not that it is close enough."""
+
+    def read(path: Path) -> str:
+        text = hwc._show(root, commit, str(path))
+        if text is None:
+            raise ValueError(f"{commit}:{path} is not readable")
+        return text
+
+    return hwc.render_patch(hwc.removal_edits(read))
+
+
+def removal_inputs_match(root: Path, recorded_digest: str, recorded_head: str | None) -> bool:
+    """Whether a recorded exact patch digest still denotes the removal edit in this checkout.
+
+    Exact equality is the common case and needs no history. Otherwise the comparison is strict
+    in the place that matters and tolerant only of unified-diff bookkeeping: the recorded digest
+    must be the exact digest of the patch rendered at the rehearsal's own commit, and the added
+    and removed lines of that patch must be the added and removed lines now. A forged digest, an
+    unreadable rehearsal commit, a missing input, or a real change inside the waiver table or the
+    two replacement passages is still a mismatch. Hunk line-number drift caused by an unrelated
+    edit elsewhere in `scripts/secret_scan.py` is not."""
+    current_patch = hwc.build_patch(root, secret_scan.HISTORY_WAIVERS)
+    if recorded_digest == _sha256(current_patch):
+        return True
+    if not recorded_head or not hwc._exists(root, recorded_head):
+        return False
+    try:
+        rehearsed_patch = _patch_at_commit(root, recorded_head)
+    except ValueError:
+        return False
+    return recorded_digest == _sha256(rehearsed_patch) and patch_change_digest(rehearsed_patch) == patch_change_digest(current_patch)
 
 
 # --- the hand-merged Makefile, judged ------------------------------------------------------------
@@ -1075,7 +1131,7 @@ def check(root: Path) -> int:
     if reh:
         problems.extend(f"removal rehearsal: step '{s['step']}' was not as expected" for s in reh["steps"] if not s["ok"])
         problems.extend(carried_validation_problems(reh))
-        if waivers and reh["removal_inputs_sha256"] != removal_inputs_digest(root):
+        if waivers and not removal_inputs_match(root, reh["removal_inputs_sha256"], reh.get("head_commit")):
             problems.append("removal rehearsal: the removal edit changed since it was rehearsed; run `make waiver-followup-rehearse`")
         if waivers:
             problems.extend(rehearsed_entry_problems(root, reh))
