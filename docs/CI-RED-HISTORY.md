@@ -2213,6 +2213,7 @@ under `success` are not listed anywhere on this page.
 | 2026-12-08T11:25:04Z | `5bb533a1e6c0` | 436 of 436 | 396 | 65 | 331 | none | 10 | 321 |
 | 2026-12-08T12:54:27Z | `b50feef2a916` | 438 of 438 | 397 | 65 | 332 | none | 1 | 331 |
 | 2026-12-09T03:18:32Z | `54411056f3d9` | 470 of 470 | 426 | 65 | 361 | none | 29 | 332 |
+| 2026-12-09T03:34:49Z | `256434fea1a0` | 476 of 476 | 426 | 65 | 361 | none | 0 | 361 |
 
 ### Earlier attempts the observation of 2026-12-04T02:00:33Z asked for
 
@@ -2302,6 +2303,10 @@ No finished run on this history was listed as `success` under a second or later 
 
 No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
 
+### Earlier attempts the observation of 2026-12-09T03:34:49Z asked for
+
+No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
+
 ### Observations that read the latest attempt alone, and what a later one found
 
 An observation is never rewritten. One that asks for earlier attempts also writes, for each observation
@@ -2332,6 +2337,7 @@ GitHub's listing, and whether it was red and run again can no longer be asked by
 | 2026-12-03T07:30:09Z | 2026-12-08T11:25:04Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T07:30:09Z | 2026-12-08T12:54:27Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T07:30:09Z | 2026-12-09T03:18:32Z | 207 | 207 | 0 | every run it read on its history is listed now |
+| 2026-12-03T07:30:09Z | 2026-12-09T03:34:49Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-04T10:32:54Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T11:41:08Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T12:39:05Z | 217 | 217 | 0 | every run it read on its history is listed now |
@@ -2352,6 +2358,7 @@ GitHub's listing, and whether it was red and run again can no longer be asked by
 | 2026-12-03T13:29:45Z | 2026-12-08T11:25:04Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-08T12:54:27Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-09T03:18:32Z | 217 | 217 | 0 | every run it read on its history is listed now |
+| 2026-12-03T13:29:45Z | 2026-12-09T03:34:49Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-04T10:32:54Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T11:41:08Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T12:39:05Z | 218 | 218 | 0 | every run it read on its history is listed now |
@@ -2372,6 +2379,7 @@ GitHub's listing, and whether it was red and run again can no longer be asked by
 | 2026-12-03T14:13:56Z | 2026-12-08T11:25:04Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-08T12:54:27Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-09T03:18:32Z | 218 | 218 | 0 | every run it read on its history is listed now |
+| 2026-12-03T14:13:56Z | 2026-12-09T03:34:49Z | 218 | 218 | 0 | every run it read on its history is listed now |
 
 No run is recorded as having ended without `success` before one of these observations while the ledger it wrote did not hold it.
 
@@ -2791,3 +2799,9 @@ No run is recorded as having ended without `success` before one of these observa
 | 48066371340 | `6198a698c2f0` | `hillclimb/w26/vernier-space-publishplan-currentbytes-retake-repair` | 1 | `failure` |
 | 48065975570 | `8a8f94a297a8` | `hillclimb/w26/vernier-runbook-heldrun-closeorder-conditional-execution` | 1 | `failure` |
 | 48065000620 | `8d83b1a27176` | `hillclimb/w26/vernier-heavyweightreplay-scope-provenance-hardening` | 1 | `failure` |
+
+### What the observation of 2026-12-09T03:34:49Z found after `54411056f3d9`
+
+2 commit(s) lie between the commit the observation of 2026-12-09T03:18:32Z was taken at and
+`256434fea1a0`. None of their runs could be in the ledger those commits carried. GitHub listed
+0 run(s) on them:
