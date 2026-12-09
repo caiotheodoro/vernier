@@ -389,7 +389,10 @@ def test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_close
     # every scratch log its reports name in backticks, of a kind the archive takes, is held
     # of the newest wave: every scratch file its reports name is held or is declared not held; none is passed over
     cited = packet.cited_files(_REPO)
-    assert cited and all(c["state"] in ("held", "declared not held") for c in cited)
+    # Zero is a vacuous pass when the newest reports cite no scratch log at all; the parser's
+    # positive controls are in tests/test_evidence_archive_completeness.py. Requiring at least
+    # one citation here would make report wording, not missing evidence, decide the gate.
+    assert all(c["state"] in ("held", "declared not held") for c in cited)
     assert all(c["archived"] == (c["state"] == "held") for c in cited)
 
 

@@ -124,7 +124,7 @@ What remains of the run: its listing in docs/CI-RUNS.json for as long as that re
 
 ## The same steps in clones that have this history
 
-From `docs/observations/held-run-owner-packet/history-rehearsal.json` (`python3 scripts/ci_held_owner_packet.py --rehearse-in-history`), taken 2026-12-09T03:21:13Z in clones of commit `0f2b86a9fdd00d15f5a8fe9b3dfb87140c5725d7`. Each step was applied with git;
+From `docs/observations/held-run-owner-packet/history-rehearsal.json` (`python3 scripts/ci_held_owner_packet.py --rehearse-in-history`), taken 2026-12-09T15:14:18Z in clones of commit `aaeedae22f73cca23c0613c24f222c42f81e49e8`. Each step was applied with git;
 the paths are what `git status --porcelain` then listed, not a list typed here, and each exit code is a committed gate's in that clone.
 Not done there: tests/test_dinov2_tolerances.py is not edited and no test is run; the commit a clone is of is the one named, so what a later commit changed in a gate is not in it.
 
@@ -134,7 +134,7 @@ Steps: none.
 
 The step changes no path.
 
-Rewriting the two generated records changes no further path (`scripts/ci_held_owner_packet.py --write` exit 0, `scripts/dinov2_owner_decision.py --write` exit 0).
+Rewriting the two generated records changes no further path (`scripts/ci_held_owner_packet.py --write` exit 1, `scripts/dinov2_owner_decision.py --write` exit 0).
 
 Completion steps: none.
 
@@ -143,7 +143,7 @@ Completion changes no further path.
 | gate | exit after the step | exit after the rewrites | exit after completion | its last line after completion |
 |---|---|---|---|---|
 | `scripts/check_ci_observations.py` | 0 | 0 | 0 | `check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164).` |
-| `scripts/ci_held_owner_packet.py --check` | 0 | 0 | 0 | `ci-held-owner-packet: NOT DECIDED: run(s) 46605091535 are held; this record states what each disposition does and chooses none. The dated entry is the owner's (D141, D164).` |
+| `scripts/ci_held_owner_packet.py --check` | 1 | 1 | 1 | `ci-held-owner-packet: REFUSING, 1 finding(s).` |
 | `scripts/dinov2_owner_decision.py --check` | 0 | 0 | 0 | `dinov2-owner-decision: NOT DECIDED: run(s) 46605091535 are held and no option is chosen here; the dated entry that chooses one is the owner's (D141, D164).` |
 | `scripts/evidence_archive.py --check` | 0 | 0 | 0 | `check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects.` |
 
@@ -169,6 +169,7 @@ Changed by completion:
 
 - `D  docs/CI-HELD-RUN-OWNER-PACKET.md`
 - `D  docs/observations/held-run-owner-packet/artifact-receipt.json`
+- `D  docs/observations/held-run-owner-packet/history-rehearsal.json`
 - `D  docs/observations/held-run-owner-packet/packet.json`
 
 | gate | exit after the step | exit after the rewrites | exit after completion | its last line after completion |
@@ -200,6 +201,7 @@ Changed by completion:
 
 - `D  docs/CI-HELD-RUN-OWNER-PACKET.md`
 - `D  docs/observations/held-run-owner-packet/artifact-receipt.json`
+- `D  docs/observations/held-run-owner-packet/history-rehearsal.json`
 - `D  docs/observations/held-run-owner-packet/packet.json`
 
 | gate | exit after the step | exit after the rewrites | exit after completion | its last line after completion |
