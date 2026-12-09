@@ -1,5 +1,5 @@
 {
- "built_from_commit": "60caae8f179aa71fe7b87f53f52f4ee747b6d982",
+ "built_from_commit": "aa62466e46c1c8da29a27a440a007d52bf40470e",
  "commits": [
   {
    "add": [
@@ -19,7 +19,7 @@
     "results/margin_exploratory.json",
     "results/wave4_analysis.json"
    ],
-   "commit_message": "republish from 60caae8f179a (docs/HF-PUBLISH-PLAN.md)",
+   "commit_message": "republish from aa62466e46c1 (docs/HF-PUBLISH-PLAN.md)",
    "delete": [],
    "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
    "repo_id": "caiotheodoro/vernier",
@@ -35,7 +35,7 @@
     "data/stats.json",
     "index.html"
    ],
-   "commit_message": "republish from 60caae8f179a (docs/HF-PUBLISH-PLAN.md)",
+   "commit_message": "republish from aa62466e46c1 (docs/HF-PUBLISH-PLAN.md)",
    "delete": [
     "assets/index-C-P85JSu.js",
     "assets/index-CxvEzmUg.js",
@@ -49,13 +49,13 @@
   }
  ],
  "credential_present": false,
- "observed_at": "2026-12-08T23:38:13Z",
- "package_digest": "sha256:8feeb99b0e5d407ae51821285a2128c5974fc98a5f3a5de9011eedbc8c7eb559",
+ "observed_at": "2026-12-09T08:07:45Z",
+ "package_digest": "sha256:7f6160861b4ddf7a5a349a37dd77ebca4e1ad0f2a0a08a0abfe9d00cc4ac8485",
  "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
  "schema": 2,
  "space_build": {
-  "node": "v24.23.0",
-  "npm": "11.21.3",
+  "node": "v22.23.5",
+  "npm": "10.9.9",
   "package_lock_sha256": "0c623afdd621e5277040a8ddbd4e191466dffb2851faaf9e85739a174f487679"
  },
  "stale_figure_errors": [],
@@ -580,8 +580,8 @@
      "size": 3019
     },
     "data/stats.json": {
-     "git_oid": "7b9836762035493ad650c83ade607553a869da24",
-     "sha256": "40263ba1e3f79c81fff55310d3a7108918464bef68dc6bfedc5724fe3fda5b7a",
+     "git_oid": "3d3ef98c9372eeedb8b52fc6b59068e8a1dd9169",
+     "sha256": "3cf9dabf433e8042883c8402a0ecaa761cd7fafd86e387d86689d0d9749c1495",
      "size": 41772
     },
     "fonts/GeistMono-Regular.woff2": {
