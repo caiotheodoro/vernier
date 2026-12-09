@@ -49,7 +49,10 @@ W23_RUN = 47786159957
 EXPECTED_CONTROL_IDS = {"C1", "C2", "C3", "C4"}
 EXPECTED_BLOCKING = {"B1", "B2", "B3"}
 EXPECTED_NONBLOCKING = {"N1", "N2", "N3", "N4", "N5"}
-HELD_PIN = '"retain": (1, 4), "release": (1, 4), "withdraw": (0, 4)'
+HELD_PIN = '"retain": (0, 4), "release": (1, 4), "withdraw": (0, 4)'
+HELD_RETAIN_REFUSAL_PIN = 'assert wording.refusals(rehearsal)["retain"] == []'
+HOSTED_LOG_COUNT = 42
+HOSTED_LOG_COUNT_PIN = f"len(held) == len(expected_heads) == {HOSTED_LOG_COUNT}"
 SURVIVORSHIP_PIN = "preserved wave-19, first wave-21, wave-22 and wave-23 records"
 MIRROR_REPAIR_RECEIPT = "docs/observations/clone-mirror-hygiene/w25-wave23-wave24-exact-ref-repair.json"
 INTEGRATED_REFS = (
@@ -370,6 +373,11 @@ def negative_rehearsal_surface(root: Path) -> dict[str, Any]:
     }
 
 
+def _names_run(test_source: str, run: int) -> bool:
+    """The test names the run as a string key, in either quoting the formatter left it in."""
+    return f'"{run}"' in test_source or f"'{run}'" in test_source
+
+
 def control_pin_surface(root: Path, found: dict[str, Any]) -> dict[str, Any]:
     validation_test = (root / "tests/test_validation_log_hosted_artifact.py").read_text()
     registered_test = (root / "tests/test_registered_boundaries.py").read_text()
@@ -393,12 +401,15 @@ def control_pin_surface(root: Path, found: dict[str, Any]) -> dict[str, Any]:
             "archive_has_wave24_preledger_run": 48016553768 in hosted_runs,
             "archive_has_wave25_final_run": 48050750295 in hosted_runs,
             "archive_hosted_log_count": len(hosted_entries),
-            "test_names_wave22_run": '"47742503708"' in validation_test,
-            "test_names_wave23_run": '"47786159957"' in validation_test,
-            "test_names_wave24_preledger_run": '"48016553768"' in validation_test,
-            "test_names_wave25_final_run": '"48050750295"' in validation_test,
-            "test_holds_eleven_entries": "len(held) == 11" in validation_test,
-            "corrected": 47742503708 in hosted_runs and 47786159957 in hosted_runs and 48016553768 in hosted_runs and 48050750295 in hosted_runs and len(hosted_entries) == 11 and '"47742503708"' in validation_test and '"47786159957"' in validation_test and '"48016553768"' in validation_test and '"48050750295"' in validation_test and "len(held) == 11" in validation_test,
+            "test_names_wave22_run": _names_run(validation_test, 47742503708),
+            "test_names_wave23_run": _names_run(validation_test, 47786159957),
+            "test_names_wave24_preledger_run": _names_run(validation_test, 48016553768),
+            "test_names_wave25_final_run": _names_run(validation_test, 48050750295),
+            "test_holds_the_archive_count": HOSTED_LOG_COUNT_PIN in validation_test,
+            "corrected": {47742503708, 47786159957, 48016553768, 48050750295} <= hosted_runs
+            and len(hosted_entries) == HOSTED_LOG_COUNT
+            and all(_names_run(validation_test, run) for run in (47742503708, 47786159957, 48016553768, 48050750295))
+            and HOSTED_LOG_COUNT_PIN in validation_test,
         },
         "C2": {
             "gate_admits_heavyweight_key": "heavyweight" in boundary_gate.DATED_BOOLEANS["docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json"],
@@ -409,8 +420,8 @@ def control_pin_surface(root: Path, found: dict[str, Any]) -> dict[str, Any]:
             "artifact_counts": {name: list(counts[name]) for name in sorted(counts)},
             "artifact_refusals": refusals,
             "retain_not_closed_zero_exit_count": len(zero_states["retain"]),
-            "test_pin_updated": HELD_PIN in held_test and '"scripts/ci_held_owner_packet.py --check"' in held_test,
-            "corrected": counts == {"retain": (1, 4), "release": (1, 4), "withdraw": (0, 4)} and refusals["retain"] == ["scripts/ci_held_owner_packet.py --check"] and len(zero_states["retain"]) == 2 and HELD_PIN in held_test,
+            "test_pin_updated": HELD_PIN in held_test and HELD_RETAIN_REFUSAL_PIN in held_test,
+            "corrected": counts == {"retain": (0, 4), "release": (1, 4), "withdraw": (0, 4)} and refusals["retain"] == [] and len(zero_states["retain"]) == 3 and HELD_PIN in held_test and HELD_RETAIN_REFUSAL_PIN in held_test,
         },
         "C4": {
             "generated_survivorship_names_all_four_records": SURVIVORSHIP_PIN in survivorship,
@@ -672,6 +683,17 @@ def _yesno(value: bool) -> str:
     return "yes" if value else "no"
 
 
+def _since_note(row: dict[str, Any]) -> str:
+    """What the tree holds now where a later retake or accretion moved past the verifier's wave-23 wording."""
+    state = row["current_state"]
+    if row["id"] == "C1":
+        return f" The archive has since grown by accretion: the pin followed is {state['archive_hosted_log_count']} hosted validation-log artifacts."
+    if row["id"] == "C3":
+        counts = ", ".join(f"`{name}` {refused} of {total}" for name, (refused, total) in sorted(state["artifact_counts"].items()))
+        return f" The rehearsal has since been retaken: the pin followed is the committed artifact's {counts}, with {state['retain_not_closed_zero_exit_count']} NOT CLOSED / NOT DECIDED zero exits under `retain`."
+    return ""
+
+
 def render_md(record: dict[str, Any]) -> str:
     hosted = record["hosted_validate_failure"]
     space = record["space_job_classification"]
@@ -706,7 +728,7 @@ def render_md(record: dict[str, Any]) -> str:
         "",
     ]
     for row in controls["rows"]:
-        lines.append(f"- `{row['id']}` {row['title']}: `{row['current_status']}`. Correction: {row['semantic_correction']}.")
+        lines.append(f"- `{row['id']}` {row['title']}: `{row['current_status']}`. Correction: {row['semantic_correction']}.{_since_note(row)}")
     lines += [
         "",
         "## Open items",

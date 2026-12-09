@@ -19,9 +19,9 @@ The pinned verifier input is `docs/observations/w23-verifier-integration-audit/w
 
 ## Mechanical control pins
 
-- `C1` validation-log hosted-artifact census omitted the intentionally archived wave-22 run: `open`. Correction: admit run 47742503708 as red evidence while preserving the accretion/no-rewrite rule.
+- `C1` validation-log hosted-artifact census omitted the intentionally archived wave-22 run: `corrected-in-this-lane`. Correction: admit run 47742503708 as red evidence while preserving the accretion/no-rewrite rule. The archive has since grown by accretion: the pin followed is 42 hosted validation-log artifacts.
 - `C2` one-word Boolean pin table omitted the heavyweight key admitted by D304: `corrected-in-this-lane`. Correction: admit docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json key heavyweight with decision D304.
-- `C3` held-run wording pins still described the superseded rehearsal rather than the retaken artifact: `open`. Correction: pin retain (1, 4), release (1, 4), withdraw (0, 4), name the two refusing gates, and reset the NOT-CLOSED zero-exit count.
+- `C3` held-run wording pins still described the superseded rehearsal rather than the retaken artifact: `corrected-in-this-lane`. Correction: pin retain (1, 4), release (1, 4), withdraw (0, 4), name the two refusing gates, and reset the NOT-CLOSED zero-exit count. The rehearsal has since been retaken: the pin followed is the committed artifact's `release` 1 of 4, `retain` 0 of 4, `withdraw` 0 of 4, with 3 NOT CLOSED / NOT DECIDED zero exits under `retain`.
 - `C4` postdelete negative-evidence wording omitted the composed wave-22 and wave-23 records: `corrected-in-this-lane`. Correction: pin the generated survivorship sentence that names all four preserved negative records.
 
 ## Open items
@@ -33,7 +33,6 @@ The pinned verifier input is `docs/observations/w23-verifier-integration-audit/w
 - `N3:offline-reproduction-removes-no-heavyweight-scope-limit`
 - `N4:evidence-preserving-whitespace-noise-remains-scoped-not-cleaned`
 - `N5:positive-static-fixed-points-are-not-validation-green-evidence`
-- `B3:mechanical-control-pin-inconsistencies-remain`
 
 ## Verifier omissions or limits at the pinned input time
 
