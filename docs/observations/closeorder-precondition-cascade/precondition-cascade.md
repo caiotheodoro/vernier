@@ -36,14 +36,13 @@ The red validation files mechanically extracted from the report are `tests/test_
 
 - `make waiver-followup-rehearse` at close-chain position 5: input current: **false**.
   - `make validate` was not part of the run
-  - removal rehearsal: it appended D331, and the next free entry in docs/DECISIONS.md is now D339; run `make waiver-followup-rehearse`
-- `make waiver-runbook-rehearse` at close-chain position 6: input current: **false**.
-  - the removal edit changed since it was rehearsed
+  - removal rehearsal: it appended D340, and the next free entry in docs/DECISIONS.md is now D347; run `make waiver-followup-rehearse`
+- `make waiver-runbook-rehearse` at close-chain position 6: input current: **true**.
 - `python3 scripts/ci_held_owner_packet.py --rehearse-in-history` at close-chain position 8: input current: **false**.
-  - program changed: `scripts/check_ci_observations.py`
-  - program changed: `scripts/dinov2_observations.py`
   - program changed: `scripts/evidence_archive.py`
-  - docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here (gate/tolerance program input(s): changed scripts/check_ci_observations.py, scripts/dinov2_observations.py, scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`
+  - docs/observations/held-run-owner-packet/packet.json is not what the committed files give now: regenerate it with `python3 scripts/ci_held_owner_packet.py --write`
+  - docs/CI-HELD-RUN-OWNER-PACKET.md is not what the committed files give now: regenerate it with `python3 scripts/ci_held_owner_packet.py --write`
+  - docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here (gate/tolerance program input(s): changed scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`
 
 Direct pre-rehearsal inputs from the waiver chain:
 - `space-stats` (`make space-stats`): current **true**.

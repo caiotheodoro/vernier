@@ -677,11 +677,11 @@
           "static_test_function_count": 14
         },
         {
-          "bytes": 39449,
+          "bytes": 40774,
           "bytes_at_result_head": 34740,
           "current_bytes_equal_result_head": false,
           "path": "tests/test_history_waiver_followup.py",
-          "sha256": "3a850c2f1a2415b5af871200bd820ab744ab881934e67a286a3692c17af62076",
+          "sha256": "c594b537031ef40e2688c9b3d0fd0d9ca05007f8a6b958efab96d8834b9e5ca9",
           "sha256_at_result_head": "adaf514fa6247ccbf08f67b4a1b1be59bc71f345a7f173b015543f7dbd006016",
           "static_test_function_count": 30
         },

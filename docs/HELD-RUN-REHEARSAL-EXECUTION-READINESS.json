@@ -2,7 +2,7 @@
  "authority_inputs": [
   {
    "path": "Makefile",
-   "sha256": "d389a981a0add862fea9541e0b75283696954cd03ff91727c9d2942d7faf5e26"
+   "sha256": "dccbb0a59886b7718fdca5f678bfe6f3db4c9161f05072cb6df03a34c3f40f78"
   },
   {
    "path": "scripts/heldrun_rehearsal_execution_readiness.py",
@@ -18,7 +18,7 @@
   },
   {
    "path": "scripts/history_waiver_owner.py",
-   "sha256": "8fbf80a381d5c9d0dbfad6f2f6747c89f6bc1c1f2c1f59056d19ebf1da03cdab"
+   "sha256": "4f52358e76cf97f099fc64d3623671f0c2bd6694bdcc98c33c1c10907f678476"
   },
   {
    "path": "scripts/waiver_owner_decision_package.py",
@@ -42,7 +42,7 @@
   },
   {
    "path": "scripts/evidence_archive.py",
-   "sha256": "2fab0fb408993d8ee87f4a090e77f876d86178f9dcbebf7bfc0260b8b3d48a80"
+   "sha256": "e4caf28ebd8e6cca8a2fd528942683f2f7896c028f5bb00bfe5d7c21117752f9"
   },
   {
    "path": "scripts/check_dinov2_reextraction.py",

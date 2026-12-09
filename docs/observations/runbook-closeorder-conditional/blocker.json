@@ -161,15 +161,15 @@
     },
     {
       "path": "scripts/history_waiver_cleanup.py",
-      "sha256": "bcece4bce0e547e935eceef363bd07d4029c919281962e61d066a5a294c25d5e"
+      "sha256": "4271cb0636322e8ac0240b8d68600e946d6590ef77414a6b7aa7262e00c2d1d9"
     },
     {
       "path": "scripts/history_waiver_followup.py",
-      "sha256": "a13261e827da5742c62d7c408a22ce9785cc4879481e2de7e3b022505f0f4414"
+      "sha256": "0dfad2fb43295354079655cc23fd4cd0825c3de294eac3485b8573ea536700fd"
     },
     {
       "path": "scripts/history_waiver_owner.py",
-      "sha256": "8fbf80a381d5c9d0dbfad6f2f6747c89f6bc1c1f2c1f59056d19ebf1da03cdab"
+      "sha256": "4f52358e76cf97f099fc64d3623671f0c2bd6694bdcc98c33c1c10907f678476"
     },
     {
       "path": "scripts/close_chain.py",

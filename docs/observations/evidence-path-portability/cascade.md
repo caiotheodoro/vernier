@@ -10,14 +10,14 @@ When no object exists, the row remains an unresolved or declared-absent historic
 | Measure | Count |
 |---|---:|
 | scratch citations held | 65 |
-| scratch citations declared not held | 9 |
+| scratch citations declared not held | 16 |
 | historical scratch citations neither held nor declared | 42 |
 | newest-wave scratch citations neither held nor declared | 0 |
 | explicit citations with archived successors | 92 |
 | explicit machine-local absolute citations | 26 |
 | tracked/archive validation logs | 17 |
 | hosted validation-log artifacts held | 39 |
-| held artifacts whose run observation is not archived yet | 6 |
+| held artifacts whose run observation is not archived yet | 0 |
 | listed validation-log artifacts not yet archived | 0 |
 | served validation-log artifacts rejected as malformed | 6 |
 | blocking findings | 0 |
@@ -142,6 +142,12 @@ timestamps and the full byte stream still matter.
 | 48038376107 | `e237ba030605` | artifact-rejected-not-validation-evidence | validation-log-e237ba03060509d9f0d541050f1ea085d8db3d63 | — |
 | 48050750295 | `b4f11d827b61` | archived | validation-log-b4f11d827b61c192adc3b5fddb030d969a6268ed | docs/archive/objects/4b5c3992ba1b066c3ba56e7c28305fdc94b338a1562f7651c9e2c14942adf30f.zip |
 | 48100204170 | `408fc4f6f831` | archived | validation-log-408fc4f6f8317791549c630a36b35492d2ce1251 | docs/archive/objects/31c1d4149dedc62b477aa680c0586350a27c5eb0ab0c503438adaa684fb6aaf8.zip |
+| 48166029270 | `3dbcba380d11` | archived | validation-log-3dbcba380d114e1abd463970c05f122b9a7001e3 | docs/archive/objects/ad7d3d6a88c5ded1c3af67639f98948ae47aa2823f8804c9f22ddd135300515e.zip |
+| 48188522675 | `60caae8f179a` | archived | validation-log-60caae8f179aa71fe7b87f53f52f4ee747b6d982 | docs/archive/objects/38295d252f6cc9032fe70cc063c8fe7f2eeb9d296baabac3b1b95c8517c265a7.zip |
+| 48188625459 | `aec8ca363e6b` | archived | validation-log-aec8ca363e6b6ecbcef914af7fce4cc50acef2a5 | docs/archive/objects/56266519a62fb130229045a17f836fc408f398f8ae7dd845d4b784a25cad2192.zip |
+| 48188663523 | `10ed6f42efca` | archived | validation-log-10ed6f42efca8f0bc637b05de0257965c26369d5 | docs/archive/objects/2473fe38f4f2152a1555e634e34af726e109c502f492a80d6543cac3915e6e3e.zip |
+| 48188719762 | `c955a9b5d93b` | archived | validation-log-c955a9b5d93b038e21776888b61550bd916a0470 | docs/archive/objects/fd619718bdcf91eab326f28ed32848764cfae88545980d7a8ed4892b15364777.zip |
+| 48188975746 | `54411056f3d9` | archived | validation-log-54411056f3d97a80a4700c48d12c40d547fd1dc1 | docs/archive/objects/0b08971996bb725a6be6cb8364bcc73c0d0045d492ab394832eaeab771b966ed.zip |
 
 ## Blocking findings
 

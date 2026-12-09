@@ -1416,7 +1416,7 @@
     {
       "artifact_objects": [],
       "cited_as": "/home/ubuntu/.devin-files/devin-remote-0.37.179-overflows-1000/shell-71a666-9d30fc921576a712/content.txt",
-      "enforcement_scope": "newest-archived-wave",
+      "enforcement_scope": "historical-disclosure",
       "objects": [
         "docs/archive/objects/2553e7b889a34691255268164ad3c242cffd37ae91ddddef519ac640f0dddb19.txt"
       ],
@@ -1429,7 +1429,7 @@
     {
       "artifact_objects": [],
       "cited_as": "/tmp/w26-final-focused-pytest.log",
-      "enforcement_scope": "newest-archived-wave",
+      "enforcement_scope": "historical-disclosure",
       "objects": [
         "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log"
       ],
@@ -1438,6 +1438,83 @@
       "role": "independent-verifier-report",
       "state": "held",
       "wave": 26
+    },
+    {
+      "artifact_objects": [],
+      "cited_as": "availability.log",
+      "enforcement_scope": "newest-archived-wave",
+      "objects": [],
+      "reason": "removed",
+      "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "role": "integration-report",
+      "state": "declared not held",
+      "wave": 27
+    },
+    {
+      "artifact_objects": [],
+      "cited_as": "cascade.log",
+      "enforcement_scope": "newest-archived-wave",
+      "objects": [],
+      "reason": "removed",
+      "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "role": "integration-report",
+      "state": "declared not held",
+      "wave": 27
+    },
+    {
+      "artifact_objects": [],
+      "cited_as": "hf-cont.log",
+      "enforcement_scope": "newest-archived-wave",
+      "objects": [],
+      "reason": "removed",
+      "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "role": "integration-report",
+      "state": "declared not held",
+      "wave": 27
+    },
+    {
+      "artifact_objects": [],
+      "cited_as": "hf-plan.log",
+      "enforcement_scope": "newest-archived-wave",
+      "objects": [],
+      "reason": "removed",
+      "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "role": "integration-report",
+      "state": "declared not held",
+      "wave": 27
+    },
+    {
+      "artifact_objects": [],
+      "cited_as": "preflight.log",
+      "enforcement_scope": "newest-archived-wave",
+      "objects": [],
+      "reason": "removed",
+      "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "role": "integration-report",
+      "state": "declared not held",
+      "wave": 27
+    },
+    {
+      "artifact_objects": [],
+      "cited_as": "validate-3dbcba3.log",
+      "enforcement_scope": "newest-archived-wave",
+      "objects": [],
+      "reason": "removed",
+      "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "role": "integration-report",
+      "state": "declared not held",
+      "wave": 27
+    },
+    {
+      "artifact_objects": [],
+      "cited_as": "validate-5441105.log",
+      "enforcement_scope": "newest-archived-wave",
+      "objects": [],
+      "reason": "removed",
+      "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "role": "integration-report",
+      "state": "declared not held",
+      "wave": 27
     }
   ],
   "citation_successors": [
@@ -2577,6 +2654,97 @@
       "state": "archived",
       "successor_reference": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log (sha256:4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b)",
       "wave": 26
+    },
+    {
+      "cited_as": "availability.log",
+      "file_name": null,
+      "object": null,
+      "path_class": "bare-file-name",
+      "reason": "removed",
+      "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "role": "integration-report",
+      "sha256": null,
+      "state": "declared-not-held",
+      "successor_reference": null,
+      "wave": 27
+    },
+    {
+      "cited_as": "cascade.log",
+      "file_name": null,
+      "object": null,
+      "path_class": "bare-file-name",
+      "reason": "removed",
+      "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "role": "integration-report",
+      "sha256": null,
+      "state": "declared-not-held",
+      "successor_reference": null,
+      "wave": 27
+    },
+    {
+      "cited_as": "hf-cont.log",
+      "file_name": null,
+      "object": null,
+      "path_class": "bare-file-name",
+      "reason": "removed",
+      "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "role": "integration-report",
+      "sha256": null,
+      "state": "declared-not-held",
+      "successor_reference": null,
+      "wave": 27
+    },
+    {
+      "cited_as": "hf-plan.log",
+      "file_name": null,
+      "object": null,
+      "path_class": "bare-file-name",
+      "reason": "removed",
+      "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "role": "integration-report",
+      "sha256": null,
+      "state": "declared-not-held",
+      "successor_reference": null,
+      "wave": 27
+    },
+    {
+      "cited_as": "preflight.log",
+      "file_name": null,
+      "object": null,
+      "path_class": "bare-file-name",
+      "reason": "removed",
+      "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "role": "integration-report",
+      "sha256": null,
+      "state": "declared-not-held",
+      "successor_reference": null,
+      "wave": 27
+    },
+    {
+      "cited_as": "validate-3dbcba3.log",
+      "file_name": null,
+      "object": null,
+      "path_class": "bare-file-name",
+      "reason": "removed",
+      "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "role": "integration-report",
+      "sha256": null,
+      "state": "declared-not-held",
+      "successor_reference": null,
+      "wave": 27
+    },
+    {
+      "cited_as": "validate-5441105.log",
+      "file_name": null,
+      "object": null,
+      "path_class": "bare-file-name",
+      "reason": "removed",
+      "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "role": "integration-report",
+      "sha256": null,
+      "state": "declared-not-held",
+      "successor_reference": null,
+      "wave": 27
     },
     {
       "cited_as": "fuzz-check.log",
@@ -4097,6 +4265,102 @@
       "run_observation": "docs/archive/objects/d115a524a4a749499ff89d63ea0ab3a4b542535de807501f9eaa2d98b7147500.json",
       "run_status": "completed",
       "state": "archived"
+    },
+    {
+      "expected_artifact": "validation-log-3dbcba380d114e1abd463970c05f122b9a7001e3",
+      "head_branch": "hillclimb/w27-integrated-vernier",
+      "head_sha": "3dbcba380d114e1abd463970c05f122b9a7001e3",
+      "listed_artifact": {
+        "digest": "sha256:ad7d3d6a88c5ded1c3af67639f98948ae47aa2823f8804c9f22ddd135300515e",
+        "id": 16223448431,
+        "name": "validation-log-3dbcba380d114e1abd463970c05f122b9a7001e3"
+      },
+      "object": "docs/archive/objects/ad7d3d6a88c5ded1c3af67639f98948ae47aa2823f8804c9f22ddd135300515e.zip",
+      "run": 48166029270,
+      "run_conclusion": "failure",
+      "run_observation": "docs/archive/objects/acfa974b609a92f6f1d4d7865bdd6777069409f65b1b3f93817a7d49c45220a7.json",
+      "run_status": "completed",
+      "state": "archived"
+    },
+    {
+      "expected_artifact": "validation-log-60caae8f179aa71fe7b87f53f52f4ee747b6d982",
+      "head_branch": "hillclimb/w27-integrated-vernier",
+      "head_sha": "60caae8f179aa71fe7b87f53f52f4ee747b6d982",
+      "listed_artifact": {
+        "digest": "sha256:38295d252f6cc9032fe70cc063c8fe7f2eeb9d296baabac3b1b95c8517c265a7",
+        "id": 16233021304,
+        "name": "validation-log-60caae8f179aa71fe7b87f53f52f4ee747b6d982"
+      },
+      "object": "docs/archive/objects/38295d252f6cc9032fe70cc063c8fe7f2eeb9d296baabac3b1b95c8517c265a7.zip",
+      "run": 48188522675,
+      "run_conclusion": "failure",
+      "run_observation": "docs/archive/objects/9cc1079fb18c9974ea9845f8693687ab4495c6e5f2d8bb42080ee686f6221931.json",
+      "run_status": "completed",
+      "state": "archived"
+    },
+    {
+      "expected_artifact": "validation-log-aec8ca363e6b6ecbcef914af7fce4cc50acef2a5",
+      "head_branch": "hillclimb/w27-integrated-vernier",
+      "head_sha": "aec8ca363e6b6ecbcef914af7fce4cc50acef2a5",
+      "listed_artifact": {
+        "digest": "sha256:56266519a62fb130229045a17f836fc408f398f8ae7dd845d4b784a25cad2192",
+        "id": 16232568814,
+        "name": "validation-log-aec8ca363e6b6ecbcef914af7fce4cc50acef2a5"
+      },
+      "object": "docs/archive/objects/56266519a62fb130229045a17f836fc408f398f8ae7dd845d4b784a25cad2192.zip",
+      "run": 48188625459,
+      "run_conclusion": "failure",
+      "run_observation": "docs/archive/objects/c9782f80deabcb160353f051daf37da43f724da3b7a16a36088f019c2e4a7c11.json",
+      "run_status": "completed",
+      "state": "archived"
+    },
+    {
+      "expected_artifact": "validation-log-10ed6f42efca8f0bc637b05de0257965c26369d5",
+      "head_branch": "hillclimb/w27-integrated-vernier",
+      "head_sha": "10ed6f42efca8f0bc637b05de0257965c26369d5",
+      "listed_artifact": {
+        "digest": "sha256:2473fe38f4f2152a1555e634e34af726e109c502f492a80d6543cac3915e6e3e",
+        "id": 16232816270,
+        "name": "validation-log-10ed6f42efca8f0bc637b05de0257965c26369d5"
+      },
+      "object": "docs/archive/objects/2473fe38f4f2152a1555e634e34af726e109c502f492a80d6543cac3915e6e3e.zip",
+      "run": 48188663523,
+      "run_conclusion": "failure",
+      "run_observation": "docs/archive/objects/4f94d4115a05e194be1f544cfef52272861082e58112e371aed9a9d0a6d523d1.json",
+      "run_status": "completed",
+      "state": "archived"
+    },
+    {
+      "expected_artifact": "validation-log-c955a9b5d93b038e21776888b61550bd916a0470",
+      "head_branch": "hillclimb/w27-integrated-vernier",
+      "head_sha": "c955a9b5d93b038e21776888b61550bd916a0470",
+      "listed_artifact": {
+        "digest": "sha256:fd619718bdcf91eab326f28ed32848764cfae88545980d7a8ed4892b15364777",
+        "id": 16231564835,
+        "name": "validation-log-c955a9b5d93b038e21776888b61550bd916a0470"
+      },
+      "object": "docs/archive/objects/fd619718bdcf91eab326f28ed32848764cfae88545980d7a8ed4892b15364777.zip",
+      "run": 48188719762,
+      "run_conclusion": "failure",
+      "run_observation": "docs/archive/objects/6348a64ed26a153b2c554182e78bbd1b6fec0c065fb88ba6dd3718e59f89da7c.json",
+      "run_status": "completed",
+      "state": "archived"
+    },
+    {
+      "expected_artifact": "validation-log-54411056f3d97a80a4700c48d12c40d547fd1dc1",
+      "head_branch": "hillclimb/w27-integrated-vernier",
+      "head_sha": "54411056f3d97a80a4700c48d12c40d547fd1dc1",
+      "listed_artifact": {
+        "digest": "sha256:0b08971996bb725a6be6cb8364bcc73c0d0045d492ab394832eaeab771b966ed",
+        "id": 16232434675,
+        "name": "validation-log-54411056f3d97a80a4700c48d12c40d547fd1dc1"
+      },
+      "object": "docs/archive/objects/0b08971996bb725a6be6cb8364bcc73c0d0045d492ab394832eaeab771b966ed.zip",
+      "run": 48188975746,
+      "run_conclusion": "failure",
+      "run_observation": "docs/archive/objects/408ca28b68d20565b3aadbd4068691067180e9722cde7c505f90bd1f67be1e19.json",
+      "run_status": "completed",
+      "state": "archived"
     }
   ],
   "hosted_validation_logs": [
@@ -4965,7 +5229,7 @@
       "python_executable",
       "cwd"
     ],
-    "newest_archived_wave": 26,
+    "newest_archived_wave": 27,
     "portable_execution_fields": [
       "head",
       "python",
@@ -4979,19 +5243,19 @@
   "summary": {
     "blocking_findings": 0,
     "citation_coverage": {
-      "declared_not_held": 9,
+      "declared_not_held": 16,
       "held": 65,
       "neither": 42,
       "newest_wave_neither": 0
     },
     "explicit_citations": {
       "archived": 92,
-      "declared_not_held": 9,
+      "declared_not_held": 16,
       "machine_local_absolute": 26
     },
     "hosted_cascade": {
-      "archived": 33,
-      "archived_artifact_without_run_observation": 6,
+      "archived": 39,
+      "archived_artifact_without_run_observation": 0,
       "artifact_listed_not_archived": 0,
       "artifact_rejected_not_validation_evidence": 6,
       "no_validation_log_artifact_in_observation": 67

@@ -2,7 +2,7 @@
   "authority_inputs": [
     {
       "path": "Makefile",
-      "sha256": "d389a981a0add862fea9541e0b75283696954cd03ff91727c9d2942d7faf5e26"
+      "sha256": "dccbb0a59886b7718fdca5f678bfe6f3db4c9161f05072cb6df03a34c3f40f78"
     },
     {
       "path": "docs/observations/waiver-rehearsal/d178-full-run.json",
@@ -70,7 +70,7 @@
     },
     {
       "path": "scripts/history_waiver_followup.py",
-      "sha256": "e394b48d5baf3657ed4942e051887865a158af65490093525b00a41020de211a"
+      "sha256": "0dfad2fb43295354079655cc23fd4cd0825c3de294eac3485b8573ea536700fd"
     },
     {
       "path": "scripts/post_delete_cascade.py",
@@ -126,7 +126,7 @@
     },
     {
       "path": "scripts/validation_log.py",
-      "sha256": "b10d72581a2e743820534ca7041050d50d33f8f9a4af0250c10abf1dac9d3a5d"
+      "sha256": "a7f4012ad6095507ae96ba8602b8f27adf8b74ad096f443ef01fa3c9c40e56d4"
     },
     {
       "path": "scripts/validation_log_zip.py",
@@ -134,7 +134,7 @@
     },
     {
       "path": "scripts/snapshot_claims.py",
-      "sha256": "133e95ec3d77062ed83b1903127b793fbc425df4767c4b1dfa8060a0364aaeca"
+      "sha256": "9251dac9773fcd45b4e85b0ba438741198ff4cd1e3d6312c6437a0ea4e4db04e"
     },
     {
       "path": "scripts/history_waiver_owner.py",
@@ -154,7 +154,7 @@
     },
     {
       "path": "scripts/evidence_archive.py",
-      "sha256": "2fab0fb408993d8ee87f4a090e77f876d86178f9dcbebf7bfc0260b8b3d48a80"
+      "sha256": "e4caf28ebd8e6cca8a2fd528942683f2f7896c028f5bb00bfe5d7c21117752f9"
     }
   ],
   "close_order_excerpt": [
