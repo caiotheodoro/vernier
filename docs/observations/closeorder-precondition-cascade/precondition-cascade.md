@@ -48,10 +48,6 @@ Direct pre-rehearsal inputs from the waiver chain:
 - `followup-clone` (`make waiver-followup-clone`): current **true**.
 - `followup-github` (`make waiver-followup-github`): current **true**.
 
-Downstream close records already stale, but not blockers to starting the rehearsal cascade:
-- `paper-stamp` (`make paper-tables`)
-  - `make check-paper-stamp` exits 1: Run `make paper-tables` on a clean tree and commit paper/generated/provenance.tex alone, in its own commit (never amend).
-
 These stale inputs are retake triggers, not permission to edit evidence in place. The readiness packages are byte-fixed-point inputs to execution; their live check problems are in the JSON.
 
 ## Limits
