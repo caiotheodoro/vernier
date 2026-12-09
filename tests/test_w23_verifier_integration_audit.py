@@ -112,16 +112,16 @@ def test_the_four_mechanical_control_pin_corrections_are_visible(report: dict[st
     assert set(rows) == {"C1", "C2", "C3", "C4"}
     assert all(row["baseline_status_at_audited_head"] == "open" for row in rows.values())
     assert all(row["current_status"] == "corrected-in-this-lane" for row in rows.values())
-    assert rows["C1"]["current_state"]["archive_hosted_log_count"] == 11
+    assert rows["C1"]["current_state"]["archive_hosted_log_count"] == 39
     assert rows["C1"]["current_state"]["archive_has_wave23_run"] is True
     assert rows["C1"]["current_state"]["archive_has_wave25_final_run"] is True
     assert rows["C1"]["current_state"]["test_names_wave25_final_run"] is True
-    assert rows["C1"]["current_state"]["test_holds_eleven_entries"] is True
+    assert rows["C1"]["current_state"]["test_holds_the_archive_count"] is True
     assert rows["C1"]["current_state"]["archive_has_wave24_preledger_run"] is True
     assert rows["C1"]["current_state"]["test_names_wave24_preledger_run"] is True
     assert rows["C2"]["current_state"]["test_admission_names_d304"] is True
-    assert rows["C3"]["current_state"]["artifact_counts"] == {"release": [1, 4], "retain": [1, 4], "withdraw": [0, 4]}
-    assert rows["C3"]["current_state"]["retain_not_closed_zero_exit_count"] == 2
+    assert rows["C3"]["current_state"]["artifact_counts"] == {"release": [1, 4], "retain": [0, 4], "withdraw": [0, 4]}
+    assert rows["C3"]["current_state"]["retain_not_closed_zero_exit_count"] == 3
     assert rows["C4"]["current_state"]["generated_survivorship_names_all_four_records"] is True
 
 
