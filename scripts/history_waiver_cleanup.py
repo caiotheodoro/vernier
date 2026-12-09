@@ -553,11 +553,9 @@ def removal_edits(read: Any) -> dict[Path, tuple[str, str]]:
     return edits
 
 
-def build_patch(root: Path, waivers: Waivers) -> str:
-    """A `git apply`-able patch that empties the table and updates the two docs. Empty when the
-    table at `root` is already empty."""
-    del waivers  # the edit removes the whole table; the argument documents what the caller holds
-    edits = removal_edits(lambda p: (root / p).read_text())
+def render_patch(edits: Mapping[Path, tuple[str, str]]) -> str:
+    """The `git apply`-able rendering of `removal_edits`, factored so a caller that reads the
+    same files at another commit renders exactly the patch the removal would have written there."""
     out: list[str] = []
     for path, (old, new) in sorted(edits.items()):
         diff = list(
@@ -566,6 +564,13 @@ def build_patch(root: Path, waivers: Waivers) -> str:
         out.append(f"diff --git a/{path} b/{path}\n")
         out.extend(diff)
     return "".join(out)
+
+
+def build_patch(root: Path, waivers: Waivers) -> str:
+    """A `git apply`-able patch that empties the table and updates the two docs. Empty when the
+    table at `root` is already empty."""
+    del waivers  # the edit removes the whole table; the argument documents what the caller holds
+    return render_patch(removal_edits(lambda p: (root / p).read_text()))
 
 
 # --- post-delete: preconditions, then the edit --------------------------------------------------

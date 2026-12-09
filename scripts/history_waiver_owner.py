@@ -218,8 +218,11 @@ def preflight(  # noqa: C901, PLR0912, PLR0915 - one linear list of checks
     add("every record is of a commit `HEAD` descends from", all(v is True for v in lineage.values()), {k: (recorded[k] or "none")[:12] for k, v in lineage.items() if v is not True})
 
     reh = followup.get("removal_rehearsal") or {}
-    digest = hwf.removal_inputs_digest(root) if waivers else None
-    add("the removal edit is the one the post-delete rehearsal ran, and that rehearsal included `make validate`", bool(reh) and reh.get("removal_inputs_sha256") == digest and bool(reh.get("validate_ran")) and bool(reh.get("all_ok")), {"validate_ran": reh.get("validate_ran"), "all_ok": reh.get("all_ok")})
+    add(
+        "the removal edit is the one the post-delete rehearsal ran, and that rehearsal included `make validate`",
+        bool(reh) and hwf.removal_inputs_match(root, str(reh.get("removal_inputs_sha256")), reh.get("head_commit")) and bool(reh.get("validate_ran")) and bool(reh.get("all_ok")),
+        {"validate_ran": reh.get("validate_ran"), "all_ok": reh.get("all_ok")},
+    )
     then = _validate_gates(root, reh["head_commit"]) if reh.get("head_commit") and hwc._exists(root, reh["head_commit"]) else None
     now = _validate_gates(root, "HEAD")
     add(
@@ -233,7 +236,13 @@ def preflight(  # noqa: C901, PLR0912, PLR0915 - one linear list of checks
     mine = own.get("runbook_rehearsal") or {}
     add(
         "the runbook's command lines are the ones rehearsed as printed, with the same removal edit",
-        (bool(mine.get("all_ok")) and mine.get("runbook_sha256") == runbook_digest(current_runbook(root)) and mine.get("removal_inputs_sha256") == digest) if mine else None,
+        (
+            bool(mine.get("all_ok"))
+            and mine.get("runbook_sha256") == runbook_digest(current_runbook(root))
+            and hwf.removal_inputs_match(root, str(mine.get("removal_inputs_sha256")), mine.get("head_commit"))
+        )
+        if mine
+        else None,
         None if mine else "no rehearsal recorded",
         required=False,
     )
@@ -645,7 +654,7 @@ def post_delete_rehearsal_problems(root: Path) -> list[str]:
     if not reh.get("validate_ran"):
         problems.append("`make validate` was not part of the run")
     if secret_scan.HISTORY_WAIVERS:
-        if reh["removal_inputs_sha256"] != hwf.removal_inputs_digest(root):
+        if not hwf.removal_inputs_match(root, reh["removal_inputs_sha256"], reh.get("head_commit")):
             problems.append("the removal edit changed since it was rehearsed")
         problems.extend(hwf.rehearsed_entry_problems(root, reh))
         if _is_ancestor(root, reh["head_commit"]) is False:
@@ -662,7 +671,7 @@ def runbook_rehearsal_problems(root: Path) -> list[str]:
     if secret_scan.HISTORY_WAIVERS:
         if reh["runbook_sha256"] != runbook_digest(current_runbook(root)):
             problems.append("the runbook prints other command lines than the ones rehearsed")
-        if reh["removal_inputs_sha256"] != hwf.removal_inputs_digest(root):
+        if not hwf.removal_inputs_match(root, reh["removal_inputs_sha256"], reh.get("head_commit")):
             problems.append("the removal edit changed since it was rehearsed")
         if _is_ancestor(root, reh["head_commit"]) is False:
             problems.append("it was observed on a commit that is not in HEAD's history")
@@ -845,7 +854,7 @@ def check(root: Path) -> int:
         if not hwc.waiver_table_is_empty((root / hwc.SCAN_PATH).read_text()):
             if reh["runbook_sha256"] != runbook_digest(current_runbook(root)):
                 problems.append("runbook rehearsal: the runbook prints other command lines than the ones rehearsed; run `make waiver-runbook-rehearse`")
-            if reh["removal_inputs_sha256"] != hwf.removal_inputs_digest(root):
+            if not hwf.removal_inputs_match(root, reh["removal_inputs_sha256"], reh.get("head_commit")):
                 problems.append("runbook rehearsal: the removal edit changed since it was rehearsed; run `make waiver-runbook-rehearse`")
     for p in problems:
         print(f"history-waiver-owner: {p}", file=sys.stderr)
