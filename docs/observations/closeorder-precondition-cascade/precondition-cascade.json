@@ -307,27 +307,32 @@
         ],
         "runbook-rehearsal": [],
         "owner-decision-dossier": [],
-        "hf-plan": [],
-        "availability": [],
-        "hf-plan-continuity": [],
-        "paper-stamp": [
-          "`make check-paper-stamp` exits 1: Run `make paper-tables` on a clean tree and commit paper/generated/provenance.tex alone, in its own commit (never amend)."
-        ]
+        "hf-plan": [
+          "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
+        ],
+        "availability": [
+          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at cc63c66642f5; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
+        ],
+        "hf-plan-continuity": []
       },
       "unusable": [],
       "order": {
         "stale": [
           "post-delete-rehearsal",
-          "paper-stamp"
+          "hf-plan",
+          "availability"
         ],
         "order": [
           "post-delete-rehearsal",
-          "paper-stamp"
+          "hf-plan",
+          "availability"
         ],
         "blocked": {},
         "recheck": [
           "runbook-rehearsal",
-          "owner-decision-dossier"
+          "owner-decision-dossier",
+          "hf-plan-continuity",
+          "paper-stamp"
         ]
       },
       "step_contracts": [
@@ -467,8 +472,10 @@
           "slow": false,
           "network": true,
           "clean": true,
-          "current": true,
-          "problems": []
+          "current": false,
+          "problems": [
+            "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
+          ]
         },
         {
           "key": "availability",
@@ -484,8 +491,10 @@
           "slow": false,
           "network": true,
           "clean": true,
-          "current": true,
-          "problems": []
+          "current": false,
+          "problems": [
+            "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at cc63c66642f5; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
+          ]
         },
         {
           "key": "hf-plan-continuity",
@@ -516,10 +525,22 @@
           "slow": false,
           "network": false,
           "clean": true,
-          "current": false,
-          "problems": [
-            "`make check-paper-stamp` exits 1: Run `make paper-tables` on a clean tree and commit paper/generated/provenance.tex alone, in its own commit (never amend)."
-          ]
+          "current": null,
+          "problems": [],
+          "head_positional": true
+        }
+      ],
+      "head_positional_records": [
+        {
+          "key": "paper-stamp",
+          "gate": "make check-paper-stamp",
+          "why": "the stamp names the newest commit that changed anything but paper/generated/provenance.tex (D111); committing this packet moves that commit and committing the stamp alone moves no byte this packet reads, so the answer is a property of the head, not of the packet's inputs",
+          "asked_live_by": [
+            "make check-paper-stamp",
+            "python3 scripts/waiver_rehearsal_chain.py status --json",
+            "python3 scripts/closeorder_rehearsal_precondition_cascade.py --admit"
+          ],
+          "recorded_here": false
         }
       ]
     },
@@ -648,10 +669,17 @@
     ],
     "downstream_retakes_not_rehearsal_blockers": [
       {
-        "id": "paper-stamp",
-        "command": "make paper-tables",
+        "id": "hf-plan",
+        "command": "make hf-plan",
         "specific_stale_inputs": [
-          "`make check-paper-stamp` exits 1: Run `make paper-tables` on a clean tree and commit paper/generated/provenance.tex alone, in its own commit (never amend)."
+          "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
+        ]
+      },
+      {
+        "id": "availability",
+        "command": "make availability",
+        "specific_stale_inputs": [
+          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at cc63c66642f5; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
         ]
       }
     ]
@@ -740,7 +768,7 @@
   "generator_input_digests": [
     {
       "path": "scripts/closeorder_rehearsal_precondition_cascade.py",
-      "sha256": "d196d27ab3c38f1c904bfae85d35065652ac2a0da6b2f436d4cdfb1497f88a84"
+      "sha256": "829bd6fef5de8ec4c50b9cc349f4f8950789a16647347dd751e243056e80e20d"
     },
     {
       "path": "scripts/ci_held_owner_packet.py",
