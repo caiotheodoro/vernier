@@ -98,7 +98,7 @@ def test_archive_completeness_and_close_order_semantics_remain_hostilely_separat
     assert close["close_order_positions"]["ci-runs-record"] == 14
     assert close["close_order_positions"]["ci-red-ledger"] == 15
     assert close["close_order_positions_have_rehearsal_before_record_before_ledger"] is True
-    assert close["close_audit_open_items"] == ["B2:held-run-history-rehearsal-stale"]
+    assert close["close_audit_open_items"] == []
     assert close["wave24_red_rows_present_before_close_reaches_record_or_ledger_phase"] is True
     assert close["integration_time_red_accounting_is_close_phase_completion"] is False
     assert "would invert the close-order semantics" in close["classification"]

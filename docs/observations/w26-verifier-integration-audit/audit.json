@@ -2,12 +2,10 @@
   "close_order_dependency_and_structural_debt": {
     "archive_refusal_reproduced_in_verifier_log": true,
     "classification": "the pure close order remains dependency-correct, but execution is stopped at the audited head: archive closure, held-run rehearsal, red-ledger horizon, availability snapshot and registered-boundary retake debt are historical verifier facts reproduced in the preserved logs. Wave-27 lanes repair some of that debt forward; current open items are derived separately and no repair is read as close execution",
-    "close_audit_b2_still_open": true,
+    "close_audit_b2_still_open": false,
     "close_audit_b3_repaired_since_verifier_horizon": true,
     "close_audit_has_b2_and_b3": false,
-    "close_audit_open_items": [
-      "B2:held-run-history-rehearsal-stale"
-    ],
+    "close_audit_open_items": [],
     "held_packet_two_refusals_reproduced_in_verifier_log": true,
     "heldrun_no_retake_claim_boundary_present": true,
     "input_next_required_phase": "post-delete-rehearsal",
@@ -39,6 +37,7 @@
     "execution_pinning_mode": "post-hoc-composition-recovery",
     "file_count": 24,
     "files_changed_since_result_head": [
+      "tests/test_ci_held_owner_packet.py",
       "tests/test_focused_pytest_command_manifest.py",
       "tests/test_history_waiver_followup.py",
       "tests/test_runbook_closeorder_conditional.py",

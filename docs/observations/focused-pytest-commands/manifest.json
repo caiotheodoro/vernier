@@ -339,9 +339,9 @@
           "static_test_function_count": 9
         },
         {
-          "bytes": 12532,
+          "bytes": 12495,
           "path": "tests/test_w24_verifier_integration_audit.py",
-          "sha256": "fd9a89c9dfc9943e3ba66763e265a4521bffaedec49d835f2d8ca9e68af3d4c9",
+          "sha256": "cc2c5ddca6b312defda03bb8e436643cdb7e3c5680f869ef1027efafca485115",
           "static_test_function_count": 9
         }
       ]
@@ -491,9 +491,9 @@
           "static_test_function_count": 9
         },
         {
-          "bytes": 12532,
+          "bytes": 12495,
           "path": "tests/test_w24_verifier_integration_audit.py",
-          "sha256": "fd9a89c9dfc9943e3ba66763e265a4521bffaedec49d835f2d8ca9e68af3d4c9",
+          "sha256": "cc2c5ddca6b312defda03bb8e436643cdb7e3c5680f869ef1027efafca485115",
           "static_test_function_count": 9
         }
       ]
@@ -776,11 +776,11 @@
           "static_test_function_count": 14
         },
         {
-          "bytes": 31565,
+          "bytes": 31834,
           "bytes_at_result_head": 31565,
-          "current_bytes_equal_result_head": true,
+          "current_bytes_equal_result_head": false,
           "path": "tests/test_ci_held_owner_packet.py",
-          "sha256": "f25ad0ce57b5552a213d0b1cb5b136aadf9456c2698459a5aa6833f697b51eec",
+          "sha256": "257f97e3e3053e92ec54d1ecc2a7f4670778c822b190554ee20a63578ed8372d",
           "sha256_at_result_head": "f25ad0ce57b5552a213d0b1cb5b136aadf9456c2698459a5aa6833f697b51eec",
           "static_test_function_count": 26
         },
@@ -812,11 +812,11 @@
           "static_test_function_count": 15
         },
         {
-          "bytes": 12532,
+          "bytes": 12495,
           "bytes_at_result_head": 12024,
           "current_bytes_equal_result_head": false,
           "path": "tests/test_w24_verifier_integration_audit.py",
-          "sha256": "fd9a89c9dfc9943e3ba66763e265a4521bffaedec49d835f2d8ca9e68af3d4c9",
+          "sha256": "cc2c5ddca6b312defda03bb8e436643cdb7e3c5680f869ef1027efafca485115",
           "sha256_at_result_head": "beb179676572bc88fc5f9224c2a064310ca42607330883270ad4afa70820886e",
           "static_test_function_count": 9
         }

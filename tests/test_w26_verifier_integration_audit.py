@@ -160,7 +160,7 @@ def test_close_order_and_structural_debt_are_dependency_bounded(report: dict[str
     assert close["pure_order_violations"] == []
     assert close["push_gate_table_errors"] == []
     assert close["close_audit_has_b2_and_b3"] is False
-    assert close["close_audit_b2_still_open"] is True
+    assert close["close_audit_b2_still_open"] is False
     assert close["close_audit_b3_repaired_since_verifier_horizon"] is True
     assert close["archive_refusal_reproduced_in_verifier_log"] is True
     assert close["held_packet_two_refusals_reproduced_in_verifier_log"] is True

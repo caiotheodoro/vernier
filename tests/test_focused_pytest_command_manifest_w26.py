@@ -119,6 +119,7 @@ def test_the_wave26_recovered_composition_is_exact_red_posthoc_provenance_withou
         "tests/test_snapshot_claims.py",
         "tests/test_w23_verifier_integration_audit.py",
         "tests/test_w25_verifier_integration_audit.py",
+        "tests/test_ci_held_owner_packet.py",
         "tests/test_w24_verifier_integration_audit.py",
     ]
 

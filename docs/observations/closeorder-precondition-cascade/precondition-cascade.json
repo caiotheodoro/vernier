@@ -63,7 +63,8 @@
   "machine_readable_ordering": {
     "owner_retake_order": {
       "post_delete_problems": [
-        "`make validate` was not part of the run"
+        "`make validate` was not part of the run",
+        "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D350; run `make waiver-followup-rehearse`"
       ],
       "runbook_problems": [],
       "order": [
@@ -167,7 +168,8 @@
         "input_freshness": {
           "current": false,
           "problems": [
-            "`make validate` was not part of the run"
+            "`make validate` was not part of the run",
+            "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D350; run `make waiver-followup-rehearse`"
           ],
           "meaning": "stale input is the retake trigger, not a reason to edit evidence in place"
         },
@@ -220,13 +222,11 @@
           "owner-decision-dossier"
         ],
         "input_freshness": {
-          "current": false,
+          "current": true,
           "drift": {
-            "stale": true,
+            "stale": false,
             "programs": {
-              "changed": [
-                "scripts/evidence_archive.py"
-              ],
+              "changed": [],
               "added": [],
               "removed": []
             },
@@ -237,9 +237,7 @@
             },
             "report_fingerprint_recorded": true
           },
-          "packet_gate_findings": [
-            "docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here (gate/tolerance program input(s): changed scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`"
-          ],
+          "packet_gate_findings": [],
           "meaning": "stale fingerprinted input is the retake trigger; the readiness package's two-commit procedure is the only execution path"
         },
         "execution_readiness_package": "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.md",
@@ -297,40 +295,39 @@
     ],
     "waiver_chain": {
       "problems": {
-        "space-stats": [],
+        "space-stats": [
+          "space/public/data/stats.json is not what `make space-stats` writes now (differs in: repo)"
+        ],
         "removal-patch": [],
         "cleanup-evidence": [],
         "followup-clone": [],
         "followup-github": [],
         "post-delete-rehearsal": [
-          "`make validate` was not part of the run"
+          "`make validate` was not part of the run",
+          "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D350; run `make waiver-followup-rehearse`"
         ],
         "runbook-rehearsal": [],
         "owner-decision-dossier": [],
-        "hf-plan": [
-          "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
-        ],
-        "availability": [
-          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at cc63c66642f5; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
-        ],
+        "hf-plan": [],
+        "availability": [],
         "hf-plan-continuity": []
       },
       "unusable": [],
       "order": {
         "stale": [
-          "post-delete-rehearsal",
-          "hf-plan",
-          "availability"
+          "space-stats",
+          "post-delete-rehearsal"
         ],
         "order": [
-          "post-delete-rehearsal",
-          "hf-plan",
-          "availability"
+          "space-stats",
+          "post-delete-rehearsal"
         ],
         "blocked": {},
         "recheck": [
           "runbook-rehearsal",
           "owner-decision-dossier",
+          "hf-plan",
+          "availability",
           "hf-plan-continuity",
           "paper-stamp"
         ]
@@ -346,8 +343,10 @@
           "slow": false,
           "network": false,
           "clean": false,
-          "current": true,
-          "problems": []
+          "current": false,
+          "problems": [
+            "space/public/data/stats.json is not what `make space-stats` writes now (differs in: repo)"
+          ]
         },
         {
           "key": "removal-patch",
@@ -419,7 +418,8 @@
           "clean": true,
           "current": false,
           "problems": [
-            "`make validate` was not part of the run"
+            "`make validate` was not part of the run",
+            "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D350; run `make waiver-followup-rehearse`"
           ]
         },
         {
@@ -472,10 +472,8 @@
           "slow": false,
           "network": true,
           "clean": true,
-          "current": false,
-          "problems": [
-            "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
-          ]
+          "current": true,
+          "problems": []
         },
         {
           "key": "availability",
@@ -491,10 +489,8 @@
           "slow": false,
           "network": true,
           "clean": true,
-          "current": false,
-          "problems": [
-            "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at cc63c66642f5; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
-          ]
+          "current": true,
+          "problems": []
         },
         {
           "key": "hf-plan-continuity",
@@ -592,8 +588,10 @@
         "slow": false,
         "network": false,
         "clean": false,
-        "current": true,
-        "problems": []
+        "current": false,
+        "problems": [
+          "space/public/data/stats.json is not what `make space-stats` writes now (differs in: repo)"
+        ]
       },
       {
         "key": "removal-patch",
@@ -656,33 +654,12 @@
         "id": "post-delete-rehearsal",
         "command": "make waiver-followup-rehearse",
         "specific_stale_inputs": [
-          "`make validate` was not part of the run"
-        ]
-      },
-      {
-        "id": "held-run-history-rehearsal",
-        "command": "python3 scripts/ci_held_owner_packet.py --rehearse-in-history",
-        "specific_stale_inputs": [
-          "docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here (gate/tolerance program input(s): changed scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`"
+          "`make validate` was not part of the run",
+          "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D350; run `make waiver-followup-rehearse`"
         ]
       }
     ],
-    "downstream_retakes_not_rehearsal_blockers": [
-      {
-        "id": "hf-plan",
-        "command": "make hf-plan",
-        "specific_stale_inputs": [
-          "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
-        ]
-      },
-      {
-        "id": "availability",
-        "command": "make availability",
-        "specific_stale_inputs": [
-          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at cc63c66642f5; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
-        ]
-      }
-    ]
+    "downstream_retakes_not_rehearsal_blockers": []
   },
   "execution": {
     "postdelete_rehearsal_executed_by_this_lane": false,
@@ -722,11 +699,11 @@
     },
     {
       "path": "docs/DECISIONS.md",
-      "sha256": "8daddcd30d5bbcd30b48d46113cd96fb28adaf27bd1c7d230f76a7f98e2a1657"
+      "sha256": "7b5a1c55c8d96f1a6726f5486c0f84def7c7b7362aa90b12da679d466de646eb"
     },
     {
       "path": "docs/HANDOFF.md",
-      "sha256": "3d7c4dbc966921a0b152df8c95600f1c4acacde7db9d3448d9b4130c5dd25f54"
+      "sha256": "63f0232561c69705690b18c26f4e3a4a73a5b05057bb6ff9c54afafcd07e24b8"
     },
     {
       "path": "docs/HISTORY-WAIVER-CLEANUP.json",
@@ -762,7 +739,7 @@
     },
     {
       "path": "docs/observations/held-run-owner-packet/history-rehearsal.json",
-      "sha256": "daf1635857a675a19e22ec3045418b148e446d8dec6f178a060d98a6d1e38389"
+      "sha256": "a3162e76dd58528ace643c94baff7cd9a4215672a188d1c3044774e43e699cf4"
     }
   ],
   "generator_input_digests": [

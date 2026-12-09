@@ -78,9 +78,7 @@
     },
     "baseline_same_corpus_in_order": true,
     "classification": "the audited wave-23 head's boundary retake was incomplete; the current integration tree carries the completed procedural retake, without making hosted validation green or close execution ready",
-    "close_audit_open_items": [
-      "B2:held-run-history-rehearsal-stale"
-    ],
+    "close_audit_open_items": [],
     "input_digests_all_match": true,
     "input_digests_differing": [],
     "retake_incomplete": false,

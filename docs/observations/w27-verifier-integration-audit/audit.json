@@ -251,7 +251,7 @@
     "classification": "N2's pin weakening is corrected in the test and openly recorded forward; the original wave-27 omission remains disclosed procedural history",
     "decision_entry_added_by_this_lane": true,
     "fixed_integrated_pin_present": true,
-    "integrated_handoff_warns": false,
+    "integrated_handoff_warns": true,
     "test_file": "tests/test_w24_verifier_integration_audit.py"
   },
   "report_preservation": {
