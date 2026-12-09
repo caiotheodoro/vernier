@@ -295,9 +295,7 @@
     ],
     "waiver_chain": {
       "problems": {
-        "space-stats": [
-          "space/public/data/stats.json is not what `make space-stats` writes now (differs in: repo)"
-        ],
+        "space-stats": [],
         "removal-patch": [],
         "cleanup-evidence": [],
         "followup-clone": [],
@@ -308,26 +306,30 @@
         ],
         "runbook-rehearsal": [],
         "owner-decision-dossier": [],
-        "hf-plan": [],
-        "availability": [],
+        "hf-plan": [
+          "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
+        ],
+        "availability": [
+          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 0de5a86487db; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
+        ],
         "hf-plan-continuity": []
       },
       "unusable": [],
       "order": {
         "stale": [
-          "space-stats",
-          "post-delete-rehearsal"
+          "post-delete-rehearsal",
+          "hf-plan",
+          "availability"
         ],
         "order": [
-          "space-stats",
-          "post-delete-rehearsal"
+          "post-delete-rehearsal",
+          "hf-plan",
+          "availability"
         ],
         "blocked": {},
         "recheck": [
           "runbook-rehearsal",
           "owner-decision-dossier",
-          "hf-plan",
-          "availability",
           "hf-plan-continuity",
           "paper-stamp"
         ]
@@ -343,10 +345,8 @@
           "slow": false,
           "network": false,
           "clean": false,
-          "current": false,
-          "problems": [
-            "space/public/data/stats.json is not what `make space-stats` writes now (differs in: repo)"
-          ]
+          "current": true,
+          "problems": []
         },
         {
           "key": "removal-patch",
@@ -472,8 +472,10 @@
           "slow": false,
           "network": true,
           "clean": true,
-          "current": true,
-          "problems": []
+          "current": false,
+          "problems": [
+            "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
+          ]
         },
         {
           "key": "availability",
@@ -489,8 +491,10 @@
           "slow": false,
           "network": true,
           "clean": true,
-          "current": true,
-          "problems": []
+          "current": false,
+          "problems": [
+            "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 0de5a86487db; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
+          ]
         },
         {
           "key": "hf-plan-continuity",
@@ -588,10 +592,8 @@
         "slow": false,
         "network": false,
         "clean": false,
-        "current": false,
-        "problems": [
-          "space/public/data/stats.json is not what `make space-stats` writes now (differs in: repo)"
-        ]
+        "current": true,
+        "problems": []
       },
       {
         "key": "removal-patch",
@@ -659,7 +661,22 @@
         ]
       }
     ],
-    "downstream_retakes_not_rehearsal_blockers": []
+    "downstream_retakes_not_rehearsal_blockers": [
+      {
+        "id": "hf-plan",
+        "command": "make hf-plan",
+        "specific_stale_inputs": [
+          "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
+        ]
+      },
+      {
+        "id": "availability",
+        "command": "make availability",
+        "specific_stale_inputs": [
+          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 0de5a86487db; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
+        ]
+      }
+    ]
   },
   "execution": {
     "postdelete_rehearsal_executed_by_this_lane": false,
@@ -727,7 +744,7 @@
     },
     {
       "path": "docs/POSTDELETE-EXECUTION-READINESS.json",
-      "sha256": "b46a0e98b4b704464179e93b1dd4971b8705531dd3497bbee7e558da68e9b7b0"
+      "sha256": "29b6428d4e3952d08decdd41e6136b314e9f05b85fbbc4102f62d2e9e5df4ee8"
     },
     {
       "path": "docs/PRIVACY-CI.md",
@@ -793,7 +810,7 @@
     },
     {
       "path": "scripts/snapshot_claims.py",
-      "sha256": "8acc0c0779b66dfb0a7c81249bd6f451be2274209c06a8851109d6b957747af0"
+      "sha256": "481a4608ed1c4d089004d96d8760910f256371e26766a4e99e17e62a69904486"
     },
     {
       "path": "scripts/validation_log.py",

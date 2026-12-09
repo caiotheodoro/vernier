@@ -767,11 +767,11 @@
           "static_test_function_count": 13
         },
         {
-          "bytes": 7272,
+          "bytes": 7418,
           "bytes_at_result_head": 7272,
-          "current_bytes_equal_result_head": true,
+          "current_bytes_equal_result_head": false,
           "path": "tests/test_owner_publication_cascade.py",
-          "sha256": "722b5d4a339ff332b7fff075f6fe5651ba44b92c8f50e3f873dd2acc7b72e17e",
+          "sha256": "4a1ad4e3c7ad093bb0e124ea3708d291990410af8428bd0f1a50fd33b76d304d",
           "sha256_at_result_head": "722b5d4a339ff332b7fff075f6fe5651ba44b92c8f50e3f873dd2acc7b72e17e",
           "static_test_function_count": 14
         },

@@ -83,12 +83,15 @@ def test_input_freshness_names_exact_stale_inputs_and_readiness_packages_are_cur
     held = rehearsals["held-run-history-rehearsal"]["input_freshness"]
     assert post["current"] is False
     assert "`make validate` was not part of the run" in post["problems"]
-    assert post["problems"] == ["`make validate` was not part of the run"]
+    assert post["problems"] == [
+        "`make validate` was not part of the run",
+        "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D350; run `make waiver-followup-rehearse`",
+    ]
     assert runbook["problems"] == []
-    assert held["current"] is False
-    # The held-run lane retook its rehearsal at its base; the red-ledger lane's archive program
-    # change is what the integrated tree adds, and the retake is NO-GO by its own preflight.
-    assert held["drift"]["programs"]["changed"] == ["scripts/evidence_archive.py"]
+    assert held["current"] is True
+    # The wave-29 held-run bootstrap retook the rehearsal lawfully; the integrated cascade now
+    # observes no fingerprinted input drift. A future stale input must fail this pin again.
+    assert held["drift"]["programs"]["changed"] == []
     assert held["drift"]["report_files"] == {"changed": [], "added": [], "removed": []}
     procedure = rehearsals["held-run-history-rehearsal"]["two_commit_procedure"]
     assert procedure["bootstrap_stage_exactly"] == {

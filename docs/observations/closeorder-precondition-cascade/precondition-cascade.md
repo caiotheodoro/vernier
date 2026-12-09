@@ -41,12 +41,17 @@ The red validation files mechanically extracted from the report are `tests/test_
 - `python3 scripts/ci_held_owner_packet.py --rehearse-in-history` at close-chain position 8: input current: **true**.
 
 Direct pre-rehearsal inputs from the waiver chain:
-- `space-stats` (`make space-stats`): current **false**:
-  - space/public/data/stats.json is not what `make space-stats` writes now (differs in: repo)
+- `space-stats` (`make space-stats`): current **true**.
 - `removal-patch` (`python3 scripts/history_waiver_cleanup.py patch --write`): current **true**.
 - `cleanup-evidence` (`make waiver-cleanup-observe`): current **true**.
 - `followup-clone` (`make waiver-followup-clone`): current **true**.
 - `followup-github` (`make waiver-followup-github`): current **true**.
+
+Downstream close records already stale, but not blockers to starting the rehearsal cascade:
+- `hf-plan` (`make hf-plan`)
+  - `python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL
+- `availability` (`make availability`)
+  - `python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 0de5a86487db; the file has changed since: run `make availability` on the committed tree and commit the snapshot
 
 Head-positional close records, declared and not recorded here (asked live, never pinned by this packet):
 - `paper-stamp` (`make check-paper-stamp`): the stamp names the newest commit that changed anything but paper/generated/provenance.tex (D111); committing this packet moves that commit and committing the stamp alone moves no byte this packet reads, so the answer is a property of the head, not of the packet's inputs.

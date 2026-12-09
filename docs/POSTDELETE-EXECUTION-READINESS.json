@@ -74,7 +74,7 @@
     },
     {
       "path": "scripts/post_delete_cascade.py",
-      "sha256": "85fefe57157045fcf683db08e66de687208b4be2fbbdefc6ef9ecaa6974bfdbc"
+      "sha256": "e3a2ab72486fbecbbaf0bae242a91579e245fb655a22cd0c6d439d6dcb2ce063"
     },
     {
       "path": "scripts/postdelete_readiness_inputs.py",
@@ -129,12 +129,24 @@
       "sha256": "a7f4012ad6095507ae96ba8602b8f27adf8b74ad096f443ef01fa3c9c40e56d4"
     },
     {
+      "path": "scripts/closeorder_rehearsal_precondition_cascade.py",
+      "sha256": "829bd6fef5de8ec4c50b9cc349f4f8950789a16647347dd751e243056e80e20d"
+    },
+    {
+      "path": "scripts/d347_allowlist_owner_packet.py",
+      "sha256": "7d50a761c51a64c6d3641cf628cc9f45bc97aaf68499cfce4217bf7d1c1fd625"
+    },
+    {
+      "path": "scripts/w20_integration_audit.py",
+      "sha256": "bc6860dd31a917cef200df907793aac792e6263e112ffc237a409d7aacf3f3ee"
+    },
+    {
       "path": "scripts/validation_log_zip.py",
       "sha256": "7003b5639a2c5bdb2fed368cdc4d8b219f35315de4537799647f60c416777a34"
     },
     {
       "path": "scripts/snapshot_claims.py",
-      "sha256": "8acc0c0779b66dfb0a7c81249bd6f451be2274209c06a8851109d6b957747af0"
+      "sha256": "481a4608ed1c4d089004d96d8760910f256371e26766a4e99e17e62a69904486"
     },
     {
       "path": "scripts/history_waiver_owner.py",
@@ -155,6 +167,18 @@
     {
       "path": "scripts/evidence_archive.py",
       "sha256": "e4caf28ebd8e6cca8a2fd528942683f2f7896c028f5bb00bfe5d7c21117752f9"
+    },
+    {
+      "path": "scripts/heldrun_rehearsal_execution_readiness.py",
+      "sha256": "39efb83ea3bcba3d35c209da207a843d6b9c6431f00bf840ab2ce186704de1ea"
+    },
+    {
+      "path": "scripts/waiver_owner_decision_package.py",
+      "sha256": "2e16ab6eaa78eb3e9433aa13cb29b42af90498c0ebf500083299267266e79f6a"
+    },
+    {
+      "path": "scripts/waiver_equality_rule_analysis.py",
+      "sha256": "ef022b7a9fcc554bb540ac9aaa290379c31316af24d2b81f52b90aa79c3a80b7"
     }
   ],
   "close_order_excerpt": [
@@ -248,7 +272,7 @@
   "dependency_contract": {
     "discovery": "the script inputs are the transitive closure of repository sibling imports reachable from the entry points; Makefile and the committed full-run evidence are explicit non-script inputs",
     "fixed_point": "`--write` regenerates twice, refuses if an authority input moves during either write, and admits the package only when the second write moves no output byte and the check is clean",
-    "input_count": 39,
+    "input_count": 45,
     "non_script_inputs": [
       "Makefile",
       "docs/observations/waiver-rehearsal/d178-full-run.json",
@@ -539,6 +563,59 @@
             "generator": "python3 scripts/owner_decision_dossier.py --write",
             "key": "owner-decision-dossier",
             "why": "the dossier hashes the cleanup report and quotes the waiver-deletion state the post-delete observation changes"
+          },
+          {
+            "checker": "python3 scripts/w20_integration_audit.py --check",
+            "direct_inputs": [
+              "docs/OWNER-DECISION-DOSSIER.json",
+              "docs/observations/w20-integration-audit/w20-verifier-input.json",
+              "docs/observations/w20-integration-audit/operational-cascade-observation.json",
+              "scripts/secret_scan.py",
+              "scripts/snapshot_claims.py",
+              "scripts/w20_integration_audit.py"
+            ],
+            "files": [
+              "docs/observations/w20-integration-audit/audit.json",
+              "docs/observations/w20-integration-audit/audit.md"
+            ],
+            "generator": "python3 scripts/w20_integration_audit.py --write",
+            "key": "w20-integration-audit",
+            "why": "the audit reads the owner dossier, the scan's waiver width and the snapshot classification surface that removal evidence moves"
+          },
+          {
+            "checker": "python3 scripts/d347_allowlist_owner_packet.py --check",
+            "direct_inputs": [
+              "docs/observations/w20-integration-audit/audit.json",
+              "scripts/d347_allowlist_owner_packet.py",
+              "scripts/secret_scan.py",
+              "tests/test_w20_integration_audit.py"
+            ],
+            "files": [
+              "docs/observations/d347-secret-allowlist-owner-packet/packet.json",
+              "docs/observations/d347-secret-allowlist-owner-packet/packet.md"
+            ],
+            "generator": "python3 scripts/d347_allowlist_owner_packet.py --write",
+            "key": "d347-allowlist-owner-packet",
+            "why": "the owner packet reports the scan table the removal empties and the wave-20 control regenerated before it"
+          },
+          {
+            "checker": "python3 scripts/closeorder_rehearsal_precondition_cascade.py --check",
+            "direct_inputs": [
+              "docs/DECISIONS.md",
+              "docs/HISTORY-WAIVER-CLEANUP.json",
+              "docs/HISTORY-WAIVER-FOLLOWUP.json",
+              "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+              "docs/POSTDELETE-EXECUTION-READINESS.json",
+              "scripts/closeorder_rehearsal_precondition_cascade.py",
+              "scripts/secret_scan.py"
+            ],
+            "files": [
+              "docs/observations/closeorder-precondition-cascade/precondition-cascade.json",
+              "docs/observations/closeorder-precondition-cascade/precondition-cascade.md"
+            ],
+            "generator": "python3 scripts/closeorder_rehearsal_precondition_cascade.py --write",
+            "key": "closeorder-precondition-cascade",
+            "why": "the close-order admission packet byte-digests the decision document, cleanup evidence, readiness package and scan table the removal moves"
           }
         ],
         "not_a_rule_change": "the D211 reading of the post-removal validation failures is unchanged",
