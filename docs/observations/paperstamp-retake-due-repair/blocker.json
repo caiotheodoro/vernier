@@ -245,7 +245,7 @@
   "generator_input_digests": [
     {
       "path": "scripts/paperstamp_retake_due_repair.py",
-      "sha256": "c22b66e9448c40f6b3766eac5946b34169962bb3f008d1416ec6ab10f923533c"
+      "sha256": "b4ad38d732d227dce73d811c9b96217f4dcfce64002a6da043b72b47aec5f10e"
     },
     {
       "path": "scripts/close_chain.py",

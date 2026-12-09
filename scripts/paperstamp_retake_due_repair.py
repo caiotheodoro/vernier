@@ -135,7 +135,11 @@ def diff_maps(old: dict[str, str], new: dict[str, str]) -> dict[str, list[str]]:
 def rehearsal_inputs_at(root: Path, commit: str) -> dict[str, Any]:
     """The held-run in-history rehearsal's input fingerprint, from objects at `commit`."""
     programs = {rel: sha256_bytes(git_bytes(root, commit, rel)) for rel in held_packet.REHEARSAL_INPUT_FILES}
-    report_paths = tree_files(root, commit, obs.HELD_DIR, obs.RUNS_DIR)
+    # `ci_held_owner_packet.rehearsal_report_files` fingerprints every held report first and
+    # every admitted report second, each group sorted. Reproduce that ordering exactly: the
+    # aggregate input fingerprint is order-sensitive, so one globally sorted tree walk would be
+    # a different digest even when every byte string were unchanged.
+    report_paths = [*tree_files(root, commit, obs.HELD_DIR), *tree_files(root, commit, obs.RUNS_DIR)]
     reports = {rel: sha256_bytes(git_bytes(root, commit, rel)) for rel in report_paths}
     lines = [f"report {rel} {digest}" for rel, digest in reports.items()]
     lines += [f"program {rel} {digest}" for rel, digest in programs.items()]
