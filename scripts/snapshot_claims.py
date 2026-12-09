@@ -118,7 +118,6 @@ NOT_HELD = {
     # not fresh readings of the snapshots they mention.
     "docs/observations/w27-verifier-integration-audit/reports/vernier-integration.md": "byte-preserved noncanonical copy of the outside wave-27 integration report: it names snapshot files in dated close-order prose and states no new current observation; pinned byte-for-byte by scripts/w27_verifier_integration_audit.py",
     "docs/observations/w27-verifier-integration-audit/reports/vernier-verifier.md": "byte-preserved noncanonical copy of the outside wave-27 verifier report: it names snapshot files while classifying dated evidence and states no new current observation; pinned byte-for-byte by scripts/w27_verifier_integration_audit.py",
-||||||| 5441105
     # Wave 28 close-order precondition machinery: the verifier copy is dated evidence, and the
     # generated cascade quotes offline gate output rather than making a fresh snapshot observation.
     "docs/observations/closeorder-precondition-cascade/w27-verifier.md": "byte-preserved copy of the authoritative wave-27 verifier report: it names snapshot files while classifying dated evidence and states no new current observation; pinned byte-for-byte as the input of scripts/closeorder_rehearsal_precondition_cascade.py",
