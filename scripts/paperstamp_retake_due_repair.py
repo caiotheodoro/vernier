@@ -35,6 +35,7 @@ import runbook_closeorder_conditional as runbook_lane  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
 INTEGRATION_HEAD = "54411056f3d97a80a4700c48d12c40d547fd1dc1"
+INTEGRATION_BRANCH = "hillclimb/w27-integrated-vernier"
 OUT_DIR = Path("docs/observations/paperstamp-retake-due-repair")
 JSON_PATH = OUT_DIR / "blocker.json"
 MD_PATH = OUT_DIR / "blocker.md"
@@ -51,6 +52,8 @@ EVALUATED_INPUTS = (
     "scripts/secret_scan.py",
     "docs/PRIVACY-CI.md",
     "docs/HANDOFF.md",
+    "docs/CI-RUNS.json",
+    "docs/CI-RED-HISTORY.json",
     held_packet.REHEARSAL,
 )
 GENERATOR_INPUTS = (
@@ -234,6 +237,28 @@ def absence_at(root: Path, commit: str, texts: dict[str, str]) -> dict[str, Any]
     }
 
 
+def hosted_run_inputs_at(texts: dict[str, str]) -> dict[str, Any]:
+    """The run-record/ledger inputs the close needs for the evaluated integration branch."""
+    run_record = json.loads(texts["docs/CI-RUNS.json"])
+    ledger = json.loads(texts["docs/CI-RED-HISTORY.json"])
+    branch_row = (run_record.get("branches") or {}).get(INTEGRATION_BRANCH)
+    runs = (branch_row or {}).get("runs") or []
+    ledger_rows = [row for row in ledger.get("red_runs") or [] if row.get("branch") == INTEGRATION_BRANCH]
+    return {
+        "branch": INTEGRATION_BRANCH,
+        "run_record_schema": run_record.get("schema"),
+        "run_record_observed_at": run_record.get("observed_at"),
+        "branch_named_in_run_record": branch_row is not None,
+        "runs_listed_for_branch": len(runs),
+        "run_ids_listed_for_branch": [row.get("id") for row in runs],
+        "red_ledger_schema": ledger.get("schema"),
+        "red_ledger_rows_for_branch": len(ledger_rows),
+        "red_ledger_run_ids_for_branch": [row.get("run_id") for row in ledger_rows],
+        "ledger_settlement_input_present": branch_row is not None,
+        "network_observation_taken_by_this_lane": False,
+    }
+
+
 def close_order_facts() -> dict[str, Any]:
     keys = [phase.key for phase in cc.ORDER]
     stamp = next(phase for phase in cc.ORDER if phase.key == "paper-stamp")
@@ -263,6 +288,7 @@ def evaluate(root: Path) -> dict[str, Any]:
     waiver = waiver_blockers_at(root, INTEGRATION_HEAD, texts)
     held = heldrun_rehearsal_at(root, INTEGRATION_HEAD)
     absence = absence_at(root, INTEGRATION_HEAD, texts)
+    hosted = hosted_run_inputs_at(texts)
     order = close_order_facts()
 
     upstream_blockers: list[dict[str, Any]] = []
@@ -291,6 +317,26 @@ def evaluate(root: Path) -> dict[str, Any]:
                 "problems": [
                     "the stored in-history rehearsal was taken on other gate/tolerance program bytes"
                     + (f": changed {', '.join(changed)}" if changed else "")
+                ],
+            }
+        )
+    if not hosted["branch_named_in_run_record"]:
+        upstream_blockers.append(
+            {
+                "record": "ci-run-record",
+                "close_order_position": [phase.key for phase in cc.ORDER].index("ci-runs-record") + 1,
+                "problems": [
+                    f"docs/CI-RUNS.json does not name `{INTEGRATION_BRANCH}`, so the pushed integration branch's finished runs are outside the committed run record"
+                ],
+            }
+        )
+    if not hosted["ledger_settlement_input_present"]:
+        upstream_blockers.append(
+            {
+                "record": "ci-red-ledger",
+                "close_order_position": [phase.key for phase in cc.ORDER].index("ci-red-ledger") + 1,
+                "problems": [
+                    "the ledger-settlement input is absent: the committed run record does not name the evaluated integration branch; this lane harvests no hosted run itself"
                 ],
             }
         )
@@ -331,6 +377,7 @@ def evaluate(root: Path) -> dict[str, Any]:
         ],
         "upstream_blockers": upstream_blockers,
         "privacy_absence": absence,
+        "hosted_run_inputs": hosted,
         "waiver_rehearsals": waiver,
         "heldrun_in_history_rehearsal": held,
         "execution": {
@@ -363,6 +410,7 @@ def render(report: dict[str, Any]) -> str:
     waiver = report["waiver_rehearsals"]
     held = report["heldrun_in_history_rehearsal"]
     absence = report["privacy_absence"]
+    hosted = report["hosted_run_inputs"]
     lines = [
         "# Paper-stamp retake lane: exact close-order blocker",
         "",
@@ -397,6 +445,7 @@ def render(report: dict[str, Any]) -> str:
         f"- post-delete rehearsal: validate ran **{str(waiver['post_delete_rehearsal']['validate_ran']).lower()}**, appended {', '.join(f'`{x}`' for x in waiver['post_delete_rehearsal']['appended_entries']) or 'no entry'}, while the next free entry at the evaluated content is `{waiver['post_delete_rehearsal']['evaluated_next_free_entry']}`.",
         f"- runbook rehearsal: {'; '.join(waiver['runbook_rehearsal']['problems'])}.",
         f"- held-run in-history rehearsal: stored input fingerprint `{held['stored_inputs_sha256']}`, evaluated input fingerprint `{held['evaluated_inputs_sha256']}`, changed gate/tolerance programs: {', '.join(f'`{x}`' for x in held['program_drift']['changed']) or 'none'}.",
+        f"- hosted-run inputs: `{hosted['branch']}` named in the run record: **{str(hosted['branch_named_in_run_record']).lower()}**; red-ledger rows for it: `{hosted['red_ledger_rows_for_branch']}`. This lane takes no network observation and harvests no run.",
         f"- privacy absence: committed record names `{absence['record_commit']}`; it is not the fresh post-ledger record the close order requires before the stamp.",
         "",
         "## What this lane did",

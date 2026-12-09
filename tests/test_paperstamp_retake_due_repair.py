@@ -78,6 +78,24 @@ def test_heldrun_input_drift_is_machine_checkable() -> None:
     assert held["decision_in_stored_rehearsal"] == "NOT DECIDED"
 
 
+def test_hosted_run_inputs_are_missing_without_network_harvest() -> None:
+    report = committed()
+    hosted = report["hosted_run_inputs"]
+    assert hosted["branch"] == "hillclimb/w27-integrated-vernier"
+    assert hosted["branch_named_in_run_record"] is False
+    assert hosted["runs_listed_for_branch"] == 0
+    assert hosted["run_ids_listed_for_branch"] == []
+    assert hosted["red_ledger_rows_for_branch"] == 0
+    assert hosted["red_ledger_run_ids_for_branch"] == []
+    assert hosted["ledger_settlement_input_present"] is False
+    assert hosted["network_observation_taken_by_this_lane"] is False
+    rows = {row["record"]: row for row in report["upstream_blockers"]}
+    assert rows["ci-run-record"]["close_order_position"] == 14
+    assert rows["ci-red-ledger"]["close_order_position"] == 15
+    assert "does not name `hillclimb/w27-integrated-vernier`" in rows["ci-run-record"]["problems"][0]
+    assert "harvests no hosted run" in rows["ci-red-ledger"]["problems"][0]
+
+
 def test_privacy_absence_input_is_absent_not_rewritten() -> None:
     absence = committed()["privacy_absence"]
     assert absence["schema"] == "vernier.privacy-absence/2"

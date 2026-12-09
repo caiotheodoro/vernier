@@ -96,6 +96,20 @@
       ]
     },
     {
+      "record": "ci-run-record",
+      "close_order_position": 14,
+      "problems": [
+        "docs/CI-RUNS.json does not name `hillclimb/w27-integrated-vernier`, so the pushed integration branch's finished runs are outside the committed run record"
+      ]
+    },
+    {
+      "record": "ci-red-ledger",
+      "close_order_position": 15,
+      "problems": [
+        "the ledger-settlement input is absent: the committed run record does not name the evaluated integration branch; this lane harvests no hosted run itself"
+      ]
+    },
+    {
       "record": "privacy-absence",
       "close_order_position": 19,
       "problems": [
@@ -112,6 +126,19 @@
     "commits_between_record_and_evaluated_commit": 464,
     "lawful_input_for_paper_stamp": "a fresh privacy-absence record taken on the clean content head after the settled red ledger and close-integration checklist, committed alone immediately before the paper-stamp commit",
     "present_at_evaluated_content": false
+  },
+  "hosted_run_inputs": {
+    "branch": "hillclimb/w27-integrated-vernier",
+    "run_record_schema": "vernier.ci_runs/1",
+    "run_record_observed_at": "2026-12-08T12:47:23Z",
+    "branch_named_in_run_record": false,
+    "runs_listed_for_branch": 0,
+    "run_ids_listed_for_branch": [],
+    "red_ledger_schema": "vernier.ci_red_history.v1",
+    "red_ledger_rows_for_branch": 0,
+    "red_ledger_run_ids_for_branch": [],
+    "ledger_settlement_input_present": false,
+    "network_observation_taken_by_this_lane": false
   },
   "waiver_rehearsals": {
     "post_delete_rehearsal": {
@@ -164,9 +191,9 @@
     "paper_tables_executed_by_this_lane": false,
     "paper_stamp_committed_by_this_lane": false,
     "execution_allowed_at_evaluated_content": false,
-    "reason": "paper-stamp is due, but `make paper-tables` is not lawful at the evaluated content: post-delete-rehearsal does not stand; runbook-rehearsal does not stand; held-run-history-rehearsal does not stand; privacy-absence does not stand"
+    "reason": "paper-stamp is due, but `make paper-tables` is not lawful at the evaluated content: post-delete-rehearsal does not stand; runbook-rehearsal does not stand; held-run-history-rehearsal does not stand; ci-run-record does not stand; ci-red-ledger does not stand; privacy-absence does not stand"
   },
-  "exact_blocker": "paper-stamp is due, but `make paper-tables` is not lawful at the evaluated content: post-delete-rehearsal does not stand; runbook-rehearsal does not stand; held-run-history-rehearsal does not stand; privacy-absence does not stand",
+  "exact_blocker": "paper-stamp is due, but `make paper-tables` is not lawful at the evaluated content: post-delete-rehearsal does not stand; runbook-rehearsal does not stand; held-run-history-rehearsal does not stand; ci-run-record does not stand; ci-red-ledger does not stand; privacy-absence does not stand",
   "required_order_before_paper_stamp_can_be_reconsidered": [
     "content",
     "paper-read-accounts",
@@ -238,6 +265,14 @@
       "sha256": "07d11edddf5548160f495650cac98292b40c1b656c2250b401180b874c5b9f61"
     },
     {
+      "path": "docs/CI-RUNS.json",
+      "sha256": "a6f55012b2afbe5606d2b8f4074a2f0e3a65813dddec2fcb17283f278a9a8119"
+    },
+    {
+      "path": "docs/CI-RED-HISTORY.json",
+      "sha256": "5118778e722c9bdde9059e5c0ae470082ce4d0f5c327775ecc845c3a553d36d9"
+    },
+    {
       "path": "docs/observations/held-run-owner-packet/history-rehearsal.json",
       "sha256": "12e8e2577029d02e9270d646650fcf4239aa863f5a11d014775543a082b834ce"
     }
@@ -245,7 +280,7 @@
   "generator_input_digests": [
     {
       "path": "scripts/paperstamp_retake_due_repair.py",
-      "sha256": "b4ad38d732d227dce73d811c9b96217f4dcfce64002a6da043b72b47aec5f10e"
+      "sha256": "48cca16e7f664cc6856d18fddc8c27784ba6246633c891e427b34f3979d9e8fb"
     },
     {
       "path": "scripts/close_chain.py",
