@@ -96,6 +96,29 @@ EVALUATED_INPUTS = (
     "scripts/secret_scan.py",
     held_packet.REHEARSAL,
 )
+# Records whose currency is a fact about the commit graph at HEAD and not about any tracked byte
+# outside the record's own file. `make check-paper-stamp` asks whether provenance.tex names the
+# newest commit that changed anything else (D111): every commit of this packet moves that answer
+# and the stamp commit moves it back, so a committed packet that carried the live answer could
+# never be byte-current on a stamped head. The committed packet therefore declares the record
+# positional and does not carry its answer; `--admit` and the gate itself still ask it live.
+HEAD_POSITIONAL_RECORDS: dict[str, dict[str, Any]] = {
+    "paper-stamp": {
+        "gate": "make check-paper-stamp",
+        "why": (
+            "the stamp names the newest commit that changed anything but paper/generated/provenance.tex (D111); "
+            "committing this packet moves that commit and committing the stamp alone moves no byte this packet reads, "
+            "so the answer is a property of the head, not of the packet's inputs"
+        ),
+        "asked_live_by": [
+            "make check-paper-stamp",
+            "python3 scripts/waiver_rehearsal_chain.py status --json",
+            "python3 scripts/closeorder_rehearsal_precondition_cascade.py --admit",
+        ],
+        "recorded_here": False,
+    },
+}
+
 FROZEN_INPUTS = (
     "docs/PRE-REGISTRATION.md",
     "docs/PREREG-V2.md",
@@ -198,13 +221,54 @@ def cached_chain_detect(root: Path) -> tuple[waiver_chain.Problems, set[str]]:
     return waiver_chain.detect(root)
 
 
+def chain_block(problems: waiver_chain.Problems, unusable: set[str]) -> dict[str, Any]:
+    """The waiver chain's live answers, every step included."""
+    return {
+        "problems": problems,
+        "unusable": sorted(unusable),
+        "order": waiver_chain.order(problems, unusable),
+        "step_contracts": [
+            {
+                "key": step.key,
+                "command": step.command,
+                "writes": list(step.writes),
+                "after": list(step.after),
+                "slow": step.slow,
+                "network": step.network,
+                "clean": step.clean,
+                "current": not problems.get(step.key),
+                "problems": problems.get(step.key, []),
+            }
+            for step in waiver_chain.STEPS
+        ],
+    }
+
+
+def committed_chain_block(live: dict[str, Any]) -> dict[str, Any]:
+    """The committed packet's projection of the live chain block: the same answers, except that a
+    head-positional record's answer is declared not recorded instead of being carried. Pure, and
+    by construction invariant under those records' live answers; nothing else is dropped."""
+    problems = {key: list(value) for key, value in live["problems"].items() if key not in HEAD_POSITIONAL_RECORDS}
+    contracts = []
+    for row in live["step_contracts"]:
+        if row["key"] in HEAD_POSITIONAL_RECORDS:
+            row = {**row, "current": None, "problems": [], "head_positional": True}
+        contracts.append(row)
+    return {
+        "problems": problems,
+        "unusable": list(live["unusable"]),
+        "order": waiver_chain.order(problems, set(live["unusable"])),
+        "step_contracts": contracts,
+        "head_positional_records": [{"key": key, **HEAD_POSITIONAL_RECORDS[key]} for key in sorted(HEAD_POSITIONAL_RECORDS)],
+    }
+
+
 def rehearsal_state(root: Path) -> dict[str, Any]:
     """Current input freshness and ordering facts, without executing any heavy step."""
     post_problems = owner.post_delete_rehearsal_problems(root)
     runbook_problems = owner.runbook_rehearsal_problems(root)
     retake_order = owner.retake_order(post_problems, runbook_problems)
     chain_problems, chain_unusable = cached_chain_detect(root)
-    chain_order = waiver_chain.order(chain_problems, chain_unusable)
     drift = held_packet.rehearsal_input_drift(root)
     held_findings, held_notes = held_packet.check(root)
     positions = close_positions()
@@ -257,25 +321,7 @@ def rehearsal_state(root: Path) -> dict[str, Any]:
     return {
         "rehearsals": rows,
         "owner_retake_order": retake_order,
-        "waiver_chain": {
-            "problems": chain_problems,
-            "unusable": sorted(chain_unusable),
-            "order": chain_order,
-            "step_contracts": [
-                {
-                    "key": step.key,
-                    "command": step.command,
-                    "writes": list(step.writes),
-                    "after": list(step.after),
-                    "slow": step.slow,
-                    "network": step.network,
-                    "clean": step.clean,
-                    "current": not chain_problems.get(step.key),
-                    "problems": chain_problems.get(step.key, []),
-                }
-                for step in waiver_chain.STEPS
-            ],
-        },
+        "waiver_chain": chain_block(chain_problems, chain_unusable),
         "held_packet_notes": held_notes,
         "readiness_package_freshness": {
             "postdelete": {
@@ -402,6 +448,7 @@ def evaluate(root: Path) -> dict[str, Any]:
     report_text = (root / VERIFIER_REPORT).read_text()
     verifier = parse_verifier_report(report_text)
     state = rehearsal_state(root)
+    state["waiver_chain"] = committed_chain_block(state["waiver_chain"])
     blockers = verifier["blocking_findings"]
     b1 = next((row for row in blockers if row["id"] == "B1"), None)
     b2 = next((row for row in blockers if row["id"] == "B2"), None)
@@ -574,6 +621,11 @@ def render(report: dict[str, Any]) -> str:
             lines.append(f"- `{row['id']}` (`{row['command']}`)")
             for problem in row["specific_stale_inputs"]:
                 lines.append(f"  - {problem}")
+    positional = report["input_freshness"]["waiver_chain"]["head_positional_records"]
+    if positional:
+        lines.extend(["", "Head-positional close records, declared and not recorded here (asked live, never pinned by this packet):"])
+        for row in positional:
+            lines.append(f"- `{row['key']}` (`{row['gate']}`): {row['why']}.")
     lines.extend(
         [
             "",

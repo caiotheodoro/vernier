@@ -49,8 +49,13 @@ Direct pre-rehearsal inputs from the waiver chain:
 - `followup-github` (`make waiver-followup-github`): current **true**.
 
 Downstream close records already stale, but not blockers to starting the rehearsal cascade:
-- `paper-stamp` (`make paper-tables`)
-  - `make check-paper-stamp` exits 1: Run `make paper-tables` on a clean tree and commit paper/generated/provenance.tex alone, in its own commit (never amend).
+- `hf-plan` (`make hf-plan`)
+  - `python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL
+- `availability` (`make availability`)
+  - `python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at cc63c66642f5; the file has changed since: run `make availability` on the committed tree and commit the snapshot
+
+Head-positional close records, declared and not recorded here (asked live, never pinned by this packet):
+- `paper-stamp` (`make check-paper-stamp`): the stamp names the newest commit that changed anything but paper/generated/provenance.tex (D111); committing this packet moves that commit and committing the stamp alone moves no byte this packet reads, so the answer is a property of the head, not of the packet's inputs.
 
 These stale inputs are retake triggers, not permission to edit evidence in place. The readiness packages are byte-fixed-point inputs to execution; their live check problems are in the JSON.
 

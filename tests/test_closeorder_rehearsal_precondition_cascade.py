@@ -10,6 +10,7 @@ from typing import Any, cast
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import closeorder_rehearsal_precondition_cascade as lane  # noqa: E402
+import waiver_rehearsal_chain as waiver_chain  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 HEAD40 = "0" * 40
@@ -150,3 +151,50 @@ def test_execution_and_frozen_input_boundaries_are_explicit() -> None:
     } <= paths
     assert paths.isdisjoint(frozen)
     assert not any(path.startswith(("data/membership/", "data/labels/")) for path in paths)
+
+
+STAMP_DUE = ["`make check-paper-stamp` exits 1: Run `make paper-tables` on a clean tree"]
+
+
+def _live_chain(**stale: list[str]) -> dict[str, Any]:
+    problems: dict[str, list[str]] = {step.key: [] for step in waiver_chain.STEPS}
+    problems.update({key.replace("_", "-"): value for key, value in stale.items()})
+    return lane.chain_block(problems, set())
+
+
+def test_committed_projection_is_invariant_under_the_paper_stamp_answer_and_under_nothing_else() -> None:
+    """The fixed point: a stamp-only commit cannot move the committed packet, and a packet commit
+    that makes the stamp due again cannot either. Every other record's answer still moves it."""
+    due, current = _live_chain(paper_stamp=STAMP_DUE), _live_chain()
+    assert due != current, "the live block carries the stamp answer"
+    assert lane.canonical(lane.committed_chain_block(due)) == lane.canonical(lane.committed_chain_block(current))
+    for step in waiver_chain.STEPS:
+        if step.key in lane.HEAD_POSITIONAL_RECORDS:
+            continue
+        moved = lane.committed_chain_block(_live_chain(**{step.key: ["stale"], "paper-stamp": STAMP_DUE}))
+        assert moved != lane.committed_chain_block(due), step.key
+        assert moved["problems"][step.key] == ["stale"]
+        assert next(row for row in moved["step_contracts"] if row["key"] == step.key)["current"] is False
+
+
+def test_paper_stamp_is_declared_positional_not_reported_current() -> None:
+    assert set(lane.HEAD_POSITIONAL_RECORDS) == {"paper-stamp"}
+    block = lane.committed_chain_block(_live_chain(paper_stamp=STAMP_DUE))
+    row = next(row for row in block["step_contracts"] if row["key"] == "paper-stamp")
+    assert row["current"] is None and row["head_positional"] is True and row["problems"] == []
+    assert "paper-stamp" not in block["problems"]
+    assert block["head_positional_records"] == [{"key": "paper-stamp", **lane.HEAD_POSITIONAL_RECORDS["paper-stamp"]}]
+    chain = committed()["input_freshness"]["waiver_chain"]
+    assert chain["head_positional_records"] == block["head_positional_records"]
+    assert next(row for row in chain["step_contracts"] if row["key"] == "paper-stamp")["current"] is None
+    assert "`paper-stamp` (`make check-paper-stamp`)" in (ROOT / lane.MD_PATH).read_text()
+
+
+def test_live_admission_still_asks_the_paper_stamp() -> None:
+    """The projection is of the committed packet only: the live gate keeps the stamp's answer."""
+    live = _live_chain(paper_stamp=STAMP_DUE)
+    assert live["problems"]["paper-stamp"] == STAMP_DUE
+    assert "paper-stamp" in live["order"]["stale"]
+    result = lane.live_admission(ROOT, None)
+    stamp_due = lane.cached_chain_detect(ROOT)[0]["paper-stamp"]
+    assert ("paper-stamp" in result["waiver_chain_order"]["stale"]) is bool(stamp_due)
