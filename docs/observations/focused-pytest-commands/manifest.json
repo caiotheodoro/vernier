@@ -726,7 +726,7 @@
           "bytes_at_result_head": 12630,
           "current_bytes_equal_result_head": false,
           "path": "tests/test_w25_verifier_integration_audit.py",
-          "sha256": "44a7eefe5adacae7d128649edeb7fb6f51afe6088ddc6b75ab241864b961105d",
+          "sha256": "46232a93365d1f6dd9cb628ef81578b22a6b18cfb6e669b495fb65c786a2af07",
           "sha256_at_result_head": "08b1a1ef2480f92871723865ab6a81277b9d95a91a39e5a5ba6fc8b797a5b067",
           "static_test_function_count": 11
         },
