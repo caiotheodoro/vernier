@@ -119,7 +119,7 @@
           "archive_has_wave23_run": true,
           "archive_has_wave24_preledger_run": true,
           "archive_has_wave25_final_run": true,
-          "archive_hosted_log_count": 39,
+          "archive_hosted_log_count": 42,
           "corrected": false,
           "test_holds_eleven_entries": false,
           "test_names_wave22_run": false,

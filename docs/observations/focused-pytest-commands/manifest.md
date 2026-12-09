@@ -18,7 +18,7 @@ Recorded observation: 66 passed, 0 failed, attributed to `w24-independent-verifi
 Files:
 
 - `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `82b48f5273b5a6546f67a641a11e19cb95cac7103950ddfb6ffad8ca34f1ac3f`)
-- `tests/test_validation_log_hosted_artifact.py` (`7` static test functions, sha256 `7995941e7351d89c367a69e48448d59cdad2cb7b304aaa95a2bfe7e7b790c680`)
+- `tests/test_validation_log_hosted_artifact.py` (`7` static test functions, sha256 `a4d08d58a166c8fc85e72a33a2ef96b179e58402debeb72691cfbf2c238fb9d1`)
 - `tests/test_postdelete_negative_evidence.py` (`14` static test functions, sha256 `e0e9e165eb5621682a80190549e9069aa2ca315b6304e1e44dfe2cba17c6a511`)
 - `tests/test_held_run_report_wording.py` (`17` static test functions, sha256 `f70a68d6bebd5c9517f54bdbecde1b516cb84db659187ea2c7253020530e74c1`)
 - `tests/test_boundary_adoption_package.py` (`19` static test functions, sha256 `f72f40d4c8aba32636425c4b7a676082b79b71e1b85725e9cf70048e0b6de0af`)
@@ -112,7 +112,7 @@ Files:
 - `tests/test_mirror_ref_repair.py` (`9` static test functions, sha256 `a24335a83a89f6fc3f7e2a2b30243a97f68337279c832707301b8dd9abb8bbb4`)
 - `tests/test_postdelete_execution_readiness.py` (`34` static test functions, sha256 `c51cf4fbacf8e7871848cd3e37fb50eabc6d0acb499cf9bcff86bd4b98bb9fae`)
 - `tests/test_runbook_closeorder_conditional.py` (`5` static test functions, sha256 `66f4b4ea61055fedabb0e5995cbfdb0301e4ab19d296047a7cccdaa5f081f2b4`)
-- `tests/test_validation_log_hosted_artifact.py` (`7` static test functions, sha256 `7995941e7351d89c367a69e48448d59cdad2cb7b304aaa95a2bfe7e7b790c680`)
+- `tests/test_validation_log_hosted_artifact.py` (`7` static test functions, sha256 `a4d08d58a166c8fc85e72a33a2ef96b179e58402debeb72691cfbf2c238fb9d1`)
 - `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `82b48f5273b5a6546f67a641a11e19cb95cac7103950ddfb6ffad8ca34f1ac3f`)
 - `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `fd9a89c9dfc9943e3ba66763e265a4521bffaedec49d835f2d8ca9e68af3d4c9`)
 
@@ -146,7 +146,7 @@ Files:
 - `tests/test_mirror_ref_repair.py` (`9` static test functions, sha256 `a24335a83a89f6fc3f7e2a2b30243a97f68337279c832707301b8dd9abb8bbb4`)
 - `tests/test_postdelete_execution_readiness.py` (`34` static test functions, sha256 `c51cf4fbacf8e7871848cd3e37fb50eabc6d0acb499cf9bcff86bd4b98bb9fae`)
 - `tests/test_runbook_closeorder_conditional.py` (`5` static test functions, sha256 `66f4b4ea61055fedabb0e5995cbfdb0301e4ab19d296047a7cccdaa5f081f2b4`)
-- `tests/test_validation_log_hosted_artifact.py` (`7` static test functions, sha256 `7995941e7351d89c367a69e48448d59cdad2cb7b304aaa95a2bfe7e7b790c680`)
+- `tests/test_validation_log_hosted_artifact.py` (`7` static test functions, sha256 `a4d08d58a166c8fc85e72a33a2ef96b179e58402debeb72691cfbf2c238fb9d1`)
 - `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `82b48f5273b5a6546f67a641a11e19cb95cac7103950ddfb6ffad8ca34f1ac3f`)
 - `tests/test_w24_verifier_integration_audit.py` (`9` static test functions, sha256 `fd9a89c9dfc9943e3ba66763e265a4521bffaedec49d835f2d8ca9e68af3d4c9`)
 
@@ -193,7 +193,7 @@ Files:
 - `tests/test_runbook_closeorder_conditional.py` (`5` static test functions, sha256 `66f4b4ea61055fedabb0e5995cbfdb0301e4ab19d296047a7cccdaa5f081f2b4`, result-head sha256 `c1b350a3e6d0f5b9ee5e5182b64c29b652cda8af7d72c1f034628a7fa95450d5`, current equals result head: `false`)
 - `tests/test_snapshot_claims.py` (`20` static test functions, sha256 `4321be5f3d26d65c008105ea1294a7d21e18c86f3144c7bbe867d42cd49f0f31`, result-head sha256 `63a9764f3b0557bc84272918b84fe2b986301fb899fdf1e11cb7f1170e769f26`, current equals result head: `false`)
 - `tests/test_w23_verifier_integration_audit.py` (`9` static test functions, sha256 `82b48f5273b5a6546f67a641a11e19cb95cac7103950ddfb6ffad8ca34f1ac3f`, result-head sha256 `c9bf53c0e1d00bd3dee1c18f78da5475612c20af41a5282ec7d319836b30d427`, current equals result head: `false`)
-- `tests/test_w25_verifier_integration_audit.py` (`11` static test functions, sha256 `44a7eefe5adacae7d128649edeb7fb6f51afe6088ddc6b75ab241864b961105d`, result-head sha256 `08b1a1ef2480f92871723865ab6a81277b9d95a91a39e5a5ba6fc8b797a5b067`, current equals result head: `false`)
+- `tests/test_w25_verifier_integration_audit.py` (`11` static test functions, sha256 `46232a93365d1f6dd9cb628ef81578b22a6b18cfb6e669b495fb65c786a2af07`, result-head sha256 `08b1a1ef2480f92871723865ab6a81277b9d95a91a39e5a5ba6fc8b797a5b067`, current equals result head: `false`)
 - `tests/test_wave25run_48050750295_harvest.py` (`10` static test functions, sha256 `a85f79885c71359f7650ac53482bfd8b2e23277cd55220cdd2b13de9d9104e6f`, result-head sha256 `a85f79885c71359f7650ac53482bfd8b2e23277cd55220cdd2b13de9d9104e6f`, current equals result head: `true`)
 - `tests/test_dinov2_tolerances.py` (`25` static test functions, sha256 `825c63c7fff43af1a9a08c8b0610b384e0ca39723e3f4f915e91a7d934137136`, result-head sha256 `825c63c7fff43af1a9a08c8b0610b384e0ca39723e3f4f915e91a7d934137136`, current equals result head: `true`)
 - `tests/test_dinov2_owner_decision.py` (`19` static test functions, sha256 `928439cd146415d35e04222ad5f4fb45c632e8a64bae89edab9008da7b4df2a6`, result-head sha256 `928439cd146415d35e04222ad5f4fb45c632e8a64bae89edab9008da7b4df2a6`, current equals result head: `true`)

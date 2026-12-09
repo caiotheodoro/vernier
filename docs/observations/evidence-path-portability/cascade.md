@@ -16,7 +16,7 @@ When no object exists, the row remains an unresolved or declared-absent historic
 | explicit citations with archived successors | 92 |
 | explicit machine-local absolute citations | 26 |
 | tracked/archive validation logs | 17 |
-| hosted validation-log artifacts held | 39 |
+| hosted validation-log artifacts held | 42 |
 | held artifacts whose run observation is not archived yet | 0 |
 | listed validation-log artifacts not yet archived | 0 |
 | served validation-log artifacts rejected as malformed | 6 |
@@ -148,6 +148,9 @@ timestamps and the full byte stream still matter.
 | 48188663523 | `10ed6f42efca` | archived | validation-log-10ed6f42efca8f0bc637b05de0257965c26369d5 | docs/archive/objects/2473fe38f4f2152a1555e634e34af726e109c502f492a80d6543cac3915e6e3e.zip |
 | 48188719762 | `c955a9b5d93b` | archived | validation-log-c955a9b5d93b038e21776888b61550bd916a0470 | docs/archive/objects/fd619718bdcf91eab326f28ed32848764cfae88545980d7a8ed4892b15364777.zip |
 | 48188975746 | `54411056f3d9` | archived | validation-log-54411056f3d97a80a4700c48d12c40d547fd1dc1 | docs/archive/objects/0b08971996bb725a6be6cb8364bcc73c0d0045d492ab394832eaeab771b966ed.zip |
+| 48238001698 | `2139a3147b24` | archived | validation-log-2139a3147b24294040e3354341a797115f600aa9 | docs/archive/objects/5ab63f3fd4c0a56b0875aab24807ef1d86ff3d9814c6f64620708f6edb8e8b8b.zip |
+| 48259610491 | `d105626a51b5` | archived | validation-log-d105626a51b5a1dc33ca5c33560c6d620aa5866b | docs/archive/objects/800eaa38a2474934b34f0f7e6423ee5f0f7c11df7a1cc87aec116b8880028182.zip |
+| 48275853240 | `eef0033492e3` | archived | validation-log-eef0033492e33e79c6281b45766bf20d90d93b48 | docs/archive/objects/f6866e192db02e83748fec7b409bfea2d6898b344ed74a4867ae5bb41650f309.zip |
 
 ## Blocking findings
 

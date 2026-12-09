@@ -1442,7 +1442,7 @@
     {
       "artifact_objects": [],
       "cited_as": "availability.log",
-      "enforcement_scope": "newest-archived-wave",
+      "enforcement_scope": "historical-disclosure",
       "objects": [],
       "reason": "removed",
       "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
@@ -1453,7 +1453,7 @@
     {
       "artifact_objects": [],
       "cited_as": "cascade.log",
-      "enforcement_scope": "newest-archived-wave",
+      "enforcement_scope": "historical-disclosure",
       "objects": [],
       "reason": "removed",
       "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
@@ -1464,7 +1464,7 @@
     {
       "artifact_objects": [],
       "cited_as": "hf-cont.log",
-      "enforcement_scope": "newest-archived-wave",
+      "enforcement_scope": "historical-disclosure",
       "objects": [],
       "reason": "removed",
       "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
@@ -1475,7 +1475,7 @@
     {
       "artifact_objects": [],
       "cited_as": "hf-plan.log",
-      "enforcement_scope": "newest-archived-wave",
+      "enforcement_scope": "historical-disclosure",
       "objects": [],
       "reason": "removed",
       "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
@@ -1486,7 +1486,7 @@
     {
       "artifact_objects": [],
       "cited_as": "preflight.log",
-      "enforcement_scope": "newest-archived-wave",
+      "enforcement_scope": "historical-disclosure",
       "objects": [],
       "reason": "removed",
       "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
@@ -1497,7 +1497,7 @@
     {
       "artifact_objects": [],
       "cited_as": "validate-3dbcba3.log",
-      "enforcement_scope": "newest-archived-wave",
+      "enforcement_scope": "historical-disclosure",
       "objects": [],
       "reason": "removed",
       "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
@@ -1508,7 +1508,7 @@
     {
       "artifact_objects": [],
       "cited_as": "validate-5441105.log",
-      "enforcement_scope": "newest-archived-wave",
+      "enforcement_scope": "historical-disclosure",
       "objects": [],
       "reason": "removed",
       "report": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
@@ -4361,6 +4361,54 @@
       "run_observation": "docs/archive/objects/408ca28b68d20565b3aadbd4068691067180e9722cde7c505f90bd1f67be1e19.json",
       "run_status": "completed",
       "state": "archived"
+    },
+    {
+      "expected_artifact": "validation-log-2139a3147b24294040e3354341a797115f600aa9",
+      "head_branch": "hillclimb/w28-integrated-vernier",
+      "head_sha": "2139a3147b24294040e3354341a797115f600aa9",
+      "listed_artifact": {
+        "digest": "sha256:5ab63f3fd4c0a56b0875aab24807ef1d86ff3d9814c6f64620708f6edb8e8b8b",
+        "id": 16253416219,
+        "name": "validation-log-2139a3147b24294040e3354341a797115f600aa9"
+      },
+      "object": "docs/archive/objects/5ab63f3fd4c0a56b0875aab24807ef1d86ff3d9814c6f64620708f6edb8e8b8b.zip",
+      "run": 48238001698,
+      "run_conclusion": "failure",
+      "run_observation": "docs/archive/objects/45d9b4cea8234d59b8b46aaa44fdda7fd4d0a6764ddd2a8fd8447acb5e886698.json",
+      "run_status": "completed",
+      "state": "archived"
+    },
+    {
+      "expected_artifact": "validation-log-d105626a51b5a1dc33ca5c33560c6d620aa5866b",
+      "head_branch": "hillclimb/w28-integrated-vernier",
+      "head_sha": "d105626a51b5a1dc33ca5c33560c6d620aa5866b",
+      "listed_artifact": {
+        "digest": "sha256:800eaa38a2474934b34f0f7e6423ee5f0f7c11df7a1cc87aec116b8880028182",
+        "id": 16265535886,
+        "name": "validation-log-d105626a51b5a1dc33ca5c33560c6d620aa5866b"
+      },
+      "object": "docs/archive/objects/800eaa38a2474934b34f0f7e6423ee5f0f7c11df7a1cc87aec116b8880028182.zip",
+      "run": 48259610491,
+      "run_conclusion": "failure",
+      "run_observation": "docs/archive/objects/5183c56e0f5a79272bcaf9e93ca84a055dda81cdd9d54859c657f943b423410b.json",
+      "run_status": "completed",
+      "state": "archived"
+    },
+    {
+      "expected_artifact": "validation-log-eef0033492e33e79c6281b45766bf20d90d93b48",
+      "head_branch": "hillclimb/w28-integrated-vernier",
+      "head_sha": "eef0033492e33e79c6281b45766bf20d90d93b48",
+      "listed_artifact": {
+        "digest": "sha256:f6866e192db02e83748fec7b409bfea2d6898b344ed74a4867ae5bb41650f309",
+        "id": 16272636600,
+        "name": "validation-log-eef0033492e33e79c6281b45766bf20d90d93b48"
+      },
+      "object": "docs/archive/objects/f6866e192db02e83748fec7b409bfea2d6898b344ed74a4867ae5bb41650f309.zip",
+      "run": 48275853240,
+      "run_conclusion": "failure",
+      "run_observation": "docs/archive/objects/ff757c8f26460fc5a554f512de69fdfa60e159e4edc74e6604a6705d3d2dfe0c.json",
+      "run_status": "completed",
+      "state": "archived"
     }
   ],
   "hosted_validation_logs": [
@@ -5221,6 +5269,72 @@
       "status": "canonical-validation-log-v2-in-served-zip",
       "successor_reference": "docs/archive/objects/0b08971996bb725a6be6cb8364bcc73c0d0045d492ab394832eaeab771b966ed.zip (sha256:0b08971996bb725a6be6cb8364bcc73c0d0045d492ab394832eaeab771b966ed)",
       "zip_sha256": "0b08971996bb725a6be6cb8364bcc73c0d0045d492ab394832eaeab771b966ed"
+    },
+    {
+      "head_sha": "2139a3147b24294040e3354341a797115f600aa9",
+      "machine_local_provenance": {
+        "cwd": "/home/runner/work/vernier/vernier",
+        "python_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python"
+      },
+      "member": "validate.log",
+      "member_sha256": "93ea1cffdf26f8d861e61643e915c931c955608ce1c6fd6ba174b3466905b835",
+      "object": "docs/archive/objects/5ab63f3fd4c0a56b0875aab24807ef1d86ff3d9814c6f64620708f6edb8e8b8b.zip",
+      "origin": "hosted-validation-log-artifact",
+      "portable_execution_key": {
+        "command": "make validate",
+        "head": "2139a3147b24294040e3354341a797115f600aa9",
+        "python": "Python 3.11.18",
+        "rc": "2",
+        "worktree": "clean"
+      },
+      "run": 48238001698,
+      "status": "canonical-validation-log-v2-in-served-zip",
+      "successor_reference": "docs/archive/objects/5ab63f3fd4c0a56b0875aab24807ef1d86ff3d9814c6f64620708f6edb8e8b8b.zip (sha256:5ab63f3fd4c0a56b0875aab24807ef1d86ff3d9814c6f64620708f6edb8e8b8b)",
+      "zip_sha256": "5ab63f3fd4c0a56b0875aab24807ef1d86ff3d9814c6f64620708f6edb8e8b8b"
+    },
+    {
+      "head_sha": "d105626a51b5a1dc33ca5c33560c6d620aa5866b",
+      "machine_local_provenance": {
+        "cwd": "/home/runner/work/vernier/vernier",
+        "python_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python"
+      },
+      "member": "validate.log",
+      "member_sha256": "ae5ac416fddc915ddf422e7dbfb7e83ae077598ee9de9d05d40fb6c5ca87a0ce",
+      "object": "docs/archive/objects/800eaa38a2474934b34f0f7e6423ee5f0f7c11df7a1cc87aec116b8880028182.zip",
+      "origin": "hosted-validation-log-artifact",
+      "portable_execution_key": {
+        "command": "make validate",
+        "head": "d105626a51b5a1dc33ca5c33560c6d620aa5866b",
+        "python": "Python 3.11.18",
+        "rc": "2",
+        "worktree": "clean"
+      },
+      "run": 48259610491,
+      "status": "canonical-validation-log-v2-in-served-zip",
+      "successor_reference": "docs/archive/objects/800eaa38a2474934b34f0f7e6423ee5f0f7c11df7a1cc87aec116b8880028182.zip (sha256:800eaa38a2474934b34f0f7e6423ee5f0f7c11df7a1cc87aec116b8880028182)",
+      "zip_sha256": "800eaa38a2474934b34f0f7e6423ee5f0f7c11df7a1cc87aec116b8880028182"
+    },
+    {
+      "head_sha": "eef0033492e33e79c6281b45766bf20d90d93b48",
+      "machine_local_provenance": {
+        "cwd": "/home/runner/work/vernier/vernier",
+        "python_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python"
+      },
+      "member": "validate.log",
+      "member_sha256": "b5be5b155f364a085716e5806801eb8edad488c4339dac384137a5e5eabe7b58",
+      "object": "docs/archive/objects/f6866e192db02e83748fec7b409bfea2d6898b344ed74a4867ae5bb41650f309.zip",
+      "origin": "hosted-validation-log-artifact",
+      "portable_execution_key": {
+        "command": "make validate",
+        "head": "eef0033492e33e79c6281b45766bf20d90d93b48",
+        "python": "Python 3.11.18",
+        "rc": "2",
+        "worktree": "clean"
+      },
+      "run": 48275853240,
+      "status": "canonical-validation-log-v2-in-served-zip",
+      "successor_reference": "docs/archive/objects/f6866e192db02e83748fec7b409bfea2d6898b344ed74a4867ae5bb41650f309.zip (sha256:f6866e192db02e83748fec7b409bfea2d6898b344ed74a4867ae5bb41650f309)",
+      "zip_sha256": "f6866e192db02e83748fec7b409bfea2d6898b344ed74a4867ae5bb41650f309"
     }
   ],
   "policy": {
@@ -5229,7 +5343,7 @@
       "python_executable",
       "cwd"
     ],
-    "newest_archived_wave": 27,
+    "newest_archived_wave": 28,
     "portable_execution_fields": [
       "head",
       "python",
@@ -5254,7 +5368,7 @@
       "machine_local_absolute": 26
     },
     "hosted_cascade": {
-      "archived": 39,
+      "archived": 42,
       "archived_artifact_without_run_observation": 0,
       "artifact_listed_not_archived": 0,
       "artifact_rejected_not_validation_evidence": 6,
@@ -5262,7 +5376,7 @@
     },
     "validation_logs": {
       "canonical": 6,
-      "hosted_artifacts": 39,
+      "hosted_artifacts": 42,
       "legacy_exempt": 10,
       "tracked_or_archive": 17
     }

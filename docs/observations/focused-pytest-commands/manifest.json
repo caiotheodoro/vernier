@@ -44,9 +44,9 @@
           "static_test_function_count": 9
         },
         {
-          "bytes": 17144,
+          "bytes": 17576,
           "path": "tests/test_validation_log_hosted_artifact.py",
-          "sha256": "7995941e7351d89c367a69e48448d59cdad2cb7b304aaa95a2bfe7e7b790c680",
+          "sha256": "a4d08d58a166c8fc85e72a33a2ef96b179e58402debeb72691cfbf2c238fb9d1",
           "static_test_function_count": 7
         },
         {
@@ -327,9 +327,9 @@
           "static_test_function_count": 5
         },
         {
-          "bytes": 17144,
+          "bytes": 17576,
           "path": "tests/test_validation_log_hosted_artifact.py",
-          "sha256": "7995941e7351d89c367a69e48448d59cdad2cb7b304aaa95a2bfe7e7b790c680",
+          "sha256": "a4d08d58a166c8fc85e72a33a2ef96b179e58402debeb72691cfbf2c238fb9d1",
           "static_test_function_count": 7
         },
         {
@@ -479,9 +479,9 @@
           "static_test_function_count": 5
         },
         {
-          "bytes": 17144,
+          "bytes": 17576,
           "path": "tests/test_validation_log_hosted_artifact.py",
-          "sha256": "7995941e7351d89c367a69e48448d59cdad2cb7b304aaa95a2bfe7e7b790c680",
+          "sha256": "a4d08d58a166c8fc85e72a33a2ef96b179e58402debeb72691cfbf2c238fb9d1",
           "static_test_function_count": 7
         },
         {
@@ -726,7 +726,7 @@
           "bytes_at_result_head": 12630,
           "current_bytes_equal_result_head": false,
           "path": "tests/test_w25_verifier_integration_audit.py",
-          "sha256": "44a7eefe5adacae7d128649edeb7fb6f51afe6088ddc6b75ab241864b961105d",
+          "sha256": "46232a93365d1f6dd9cb628ef81578b22a6b18cfb6e669b495fb65c786a2af07",
           "sha256_at_result_head": "08b1a1ef2480f92871723865ab6a81277b9d95a91a39e5a5ba6fc8b797a5b067",
           "static_test_function_count": 11
         },
