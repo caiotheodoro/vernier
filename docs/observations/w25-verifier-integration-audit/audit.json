@@ -1,6 +1,6 @@
 {
   "close_order_dependency_correctness": {
-    "classification": "the accepted order is dependency-correct as a pure model: the held-run retake is after all three upstream waiver/owner records and before the audit that reads it, while the owner dossier is deliberately rebound once with the rehearsal and again after dated snapshots; this procedural evidence does not execute the stale rehearsal or advance close execution; the close audit's open items are unchanged since the verifier horizon",
+    "classification": "the accepted order is dependency-correct as a pure model: the held-run retake is after all three upstream waiver/owner records and before the audit that reads it, while the owner dossier is deliberately rebound once with the rehearsal and again after dated snapshots; this procedural evidence does not execute the stale rehearsal or advance close execution; the verifier-horizon item is no longer open and the close audit currently carries no open items \u2014 later repair progress, not a contradiction of the verifier's historical close facts and not rehearsal execution by this audit",
     "close_audit_horizon_item_still_open": false,
     "close_audit_items_accreted_since_horizon": [],
     "close_audit_open_item_at_verifier_horizon": "B2:held-run-history-rehearsal-stale",
@@ -14,7 +14,7 @@
     ],
     "heldrun_no_retake_claim_boundary_present": true,
     "input_next_required_phase": "post-delete-rehearsal",
-    "matches_verifier_close_facts": false,
+    "matches_verifier_close_facts": true,
     "owner_dossier_also_has_post_snapshot_phase": true,
     "owner_dossier_retaken_with_rehearsal": true,
     "positions": {

@@ -63,18 +63,13 @@ def test_the_external_roots_are_network_or_rehearsal_retakes_never_written_here(
     assert "network" in roots["docs/AVAILABILITY.json"]
 
 
-def test_the_scratch_removal_cascade_names_every_postdelete_generated_artifact() -> None:
+def test_the_scratch_removal_cascade_stays_separate_from_the_integration_checkout_cascade() -> None:
     import post_delete_cascade as pdc
 
-    assert [a.key for a in pdc.ARTIFACTS] == [
-        "postdelete-execution-readiness",
-        "owner-decision-dossier",
-        "w20-integration-audit",
-        "d347-allowlist-owner-packet",
-        "closeorder-precondition-cascade",
-    ]
+    assert [a.key for a in pdc.ARTIFACTS] == ["postdelete-execution-readiness", "owner-decision-dossier"]
     assert "scratch" in opc.plan()["scope"]
     assert "post_delete_cascade.py" in opc.plan()["scope"]
+    assert "not widened" in opc.plan()["scope"]
 
 
 def test_generated_inputs_require_dependency_edges_and_edges_require_generated_inputs() -> None:

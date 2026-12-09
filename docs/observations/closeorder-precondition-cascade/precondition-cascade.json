@@ -64,7 +64,7 @@
     "owner_retake_order": {
       "post_delete_problems": [
         "`make validate` was not part of the run",
-        "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D350; run `make waiver-followup-rehearse`"
+        "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D351; run `make waiver-followup-rehearse`"
       ],
       "runbook_problems": [],
       "order": [
@@ -169,7 +169,7 @@
           "current": false,
           "problems": [
             "`make validate` was not part of the run",
-            "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D350; run `make waiver-followup-rehearse`"
+            "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D351; run `make waiver-followup-rehearse`"
           ],
           "meaning": "stale input is the retake trigger, not a reason to edit evidence in place"
         },
@@ -302,7 +302,7 @@
         "followup-github": [],
         "post-delete-rehearsal": [
           "`make validate` was not part of the run",
-          "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D350; run `make waiver-followup-rehearse`"
+          "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D351; run `make waiver-followup-rehearse`"
         ],
         "runbook-rehearsal": [],
         "owner-decision-dossier": [],
@@ -310,7 +310,7 @@
           "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
         ],
         "availability": [
-          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 0de5a86487db; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
+          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at a5c0576ee0a9; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
         ],
         "hf-plan-continuity": []
       },
@@ -419,7 +419,7 @@
           "current": false,
           "problems": [
             "`make validate` was not part of the run",
-            "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D350; run `make waiver-followup-rehearse`"
+            "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D351; run `make waiver-followup-rehearse`"
           ]
         },
         {
@@ -493,7 +493,7 @@
           "clean": true,
           "current": false,
           "problems": [
-            "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 0de5a86487db; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
+            "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at a5c0576ee0a9; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
           ]
         },
         {
@@ -657,7 +657,7 @@
         "command": "make waiver-followup-rehearse",
         "specific_stale_inputs": [
           "`make validate` was not part of the run",
-          "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D350; run `make waiver-followup-rehearse`"
+          "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D351; run `make waiver-followup-rehearse`"
         ]
       }
     ],
@@ -673,7 +673,7 @@
         "id": "availability",
         "command": "make availability",
         "specific_stale_inputs": [
-          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 0de5a86487db; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
+          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at a5c0576ee0a9; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
         ]
       }
     ]
@@ -716,7 +716,7 @@
     },
     {
       "path": "docs/DECISIONS.md",
-      "sha256": "7b5a1c55c8d96f1a6726f5486c0f84def7c7b7362aa90b12da679d466de646eb"
+      "sha256": "bc2a9169d8407ba2ddd6778e105cd1fe1a2a8a5b86fce3ac3ff672205357ca41"
     },
     {
       "path": "docs/HANDOFF.md",
@@ -744,7 +744,7 @@
     },
     {
       "path": "docs/POSTDELETE-EXECUTION-READINESS.json",
-      "sha256": "29b6428d4e3952d08decdd41e6136b314e9f05b85fbbc4102f62d2e9e5df4ee8"
+      "sha256": "897e248ae5bd76d2d9c9a089e42c822f5e45a257c5845e64611f3518e1f635dd"
     },
     {
       "path": "docs/PRIVACY-CI.md",
@@ -790,7 +790,7 @@
     },
     {
       "path": "scripts/history_waiver_cleanup.py",
-      "sha256": "4271cb0636322e8ac0240b8d68600e946d6590ef77414a6b7aa7262e00c2d1d9"
+      "sha256": "4bd77a3df1793d156374c4215ecefc9618a16c0fae58199cc8d0980122777962"
     },
     {
       "path": "scripts/history_waiver_followup.py",

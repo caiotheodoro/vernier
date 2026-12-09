@@ -85,7 +85,7 @@ def test_input_freshness_names_exact_stale_inputs_and_readiness_packages_are_cur
     assert "`make validate` was not part of the run" in post["problems"]
     assert post["problems"] == [
         "`make validate` was not part of the run",
-        "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D350; run `make waiver-followup-rehearse`",
+        "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D351; run `make waiver-followup-rehearse`",
     ]
     assert runbook["problems"] == []
     assert held["current"] is True

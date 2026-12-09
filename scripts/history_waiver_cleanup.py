@@ -677,9 +677,15 @@ def apply_removal(root: Path, waivers: Waivers, remote: str | None, *, dry_run: 
     cascade = pdc.retake(root)
     if not cascade["ok"]:
         failed = [row["key"] for row in cascade["artifacts"] if not row["ok"]]
+        details = []
+        for row in cascade["artifacts"]:
+            if row["ok"]:
+                continue
+            reason = row.get("error") or "; ".join(row.get("check_after_write") or []) or "missing " + ", ".join(row.get("missing") or [])
+            details.append(f"{row['key']}: {reason}")
         print(
             f"history-waiver-cleanup: waiver removed and {post['decision']} appended, but the post-delete cascade failed for "
-            f"{', '.join(failed)}. Repair that artifact and rerun `python3 scripts/post_delete_cascade.py --write` before validating.",
+            f"{', '.join(failed)} ({' | '.join(details)}). Repair that artifact and rerun `python3 scripts/post_delete_cascade.py --write` before validating.",
             file=sys.stderr,
         )
         return 2

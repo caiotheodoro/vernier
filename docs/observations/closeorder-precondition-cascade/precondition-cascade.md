@@ -36,7 +36,7 @@ The red validation files mechanically extracted from the report are `tests/test_
 
 - `make waiver-followup-rehearse` at close-chain position 5: input current: **false**.
   - `make validate` was not part of the run
-  - removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D350; run `make waiver-followup-rehearse`
+  - removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D351; run `make waiver-followup-rehearse`
 - `make waiver-runbook-rehearse` at close-chain position 6: input current: **true**.
 - `python3 scripts/ci_held_owner_packet.py --rehearse-in-history` at close-chain position 8: input current: **true**.
 
@@ -51,7 +51,7 @@ Downstream close records already stale, but not blockers to starting the rehears
 - `hf-plan` (`make hf-plan`)
   - `python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL
 - `availability` (`make availability`)
-  - `python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 0de5a86487db; the file has changed since: run `make availability` on the committed tree and commit the snapshot
+  - `python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at a5c0576ee0a9; the file has changed since: run `make availability` on the committed tree and commit the snapshot
 
 Head-positional close records, declared and not recorded here (asked live, never pinned by this packet):
 - `paper-stamp` (`make check-paper-stamp`): the stamp names the newest commit that changed anything but paper/generated/provenance.tex (D111); committing this packet moves that commit and committing the stamp alone moves no byte this packet reads, so the answer is a property of the head, not of the packet's inputs.

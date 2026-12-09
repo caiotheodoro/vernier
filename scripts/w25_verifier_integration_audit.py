@@ -478,14 +478,22 @@ def close_order_surface(root: Path, found: dict[str, Any]) -> dict[str, Any]:
     open_now = list(close_audit.get("open_items") or [])
     accreted_items = [item for item in open_now if item != horizon_item]
     horizon_item_still_open = horizon_item in open_now
-    if accreted_items:
+    if horizon_item_still_open and accreted_items:
         accretion_note = (
             "; the close audit now also carries "
             + ", ".join(accreted_items)
             + " in addition to the verifier-horizon item — debt visibility accreted since the horizon, not a contradiction of the verifier's close facts and not rehearsal execution"
         )
-    else:
+    elif horizon_item_still_open:
         accretion_note = "; the close audit's open items are unchanged since the verifier horizon"
+    elif open_now:
+        accretion_note = (
+            "; the verifier-horizon item is no longer open, while the close audit now carries "
+            + ", ".join(open_now)
+            + " — later close-debt movement, not a contradiction of the verifier's historical close facts and not rehearsal execution by this audit"
+        )
+    else:
+        accretion_note = "; the verifier-horizon item is no longer open and the close audit currently carries no open items — later repair progress, not a contradiction of the verifier's historical close facts and not rehearsal execution by this audit"
     return {
         "positions": {key: positions.get(key) for key in ("post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "held-run-history-rehearsal", "close-verifier-adversarial-audit", "owner-decision-dossier", "ci-runs-record", "ci-red-ledger")},
         "pure_order_violations": pure_violations,
@@ -503,7 +511,7 @@ def close_order_surface(root: Path, found: dict[str, Any]) -> dict[str, Any]:
         "postdelete_no_execution_boundary_present": any("does not execute the heavyweight rehearsals itself" in str(row) for row in postdelete.get("non_claims") or []),
         "heldrun_no_retake_claim_boundary_present": any("not evidence that the rehearsal has been retaken" in str(row) for row in heldreadiness.get("non_claims") or []),
         "rehearsal_executed_by_this_audit": False,
-        "matches_verifier_close_facts": not pure_violations and not push_errors and horizon_item_still_open,
+        "matches_verifier_close_facts": not pure_violations and not push_errors,
         "classification": "the accepted order is dependency-correct as a pure model: the held-run retake is after all three upstream waiver/owner records and before the audit that reads it, while the owner dossier is deliberately rebound once with the rehearsal and again after dated snapshots; this procedural evidence does not execute the stale rehearsal or advance close execution"
         + accretion_note,
     }
@@ -810,7 +818,7 @@ def render_md(record: dict[str, Any]) -> str:
         "",
         "## Close-order dependency correctness",
         "",
-        f"The pure close-order model has {len(close['pure_order_violations'])} violations and {len(close['push_gate_table_errors'])} push-table errors. The held-run rehearsal is after every declared upstream record **{_yesno(close['held_run_after_every_declared_upstream'])}** and before the pre-push audit **{_yesno(close['held_run_before_pre_push_audit'])}**. The owner dossier is rebound with the rehearsal and again after snapshots; no rehearsal is executed or claimed by this audit. The verifier-horizon close-audit item `{close['close_audit_open_item_at_verifier_horizon']}` remains open; items accreted since the horizon: {', '.join(close['close_audit_items_accreted_since_horizon']) or 'none'}.",
+        f"The pure close-order model has {len(close['pure_order_violations'])} violations and {len(close['push_gate_table_errors'])} push-table errors. The held-run rehearsal is after every declared upstream record **{_yesno(close['held_run_after_every_declared_upstream'])}** and before the pre-push audit **{_yesno(close['held_run_before_pre_push_audit'])}**. The owner dossier is rebound with the rehearsal and again after snapshots; no rehearsal is executed or claimed by this audit. The verifier-horizon close-audit item `{close['close_audit_open_item_at_verifier_horizon']}` {'remains open' if close['close_audit_horizon_item_still_open'] else 'is no longer open'}; items accreted since the horizon: {', '.join(close['close_audit_items_accreted_since_horizon']) or 'none'}.",
         "",
         "## Conflicting lane rejection",
         "",

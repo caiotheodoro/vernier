@@ -80,54 +80,7 @@ OWNER_DOSSIER = CascadedArtifact(
     "the dossier hashes the cleanup report and quotes the waiver-deletion state the post-delete observation changes",
 )
 
-W20_AUDIT = CascadedArtifact(
-    "w20-integration-audit",
-    ("docs/observations/w20-integration-audit/audit.json", "docs/observations/w20-integration-audit/audit.md"),
-    "python3 scripts/w20_integration_audit.py --write",
-    "python3 scripts/w20_integration_audit.py --check",
-    (
-        "docs/OWNER-DECISION-DOSSIER.json",
-        "docs/observations/w20-integration-audit/w20-verifier-input.json",
-        "docs/observations/w20-integration-audit/operational-cascade-observation.json",
-        "scripts/secret_scan.py",
-        "scripts/snapshot_claims.py",
-        "scripts/w20_integration_audit.py",
-    ),
-    "the audit reads the owner dossier, the scan's waiver width and the snapshot classification surface that removal evidence moves",
-)
-
-D347_PACKET = CascadedArtifact(
-    "d347-allowlist-owner-packet",
-    ("docs/observations/d347-secret-allowlist-owner-packet/packet.json", "docs/observations/d347-secret-allowlist-owner-packet/packet.md"),
-    "python3 scripts/d347_allowlist_owner_packet.py --write",
-    "python3 scripts/d347_allowlist_owner_packet.py --check",
-    (
-        "docs/observations/w20-integration-audit/audit.json",
-        "scripts/d347_allowlist_owner_packet.py",
-        "scripts/secret_scan.py",
-        "tests/test_w20_integration_audit.py",
-    ),
-    "the owner packet reports the scan table the removal empties and the wave-20 control regenerated before it",
-)
-
-CLOSEORDER_PRECONDITION = CascadedArtifact(
-    "closeorder-precondition-cascade",
-    ("docs/observations/closeorder-precondition-cascade/precondition-cascade.json", "docs/observations/closeorder-precondition-cascade/precondition-cascade.md"),
-    "python3 scripts/closeorder_rehearsal_precondition_cascade.py --write",
-    "python3 scripts/closeorder_rehearsal_precondition_cascade.py --check",
-    (
-        "docs/DECISIONS.md",
-        "docs/HISTORY-WAIVER-CLEANUP.json",
-        "docs/HISTORY-WAIVER-FOLLOWUP.json",
-        "docs/HISTORY-WAIVER-OWNER-CHECK.json",
-        "docs/POSTDELETE-EXECUTION-READINESS.json",
-        "scripts/closeorder_rehearsal_precondition_cascade.py",
-        "scripts/secret_scan.py",
-    ),
-    "the close-order admission packet byte-digests the decision document, cleanup evidence, readiness package and scan table the removal moves",
-)
-
-ARTIFACTS: tuple[CascadedArtifact, ...] = (POSTDELETE_READINESS, OWNER_DOSSIER, W20_AUDIT, D347_PACKET, CLOSEORDER_PRECONDITION)
+ARTIFACTS: tuple[CascadedArtifact, ...] = (POSTDELETE_READINESS, OWNER_DOSSIER)
 WRITES = tuple(path for artifact in ARTIFACTS for path in artifact.files)
 
 
@@ -217,18 +170,6 @@ def _check_artifact(root: Path, key: str) -> list[str]:
         return readiness.check(root)
     if key == OWNER_DOSSIER.key:
         return odd.check(root)
-    if key == W20_AUDIT.key:
-        import w20_integration_audit as w20  # noqa: PLC0415
-
-        return w20.check(root)
-    if key == D347_PACKET.key:
-        import d347_allowlist_owner_packet as packet  # noqa: PLC0415
-
-        return packet.check(root)
-    if key == CLOSEORDER_PRECONDITION.key:
-        import closeorder_rehearsal_precondition_cascade as closeorder  # noqa: PLC0415
-
-        return [] if closeorder.check(root) == 0 else ["closeorder precondition cascade is not current"]
     return [f"no check implementation for cascade artifact `{key}`"]
 
 
@@ -253,21 +194,6 @@ def retake(root: Path) -> dict[str, Any]:
                 readiness.write_fixed_point(root)
             elif artifact.key == OWNER_DOSSIER.key:
                 odd.write(root)
-            elif artifact.key == W20_AUDIT.key:
-                import w20_integration_audit as w20  # noqa: PLC0415
-
-                w20.write_fixed_point(root)
-            elif artifact.key == D347_PACKET.key:
-                import d347_allowlist_owner_packet as packet  # noqa: PLC0415
-
-                for rel, content in packet._outputs(root).items():
-                    path = root / rel
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    path.write_text(content)
-            elif artifact.key == CLOSEORDER_PRECONDITION.key:
-                import closeorder_rehearsal_precondition_cascade as closeorder  # noqa: PLC0415
-
-                closeorder.write(root)
             else:  # pragma: no cover - this keeps a bad future row loud
                 raise RuntimeError(f"no retake implementation for cascade artifact `{artifact.key}`")
         except Exception as exc:  # the retake reports every artifact's failure rather than dying on the first

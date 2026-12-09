@@ -16,18 +16,9 @@ import postdelete_readiness_inputs as readiness_inputs  # noqa: E402
 _REPO = Path(__file__).resolve().parent.parent
 
 
-EXPECTED_KEYS = [
-    "postdelete-execution-readiness",
-    "owner-decision-dossier",
-    "w20-integration-audit",
-    "d347-allowlist-owner-packet",
-    "closeorder-precondition-cascade",
-]
-
-
 def test_the_model_names_the_cascaded_artifacts_and_their_real_dependencies() -> None:
-    assert [a.key for a in pdc.ARTIFACTS] == EXPECTED_KEYS
-    readiness, dossier = pdc.POSTDELETE_READINESS, pdc.OWNER_DOSSIER
+    assert [a.key for a in pdc.ARTIFACTS] == ["postdelete-execution-readiness", "owner-decision-dossier"]
+    readiness, dossier = pdc.ARTIFACTS
     assert readiness.files == (str(readiness_inputs.JSON_PATH), str(readiness_inputs.MD_PATH))
     assert "scripts/secret_scan.py" in readiness.direct_inputs
     assert "scripts/postdelete_execution_readiness.py" in readiness.direct_inputs
@@ -37,9 +28,6 @@ def test_the_model_names_the_cascaded_artifacts_and_their_real_dependencies() ->
     assert "docs/HISTORY-WAIVER-FOLLOWUP.json" in dossier.direct_inputs
     assert odd.PRIVACY_ABSENCE in dossier.direct_inputs
     assert odd.PRIVACY_ABSENCE not in odd.EVIDENCE_PATHS
-    assert "docs/OWNER-DECISION-DOSSIER.json" in pdc.W20_AUDIT.direct_inputs
-    assert "docs/observations/w20-integration-audit/audit.json" in pdc.D347_PACKET.direct_inputs
-    assert "docs/POSTDELETE-EXECUTION-READINESS.json" in pdc.CLOSEORDER_PRECONDITION.direct_inputs
 
 
 def test_the_plan_makes_the_rule_and_the_non_rule_change_explicit() -> None:
@@ -47,7 +35,7 @@ def test_the_plan_makes_the_rule_and_the_non_rule_change_explicit() -> None:
     assert plan["rule"].startswith("retake in this order")
     assert "byte-identical evidence" in plan["output_shape_rule"]
     assert "D211" in plan["not_a_rule_change"]
-    assert [row["key"] for row in plan["artifacts"]] == EXPECTED_KEYS
+    assert [row["key"] for row in plan["artifacts"]] == ["postdelete-execution-readiness", "owner-decision-dossier"]
 
 
 def test_the_cascaded_artifact_is_current_here() -> None:
@@ -87,12 +75,7 @@ def test_a_byte_identical_write_still_fails_when_the_artifacts_own_checker_rejec
 
 
 def _output_hashes(json_hash: str = "j0", md_hash: str = "m0", dossier_json_hash: str = "d0", dossier_md_hash: str = "r0") -> dict[str, str | None]:
-    found = {rel: f"unchanged-{index}" for index, rel in enumerate(pdc.WRITES)}
-    found[pdc.POSTDELETE_READINESS.files[0]] = json_hash
-    found[pdc.POSTDELETE_READINESS.files[1]] = md_hash
-    found[pdc.OWNER_DOSSIER.files[0]] = dossier_json_hash
-    found[pdc.OWNER_DOSSIER.files[1]] = dossier_md_hash
-    return found
+    return dict(zip(pdc.WRITES, (json_hash, md_hash, dossier_json_hash, dossier_md_hash), strict=True))
 
 
 def _shape_inputs() -> tuple[list[str], list[str], dict[str, str | None], dict[str, str | None]]:
@@ -108,7 +91,7 @@ def test_post_removal_file_shape_accepts_a_byte_identical_declared_output() -> N
     shape = pdc.post_removal_file_shape(changed, removal, before, after)
     assert shape["ok"] and shape["cascade_ok"]
     assert shape["cascade_moved"] == [pdc.WRITES[0], pdc.WRITES[2], pdc.WRITES[3]]
-    assert shape["cascade_byte_identical"] == [rel for rel in pdc.WRITES if rel not in {pdc.WRITES[0], pdc.WRITES[2], pdc.WRITES[3]}]
+    assert shape["cascade_byte_identical"] == [pdc.WRITES[1]]
     assert shape["cascade_after_sha256"][pdc.WRITES[1]] == before[pdc.WRITES[1]]
 
 
