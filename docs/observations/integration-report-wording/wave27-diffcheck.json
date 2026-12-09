@@ -1,0 +1,1328 @@
+{
+  "all_files_with_findings_byte_pinned_evidence": false,
+  "classification_summary": {
+    "byte_pinned_evidence": {
+      "file_count": 10,
+      "finding_count": 150,
+      "paths": [
+        "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log",
+        "docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md",
+        "docs/observations/w26-verifier-integration-audit/reports/vernier-integration.md",
+        "docs/observations/w26-verifier-integration-audit/verifier-logs/check-deterministic.log",
+        "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt",
+        "docs/observations/w26-verifier-integration-audit/verifier-logs/fixedpoints.log",
+        "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log",
+        "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log",
+        "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log",
+        "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      ]
+    },
+    "file_count": 11,
+    "finding_count": 153,
+    "generator_rendered_markdown": {
+      "file_count": 1,
+      "finding_count": 3,
+      "paths": [
+        "docs/WAIVER-OWNER-D149-D211.md"
+      ]
+    },
+    "unclassified": {
+      "file_count": 0,
+      "finding_count": 0,
+      "paths": []
+    }
+  },
+  "file_evidence": [
+    {
+      "byte_pin": {
+        "byte_pinned_evidence": false,
+        "bytes": 24772,
+        "checks": [],
+        "path": "docs/WAIVER-OWNER-D149-D211.md",
+        "pinning_mechanism": null,
+        "sha256": "a74d0c3f95c5318dfd2e73b8d57c0c7ef3c9d21e6cff97e40157bae65c7490c0"
+      },
+      "classification": "generator-rendered markdown whitespace",
+      "finding_count": 3,
+      "generated_rendering": {
+        "checks": [
+          {
+            "generator": "scripts/waiver_owner_decision_package.py",
+            "matches": true,
+            "mechanism": "waiver-owner package rendering recomputation",
+            "pin_file": "docs/WAIVER-OWNER-D149-D211.json"
+          }
+        ],
+        "generator": "scripts/waiver_owner_decision_package.py",
+        "matches_generator_rendering": true,
+        "path": "docs/WAIVER-OWNER-D149-D211.md",
+        "recognized_generated_rendering": true,
+        "record": "docs/WAIVER-OWNER-D149-D211.json"
+      },
+      "path": "docs/WAIVER-OWNER-D149-D211.md"
+    },
+    {
+      "byte_pin": {
+        "byte_pinned_evidence": true,
+        "bytes": 31188,
+        "checks": [
+          {
+            "expected_sha256": "4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b",
+            "matches": true,
+            "mechanism": "content-addressed archive object filename",
+            "pin_file": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log"
+          }
+        ],
+        "path": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log",
+        "pinning_mechanism": "content-addressed archive object filename",
+        "sha256": "4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b"
+      },
+      "classification": "independently byte-pinned evidence",
+      "finding_count": 12,
+      "generated_rendering": {
+        "checks": [],
+        "matches_generator_rendering": false,
+        "path": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log",
+        "recognized_generated_rendering": false
+      },
+      "path": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log"
+    },
+    {
+      "byte_pin": {
+        "byte_pinned_evidence": true,
+        "bytes": 13408,
+        "checks": [
+          {
+            "expected_sha256": "b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1",
+            "matches": true,
+            "mechanism": "content-addressed archive object filename",
+            "pin_file": "docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md"
+          }
+        ],
+        "path": "docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md",
+        "pinning_mechanism": "content-addressed archive object filename",
+        "sha256": "b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1"
+      },
+      "classification": "independently byte-pinned evidence",
+      "finding_count": 4,
+      "generated_rendering": {
+        "checks": [],
+        "matches_generator_rendering": false,
+        "path": "docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md",
+        "recognized_generated_rendering": false
+      },
+      "path": "docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md"
+    },
+    {
+      "byte_pin": {
+        "byte_pinned_evidence": true,
+        "bytes": 13408,
+        "checks": [
+          {
+            "expected_sha256": "b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1",
+            "matches": true,
+            "mechanism": "wave-26 verifier report-preservation digest",
+            "pin_file": "docs/observations/w26-verifier-integration-audit/audit.json"
+          }
+        ],
+        "path": "docs/observations/w26-verifier-integration-audit/reports/vernier-integration.md",
+        "pinning_mechanism": "wave-26 verifier report-preservation digest",
+        "sha256": "b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1"
+      },
+      "classification": "independently byte-pinned evidence",
+      "finding_count": 4,
+      "generated_rendering": {
+        "checks": [],
+        "matches_generator_rendering": false,
+        "path": "docs/observations/w26-verifier-integration-audit/reports/vernier-integration.md",
+        "recognized_generated_rendering": false
+      },
+      "path": "docs/observations/w26-verifier-integration-audit/reports/vernier-integration.md"
+    },
+    {
+      "byte_pin": {
+        "byte_pinned_evidence": true,
+        "bytes": 2401,
+        "checks": [
+          {
+            "expected_sha256": "b6ac9aa29a02af881745776bb6744c223e8d7d46123561a7be21ff8411472116",
+            "matches": true,
+            "mechanism": "wave-26 verifier-log accretion manifest",
+            "pin_file": "docs/observations/w26-verifier-integration-audit/verifier-log-accretion.json"
+          }
+        ],
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/check-deterministic.log",
+        "pinning_mechanism": "wave-26 verifier-log accretion manifest",
+        "sha256": "b6ac9aa29a02af881745776bb6744c223e8d7d46123561a7be21ff8411472116"
+      },
+      "classification": "independently byte-pinned evidence",
+      "finding_count": 1,
+      "generated_rendering": {
+        "checks": [],
+        "matches_generator_rendering": false,
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/check-deterministic.log",
+        "recognized_generated_rendering": false
+      },
+      "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/check-deterministic.log"
+    },
+    {
+      "byte_pin": {
+        "byte_pinned_evidence": true,
+        "bytes": 5248,
+        "checks": [
+          {
+            "expected_sha256": "90e6ef04f88f5b004e85c78bb7ff1231824511124ef77a72c7cad9dbb2603595",
+            "matches": true,
+            "mechanism": "wave-26 verifier-log accretion manifest",
+            "pin_file": "docs/observations/w26-verifier-integration-audit/verifier-log-accretion.json"
+          }
+        ],
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt",
+        "pinning_mechanism": "wave-26 verifier-log accretion manifest",
+        "sha256": "90e6ef04f88f5b004e85c78bb7ff1231824511124ef77a72c7cad9dbb2603595"
+      },
+      "classification": "independently byte-pinned evidence",
+      "finding_count": 36,
+      "generated_rendering": {
+        "checks": [],
+        "matches_generator_rendering": false,
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt",
+        "recognized_generated_rendering": false
+      },
+      "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+    },
+    {
+      "byte_pin": {
+        "byte_pinned_evidence": true,
+        "bytes": 20416,
+        "checks": [
+          {
+            "expected_sha256": "c7edc2f6b9b471b4aa15d8203be2aab5aa6b004d816db7dc0471625069b3c5ef",
+            "matches": true,
+            "mechanism": "wave-26 verifier-log accretion manifest",
+            "pin_file": "docs/observations/w26-verifier-integration-audit/verifier-log-accretion.json"
+          }
+        ],
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/fixedpoints.log",
+        "pinning_mechanism": "wave-26 verifier-log accretion manifest",
+        "sha256": "c7edc2f6b9b471b4aa15d8203be2aab5aa6b004d816db7dc0471625069b3c5ef"
+      },
+      "classification": "independently byte-pinned evidence",
+      "finding_count": 1,
+      "generated_rendering": {
+        "checks": [],
+        "matches_generator_rendering": false,
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/fixedpoints.log",
+        "recognized_generated_rendering": false
+      },
+      "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/fixedpoints.log"
+    },
+    {
+      "byte_pin": {
+        "byte_pinned_evidence": true,
+        "bytes": 31323,
+        "checks": [
+          {
+            "expected_sha256": "74a016a8167b31aa74a0a97fbcb2d9670afc0e5f18b66add666c8e3d314e2046",
+            "matches": true,
+            "mechanism": "wave-26 verifier-log accretion manifest",
+            "pin_file": "docs/observations/w26-verifier-integration-audit/verifier-log-accretion.json"
+          }
+        ],
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log",
+        "pinning_mechanism": "wave-26 verifier-log accretion manifest",
+        "sha256": "74a016a8167b31aa74a0a97fbcb2d9670afc0e5f18b66add666c8e3d314e2046"
+      },
+      "classification": "independently byte-pinned evidence",
+      "finding_count": 12,
+      "generated_rendering": {
+        "checks": [],
+        "matches_generator_rendering": false,
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log",
+        "recognized_generated_rendering": false
+      },
+      "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log"
+    },
+    {
+      "byte_pin": {
+        "byte_pinned_evidence": true,
+        "bytes": 33447,
+        "checks": [
+          {
+            "expected_sha256": "5f6ef7ac3091adf09ec35932b1fcfe6d4fbb7a8e92329d91fa6b6784e8ba8b15",
+            "matches": true,
+            "mechanism": "wave-26 verifier-log accretion manifest",
+            "pin_file": "docs/observations/w26-verifier-integration-audit/verifier-log-accretion.json"
+          }
+        ],
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log",
+        "pinning_mechanism": "wave-26 verifier-log accretion manifest",
+        "sha256": "5f6ef7ac3091adf09ec35932b1fcfe6d4fbb7a8e92329d91fa6b6784e8ba8b15"
+      },
+      "classification": "independently byte-pinned evidence",
+      "finding_count": 13,
+      "generated_rendering": {
+        "checks": [],
+        "matches_generator_rendering": false,
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log",
+        "recognized_generated_rendering": false
+      },
+      "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log"
+    },
+    {
+      "byte_pin": {
+        "byte_pinned_evidence": true,
+        "bytes": 5581,
+        "checks": [
+          {
+            "expected_sha256": "0a8eb0f04523a306ef8ccc799528ad770a64ebe0c91eda2e3f3fd7d760795c5e",
+            "matches": true,
+            "mechanism": "wave-26 verifier-log accretion manifest",
+            "pin_file": "docs/observations/w26-verifier-integration-audit/verifier-log-accretion.json"
+          }
+        ],
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log",
+        "pinning_mechanism": "wave-26 verifier-log accretion manifest",
+        "sha256": "0a8eb0f04523a306ef8ccc799528ad770a64ebe0c91eda2e3f3fd7d760795c5e"
+      },
+      "classification": "independently byte-pinned evidence",
+      "finding_count": 36,
+      "generated_rendering": {
+        "checks": [],
+        "matches_generator_rendering": false,
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log",
+        "recognized_generated_rendering": false
+      },
+      "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+    },
+    {
+      "byte_pin": {
+        "byte_pinned_evidence": true,
+        "bytes": 89318,
+        "checks": [
+          {
+            "expected_sha256": "7b0f7a01f61acd1aaa67a1a63f495c8b1cd2b8f9ebac3d2ca217a7eccf52b352",
+            "matches": true,
+            "mechanism": "post-delete rehearsal record log_sha256",
+            "pin_file": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.json"
+          }
+        ],
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log",
+        "pinning_mechanism": "post-delete rehearsal record log_sha256",
+        "sha256": "7b0f7a01f61acd1aaa67a1a63f495c8b1cd2b8f9ebac3d2ca217a7eccf52b352"
+      },
+      "classification": "independently byte-pinned evidence",
+      "finding_count": 31,
+      "generated_rendering": {
+        "checks": [],
+        "matches_generator_rendering": false,
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log",
+        "recognized_generated_rendering": false
+      },
+      "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+    }
+  ],
+  "generated_wording": "`git diff --check 408fc4f6f8317791549c630a36b35492d2ce1251..54411056f3d97a80a4700c48d12c40d547fd1dc1` exits 2 with 153 whitespace findings (trailing whitespace: 153) across 11 files: `docs/WAIVER-OWNER-D149-D211.md` (3); `docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log` (12); `docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md` (4); `docs/observations/w26-verifier-integration-audit/reports/vernier-integration.md` (4); `docs/observations/w26-verifier-integration-audit/verifier-logs/check-deterministic.log` (1); `docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt` (36); `docs/observations/w26-verifier-integration-audit/verifier-logs/fixedpoints.log` (1); `docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log` (12); `docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log` (13); `docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log` (36); `docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log` (31). Of these, 150 findings in 10 files are independently byte-pinned evidence; those bytes are not normalized. 3 findings in 1 file are generator-rendered Markdown whitespace reproduced by the owning generator rather than byte-preserved evidence logs; the generated bytes are not hand-edited. This is a scoped whitespace observation only, not validation evidence, and it does not authorize rewriting byte-preserved evidence to silence the command.",
+  "observation": {
+    "base": "408fc4f6f8317791549c630a36b35492d2ce1251",
+    "clean": false,
+    "command": "git diff --check 408fc4f6f8317791549c630a36b35492d2ce1251..54411056f3d97a80a4700c48d12c40d547fd1dc1",
+    "exit_code": 2,
+    "files": [
+      {
+        "finding_count": 3,
+        "path": "docs/WAIVER-OWNER-D149-D211.md"
+      },
+      {
+        "finding_count": 12,
+        "path": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log"
+      },
+      {
+        "finding_count": 4,
+        "path": "docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md"
+      },
+      {
+        "finding_count": 4,
+        "path": "docs/observations/w26-verifier-integration-audit/reports/vernier-integration.md"
+      },
+      {
+        "finding_count": 1,
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/check-deterministic.log"
+      },
+      {
+        "finding_count": 36,
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "finding_count": 1,
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/fixedpoints.log"
+      },
+      {
+        "finding_count": 12,
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log"
+      },
+      {
+        "finding_count": 13,
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log"
+      },
+      {
+        "finding_count": 36,
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "finding_count": 31,
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      }
+    ],
+    "finding_count": 153,
+    "findings": [
+      {
+        "added_line": "+1. Under D149's typed equality of four the validation evidence carried by the committed record does not hold: three files failed on the tree the removal left, not four.  ",
+        "line": 90,
+        "message": "trailing whitespace",
+        "path": "docs/WAIVER-OWNER-D149-D211.md"
+      },
+      {
+        "added_line": "+2. Under D211's conditional-baseline rule the validation evidence carried by the committed record holds, from its own carried baseline: nothing of the conditional file failed before the removal, and it did not fail after it.  ",
+        "line": 92,
+        "message": "trailing whitespace",
+        "path": "docs/WAIVER-OWNER-D149-D211.md"
+      },
+      {
+        "added_line": "+3. The checkout's own rule-consistency check returns no problem for the committed mechanics-only record; because `validate_ran` is no, this is the absence of a new validation claim to re-read, not validation of the current head.  ",
+        "line": 94,
+        "message": "trailing whitespace",
+        "path": "docs/WAIVER-OWNER-D149-D211.md"
+      },
+      {
+        "added_line": "+E                 ",
+        "line": 62,
+        "message": "trailing whitespace",
+        "path": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log"
+      },
+      {
+        "added_line": "+E             ",
+        "line": 79,
+        "message": "trailing whitespace",
+        "path": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 167,
+        "message": "trailing whitespace",
+        "path": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 180,
+        "message": "trailing whitespace",
+        "path": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 195,
+        "message": "trailing whitespace",
+        "path": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 221,
+        "message": "trailing whitespace",
+        "path": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 270,
+        "message": "trailing whitespace",
+        "path": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 312,
+        "message": "trailing whitespace",
+        "path": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 325,
+        "message": "trailing whitespace",
+        "path": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 342,
+        "message": "trailing whitespace",
+        "path": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log"
+      },
+      {
+        "added_line": "+    ",
+        "line": 368,
+        "message": "trailing whitespace",
+        "path": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 376,
+        "message": "trailing whitespace",
+        "path": "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log"
+      },
+      {
+        "added_line": "+Date: 2026-12-08 UTC  ",
+        "line": 3,
+        "message": "trailing whitespace",
+        "path": "docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md"
+      },
+      {
+        "added_line": "+Integration branch: `hillclimb/w26-integrated-vernier`  ",
+        "line": 4,
+        "message": "trailing whitespace",
+        "path": "docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md"
+      },
+      {
+        "added_line": "+Base: `b4f11d827b61c192adc3b5fddb030d969a6268ed` (`hillclimb/w25-integrated-vernier`)  ",
+        "line": 5,
+        "message": "trailing whitespace",
+        "path": "docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md"
+      },
+      {
+        "added_line": "+Final integration head: `408fc4f6f8317791549c630a36b35492d2ce1251`  ",
+        "line": 6,
+        "message": "trailing whitespace",
+        "path": "docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md"
+      },
+      {
+        "added_line": "+Date: 2026-12-08 UTC  ",
+        "line": 3,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/reports/vernier-integration.md"
+      },
+      {
+        "added_line": "+Integration branch: `hillclimb/w26-integrated-vernier`  ",
+        "line": 4,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/reports/vernier-integration.md"
+      },
+      {
+        "added_line": "+Base: `b4f11d827b61c192adc3b5fddb030d969a6268ed` (`hillclimb/w25-integrated-vernier`)  ",
+        "line": 5,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/reports/vernier-integration.md"
+      },
+      {
+        "added_line": "+Final integration head: `408fc4f6f8317791549c630a36b35492d2ce1251`  ",
+        "line": 6,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/reports/vernier-integration.md"
+      },
+      {
+        "added_line": "+python3 scripts/check_deterministic_artifacts.py ",
+        "line": 2,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/check-deterministic.log"
+      },
+      {
+        "added_line": "++Date: 2026-12-08 UTC  ",
+        "line": 2,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++Integration branch: `hillclimb/w25-integrated-vernier`  ",
+        "line": 4,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++Final pushed head: `b4f11d827b61c192adc3b5fddb030d969a6268ed`  ",
+        "line": 6,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++Base: `hillclimb/w24-integrated-vernier` at `e4e4588b8c37f099ebd2997a7b29e67968bc5acc`  ",
+        "line": 8,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++Worktree: `/home/ubuntu/repos/w25-shared-work/vernier-integrator`  ",
+        "line": 10,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++Accepted checkpoints: **9**  ",
+        "line": 12,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++python3 scripts/check_deterministic_artifacts.py ",
+        "line": 14,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++python3 scripts/check_deterministic_artifacts.py ",
+        "line": 16,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 18,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 20,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 22,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 24,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++    ",
+        "line": 26,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 28,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 30,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 32,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 34,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 36,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++tests/test_ci_runs_status.py:225: ",
+        "line": 38,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ",
+        "line": 40,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E           ",
+        "line": 42,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E           ",
+        "line": 44,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 46,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 48,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 50,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 52,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++    ",
+        "line": 54,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 56,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 58,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E             ",
+        "line": 60,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 62,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 64,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 66,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 68,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++python3 scripts/paper_rc_reconcile.py --accounts ",
+        "line": 70,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "++python3 scripts/check_deterministic_artifacts.py ",
+        "line": 72,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt"
+      },
+      {
+        "added_line": "+python3 scripts/hf_plan_continuity.py --check ",
+        "line": 103,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/fixedpoints.log"
+      },
+      {
+        "added_line": "+E                 ",
+        "line": 64,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log"
+      },
+      {
+        "added_line": "+E             ",
+        "line": 81,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 169,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 182,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 197,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 223,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 272,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 314,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 327,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 344,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log"
+      },
+      {
+        "added_line": "+    ",
+        "line": 370,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 378,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log"
+      },
+      {
+        "added_line": "+E                 ",
+        "line": 64,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log"
+      },
+      {
+        "added_line": "+E             ",
+        "line": 81,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 169,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 194,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 207,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 222,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 248,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 297,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 339,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 352,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 369,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log"
+      },
+      {
+        "added_line": "+    ",
+        "line": 395,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 403,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log"
+      },
+      {
+        "added_line": "++Date: 2026-12-08 UTC  ",
+        "line": 9,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++Integration branch: `hillclimb/w25-integrated-vernier`  ",
+        "line": 11,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++Final pushed head: `b4f11d827b61c192adc3b5fddb030d969a6268ed`  ",
+        "line": 13,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++Base: `hillclimb/w24-integrated-vernier` at `e4e4588b8c37f099ebd2997a7b29e67968bc5acc`  ",
+        "line": 15,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++Worktree: `/home/ubuntu/repos/w25-shared-work/vernier-integrator`  ",
+        "line": 17,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++Accepted checkpoints: **9**  ",
+        "line": 19,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++python3 scripts/check_deterministic_artifacts.py ",
+        "line": 21,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++python3 scripts/check_deterministic_artifacts.py ",
+        "line": 23,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 25,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 27,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 29,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 31,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++    ",
+        "line": 33,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 35,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 37,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 39,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 41,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 43,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++tests/test_ci_runs_status.py:225: ",
+        "line": 45,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ",
+        "line": 47,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E           ",
+        "line": 49,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E           ",
+        "line": 51,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 53,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 55,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 57,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 59,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++    ",
+        "line": 61,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 63,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 65,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E             ",
+        "line": 67,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 69,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 71,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 73,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++E         ",
+        "line": 75,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++python3 scripts/paper_rc_reconcile.py --accounts ",
+        "line": 77,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "++python3 scripts/check_deterministic_artifacts.py ",
+        "line": 79,
+        "message": "trailing whitespace",
+        "path": "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 350,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 364,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 371,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 392,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 407,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 417,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 430,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 445,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 459,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 508,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 550,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 563,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 601,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 617,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+    ",
+        "line": 628,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 659,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 670,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 677,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 686,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 700,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 728,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 742,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 748,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 761,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 792,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 799,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+    ",
+        "line": 857,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 865,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+E         ",
+        "line": 930,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+python3 scripts/paper_rc_reconcile.py --accounts ",
+        "line": 1028,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      },
+      {
+        "added_line": "+python3 scripts/check_deterministic_artifacts.py ",
+        "line": 1032,
+        "message": "trailing whitespace",
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log"
+      }
+    ],
+    "head": "54411056f3d97a80a4700c48d12c40d547fd1dc1",
+    "message_counts": {
+      "trailing whitespace": 153
+    },
+    "parse_complete": true,
+    "schema": "vernier.diff-check-observation/1",
+    "stderr": "",
+    "stdout_sha256": "82d041b30f4b1501e473c57a532c8397da5b5343556e1b2a6828437d634c04d7",
+    "unparsed_output_lines": []
+  },
+  "preservation_rule": "No evidence file or generator-rendered page is whitespace-normalized to make a blanket check pass; correctness is achieved by exact scoping, not by rewriting bytes",
+  "purpose": "machine evidence behind the wave-27 verifier's imprecise diff-check scope finding and replacement wording for successor reports",
+  "range": {
+    "base": "408fc4f6f8317791549c630a36b35492d2ce1251",
+    "head": "54411056f3d97a80a4700c48d12c40d547fd1dc1"
+  },
+  "schema": "vernier.integration-report-diffcheck/2",
+  "title": "Wave-27 integration `git diff --check` observation",
+  "verifier_input": {
+    "boundary": "the outside verifier and integration reports are cited as evidence and are not rewritten",
+    "bytes": 13505,
+    "finding": "N1",
+    "imprecise_claim": "Over the whole integration range from the base, the whitespace check is not clean: it reports findings in byte-preserved evidence logs (verifier logs, archived objects, the post-delete validate log), which are not to be rewritten.",
+    "integration_report_bytes": 10793,
+    "integration_report_path": "/home/ubuntu/repos/hillclimb-notes/w27-reports/vernier-integration.md",
+    "integration_report_sha256": "cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a",
+    "path": "/home/ubuntu/repos/hillclimb-notes/w27-reports/vernier-verifier.md",
+    "prior_residual": "`git diff --check b4f11d8..HEAD` passed.",
+    "sha256": "ac005b5a236b79f006f61f80d6bfeb5ded3ced05856655d9a29c381ae76137e8"
+  }
+}

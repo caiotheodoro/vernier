@@ -271,6 +271,130 @@ def test_the_wave26_diffcheck_artifact_is_current() -> None:
     assert wording.diffcheck_artifact_problems(_REPO) == []
 
 
+def test_the_wave27_diffcheck_observation_is_recomputed_and_grouped() -> None:
+    observation = wording.diff_check_observation(_REPO, wording.WAVE27_BASE, wording.WAVE27_HEAD)
+    assert observation["exit_code"] == 2
+    assert observation["finding_count"] == 153
+    assert observation["parse_complete"] is True
+    assert observation["message_counts"] == {"trailing whitespace": 153}
+    by_file = {row["path"]: row["finding_count"] for row in observation["files"]}
+    assert by_file == {
+        "docs/WAIVER-OWNER-D149-D211.md": 3,
+        "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log": 12,
+        "docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md": 4,
+        "docs/observations/w26-verifier-integration-audit/reports/vernier-integration.md": 4,
+        "docs/observations/w26-verifier-integration-audit/verifier-logs/check-deterministic.log": 1,
+        "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt": 36,
+        "docs/observations/w26-verifier-integration-audit/verifier-logs/fixedpoints.log": 1,
+        "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log": 12,
+        "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log": 13,
+        "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log": 36,
+        "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log": 31,
+    }
+    waiver_lines = [row["line"] for row in observation["findings"] if row["path"] == wording.WAIVER_OWNER_RENDERING]
+    assert waiver_lines == [90, 92, 94]
+
+
+def test_the_wave27_diffcheck_files_are_classified_without_collapsing_generated_markdown_into_evidence() -> None:
+    artifact = wording.build_wave27_diffcheck_artifact(_REPO)
+    assert artifact["schema"] == wording.DIFFCHECK_SCHEMA_V2
+    assert artifact["verifier_input"]["sha256"] == wording.WAVE27_VERIFIER_SHA256
+    assert artifact["verifier_input"]["bytes"] == wording.WAVE27_VERIFIER_BYTES
+    assert artifact["verifier_input"]["integration_report_sha256"] == wording.WAVE27_INTEGRATION_REPORT_SHA256
+    assert artifact["verifier_input"]["integration_report_bytes"] == wording.WAVE27_INTEGRATION_REPORT_BYTES
+    assert artifact["all_files_with_findings_byte_pinned_evidence"] is False
+    assert artifact["classification_summary"]["byte_pinned_evidence"]["file_count"] == 10
+    assert artifact["classification_summary"]["byte_pinned_evidence"]["finding_count"] == 150
+    assert artifact["classification_summary"]["generator_rendered_markdown"] == {
+        "file_count": 1,
+        "finding_count": 3,
+        "paths": [wording.WAIVER_OWNER_RENDERING],
+    }
+    assert artifact["classification_summary"]["unclassified"] == {"file_count": 0, "finding_count": 0, "paths": []}
+    mechanisms = {row["byte_pin"]["pinning_mechanism"] for row in artifact["file_evidence"] if row["byte_pin"]["byte_pinned_evidence"]}
+    assert mechanisms == {
+        "content-addressed archive object filename",
+        "wave-26 verifier report-preservation digest",
+        "wave-26 verifier-log accretion manifest",
+        "post-delete rehearsal record log_sha256",
+    }
+    waiver = next(row for row in artifact["file_evidence"] if row["path"] == wording.WAIVER_OWNER_RENDERING)
+    assert waiver["classification"] == "generator-rendered markdown whitespace"
+    assert waiver["generated_rendering"]["matches_generator_rendering"] is True
+    assert waiver["generated_rendering"]["generator"] == wording.WAIVER_OWNER_GENERATOR
+
+
+def test_the_wave27_imprecise_byte_preserved_evidence_log_claim_is_refused(ledger: dict[str, Any]) -> None:
+    report = (
+        f"Base: `{wording.WAVE27_BASE}`\n"
+        f"Final pushed head: `{wording.WAVE27_HEAD}`\n\n"
+        "- **N1 (false `git diff --check` claim)** — I make no blanket clean claim.\n"
+        f"{wording.WAVE27_DIFF_CHECK_IMPRECISE_CLAIM}\n"
+    )
+    problems = wording.wording_problems(report, ledger, _REPO)
+    assert any("byte-preserved/pinned-evidence scope claim is false" in problem for problem in problems)
+    assert any("150 of 153 findings in 10 of 11 files" in problem for problem in problems)
+    assert any("byte-preserved/pinned-evidence-log scope claim is imprecise" in problem for problem in problems)
+    assert any("vernier-integration.md" in problem for problem in problems)
+
+
+def test_generated_exact_wave27_diffcheck_wording_passes_at_the_pinned_range(ledger: dict[str, Any]) -> None:
+    artifact = wording.build_wave27_diffcheck_artifact(_REPO)
+    assert "150 findings in 10 files are independently byte-pinned evidence" in artifact["generated_wording"]
+    assert "3 findings in 1 file are generator-rendered Markdown whitespace" in artifact["generated_wording"]
+    assert "rather than byte-preserved evidence logs" in artifact["generated_wording"]
+    report = (
+        f"Base: `{wording.WAVE27_BASE}`\n"
+        f"Final pushed head: `{wording.WAVE27_HEAD}`\n\n"
+        f"{artifact['generated_wording']}\n"
+    )
+    assert wording.wording_problems(report, ledger, _REPO) == []
+
+
+def test_a_collective_byte_pinned_claim_passes_only_when_recomposition_supports_it(ledger: dict[str, Any]) -> None:
+    wave26_exact = (
+        f"Base: `{wording.WAVE26_BASE}`\n"
+        f"Final integration head: `{wording.WAVE26_HEAD}`\n\n"
+        "`git diff --check` is nonzero. Every finding is in byte-pinned evidence.\n"
+    )
+    assert wording.wording_problems(wave26_exact, ledger, _REPO) == []
+    wave27_same_shape = (
+        f"Base: `{wording.WAVE27_BASE}`\n"
+        f"Final integration head: `{wording.WAVE27_HEAD}`\n\n"
+        "`git diff --check` is nonzero. Every finding is in byte-pinned evidence.\n"
+    )
+    problems = wording.wording_problems(wave27_same_shape, ledger, _REPO)
+    assert any("byte-preserved/pinned-evidence scope claim is false" in problem for problem in problems)
+
+
+def test_metalinguistic_criticism_of_the_wave27_imprecise_scope_is_not_a_fresh_claim(ledger: dict[str, Any]) -> None:
+    text = (
+        "The verifier says the integration report's byte-preserved evidence logs wording was wrong "
+        "and must be corrected as a false claim about `git diff --check`."
+    )
+    assert wording.diff_check_problems(text, _REPO) == []
+    assert wording.wording_problems(text, ledger, _REPO) == []
+
+
+def test_metalinguistic_scope_criticism_and_a_following_assertion_are_kept_distinct(ledger: dict[str, Any]) -> None:
+    criticism = (
+        f"Base: `{wording.WAVE27_BASE}`\nFinal pushed head: `{wording.WAVE27_HEAD}`\n\n"
+        "**`git diff --check` scope wording.** The report says whole-range findings are \"only in byte-preserved evidence logs\".\n"
+    )
+    assert wording.wording_problems(criticism, ledger, _REPO) == []
+    fresh_assertion = (
+        f"Base: `{wording.WAVE27_BASE}`\nFinal pushed head: `{wording.WAVE27_HEAD}`\n\n"
+        "The verifier criticizes `git diff --check` wording as a false claim. "
+        "Over the whole integration range, findings are \"only in byte-preserved evidence logs\".\n"
+    )
+    problems = wording.wording_problems(fresh_assertion, ledger, _REPO)
+    assert any("byte-preserved/pinned-evidence scope claim is false" in problem for problem in problems)
+
+
+def test_the_wave27_diffcheck_artifact_is_current() -> None:
+    assert wording.wave27_diffcheck_artifact_problems(_REPO) == []
+
+
 def test_the_self_test_passes_on_the_committed_artifact(ledger: dict[str, Any]) -> None:
     assert wording.self_test(ledger) == []
 

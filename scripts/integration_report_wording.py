@@ -15,9 +15,10 @@ rewrite tool and not a gate on anybody's prose:
     python3 scripts/integration_report_wording.py --summary                     # canonical generated wording
     python3 scripts/integration_report_wording.py --run-block FILE              # exact block from an observation record
     python3 scripts/integration_report_wording.py --lint-report FILE            # refuse contradicted/imprecise claims
-    python3 scripts/integration_report_wording.py --diff-check-block BASE HEAD  # exact whitespace wording
-    python3 scripts/integration_report_wording.py --check-diff-check-artifact   # pinned wave-26 scope evidence
-    python3 scripts/integration_report_wording.py --self-test                   # labelled negatives must fail
+    python3 scripts/integration_report_wording.py --diff-check-block BASE HEAD          # exact whitespace wording
+    python3 scripts/integration_report_wording.py --check-diff-check-artifact           # pinned wave-26 scope evidence
+    python3 scripts/integration_report_wording.py --check-wave27-diff-check-artifact    # pinned wave-27 scope evidence
+    python3 scripts/integration_report_wording.py --self-test                           # labelled negatives must fail
 
 `--summary` is generated from committed artifacts where it quotes counts: the latest red-ledger
 observation in `docs/CI-RED-HISTORY.json` and the executable green gate in
@@ -40,10 +41,13 @@ sentence is explicitly time-bounded, and it says what the observation cannot cov
 - a strict-red tail count contradicted by `git rev-list` at the report's own pinned final
   integration head, so a later moving HEAD cannot make a historically correct count look stale;
 - a blanket positive `git diff --check` claim contradicted by recomputation at the report's own
-  pinned base/head. Nonzero whitespace output must be reported by exact exit/finding scope. The
-  control never rewrites whitespace in byte-preserved evidence; `--diff-check-block BASE HEAD`
-  generates exact successor wording, and the wave-26 artifact independently checks whether each
-  file carrying findings is byte-pinned evidence;
+  pinned base/head. Nonzero whitespace output must be reported by exact exit/finding scope, and
+  collective byte-preserved/pinned-evidence wording must survive independent file classification:
+  byte-pinned evidence, generator-rendered Markdown whitespace, and unclassified findings are not
+  interchangeable. The control never rewrites whitespace in byte-preserved evidence or generated
+  pages; `--diff-check-block BASE HEAD` generates exact successor wording, the wave-26 artifact
+  independently checks whether each file carrying findings is byte-pinned evidence, and the
+  wave-27 artifact keeps generated hard-break whitespace distinct from evidence logs;
 - a focused or affected-surface pytest pass/fail total asserted without a committed command-manifest
   batch id, or with totals that do not match the cited batch's recorded observation. The linter
   cannot prove by itself that the row was committed before execution; that temporal provenance is
@@ -59,6 +63,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
 import json
 import re
 import subprocess
@@ -103,8 +108,31 @@ WAVE26_VERIFIER_BYTES = 25679
 WAVE26_INTEGRATION_REPORT_SHA256 = "b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1"
 WAVE26_INTEGRATION_REPORT_BYTES = 13408
 DIFFCHECK_SCHEMA = "vernier.integration-report-diffcheck/1"
+DIFFCHECK_SCHEMA_V2 = "vernier.integration-report-diffcheck/2"
 DIFFCHECK_ARTIFACT_JSON = Path("docs/observations/integration-report-wording/wave26-diffcheck.json")
 DIFFCHECK_ARTIFACT_MD = Path("docs/observations/integration-report-wording/wave26-diffcheck.md")
+# Wave-27 verifier N1 is narrower than wave-26's false pass claim: the wave-27 integration
+# report did recompute a nonzero check, but then collapsed every finding into byte-preserved
+# evidence logs. One file is generator-rendered Markdown whose double-space line breaks are
+# intentionally regenerated, and some pinned evidence files are reports or Markdown archive
+# objects rather than logs. The sentence is carried as a labelled negative; neither outside
+# report bytes nor repository evidence/rendering bytes are rewritten.
+WAVE27_BASE = "408fc4f6f8317791549c630a36b35492d2ce1251"
+WAVE27_HEAD = "54411056f3d97a80a4700c48d12c40d547fd1dc1"
+WAVE27_VERIFIER_SHA256 = "ac005b5a236b79f006f61f80d6bfeb5ded3ced05856655d9a29c381ae76137e8"
+WAVE27_VERIFIER_BYTES = 13505
+WAVE27_INTEGRATION_REPORT_SHA256 = "cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a"
+WAVE27_INTEGRATION_REPORT_BYTES = 10793
+WAVE27_DIFF_CHECK_IMPRECISE_CLAIM = (
+    "Over the whole integration range from the base, the whitespace check is not clean: "
+    "it reports findings in byte-preserved evidence logs (verifier logs, archived objects, "
+    "the post-delete validate log), which are not to be rewritten."
+)
+WAVE27_DIFFCHECK_ARTIFACT_JSON = Path("docs/observations/integration-report-wording/wave27-diffcheck.json")
+WAVE27_DIFFCHECK_ARTIFACT_MD = Path("docs/observations/integration-report-wording/wave27-diffcheck.md")
+WAIVER_OWNER_RENDERING = "docs/WAIVER-OWNER-D149-D211.md"
+WAIVER_OWNER_RECORD = "docs/WAIVER-OWNER-D149-D211.json"
+WAIVER_OWNER_GENERATOR = "scripts/waiver_owner_decision_package.py"
 
 _UNFINISHED = r"(?:in[_ -]?progress|queued|requested|waiting|pending)"
 _TEMPORAL_BINDING = re.compile(
@@ -515,18 +543,18 @@ def diff_check_observation(root: Path, base: str, head: str) -> dict[str, Any]:
 def byte_pin_status(root: Path, rel: str) -> dict[str, Any]:
     """Independently recognized byte-pinning evidence for a file named by diff output.
 
-    This is intentionally narrow. It recognizes content-addressed archive objects, the wave-25
-    verifier-log accretion manifest, and validate logs whose sibling rehearsal record carries a
-    `log_sha256`. A negative result is not an accusation that the file is not evidence; it only
-    means this control cannot independently prove the byte pin and therefore cannot use the
-    evidence-preservation explanation itself.
+    This is intentionally narrow. It recognizes content-addressed archive objects, verifier-log
+    accretion manifests, verifier report-preservation digests, and validate logs whose sibling
+    rehearsal record carries a `log_sha256`. A negative result is not an accusation that the file
+    is not evidence; it only means this control cannot independently prove the byte pin and
+    therefore cannot use the evidence-preservation explanation itself.
     """
     path = root / rel
     data = path.read_bytes()
     actual = _sha256_bytes(data)
     checks: list[dict[str, Any]] = []
 
-    archive = re.fullmatch(r"docs/archive/objects/([0-9a-f]{64})\.md", rel)
+    archive = re.fullmatch(r"docs/archive/objects/([0-9a-f]{64})(?:\.[^/]+)?", rel)
     if archive:
         expected = archive.group(1)
         checks.append(
@@ -538,9 +566,16 @@ def byte_pin_status(root: Path, rel: str) -> dict[str, Any]:
             }
         )
 
-    verifier_prefix = "docs/observations/w25-verifier-integration-audit/verifier-logs/"
-    if rel.startswith(verifier_prefix) and ".." not in Path(rel).parts:
-        manifest_rel = "docs/observations/w25-verifier-integration-audit/verifier-log-accretion.json"
+    verifier_log = re.fullmatch(
+        r"docs/observations/(w[0-9]+-verifier-integration-audit)/verifier-logs/([^/]+)",
+        rel,
+    )
+    if verifier_log:
+        audit_dir = verifier_log.group(1)
+        wave_number = audit_dir.split("-", 1)[0][1:]
+        mechanism = f"wave-{wave_number} verifier-log accretion manifest"
+        verifier_prefix = f"docs/observations/{audit_dir}/verifier-logs/"
+        manifest_rel = f"docs/observations/{audit_dir}/verifier-log-accretion.json"
         manifest_path = root / manifest_rel
         if manifest_path.is_file():
             try:
@@ -552,7 +587,7 @@ def byte_pin_status(root: Path, rel: str) -> dict[str, Any]:
                         if isinstance(row, dict) and row.get("file") == basename and isinstance(row.get("sha256"), str):
                             checks.append(
                                 {
-                                    "mechanism": "wave-25 verifier-log accretion manifest",
+                                    "mechanism": mechanism,
                                     "pin_file": manifest_rel,
                                     "expected_sha256": row["sha256"],
                                     "matches": actual == row["sha256"],
@@ -561,8 +596,44 @@ def byte_pin_status(root: Path, rel: str) -> dict[str, Any]:
             except (OSError, UnicodeDecodeError, json.JSONDecodeError):
                 checks.append(
                     {
-                        "mechanism": "wave-25 verifier-log accretion manifest",
+                        "mechanism": mechanism,
                         "pin_file": manifest_rel,
+                        "expected_sha256": None,
+                        "matches": False,
+                    }
+                )
+
+    verifier_report = re.fullmatch(
+        r"docs/observations/(w[0-9]+-verifier-integration-audit)/reports/([^/]+)",
+        rel,
+    )
+    if verifier_report:
+        audit_dir = verifier_report.group(1)
+        wave_number = audit_dir.split("-", 1)[0][1:]
+        mechanism = f"wave-{wave_number} verifier report-preservation digest"
+        audit_rel = f"docs/observations/{audit_dir}/audit.json"
+        audit_path = root / audit_rel
+        if audit_path.is_file():
+            try:
+                audit: Any = json.loads(audit_path.read_text(encoding="utf-8"))
+                preservation = audit.get("report_preservation") if isinstance(audit, dict) else None
+                rows = preservation.get("files") if isinstance(preservation, dict) else None
+                if isinstance(rows, list):
+                    for row in rows:
+                        if isinstance(row, dict) and row.get("file") == rel and isinstance(row.get("sha256"), str):
+                            checks.append(
+                                {
+                                    "mechanism": mechanism,
+                                    "pin_file": audit_rel,
+                                    "expected_sha256": row["sha256"],
+                                    "matches": actual == row["sha256"],
+                                }
+                            )
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                checks.append(
+                    {
+                        "mechanism": mechanism,
+                        "pin_file": audit_rel,
                         "expected_sha256": None,
                         "matches": False,
                     }
@@ -633,6 +704,98 @@ def diff_check_file_evidence(root: Path, observation: dict[str, Any]) -> list[di
     return rows
 
 
+def generated_rendering_status(root: Path, rel: str) -> dict[str, Any]:
+    """Whether a whitespace-carrying file is exactly reproduced by its owning generator.
+
+    This is separate from byte-pinned evidence. The waiver owner page is not a preserved log;
+    its two trailing spaces are Markdown hard line breaks emitted by `render`. The control
+    recomputes the rendering from the committed JSON record rather than trusting the presence
+    of a generated-file comment, and it never edits either side to make the comparison pass.
+    """
+    result: dict[str, Any] = {
+        "path": rel,
+        "recognized_generated_rendering": False,
+        "matches_generator_rendering": False,
+        "checks": [],
+    }
+    if rel != WAIVER_OWNER_RENDERING:
+        return result
+
+    mechanism = "waiver-owner package rendering recomputation"
+    check: dict[str, Any] = {
+        "mechanism": mechanism,
+        "generator": WAIVER_OWNER_GENERATOR,
+        "pin_file": WAIVER_OWNER_RECORD,
+        "matches": False,
+    }
+    try:
+        record: Any = json.loads((root / WAIVER_OWNER_RECORD).read_text(encoding="utf-8"))
+        module = importlib.import_module("waiver_owner_decision_package")
+        render = cast(Any, getattr(module, "render", None))
+        if not callable(render):
+            raise TypeError("waiver_owner_decision_package.render is not callable")
+        rendered = render(record)
+        if not isinstance(rendered, str):
+            raise TypeError("waiver_owner_decision_package.render did not return str")
+        check["matches"] = (root / rel).read_text(encoding="utf-8") == rendered
+    except Exception as exc:  # the negative must be a failed pin, never a guessed classification
+        check["error"] = f"{type(exc).__name__}: {exc}"
+    result.update(
+        {
+            "recognized_generated_rendering": True,
+            "matches_generator_rendering": check["matches"] is True,
+            "generator": WAIVER_OWNER_GENERATOR,
+            "record": WAIVER_OWNER_RECORD,
+            "checks": [check],
+        }
+    )
+    return result
+
+
+def diff_check_file_origin_evidence(root: Path, observation: dict[str, Any]) -> list[dict[str, Any]]:
+    """File rows with byte-pin and generated-render provenance kept as separate explanations."""
+    rows: list[dict[str, Any]] = []
+    for row in diff_check_file_evidence(root, observation):
+        rel = str(row["path"])
+        generated = generated_rendering_status(root, rel)
+        byte_pinned = (row.get("byte_pin") or {}).get("byte_pinned_evidence") is True
+        generated_match = generated.get("matches_generator_rendering") is True
+        if byte_pinned:
+            classification = "independently byte-pinned evidence"
+        elif generated_match:
+            classification = "generator-rendered markdown whitespace"
+        else:
+            classification = "not independently classified"
+        enriched = dict(row)
+        enriched["generated_rendering"] = generated
+        enriched["classification"] = classification
+        rows.append(enriched)
+    return rows
+
+
+def diff_check_scope_summary(file_evidence: list[dict[str, Any]]) -> dict[str, Any]:
+    """Count findings by the exact provenance class a report may claim."""
+    classes = (
+        ("independently byte-pinned evidence", "byte_pinned_evidence"),
+        ("generator-rendered markdown whitespace", "generator_rendered_markdown"),
+        ("not independently classified", "unclassified"),
+    )
+    summary: dict[str, Any] = {
+        "file_count": len(file_evidence),
+        "finding_count": 0,
+    }
+    for classification, key in classes:
+        rows = [row for row in file_evidence if row.get("classification") == classification]
+        findings = sum(int(row.get("finding_count") or 0) for row in rows)
+        summary[key] = {
+            "file_count": len(rows),
+            "finding_count": findings,
+            "paths": [str(row["path"]) for row in rows],
+        }
+    summary["finding_count"] = sum(int(row.get("finding_count") or 0) for row in file_evidence)
+    return summary
+
+
 def diff_check_generated_wording(observation: dict[str, Any], file_evidence: list[dict[str, Any]]) -> str:
     """Exact replacement wording for a report, generated from the recomputed observation."""
     command = observation["command"]
@@ -650,7 +813,38 @@ def diff_check_generated_wording(observation: dict[str, Any], file_evidence: lis
     )
     message_detail = f" ({messages})" if messages else ""
     pinned = [row for row in file_evidence if (row.get("byte_pin") or {}).get("byte_pinned_evidence") is True]
-    if file_evidence and len(pinned) == len(file_evidence):
+    if any("classification" in row for row in file_evidence):
+        summary = diff_check_scope_summary(file_evidence)
+        pinned_scope = summary["byte_pinned_evidence"]
+        generated_scope = summary["generator_rendered_markdown"]
+        unclassified_scope = summary["unclassified"]
+
+        sentences: list[str] = []
+        if pinned_scope["finding_count"] == summary["finding_count"] and pinned_scope["file_count"] == summary["file_count"]:
+            sentences.append("Every file carrying a finding is independently byte-pinned evidence; those bytes are not normalized.")
+        elif pinned_scope["finding_count"]:
+            sentences.append(
+                f"Of these, {_count_noun(pinned_scope['finding_count'], 'finding')} in {_count_noun(pinned_scope['file_count'], 'file')} "
+                "are independently byte-pinned evidence; those bytes are not normalized."
+            )
+        else:
+            sentences.append(
+                "No file carrying a finding is independently byte-pinned evidence, so an evidence-preservation "
+                "explanation is not licensed by the whitespace observation alone."
+            )
+        if generated_scope["finding_count"]:
+            sentences.append(
+                f"{_count_noun(generated_scope['finding_count'], 'finding')} in {_count_noun(generated_scope['file_count'], 'file')} "
+                "are generator-rendered Markdown whitespace reproduced by the owning generator rather than byte-preserved "
+                "evidence logs; the generated bytes are not hand-edited."
+            )
+        if unclassified_scope["finding_count"]:
+            sentences.append(
+                f"{_count_noun(unclassified_scope['finding_count'], 'finding')} in {_count_noun(unclassified_scope['file_count'], 'file')} "
+                "are not independently classified; no evidence-preservation explanation is licensed for them."
+            )
+        pin_sentence = " ".join(sentences)
+    elif file_evidence and len(pinned) == len(file_evidence):
         pin_sentence = "Every file carrying a finding is independently byte-pinned evidence; those bytes are not normalized."
     elif pinned:
         pin_sentence = "Only the files whose byte-pin checks pass may be described as byte-pinned evidence; the rest remain raw findings."
@@ -691,12 +885,43 @@ def build_wave26_diffcheck_artifact(root: Path) -> dict[str, Any]:
     }
 
 
+def build_wave27_diffcheck_artifact(root: Path) -> dict[str, Any]:
+    observation = diff_check_observation(root, WAVE27_BASE, WAVE27_HEAD)
+    evidence = diff_check_file_origin_evidence(root, observation)
+    summary = diff_check_scope_summary(evidence)
+    return {
+        "schema": DIFFCHECK_SCHEMA_V2,
+        "title": "Wave-27 integration `git diff --check` observation",
+        "purpose": "machine evidence behind the wave-27 verifier's imprecise diff-check scope finding and replacement wording for successor reports",
+        "range": {"base": WAVE27_BASE, "head": WAVE27_HEAD},
+        "verifier_input": {
+            "path": "/home/ubuntu/repos/hillclimb-notes/w27-reports/vernier-verifier.md",
+            "sha256": WAVE27_VERIFIER_SHA256,
+            "bytes": WAVE27_VERIFIER_BYTES,
+            "finding": "N1",
+            "imprecise_claim": WAVE27_DIFF_CHECK_IMPRECISE_CLAIM,
+            "integration_report_path": "/home/ubuntu/repos/hillclimb-notes/w27-reports/vernier-integration.md",
+            "integration_report_sha256": WAVE27_INTEGRATION_REPORT_SHA256,
+            "integration_report_bytes": WAVE27_INTEGRATION_REPORT_BYTES,
+            "prior_residual": WAVE26_DIFF_CHECK_FALSE_CLAIM,
+            "boundary": "the outside verifier and integration reports are cited as evidence and are not rewritten",
+        },
+        "observation": observation,
+        "file_evidence": evidence,
+        "classification_summary": summary,
+        "all_files_with_findings_byte_pinned_evidence": bool(evidence)
+        and all((row.get("byte_pin") or {}).get("byte_pinned_evidence") is True for row in evidence),
+        "generated_wording": diff_check_generated_wording(observation, evidence),
+        "preservation_rule": "No evidence file or generator-rendered page is whitespace-normalized to make a blanket check pass; correctness is achieved by exact scoping, not by rewriting bytes",
+    }
+
+
 def render_diffcheck_markdown(artifact: dict[str, Any]) -> str:
     observation = artifact["observation"]
     lines = [
-        "# Wave-26 integration `git diff --check` observation",
+        f"# {artifact.get('title', 'Wave-26 integration `git diff --check` observation')}",
         "",
-        "Generated by `scripts/integration_report_wording.py --write-diff-check-artifact`; do not hand-edit.",
+        f"Generated by `scripts/integration_report_wording.py {'--write-wave27-diff-check-artifact' if artifact.get('schema') == DIFFCHECK_SCHEMA_V2 else '--write-diff-check-artifact'}`; do not hand-edit.",
         "",
         f"- Base: `{artifact['range']['base']}`",
         f"- Head: `{artifact['range']['head']}`",
@@ -707,15 +932,41 @@ def render_diffcheck_markdown(artifact: dict[str, Any]) -> str:
         "",
         "## Findings by file",
         "",
-        "| File | Findings | Independent byte-pin mechanism | Pin matches |",
-        "|---|---:|---|---|",
     ]
+    classified = any("classification" in row for row in artifact["file_evidence"])
+    if classified:
+        lines.extend(
+            [
+                "| File | Findings | Classification | Independent byte-pin mechanism | Pin matches | Generator rendering matches |",
+                "|---|---:|---|---|---|---|",
+            ]
+        )
+    else:
+        lines.extend(
+            [
+                "| File | Findings | Independent byte-pin mechanism | Pin matches |",
+                "|---|---:|---|---|",
+            ]
+        )
     for row in artifact["file_evidence"]:
         pin = row["byte_pin"]
-        lines.append(
-            f"| `{row['path']}` | {row['finding_count']} | {pin['pinning_mechanism'] or 'not independently recognized'} "
-            f"| {str(pin['byte_pinned_evidence']).lower()} |"
-        )
+        if classified:
+            generated = row.get("generated_rendering") or {}
+            lines.append(
+                f"| `{row['path']}` | {row['finding_count']} | {row.get('classification', 'not independently classified')} "
+                f"| {pin['pinning_mechanism'] or 'not independently recognized'} "
+                f"| {str(pin['byte_pinned_evidence']).lower()} "
+                f"| {str(generated.get('matches_generator_rendering', False)).lower()} |"
+            )
+        else:
+            lines.append(
+                f"| `{row['path']}` | {row['finding_count']} | {pin['pinning_mechanism'] or 'not independently recognized'} "
+                f"| {str(pin['byte_pinned_evidence']).lower()} |"
+            )
+    if "false_claim" in artifact.get("verifier_input", {}):
+        negative_sentence = "The false outside report sentence is carried in the JSON artifact as a labelled negative; neither outside report bytes nor evidence-file bytes are edited by this control."
+    else:
+        negative_sentence = "The imprecise outside report sentence is carried in the JSON artifact as a labelled negative; neither outside report bytes nor evidence or generator-rendered bytes are edited by this control."
     lines.extend(
         [
             "",
@@ -725,8 +976,7 @@ def render_diffcheck_markdown(artifact: dict[str, Any]) -> str:
             "",
             "## Boundary",
             "",
-            artifact["preservation_rule"]
-            + ". The false outside report sentence is carried in the JSON artifact as a labelled negative; neither outside report bytes nor evidence-file bytes are edited by this control.",
+            artifact["preservation_rule"] + ". " + negative_sentence,
             "",
         ]
     )
@@ -761,6 +1011,37 @@ def diffcheck_artifact_problems(root: Path) -> list[str]:
             problems.append(f"{rel} is missing")
         elif path.read_text(encoding="utf-8") != text:
             problems.append(f"{rel} is not the current machine-generated wave-26 diff-check artifact")
+    return problems
+
+
+def write_wave27_diffcheck_artifact(root: Path) -> tuple[Path, Path]:
+    artifact = build_wave27_diffcheck_artifact(root)
+    json_text = json.dumps(artifact, indent=2, sort_keys=True) + "\n"
+    md_text = render_diffcheck_markdown(artifact)
+    json_path = root / WAVE27_DIFFCHECK_ARTIFACT_JSON
+    md_path = root / WAVE27_DIFFCHECK_ARTIFACT_MD
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json_text, encoding="utf-8")
+    md_path.write_text(md_text, encoding="utf-8")
+    return json_path, md_path
+
+
+def wave27_diffcheck_artifact_problems(root: Path) -> list[str]:
+    try:
+        artifact = build_wave27_diffcheck_artifact(root)
+    except (OSError, ValueError, RuntimeError, json.JSONDecodeError) as exc:
+        return [f"cannot rebuild the wave-27 diff-check artifact: {exc}"]
+    expected = {
+        WAVE27_DIFFCHECK_ARTIFACT_JSON: json.dumps(artifact, indent=2, sort_keys=True) + "\n",
+        WAVE27_DIFFCHECK_ARTIFACT_MD: render_diffcheck_markdown(artifact),
+    }
+    problems: list[str] = []
+    for rel, text in expected.items():
+        path = root / rel
+        if not path.is_file():
+            problems.append(f"{rel} is missing")
+        elif path.read_text(encoding="utf-8") != text:
+            problems.append(f"{rel} is not the current machine-generated wave-27 diff-check artifact")
     return problems
 
 
@@ -804,6 +1085,7 @@ def _metalinguistic_diff_check(segment: str) -> bool:
         "labelled negative",
         "labeled negative",
         "says it passed",
+        "report says",
     )
     marked = any(mark in segment for mark in ("`", "“", "”", '"', "'"))
     return marked and any(marker in lower for marker in markers)
@@ -817,12 +1099,88 @@ def _explicitly_scoped_diff_command(segment: str) -> bool:
     return "--cached" in tail or bool(re.search(r"\s--\s+", tail))
 
 
+def _byte_evidence_scope_claim(segment: str) -> dict[str, Any] | None:
+    """A collective byte-preserved/pinned-evidence scope claim, if one is asserted.
+
+    Exact numeric scopes such as "150 findings in 10 files are independently byte-pinned
+    evidence" are generated output and are deliberately not matched as collective claims.
+    """
+    lower = segment.lower()
+    evidence = r"byte-(?:preserved|pinned)\s+evidence"
+    if not re.search(evidence, lower):
+        return None
+    logs_only = bool(re.search(evidence + r"\s+logs?\b", lower))
+    if re.search(rf"\bsome\s+findings?\s+(?:are\s+|were\s+)?in\s+{evidence}(?:\s+logs?)?\b", lower):
+        return {"quantifier": "some", "logs_only": logs_only, "files_claim": False}
+    collective_patterns = (
+        rf"\bfindings?\s+(?:are\s+|were\s+)?in\s+{evidence}(?:\s+logs?)?\b",
+        rf"\b(?:every|all)\s+finding\s+(?:is|was)\s+in\s+{evidence}(?:\s+logs?)?\b",
+        rf"\ball\s+(?:of\s+)?the\s+findings\s+(?:are|were)\s+in\s+{evidence}(?:\s+logs?)?\b",
+        rf"\bfindings?\s+(?:are|were)\s+[\"'“”]?only\s+in\s+{evidence}(?:\s+logs?)?\b",
+    )
+    if any(re.search(pattern, lower) for pattern in collective_patterns):
+        return {"quantifier": "collective", "logs_only": logs_only, "files_claim": False}
+    if re.search(rf"\bevery\s+file\s+carrying\s+a\s+finding\s+(?:is|was)\s+(?:independently\s+)?{evidence}\b", lower):
+        return {"quantifier": "collective", "logs_only": logs_only, "files_claim": True}
+    return None
+
+
+def _count_noun(count: int, singular: str, plural: str | None = None) -> str:
+    return f"{count} {singular if count == 1 else (plural or singular + 's')}"
+
+
+def byte_evidence_scope_problems(
+    claim: dict[str, Any],
+    observation: dict[str, Any],
+    file_evidence: list[dict[str, Any]],
+) -> list[str]:
+    """Compare a byte-evidence scope claim with independently classified findings."""
+    summary = diff_check_scope_summary(file_evidence)
+    pinned = summary["byte_pinned_evidence"]
+    generated = summary["generator_rendered_markdown"]
+    unclassified = summary["unclassified"]
+    command = observation["command"]
+    if claim["quantifier"] == "some":
+        if pinned["finding_count"]:
+            return []
+        return [
+            f"a some-findings byte-evidence scope claim is false for `{command}`: no finding is independently byte-pinned evidence"
+        ]
+
+    problems: list[str] = []
+    complete = pinned["finding_count"] == summary["finding_count"] and pinned["file_count"] == summary["file_count"]
+    if not complete:
+        problems.append(
+            f"a byte-preserved/pinned-evidence scope claim is false for `{command}`: recomputation classifies "
+            f"{pinned['finding_count']} of {summary['finding_count']} findings in {pinned['file_count']} of "
+            f"{_count_noun(summary['file_count'], 'file')} as independently byte-pinned evidence, "
+            f"{generated['finding_count']} findings in {_count_noun(generated['file_count'], 'file')} as generator-rendered Markdown whitespace, "
+            f"and {unclassified['finding_count']} findings in {_count_noun(unclassified['file_count'], 'file')} as not independently classified"
+        )
+    if claim["logs_only"]:
+        non_log_paths = [
+            path
+            for path in pinned["paths"]
+            if not re.search(r"\.(?:log|txt)$", path)
+        ]
+        if non_log_paths:
+            problems.append(
+                "a byte-preserved/pinned-evidence-log scope claim is imprecise: byte-pinned non-log files also carry findings: "
+                + ", ".join(f"`{path}`" for path in non_log_paths)
+            )
+    return problems
+
+
 def diff_check_problems(text: str, root: Path) -> list[str]:
     """Recompute and lint exact `git diff --check` claims in an integration report.
 
     A blanket positive whitespace claim must be machine-scoped to the report's pinned base/head
     (or an explicit range) and must survive recomputation. A nonzero report must carry the exact
-    exit/count it states. Explicitly path-scoped commands are outside this blanket-range control.
+    exit/count it states. A collective claim that findings are byte-preserved or byte-pinned
+    evidence (or evidence logs) is checked against independently recognized byte pins and
+    generator-rendered provenance; a continuation sentence immediately after the sentence naming
+    `git diff --check` is still part of that claim. Explicitly path-scoped commands are outside
+    this blanket-range control.
     """
     report_base, report_head = _report_base_and_head(text)
     positive_re = re.compile(r"\b(?:passed|passes|clean|zero whitespace findings|no whitespace findings)\b", re.IGNORECASE)
@@ -836,7 +1194,8 @@ def diff_check_problems(text: str, root: Path) -> list[str]:
             cache[key] = diff_check_observation(root, base, head)
         return cache[key]
 
-    for segment in _segments(text):
+    segments = _segments(text)
+    for segment in segments:
         if not re.search(r"\bgit\s+diff\s+--check\b", segment, re.IGNORECASE):
             continue
         if _metalinguistic_diff_check(segment) or _explicitly_scoped_diff_command(segment):
@@ -889,6 +1248,44 @@ def diff_check_problems(text: str, root: Path) -> list[str]:
                 problems.append(
                     f"the stated `git diff --check` finding count is {observed['finding_count']} for `{base}..{head}`, not {count_match.group(1)}"
                 )
+
+    for index, segment in enumerate(segments):
+        scope_claim = _byte_evidence_scope_claim(segment)
+        if scope_claim is None:
+            continue
+        context = segment
+        continuation = not re.search(r"\bgit\s+diff\s+--check\b", context, re.IGNORECASE)
+        command_context = context
+        if continuation:
+            if index == 0 or not re.search(r"\bgit\s+diff\s+--check\b", segments[index - 1], re.IGNORECASE):
+                continue
+            command_context = segments[index - 1]
+            context = command_context + " " + segment
+        # A metalinguistic command sentence does not launder a fresh assertion in the next
+        # sentence; conversely, criticism in the scope sentence itself is still a mention.
+        metalinguistic = _metalinguistic_diff_check(segment) if continuation else _metalinguistic_diff_check(context)
+        if metalinguistic or _explicitly_scoped_diff_command(command_context):
+            continue
+        explicit_base, explicit_head = _explicit_diff_range(context, report_head)
+        base = explicit_base or report_base
+        head = explicit_head or report_head
+        if base is None or head is None:
+            problems.append(
+                "a byte-preserved/pinned-evidence scope claim is not machine-scoped: pin the report base/head or name an explicit range"
+            )
+            continue
+        try:
+            observed = observation(base, head)
+        except ValueError as exc:
+            problems.append(f"the byte-evidence scope claim cannot be recomputed: {exc}")
+            continue
+        if observed["exit_code"] not in (0, 2) or not observed["parse_complete"]:
+            problems.append(
+                f"the byte-evidence scope claim cannot be recomputed cleanly for `{base}..{head}`: exit {observed['exit_code']}, parse_complete={observed['parse_complete']}"
+            )
+            continue
+        file_evidence = diff_check_file_origin_evidence(root, observed)
+        problems.extend(byte_evidence_scope_problems(scope_claim, observed, file_evidence))
     return sorted(set(problems))
 
 
@@ -1194,6 +1591,12 @@ def self_test(ledger: dict[str, Any]) -> list[str]:
             "wave-26 scoped false diff-check pass",
             f"Base: `{WAVE26_BASE}`\nFinal integration head: `{WAVE26_HEAD}`\n\n{WAVE26_DIFF_CHECK_FALSE_CLAIM}",
         ),
+        (
+            "wave-27 imprecise byte-preserved-evidence-log scope",
+            f"Base: `{WAVE27_BASE}`\nFinal integration head: `{WAVE27_HEAD}`\n\n"
+            "- **N1 (false `git diff --check` claim)** — I make no blanket clean claim.\n"
+            f"{WAVE27_DIFF_CHECK_IMPRECISE_CLAIM}",
+        ),
     ):
         if not wording_problems(text, ledger):
             failures.append(f"{name} is not refused")
@@ -1232,10 +1635,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--diff-check-block", nargs=2, metavar=("BASE", "HEAD"), help="print exact recomputed whitespace wording for a commit range")
     parser.add_argument("--write-diff-check-artifact", action="store_true", help="write the pinned wave-26 diff-check observation artifacts")
     parser.add_argument("--check-diff-check-artifact", action="store_true", help="check the pinned wave-26 diff-check observation artifacts")
+    parser.add_argument("--write-wave27-diff-check-artifact", action="store_true", help="write the pinned wave-27 diff-check observation artifacts")
+    parser.add_argument("--check-wave27-diff-check-artifact", action="store_true", help="check the pinned wave-27 diff-check observation artifacts")
     parser.add_argument("--self-test", action="store_true", help="the control refuses its labelled negatives")
     args = parser.parse_args(argv)
-    if not (args.summary or args.run_block or args.lint_report or args.diff_check_block or args.write_diff_check_artifact or args.check_diff_check_artifact or args.self_test):
-        parser.error("one of --summary, --run-block, --lint-report, --diff-check-block, --write/check-diff-check-artifact, --self-test is required")
+    if not (args.summary or args.run_block or args.lint_report or args.diff_check_block or args.write_diff_check_artifact or args.check_diff_check_artifact or args.write_wave27_diff_check_artifact or args.check_wave27_diff_check_artifact or args.self_test):
+        parser.error("one of --summary, --run-block, --lint-report, --diff-check-block, --write/check-diff-check-artifact, --write/check-wave27-diff-check-artifact, --self-test is required")
     ledger = load_red_ledger(args.root)
     shape = red_ledger_problems(ledger)
     if shape:
@@ -1260,7 +1665,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             base, head = args.diff_check_block
             observed = diff_check_observation(args.root, base, head)
-            evidence = diff_check_file_evidence(args.root, observed)
+            evidence = diff_check_file_origin_evidence(args.root, observed)
             print(diff_check_generated_wording(observed, evidence))
         except (OSError, ValueError) as exc:
             print(f"integration-report-wording: REFUSING to render the diff-check block: {exc}", file=sys.stderr)
@@ -1280,6 +1685,21 @@ def main(argv: list[str] | None = None) -> int:
             status = 1
         else:
             print("integration-report-wording: wave-26 diff-check artifacts are current and byte-pin scoped")
+    if args.write_wave27_diff_check_artifact:
+        try:
+            json_path, md_path = write_wave27_diffcheck_artifact(args.root)
+            print(f"wrote {json_path.relative_to(args.root)} and {md_path.relative_to(args.root)}")
+        except (OSError, ValueError, RuntimeError, json.JSONDecodeError) as exc:
+            print(f"integration-report-wording: REFUSING to write the wave-27 diff-check artifact: {exc}", file=sys.stderr)
+            status = 2
+    if args.check_wave27_diff_check_artifact:
+        artifact_failures = wave27_diffcheck_artifact_problems(args.root)
+        if artifact_failures:
+            for line in artifact_failures:
+                print(f"integration-report-wording: REFUSING: {line}")
+            status = 1
+        else:
+            print("integration-report-wording: wave-27 diff-check artifacts are current and exactly scope byte-pinned evidence beside generator-rendered whitespace")
     if args.self_test:
         failures = self_test(ledger)
         if failures:
