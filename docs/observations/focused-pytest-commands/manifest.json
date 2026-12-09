@@ -722,11 +722,11 @@
           "static_test_function_count": 9
         },
         {
-          "bytes": 14144,
+          "bytes": 14305,
           "bytes_at_result_head": 12630,
           "current_bytes_equal_result_head": false,
           "path": "tests/test_w25_verifier_integration_audit.py",
-          "sha256": "e581678f607ce8edd390c840d59530fb40e73f2503952901e420e4e8a79dccab",
+          "sha256": "44a7eefe5adacae7d128649edeb7fb6f51afe6088ddc6b75ab241864b961105d",
           "sha256_at_result_head": "08b1a1ef2480f92871723865ab6a81277b9d95a91a39e5a5ba6fc8b797a5b067",
           "static_test_function_count": 11
         },
