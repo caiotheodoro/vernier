@@ -3595,6 +3595,7 @@ A clone of this repository was taken on a machine with no credentials, installed
 
 **Reversal.** `git revert`. Dropping `check-reproduction` from `validate` returns the gate to what it was; setting `DISTIL_ARGS ?=` empty returns `make distil` to the whole pass.
 
+
 ---
 
 ## D106 — Release documents held to the release metadata and to a generated availability snapshot (2026-11-30 UTC)
@@ -3809,6 +3810,7 @@ D105 and D107 left one question for the owner: should H6 be re-run on all primar
 
 **Reversal.** `git revert`. Removing `check-hf-publish` from `validate` returns the gate to D107's. The two added result files leave the dataset release by deleting their lines from `_RESULT_FILES`.
 
+
 ---
 
 ## D116 — Availability snapshot refreshed on the integrated branch; it now records where the checkout stands against the tag and `main`, the GitHub release assets, and DOI resolution (2026-11-30 UTC)
@@ -3913,6 +3915,7 @@ The integrated branch (D117) had a paper nobody had read end to end since the te
 
 **Reversal.** Revert the commit; D113's artifact, paragraph and table return unchanged. A registered interval method shown to hold its level in the fewer-errors population would supersede both the `tuned` column and the exact test as the basis of the margin readings.
 
+
 ---
 
 ## D120 — The interval-coverage caveat (D113) reaches the README, the writeup, the blog draft and the handoff as a generated block; one table header said "any" without saying of what (2026-11-30 UTC)
@@ -3932,6 +3935,7 @@ The integrated branch (D117) had a paper nobody had read end to end since the te
 **Gates.** `tests/test_render_coverage_caveat.py`: the committed blocks equal what the artifact renders; each block's figures are recomputed from the JSON independently of the script; a changed artifact changes every block; a hand-edited figure inside a block is caught while text outside is left alone; every refusal above; the sentences contain no digit of their own when rendered from placeholders; the check is wired into `validate` and `check-deterministic`. `tests/test_uncertainty_sensitivity.py` holds the new header and that the ambiguity was real. No frozen file, label, membership, registered number or existing gate was changed or relaxed.
 
 **Reversal.** Revert the commits. If only the generator goes, the four blocks stay as typed text and their figures have to be pinned in `scripts/check_prose_figures.py` instead. A registered interval method with checked small-sample coverage (D113's reversal clause) would replace the caveat's content, and the script's refusals are where that shows first.
+
 
 **At integration (D128).** This entry was written against D113's artifact. D119, merged before it, added a fourth population and withdrew the reading that the calibrated widening changes no margin, and the script refused to render on the merged tree, as the third paragraph says it should. The sentences and the refusals were rewritten for the artifact D119 left; D128 lists what they now say and what they refuse on. Where this entry says three populations, or that any changed margin reading is a refusal, it describes the branch, not the merged tree.
 
@@ -3975,6 +3979,7 @@ Written on a worker branch, where it was numbered D118; it is D122 since integra
 **Limits.** The rehearsal exercises the tooling, not a rater: nobody read a prompt, the viewer and the fetch were stubs, and the clock was fixed. The stand-in consensus manifest is evenly spaced frames, not disagreements. The record is tied to the bytes of the files it names under `tooling_sha256`; a change to one of them makes `make check-r2-rehearsal` fail until the rehearsal is run again.
 
 **What would reverse this.** A decision on C1 or C2 that changes the tooling: the affected step then reads `DIFFERS` and the gate fails until the runbook section and the step are rewritten. Removing the gate from `make validate` returns the runbook to being checked by unit tests alone.
+
 
 ---
 
@@ -5524,6 +5529,7 @@ Written on `hillclimb/w9/vernier-paper-rc-current-eye-read`, cut from the head o
 
 **Reversal.** Revert the content commit `1b5cd17` and the commits after it on this branch; the record of `d90dbcc` then stands, stale, as the handoff said before.
 
+
 ---
 
 ## D176 — The ninth integration: nine branches merged, four of them without an entry of their own and entered here; four entries renumbered; one branch not merged; the paper candidate record left stale and said to be (2026-12-02 UTC)
@@ -5565,6 +5571,7 @@ Written on `hillclimb/w9/vernier-paper-rc-current-eye-read`, cut from the head o
 **Limits.** The integrator is one program reading nine diffs once. The audit's numbers were checked by the gates that recompute them and by the branch's tests, not by a second derivation. The privacy protocol is exercised only by its controls in scratch repositories. The full `make validate` at the integrated head and the runs GitHub made of it are recorded where they belong, in the integration report and in `docs/CI-RUNS.md`, and not here, since this entry is written before them.
 
 **Reversal.** Each merge is one merge commit and reverts alone, in reverse order; a reverted branch's renumbered entry goes with it and the later numbers stay. Reverting the boundary merge also requires reverting the two `DATED_BOOLEANS` additions; reverting the wording merge, the `_ALLOWED` entry; reverting the audit merge, the caption fix. If the owner reads the twelve pages, `make paper-rc PREV=<the PDF of 2995d29>` with the entry of that read replaces the stale record.
+
 
 ---
 
@@ -7466,6 +7473,7 @@ Written on `hillclimb/w18/vernier-release-hygiene-zip-artifact-policy-repair`, c
 
 **Reversal.** Revert this lane's commits in reverse order. The container helper, release-hygiene exemption, nested privacy/secret scans, regression tests, documentation and this entry go together. Reverting makes the three committed validation-log artifact zips forbidden release-hygiene types again and removes the nested scans added here; it does not alter their archived bytes, their rule-15 evidence status in earlier history, the red hosted runs they evidence, or the separate over-cap boundary-fuzz finding.
 
+
 ## D253 — The rules-1-22 boundary-fuzz comparison is losslessly whitespace-compacted under the tracked-file cap (2026-12-06 UTC)
 
 Written on `hillclimb/w18/vernier-boundary-rules-json-size-cap-repair`. Post hoc evidence representation and release-hygiene repair. No registered analysis, label, membership file, frozen input, registered record, registered section or lock file is changed, and no owner question is decided.
@@ -7479,6 +7487,7 @@ Written on `hillclimb/w18/vernier-boundary-rules-json-size-cap-repair`. Post hoc
 **Machine verification and checks.** `tests/test_fuzz_registered_boundaries.py` now requires the comparison JSON to be at or under the tracked-file cap and byte-equal to the deterministic compact JSON rendering of its own parsed value; the existing corpus, digest, outcome and Markdown-render checks continue to read it as JSON. Focused runs of the new compaction test, the Makefile wiring test and the rules-1-22 corpus-equality test passed. The focused first-read-list test still fails for the previously reported missing W16 red-run rehearsal control pin; that is verifier finding B2 and belongs to the sibling fuzz-control repair lane, not to this compaction. `make check-registered-boundaries` passed. `make release-hygiene` no longer names the comparison JSON and still refuses exactly the three zip objects left to the separate zip-policy lane. No full test suite or broad validation was run.
 
 **Reversal.** Revert this lane's commits. The Makefile post-processing and machine verification leave together, and the comparison returns to the pretty representation that crosses the tracked-file cap. Because the compacted bytes are the same JSON value, reversal restores the prior representation without needing to reconstruct or redact any evidence.
+
 
 ## D254 — The wave-17 red pushed head is rehearsed with the four older red runs as exact five-run ledger evidence; the real close ordering is prepared but no ledger is written (2026-12-06 UTC)
 
@@ -7500,6 +7509,7 @@ Written on `hillclimb/w18/vernier-red-w17-run-ledgering-rehearsal-extension`, cu
 
 **Reversal.** Revert this lane's commits in reverse order. The input excerpt, rehearsal script, generated packet, tests, Makefile targets, retaken Space statistics and this entry go together. No real run-record or red-ledger entry needs undoing because this lane wrote none. Reverting does not make any of the five hosted runs green, does not erase their pushed history, and does not close the verifier's blocking findings; it only removes this scratch preparation for handling them truthfully.
 
+
 ## D255 — The real post-delete validation rehearsal has an exact integration execution package, still unexecuted (2026-12-06 UTC)
 
 Written on `hillclimb/w18/vernier-real-postdelete-validation-rehearsal-execution-readiness`, from the pushed seventeenth-integration head. Post hoc operational and audit infrastructure only. No registered analysis, label, membership file, frozen input, registered record, registered section or lock file is changed; no owner question, waiver question, held-run disposition or scientific result is decided. This entry does **not** close the wave-17 verifier's B4: no real post-delete validation rehearsal was run on wave-17 or wave-18 content in this lane.
@@ -7517,6 +7527,7 @@ Written on `hillclimb/w18/vernier-real-postdelete-validation-rehearsal-execution
 **Made stale and not retaken.** As any decision entry and new test file do, this lane moves the decision and test counts; `space/public/data/stats.json` is retaken after this entry. The paper-read accounts, removal patch/post-delete/runbook records, waiver owner package, owner-decision dossier, snapshots, run record, red ledger, privacy absence record, paper stamp and other close-owned surfaces are deliberately left to the integration's ordered close work. `docs/POSTDELETE-EXECUTION-READINESS.*` is generated so that it does not depend on the mutable rehearsal record; otherwise the rehearsal it directs would make its own instructions stale.
 
 **Reversal.** Revert this lane's commits. The execution-readiness generator, generated artifacts, regression tests and Makefile convenience targets leave together, and integration returns to the scattered instructions. No rehearsal, deletion, owner decision, scientific result or pushed close is undone because none was performed here.
+
 
 ## D256 — The corrected close endgame dependency graph is consolidated into one executable integration checklist, with mutation-tested no-green-before-success and red-ledger ordering invariants (2026-12-06 UTC)
 
@@ -7554,6 +7565,7 @@ Written on `hillclimb/w18/vernier-integration-report-falseprecision-correction`,
 
 **Reversal.** Revert this lane's commit. The control, its tests and this correction leave with it; the wave-17 report's sentence and the committed rehearsal are byte-identical before and after, since neither was ever edited. The revert does not recreate the false precision as defensible wording — it removes the control that refuses it, and the disclosure remains in this history either way.
 
+
 ## D258 — The wave-17 verifier's release-hygiene, boundary and adversarial-audit findings are repaired narrowly; the close debt is not reduced (2026-12-06 UTC)
 
 Written on `hillclimb/w18/vernier-adversarial-w17-close-verifier-audit`. Post hoc procedural/audit infrastructure, on no path to a registered verdict. This entry decides no owner question, writes no hosted-run ledger entry, performs no post-delete rehearsal and does not close the seventeenth integration. The wave-17 independent verifier report at `/home/ubuntu/repos/hillclimb-notes/w17-reports/vernier-verifier.md` is treated as authoritative for the defects repaired here.
@@ -7570,6 +7582,7 @@ Written on `hillclimb/w18/vernier-adversarial-w17-close-verifier-audit`. Post ho
 
 **Reversal.** Revert this lane's commits. The narrow zip shape again becomes an unclassified forbidden binary form, the dated rules-1-22 comparison returns to its oversize pretty representation unless separately compacted, the fuzz control-accounting and D246 audit repairs leave, the archive index becomes unclassified again, and this reporting-precision correction is removed. Nothing in the red ledger needs reversal because nothing was ledgered here.
 
+
 ## D259 — The rules-1-22 fuzz control pin accounts for the wave-16 rehearsal control in the open, and the adversarial close audit follows D246 provenance rather than rewritten history (2026-12-06 UTC)
 
 Written on `hillclimb/w18/vernier-fuzz-control-pin-adversarial-audit-repair`. Post hoc procedural and audit infrastructure, on no path to a registered verdict. No owner question is decided, no close is claimed, and no scientific result moves.
@@ -7585,6 +7598,7 @@ Written on `hillclimb/w18/vernier-fuzz-control-pin-adversarial-audit-repair`. Po
 **What did not change.** `docs/PRE-REGISTRATION.md`, `docs/PREREG-V2.md`, `docs/PREREG-V2.md.sha256`, `docs/RUBRIC.md`, the membership files, labels, frozen inputs, registered records and sections and their lock files, scientific result artifacts, the registered-boundary gate, the boundary fuzzer, the committed fuzz comparison reports, the red-run ledger, the hosted-run record, the privacy absence record, the paper stamp, the waiver rehearsal records and every owner decision state. The release-hygiene zip/size findings, archive-index classification finding, real post-delete rehearsal, close chain, red ledgering and hosted-red wave-17 debt are not repaired here and remain visible. No person is represented as having read the paper, no private-content comparison is represented as having run, and there was no tag, deposit, upload, pull request or arXiv action.
 
 **Reversal.** Revert this lane's commits. The W16 control leaves the admissions table, the regression helpers and tests go away, the audit returns to schema `/1` and the obsolete verbatim-history test, and the generated audit packet again becomes stale against the wave-17 tree. Reverting does not erase the verifier report, make a red hosted run green, or decide any owner question.
+
 
 ## D260 — The evidence archive's generated index is classified as quoted evidence, without widening the digest-object exemption (2026-12-06 UTC)
 
@@ -7656,6 +7670,7 @@ Written on `hillclimb/w19/vernier-hf-space-publish-plan-bytes-repair`, cut from 
 
 **Reversal.** Revert this lane's commits. `snapshot_fixed_point.py`, its tests, the snapshot phase in `close_automation.py`, the Makefile target and this entry go away together; the close returns to the manual prose ordering, and the external snapshot blocker remains exactly as visible as before. Reverting does not erase the verifier report, the hosted red job, or the need for the real four-file retake.
 
+
 ## D264 — Hostile re-audit of the wave-18 head's hosted red run: two substantive defect root causes repaired narrowly, eight failures classified as close-order casualties, and the ledger-dependent-artifact design gap recorded undecided (2026-12-07 UTC)
 
 Written on `hillclimb/w19/vernier-adversarial-w18-close-verifier-audit`, cut from `aabe389e4964d91ab38764eb3cf306085f792b4f` (`hillclimb/w18-integrated-vernier`). Post hoc procedural and test-infrastructure repair only, on no path to a registered verdict. No registered analysis, label, membership file, frozen input, registered record, registered section or lock file is changed. No owner question, waiver question, held-run disposition or publication question is decided; all remain NOT DECIDED. No close phase is advanced and no hosted run is represented as green.
@@ -7697,6 +7712,7 @@ Written on `hillclimb/w19/vernier-hosted-red-15fails-6errors-logical-repair`, cu
 
 **Reversal.** Revert this lane's commit. The archived red validation-log zip leaves the evidence archive, the two scratch fixtures again omit `validation_log_zip.py`, the hosted-artifact tests again inherit hosted branch variables, and verifier finding B1's two substantive defects return. Reverting does not erase GitHub run `47645210443`, make it green, or perform any owed close-order retake.
 
+
 ## D266 — The waiver-removal scratch fixtures copy the dependency closure of the scripts they carry, not a hand-maintained list (2026-12-06 UTC)
 
 Written on `hillclimb/w19/vernier-history-waiver-owner-followup-logical-repair`. Post hoc test-composition repair, on no path to a registered verdict. No registered analysis, label, membership file, frozen input, registered record, registered section or lock file is changed. No owner question is decided and no close is claimed.
@@ -7728,6 +7744,7 @@ Written on `hillclimb/w19/vernier-red-ledger-close-chain-continuation`, cut from
 **Made stale and retaken in order.** This decision and its tests move the decision/test counts, so `space/public/data/stats.json` is retaken after this entry as generated data. A final observation is then taken at the post-content head and committed with only the ledger files; the ledger-moved artifacts either remain byte-current because their relevant evidence did not change or must be retaken by integration in close-chain order. Owner-decision, waiver, privacy-absence, paper-stamp, run-record, close-record and final-push phases are not advanced here.
 
 **Reversal.** Revert this lane's commits, including `41e496f`, as one lane-level reversal. That removes the new close-order records/phases and the observation of run `47645210443` from this branch's ledger, but it does not erase the hosted run, the verifier report, the earlier ledgered failures, or any worker branch. Reverting cannot make the real close green or decide any owner question.
+
 
 ## D268 — The adversarial close audit is a dependency-aware close-chain record with a post-ledger byte fixed point (2026-12-06 UTC)
 
@@ -8474,6 +8491,7 @@ Written on `hillclimb/w24/vernier-heldrun-rehearsal-wording-countpins-repair`, c
 
 **Reversal.** Revert this lane's commits. The repaired pins, regenerated cascade artifacts, Space statistics update and this entry leave together. Reversal does not rewrite the retaken rehearsal evidence, does not decide the held-run question, does not erase hosted red evidence, and does not advance or reverse any close-order phase.
 
+
 ## D313 — The heavyweight boundary admission is openly accounted and the registered-boundary downstream retake is completed as procedural evidence (2026-12-08 UTC)
 
 Written on `hillclimb/w24/vernier-registeredboundary-downstream-retake-completion`, cut from `3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312` (`hillclimb/w23-integrated-vernier`). **Post hoc procedural-evidence repair only.** No registered analysis, label, membership file, frozen input, registered record, registered section or lock file is changed. No owner question, waiver rule, held-run disposition, publication, deposit, tag, pull-request, arXiv or close question is decided; all remain NOT DECIDED. No red hosted run, interrupted rehearsal or completed negative rehearsal is represented as green.
@@ -8485,6 +8503,7 @@ Written on `hillclimb/w24/vernier-registeredboundary-downstream-retake-completio
 **Frozen and privacy posture.** This lane edits no file under `docs/PRE-REGISTRATION.md`, `docs/PREREG-V2.md`, `docs/PREREG-V2.md.sha256`, `docs/RUBRIC.md`, `data/membership/`, `data/labels/`, or any scientific result input, and it reinterprets no scientific result. In `space/public/data/stats.json` only the repository bookkeeping count moves with this entry; measurement fields are byte-identical. `docs/private/` is absent in this checkout and no private content was read or copied. No external publication action is taken.
 
 **Reversal.** Revert this lane's commits. The open accounting, retaken comparison and adoption artifacts, regenerated audit packets, test-pin updates, statistics retake and this entry leave together. Reversal does not erase hosted red evidence, interrupted or completed negative rehearsals, external verifier reports or generated provenance facts; nor does it decide any owner, waiver, publication or close question.
+
 
 ## D314 — Wave-23 red hosted evidence is archived, recorded and ledgered as red, while snapshots and close execution remain gated by the unmet rehearsal preconditions (2026-12-08 UTC)
 
@@ -8503,6 +8522,7 @@ Written on `hillclimb/w24/vernier-wave23-redrun-47786159957-ledger-closechain`, 
 **Frozen and privacy posture.** This lane edits no file under `docs/PRE-REGISTRATION.md`, `docs/PREREG-V2.md`, `docs/PREREG-V2.md.sha256`, `docs/RUBRIC.md`, `data/membership/`, `data/labels/`, or any scientific result artifact. `docs/private/` is absent in this checkout and no private content was read or copied. `space/public/data/stats.json` is retaken after this entry because the decision count moves; that regeneration restates evidence and decides nothing.
 
 **Reversal.** Revert this lane's commits in reverse order. The wave-23 report objects, run observation, validation-log artifact, archive-reader repair, run-record retake, red-ledger continuation, post-ledger procedural artifact retakes, statistics retake and this entry leave this branch. Reversal does not erase GitHub's hosted failure, the external reports, or the facts already observed; it does not make any run green, decide an owner question, repair the negative rehearsals or boundary-retake debt, retake snapshots or close wave 23.
+
 
 ## D315 — The wave-23 verifier/integration hostile audit is machine-pinned, and four stale mechanical control pins are reconciled without close progress (2026-12-08 UTC)
 
