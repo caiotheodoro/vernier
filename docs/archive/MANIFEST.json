@@ -55,6 +55,69 @@
       }
     },
     {
+      "cited_as": "availability.log",
+      "cited_by": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "reason": "removed",
+      "recorded": {
+        "at_commit": "eb3470e686ad9c834b63fd66fb05932233eb9d9c",
+        "utc": "2026-12-09T03:31:50Z"
+      }
+    },
+    {
+      "cited_as": "cascade.log",
+      "cited_by": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "reason": "removed",
+      "recorded": {
+        "at_commit": "eb3470e686ad9c834b63fd66fb05932233eb9d9c",
+        "utc": "2026-12-09T03:31:52Z"
+      }
+    },
+    {
+      "cited_as": "hf-cont.log",
+      "cited_by": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "reason": "removed",
+      "recorded": {
+        "at_commit": "eb3470e686ad9c834b63fd66fb05932233eb9d9c",
+        "utc": "2026-12-09T03:31:53Z"
+      }
+    },
+    {
+      "cited_as": "hf-plan.log",
+      "cited_by": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "reason": "removed",
+      "recorded": {
+        "at_commit": "eb3470e686ad9c834b63fd66fb05932233eb9d9c",
+        "utc": "2026-12-09T03:31:54Z"
+      }
+    },
+    {
+      "cited_as": "preflight.log",
+      "cited_by": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "reason": "removed",
+      "recorded": {
+        "at_commit": "eb3470e686ad9c834b63fd66fb05932233eb9d9c",
+        "utc": "2026-12-09T03:31:56Z"
+      }
+    },
+    {
+      "cited_as": "validate-3dbcba3.log",
+      "cited_by": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "reason": "removed",
+      "recorded": {
+        "at_commit": "eb3470e686ad9c834b63fd66fb05932233eb9d9c",
+        "utc": "2026-12-09T03:31:57Z"
+      }
+    },
+    {
+      "cited_as": "validate-5441105.log",
+      "cited_by": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "reason": "removed",
+      "recorded": {
+        "at_commit": "eb3470e686ad9c834b63fd66fb05932233eb9d9c",
+        "utc": "2026-12-09T03:32:00Z"
+      }
+    },
+    {
       "cited_as": ".git/w13-scratch/",
       "cited_by": "docs/archive/objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md",
       "reason": "removed",
@@ -1619,6 +1682,96 @@
         "retrieved_utc": "2026-12-08T18:49:17Z"
       },
       "title": "run 48100204170"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/ac005b5a236b79f006f61f80d6bfeb5ded3ced05856655d9a29c381ae76137e8.md",
+        "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md"
+      ],
+      "bytes": 12520,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/acfa974b609a92f6f1d4d7865bdd6777069409f65b1b3f93817a7d49c45220a7.json",
+      "sha256": "acfa974b609a92f6f1d4d7865bdd6777069409f65b1b3f93817a7d49c45220a7",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/48166029270",
+        "retrieved_utc": "2026-12-09T03:24:43Z"
+      },
+      "title": "run 48166029270"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/ac005b5a236b79f006f61f80d6bfeb5ded3ced05856655d9a29c381ae76137e8.md",
+        "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md"
+      ],
+      "bytes": 12272,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/9cc1079fb18c9974ea9845f8693687ab4495c6e5f2d8bb42080ee686f6221931.json",
+      "sha256": "9cc1079fb18c9974ea9845f8693687ab4495c6e5f2d8bb42080ee686f6221931",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/48188522675",
+        "retrieved_utc": "2026-12-09T03:24:47Z"
+      },
+      "title": "run 48188522675"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/ac005b5a236b79f006f61f80d6bfeb5ded3ced05856655d9a29c381ae76137e8.md",
+        "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md"
+      ],
+      "bytes": 12676,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/c9782f80deabcb160353f051daf37da43f724da3b7a16a36088f019c2e4a7c11.json",
+      "sha256": "c9782f80deabcb160353f051daf37da43f724da3b7a16a36088f019c2e4a7c11",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/48188625459",
+        "retrieved_utc": "2026-12-09T03:24:50Z"
+      },
+      "title": "run 48188625459"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/ac005b5a236b79f006f61f80d6bfeb5ded3ced05856655d9a29c381ae76137e8.md",
+        "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md"
+      ],
+      "bytes": 12680,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/4f94d4115a05e194be1f544cfef52272861082e58112e371aed9a9d0a6d523d1.json",
+      "sha256": "4f94d4115a05e194be1f544cfef52272861082e58112e371aed9a9d0a6d523d1",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/48188663523",
+        "retrieved_utc": "2026-12-09T03:24:53Z"
+      },
+      "title": "run 48188663523"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/ac005b5a236b79f006f61f80d6bfeb5ded3ced05856655d9a29c381ae76137e8.md",
+        "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md"
+      ],
+      "bytes": 12211,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/6348a64ed26a153b2c554182e78bbd1b6fec0c065fb88ba6dd3718e59f89da7c.json",
+      "sha256": "6348a64ed26a153b2c554182e78bbd1b6fec0c065fb88ba6dd3718e59f89da7c",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/48188719762",
+        "retrieved_utc": "2026-12-09T03:24:56Z"
+      },
+      "title": "run 48188719762"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/ac005b5a236b79f006f61f80d6bfeb5ded3ced05856655d9a29c381ae76137e8.md",
+        "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md"
+      ],
+      "bytes": 10907,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/408ca28b68d20565b3aadbd4068691067180e9722cde7c505f90bd1f67be1e19.json",
+      "sha256": "408ca28b68d20565b3aadbd4068691067180e9722cde7c505f90bd1f67be1e19",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/48188975746",
+        "retrieved_utc": "2026-12-09T03:24:59Z"
+      },
+      "title": "run 48188975746"
     },
     {
       "archived": {
@@ -4821,7 +4974,7 @@
       "sha256": "ad7d3d6a88c5ded1c3af67639f98948ae47aa2823f8804c9f22ddd135300515e",
       "source": {
         "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16223448431",
-        "retrieved_utc": "2026-12-09T03:39:13Z",
+        "retrieved_utc": "2026-12-09T03:28:01Z",
         "zip_api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16223448431/zip"
       },
       "title": "validation log artifact of run 48166029270",
@@ -4872,7 +5025,7 @@
       "sha256": "38295d252f6cc9032fe70cc063c8fe7f2eeb9d296baabac3b1b95c8517c265a7",
       "source": {
         "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16233021304",
-        "retrieved_utc": "2026-12-09T03:39:18Z",
+        "retrieved_utc": "2026-12-09T03:28:04Z",
         "zip_api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16233021304/zip"
       },
       "title": "validation log artifact of run 48188522675",
@@ -4923,7 +5076,7 @@
       "sha256": "56266519a62fb130229045a17f836fc408f398f8ae7dd845d4b784a25cad2192",
       "source": {
         "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16232568814",
-        "retrieved_utc": "2026-12-09T03:39:22Z",
+        "retrieved_utc": "2026-12-09T03:28:07Z",
         "zip_api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16232568814/zip"
       },
       "title": "validation log artifact of run 48188625459",
@@ -4974,7 +5127,7 @@
       "sha256": "2473fe38f4f2152a1555e634e34af726e109c502f492a80d6543cac3915e6e3e",
       "source": {
         "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16232816270",
-        "retrieved_utc": "2026-12-09T03:39:25Z",
+        "retrieved_utc": "2026-12-09T03:28:10Z",
         "zip_api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16232816270/zip"
       },
       "title": "validation log artifact of run 48188663523",
@@ -5025,7 +5178,7 @@
       "sha256": "fd619718bdcf91eab326f28ed32848764cfae88545980d7a8ed4892b15364777",
       "source": {
         "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16231564835",
-        "retrieved_utc": "2026-12-09T03:39:28Z",
+        "retrieved_utc": "2026-12-09T03:28:13Z",
         "zip_api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16231564835/zip"
       },
       "title": "validation log artifact of run 48188719762",
@@ -5076,7 +5229,7 @@
       "sha256": "0b08971996bb725a6be6cb8364bcc73c0d0045d492ab394832eaeab771b966ed",
       "source": {
         "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16232434675",
-        "retrieved_utc": "2026-12-09T03:39:33Z",
+        "retrieved_utc": "2026-12-09T03:27:53Z",
         "zip_api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/16232434675/zip"
       },
       "title": "validation log artifact of run 48188975746",
@@ -5811,6 +5964,48 @@
       },
       "title": "wave 26 integration report",
       "wave": 26
+    },
+    {
+      "archived": {
+        "at_commit": "eb3470e686ad9c834b63fd66fb05932233eb9d9c",
+        "utc": "2026-12-09T03:24:41Z"
+      },
+      "bytes": 13505,
+      "describes": {
+        "branch": "hillclimb/w27-integrated-vernier",
+        "commit": "54411056f3d97a80a4700c48d12c40d547fd1dc1"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/ac005b5a236b79f006f61f80d6bfeb5ded3ced05856655d9a29c381ae76137e8.md",
+      "role": "independent-verifier-report",
+      "sha256": "ac005b5a236b79f006f61f80d6bfeb5ded3ced05856655d9a29c381ae76137e8",
+      "source": {
+        "file_name": "vernier-verifier.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 27 independent verifier report",
+      "wave": 27
+    },
+    {
+      "archived": {
+        "at_commit": "eb3470e686ad9c834b63fd66fb05932233eb9d9c",
+        "utc": "2026-12-09T03:24:40Z"
+      },
+      "bytes": 10793,
+      "describes": {
+        "branch": "hillclimb/w27-integrated-vernier",
+        "commit": "54411056f3d97a80a4700c48d12c40d547fd1dc1"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a.md",
+      "role": "integration-report",
+      "sha256": "cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a",
+      "source": {
+        "file_name": "vernier-integration.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 27 integration report",
+      "wave": 27
     },
     {
       "archived": {
