@@ -55,7 +55,9 @@ def test_verifier_evidence_is_mechanically_extracted_and_not_greenwashed() -> No
 def test_machine_order_places_the_three_rehearsals_and_owner_package_lawfully() -> None:
     report = committed()
     ordering = report["machine_readable_ordering"]
-    assert ordering["owner_retake_order"]["order"] == [lane.POSTDELETE_COMMAND, lane.RUNBOOK_COMMAND]
+    # After the mechanics-only followup retake at integrated content the runbook record is of this
+    # checkout; the validation-bearing post-delete rehearsal is still the first owed step.
+    assert ordering["owner_retake_order"]["order"] == [lane.POSTDELETE_COMMAND]
     assert ordering["owner_retake_order"]["blocked"] is False
     assert ordering["close_chain_positions"] == {
         "post-delete-rehearsal": 5,
@@ -80,14 +82,12 @@ def test_input_freshness_names_exact_stale_inputs_and_readiness_packages_are_cur
     held = rehearsals["held-run-history-rehearsal"]["input_freshness"]
     assert post["current"] is False
     assert "`make validate` was not part of the run" in post["problems"]
-    assert any("next free entry" in problem for problem in post["problems"])
-    assert runbook["problems"] == ["the removal edit changed since it was rehearsed"]
+    assert post["problems"] == ["`make validate` was not part of the run"]
+    assert runbook["problems"] == []
     assert held["current"] is False
-    assert held["drift"]["programs"]["changed"] == [
-        "scripts/check_ci_observations.py",
-        "scripts/dinov2_observations.py",
-        "scripts/evidence_archive.py",
-    ]
+    # The held-run lane retook its rehearsal at its base; the red-ledger lane's archive program
+    # change is what the integrated tree adds, and the retake is NO-GO by its own preflight.
+    assert held["drift"]["programs"]["changed"] == ["scripts/evidence_archive.py"]
     assert held["drift"]["report_files"] == {"changed": [], "added": [], "removed": []}
     procedure = rehearsals["held-run-history-rehearsal"]["two_commit_procedure"]
     assert procedure["bootstrap_stage_exactly"] == {
@@ -100,7 +100,9 @@ def test_input_freshness_names_exact_stale_inputs_and_readiness_packages_are_cur
     assert set(prerequisites) == {"space-stats", "removal-patch", "cleanup-evidence", "followup-clone", "followup-github"}
     assert all(row["current"] is True and row["problems"] == [] for row in prerequisites.values())
     downstream = {row["id"] for row in report["blocker_specificity"]["downstream_retakes_not_rehearsal_blockers"]}
-    assert {"hf-plan", "availability", "paper-stamp"} <= downstream
+    # The publish plan and availability snapshot were retaken at integration; whatever is still
+    # owed downstream is of these kinds only, and none of it blocks a rehearsal.
+    assert downstream <= {"hf-plan", "availability", "paper-stamp"}
     assert report["input_freshness"]["waiver_chain"]["order"]["blocked"] == {}
     packages = report["input_freshness"]["readiness_packages"]
     assert packages["postdelete"]["check_problems"] == []

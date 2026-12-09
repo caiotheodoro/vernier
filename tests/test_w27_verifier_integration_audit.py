@@ -32,7 +32,8 @@ def test_the_committed_reports_are_the_pinned_wave27_inputs(report: dict[str, An
     assert reports["integration_digest_matches"] is True
     assert reports["verifier_needs_fix_present"] is True
     assert reports["integration_needs_fix_present"] is True
-    assert reports["canonical_archive_objects_present"] == {"verifier": False, "integration": False}
+    # Wave 28 archived both reports (red-ledger lane); the audit reads the tree, so the pin follows it.
+    assert reports["canonical_archive_objects_present"] == {"verifier": True, "integration": True}
     assert all(row["trailing_whitespace_lines"] == 0 for row in reports["files"])
 
 
@@ -81,13 +82,15 @@ def test_close_ledger_archive_and_paper_stamp_debt_stays_debt(report: dict[str, 
     assert close["postdelete_then_runbook_order_present"] is True
     assert close["held_run_rehearsal_is_also_stale_in_focused_tests"] is True
     assert close["strict_red_history_refuses"] is True
-    assert close["all_six_absent"] is True
+    # The six red runs were observed, ledgered and archived in wave 28: discharged debt, still red runs.
+    assert close["all_six_absent"] is False
+    assert not any(close["six_reported_red_runs_absent_from_committed_run_record_and_ledger"].values())
     assert set(close["six_reported_red_runs_absent_from_committed_run_record_and_ledger"]) == set(audit.RED_RUNS)
     assert close["hosted_run_existence_or_conclusion_refetched_by_this_audit"] is False
     assert close["archive_check_passed_as_internal_consistency"] is True
     assert close["archive_check_wave26_closed_line_present"] is True
     assert close["archive_check_mentions_wave27"] is False
-    assert close["wave27_reports_archived"] == {"verifier": False, "integration": False}
+    assert close["wave27_reports_archived"] == {"verifier": True, "integration": True}
     assert close["paper_stamp_retake_due"] is True
 
 

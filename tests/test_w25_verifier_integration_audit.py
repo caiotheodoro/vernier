@@ -75,10 +75,12 @@ def test_red_hosted_posture_and_horizon_skew_are_not_inverted(report: dict[str, 
     assert red["matches_verifier_strict_red_facts"] is True
     assert red["verifier_horizon_observation_preserved_in_ledger"] is True
     assert red["strict_red_horizon_advanced_since_verifier"] is True
-    assert red["post_horizon_added_run_ids"] == [48050750295]
+    # The red ledger grew in wave 28 (six wave-27 runs and their siblings); every addition must be red.
+    assert red["post_horizon_added_run_ids"][0] == 48050750295
+    assert len(red["post_horizon_added_run_ids"]) == 30
     assert red["post_horizon_additions_all_red"] is True
-    assert red["latest_observation"]["runs_read"] == 438
-    assert red["latest_observation"]["runs_on_this_history"] == 397
+    assert red["latest_observation"]["runs_read"] == 476
+    assert red["latest_observation"]["runs_on_this_history"] == 426
     assert red["latest_observation"]["unfinished"] == []
     superseded = {row["run_id"]: row for row in red["dated_ci_record_rows_superseded_by_later_red_ledger"]}
     assert set(superseded) == set()
