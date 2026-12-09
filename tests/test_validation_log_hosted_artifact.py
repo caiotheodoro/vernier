@@ -238,7 +238,10 @@ def test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_
  '48188625459': 'aec8ca363e6b6ecbcef914af7fce4cc50acef2a5',
  '48188663523': '10ed6f42efca8f0bc637b05de0257965c26369d5',
  '48188719762': 'c955a9b5d93b038e21776888b61550bd916a0470',
- '48188975746': '54411056f3d97a80a4700c48d12c40d547fd1dc1'}
+ '48188975746': '54411056f3d97a80a4700c48d12c40d547fd1dc1',
+ '48238001698': '2139a3147b24294040e3354341a797115f600aa9',
+ '48259610491': 'd105626a51b5a1dc33ca5c33560c6d620aa5866b',
+ '48275853240': 'eef0033492e33e79c6281b45766bf20d90d93b48'}
     expected_zip_digests = {'47569991540': '78283fd8cc9ab62d731cccd73ad28c5031a484cce933ff817049ff09a54c63bf',
  '47571117296': 'ec1998f5b97b1650830cb685d2c4f9b8e6e8fcd252a80ed336484557f55833ee',
  '47571313754': '2f7c98b49566ccd26aa1c67e76d0d36c62dc3cf26d82bed6cc491d1fcfb41935',
@@ -277,7 +280,10 @@ def test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_
  '48188625459': '56266519a62fb130229045a17f836fc408f398f8ae7dd845d4b784a25cad2192',
  '48188663523': '2473fe38f4f2152a1555e634e34af726e109c502f492a80d6543cac3915e6e3e',
  '48188719762': 'fd619718bdcf91eab326f28ed32848764cfae88545980d7a8ed4892b15364777',
- '48188975746': '0b08971996bb725a6be6cb8364bcc73c0d0045d492ab394832eaeab771b966ed'}
+ '48188975746': '0b08971996bb725a6be6cb8364bcc73c0d0045d492ab394832eaeab771b966ed',
+ '48238001698': '5ab63f3fd4c0a56b0875aab24807ef1d86ff3d9814c6f64620708f6edb8e8b8b',
+ '48259610491': '800eaa38a2474934b34f0f7e6423ee5f0f7c11df7a1cc87aec116b8880028182',
+ '48275853240': 'f6866e192db02e83748fec7b409bfea2d6898b344ed74a4867ae5bb41650f309'}
     assert sorted(by_run) == sorted(expected_heads)
     for run_id, head in expected_heads.items():
         entry = by_run[run_id]
@@ -289,7 +295,7 @@ def test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_
         assert entry["sha256"] == expected_zip_digests[run_id]
         assert hashlib.sha256((_REPO / entry["object"]).read_bytes()).hexdigest() == expected_zip_digests[run_id]
     findings, held = ea.hosted_validation_log_errors(_REPO, manifest)
-    assert findings == [] and len(held) == len(expected_heads) == 39
+    assert findings == [] and len(held) == len(expected_heads) == 42
     index = (_REPO / ea.INDEX).read_text()
     assert "| 47571313754 | `e2aeade1dd32` |" in index and "| 2 | failure |" in index
 
