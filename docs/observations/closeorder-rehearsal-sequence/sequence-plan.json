@@ -1,0 +1,366 @@
+{
+  "schema": "vernier.closeorder-rehearsal-sequence/1",
+  "generated_by": "python3 scripts/closeorder_rehearsal_sequence.py --write",
+  "checked_by": "python3 scripts/closeorder_rehearsal_sequence.py --check",
+  "purpose": "one ordered, machine-checked sequence for the close-order rehearsals and the gates around them, with named preflight controls; a plan and a preflight, not a rehearsal",
+  "live_state_policy": "no freshness reading, digest of a rehearsal record or validation result is stored here; `--preflight` reads them from the checkout, so the plan stays true across the retakes it describes and changes only when a program that owns part of the order changes",
+  "steps": [
+    {
+      "key": "admission",
+      "kind": "gate",
+      "heavy": false,
+      "command": "python3 scripts/closeorder_rehearsal_precondition_cascade.py --admit --validation-log <canonical-green-exact-head-validation.log>",
+      "depends_on": [],
+      "preflight_controls": [
+        "green-exact-head-validation-log",
+        "clean-work-tree",
+        "python-3-11",
+        "retake-order-exists"
+      ],
+      "complete_when": "every control holds; asked again before each heavyweight step, because a commit moves HEAD away from the log",
+      "commit_paths_exactly": []
+    },
+    {
+      "key": "pre-rehearsal-input-freshness",
+      "kind": "freshness",
+      "heavy": false,
+      "command": "python3 scripts/waiver_rehearsal_chain.py status --json",
+      "depends_on": [],
+      "records": [
+        "space-stats",
+        "removal-patch",
+        "cleanup-evidence",
+        "followup-clone",
+        "followup-github"
+      ],
+      "retake_commands": {
+        "space-stats": "make space-stats",
+        "removal-patch": "python3 scripts/history_waiver_cleanup.py patch --write",
+        "cleanup-evidence": "make waiver-cleanup-observe",
+        "followup-clone": "make waiver-followup-clone",
+        "followup-github": "make waiver-followup-github"
+      },
+      "preflight_controls": [
+        "every-prerequisite-could-be-asked",
+        "prerequisite-records-of-this-checkout"
+      ],
+      "complete_when": "every named record is of this checkout; a stale one is retaken by its own command in waiver-chain order and committed before the first rehearsal",
+      "commit_paths_exactly": []
+    },
+    {
+      "key": "post-delete-rehearsal",
+      "kind": "rehearsal",
+      "heavy": true,
+      "command": "make waiver-followup-rehearse",
+      "validation_bearing": true,
+      "depends_on": [
+        "admission",
+        "pre-rehearsal-input-freshness"
+      ],
+      "close_chain_phase": "post-delete-rehearsal",
+      "close_chain_position": 5,
+      "close_chain_requires": [
+        "space-stats",
+        "removal-patch"
+      ],
+      "waiver_chain_after": [
+        "removal-patch"
+      ],
+      "preflight_controls": [
+        "green-exact-head-validation-log",
+        "clean-work-tree",
+        "python-3-11",
+        "retake-order-exists",
+        "upstream-steps-complete",
+        "postdelete-execution-package-go"
+      ],
+      "complete_when": "`history_waiver_owner.post_delete_rehearsal_problems` is empty; a record whose run did not include `make validate` is not complete",
+      "commit_paths_exactly": [
+        "docs/HISTORY-WAIVER-FOLLOWUP.json",
+        "docs/HISTORY-WAIVER-FOLLOWUP.md"
+      ]
+    },
+    {
+      "key": "runbook-rehearsal",
+      "kind": "rehearsal",
+      "heavy": true,
+      "command": "make waiver-runbook-rehearse",
+      "depends_on": [
+        "post-delete-rehearsal"
+      ],
+      "close_chain_phase": "runbook-rehearsal",
+      "close_chain_position": 6,
+      "close_chain_requires": [
+        "removal-patch",
+        "post-delete-rehearsal"
+      ],
+      "waiver_chain_after": [
+        "removal-patch",
+        "cleanup-evidence",
+        "followup-clone",
+        "followup-github",
+        "post-delete-rehearsal"
+      ],
+      "preflight_controls": [
+        "clean-work-tree",
+        "python-3-11",
+        "retake-order-exists",
+        "upstream-steps-complete"
+      ],
+      "complete_when": "`history_waiver_owner.runbook_rehearsal_problems` is empty after the post-delete record is committed",
+      "commit_paths_exactly": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+        "docs/HISTORY-WAIVER-OWNER-CHECK.md"
+      ]
+    },
+    {
+      "key": "waiver-owner-package",
+      "kind": "generated-package",
+      "heavy": false,
+      "command": "make waiver-owner-d149-d211 && make check-waiver-owner-d149-d211",
+      "depends_on": [
+        "post-delete-rehearsal",
+        "runbook-rehearsal"
+      ],
+      "close_chain_phase": "waiver-owner-package",
+      "close_chain_position": 7,
+      "close_chain_requires": [
+        "post-delete-rehearsal"
+      ],
+      "waiver_chain_after": null,
+      "preflight_controls": [
+        "clean-work-tree",
+        "upstream-steps-complete"
+      ],
+      "complete_when": "`waiver_owner_decision_package.check` is empty",
+      "commit_paths_exactly": [
+        "docs/WAIVER-OWNER-D149-D211.json",
+        "docs/WAIVER-OWNER-D149-D211.md"
+      ]
+    },
+    {
+      "key": "held-run-history-rehearsal",
+      "kind": "rehearsal",
+      "heavy": true,
+      "command": "python3 scripts/ci_held_owner_packet.py --rehearse-in-history",
+      "only_inside": "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.md",
+      "depends_on": [
+        "post-delete-rehearsal",
+        "runbook-rehearsal",
+        "waiver-owner-package"
+      ],
+      "close_chain_phase": "held-run-history-rehearsal",
+      "close_chain_position": 8,
+      "close_chain_requires": [
+        "post-delete-rehearsal",
+        "runbook-rehearsal",
+        "waiver-owner-package"
+      ],
+      "waiver_chain_after": null,
+      "preflight_controls": [
+        "clean-work-tree",
+        "python-3-11",
+        "upstream-steps-complete",
+        "heldrun-execution-package-current",
+        "heldrun-two-commit-preflight-go"
+      ],
+      "complete_when": "`ci_held_owner_packet.rehearsal_input_drift` is not stale and `ci_held_owner_packet.check` reports no finding",
+      "commit_paths_exactly": [
+        "docs/observations/held-run-owner-packet/history-rehearsal.json",
+        "docs/observations/held-run-owner-packet/packet.json",
+        "docs/CI-HELD-RUN-OWNER-PACKET.md",
+        "docs/OWNER-DECISION-DOSSIER.json",
+        "docs/OWNER-DECISION-DOSSIER.md"
+      ],
+      "two_commit_procedure": {
+        "files_written_by_the_bootstrap_commit": [
+          "docs/observations/held-run-owner-packet/history-rehearsal.json",
+          "docs/observations/held-run-owner-packet/packet.json",
+          "docs/CI-HELD-RUN-OWNER-PACKET.md"
+        ],
+        "files_written_by_the_retake_commit": [
+          "docs/observations/held-run-owner-packet/history-rehearsal.json",
+          "docs/observations/held-run-owner-packet/packet.json",
+          "docs/CI-HELD-RUN-OWNER-PACKET.md",
+          "docs/OWNER-DECISION-DOSSIER.json",
+          "docs/OWNER-DECISION-DOSSIER.md"
+        ],
+        "artifact_receipt": {
+          "path": "docs/observations/held-run-owner-packet/artifact-receipt.json",
+          "role": "copied into the durable log before starting; never rewritten by the offline retake"
+        },
+        "bootstrap_stage_exactly": {
+          "D": [
+            "docs/observations/held-run-owner-packet/history-rehearsal.json"
+          ],
+          "M": [
+            "docs/observations/held-run-owner-packet/packet.json",
+            "docs/CI-HELD-RUN-OWNER-PACKET.md"
+          ]
+        },
+        "retake_stage_exactly": {
+          "A": [
+            "docs/observations/held-run-owner-packet/history-rehearsal.json"
+          ],
+          "M": [
+            "docs/observations/held-run-owner-packet/packet.json",
+            "docs/CI-HELD-RUN-OWNER-PACKET.md",
+            "docs/OWNER-DECISION-DOSSIER.json",
+            "docs/OWNER-DECISION-DOSSIER.md"
+          ]
+        },
+        "bootstrap_commit_message": "held-run rehearsal: stage a clean retake input",
+        "retake_commit_message": "held-run rehearsal: retake the in-history dispositions"
+      }
+    },
+    {
+      "key": "generated-followers",
+      "kind": "generated-followers",
+      "heavy": false,
+      "command": "python3 scripts/closeorder_rehearsal_precondition_cascade.py --write",
+      "depends_on": [
+        "held-run-history-rehearsal"
+      ],
+      "preflight_controls": [
+        "upstream-steps-complete"
+      ],
+      "complete_when": "the committed precondition cascade packet is what its generator writes now; every rehearsal commit above moves it, so it is asked last",
+      "commit_paths_exactly": [
+        "docs/observations/closeorder-precondition-cascade/precondition-cascade.json",
+        "docs/observations/closeorder-precondition-cascade/precondition-cascade.md"
+      ]
+    },
+    {
+      "key": "final-exact-head-validation",
+      "kind": "validation",
+      "heavy": true,
+      "command": "make validate",
+      "depends_on": [
+        "generated-followers"
+      ],
+      "preflight_controls": [
+        "upstream-steps-complete",
+        "green-exact-head-validation-log-after-the-last-rehearsal-commit"
+      ],
+      "complete_when": "a canonical green log of the head that holds every commit above; this module reads such a log and never produces one",
+      "commit_paths_exactly": []
+    }
+  ],
+  "controls": [
+    {
+      "id": "green-exact-head-validation-log",
+      "holds_when": "a canonical validation log with rc=0, a clean worktree, `make validate` or `make -k validate`, Python 3.11 and head equal to HEAD (`closeorder_rehearsal_precondition_cascade.validation_log_blockers`)"
+    },
+    {
+      "id": "clean-work-tree",
+      "holds_when": "`git status --porcelain` is empty: every rehearsal clones the commit, not the work tree"
+    },
+    {
+      "id": "python-3-11",
+      "holds_when": "the interpreter asking is Python 3.11"
+    },
+    {
+      "id": "retake-order-exists",
+      "holds_when": "`history_waiver_owner.retake_order` is not circular and `close_chain.violations` of the encoded order is empty"
+    },
+    {
+      "id": "every-prerequisite-could-be-asked",
+      "holds_when": "no prerequisite's freshness question failed to start (`waiver_rehearsal_chain.CANNOT_ASK`); an unasked question is not a current record"
+    },
+    {
+      "id": "prerequisite-records-of-this-checkout",
+      "holds_when": "every prerequisite record is of this checkout (`waiver_rehearsal_chain.detect`)"
+    },
+    {
+      "id": "postdelete-execution-package-go",
+      "holds_when": "`postdelete_execution_readiness.preflight` ends in GO"
+    },
+    {
+      "id": "upstream-steps-complete",
+      "holds_when": "every step this one depends on is complete, in order; a record that reads current while an earlier step is owed is provisional"
+    },
+    {
+      "id": "heldrun-two-commit-preflight-go",
+      "holds_when": "`heldrun_rehearsal_execution_readiness.preflight` reports no finding"
+    },
+    {
+      "id": "heldrun-execution-package-current",
+      "holds_when": "`heldrun_rehearsal_execution_readiness.check` reports no finding"
+    },
+    {
+      "id": "green-exact-head-validation-log-after-the-last-rehearsal-commit",
+      "holds_when": "the same log rule as admission, asked of the head that holds the last rehearsal commit; the admission log is of an earlier head and does not answer it"
+    }
+  ],
+  "model_agreement": {
+    "sources": [
+      "scripts/close_chain.py",
+      "scripts/waiver_rehearsal_chain.py",
+      "scripts/heldrun_rehearsal_execution_readiness.py",
+      "scripts/closeorder_rehearsal_precondition_cascade.py"
+    ],
+    "problems": []
+  },
+  "held_run_dependencies": {
+    "fingerprinted_program_inputs": [
+      "scripts/ci_held_owner_packet.py",
+      "scripts/dinov2_owner_decision.py",
+      "scripts/check_ci_observations.py",
+      "scripts/dinov2_observations.py",
+      "scripts/evidence_archive.py",
+      "scripts/check_dinov2_reextraction.py"
+    ],
+    "fingerprinted_report_directories": [
+      "docs/observations/ci-runs-held",
+      "docs/observations/ci-runs"
+    ],
+    "waiver_artifacts": [
+      "docs/HISTORY-WAIVER-FOLLOWUP.json",
+      "docs/HISTORY-WAIVER-FOLLOWUP.md",
+      "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+      "docs/HISTORY-WAIVER-OWNER-CHECK.md",
+      "docs/WAIVER-OWNER-D149-D211.json",
+      "docs/WAIVER-OWNER-D149-D211.md"
+    ],
+    "fingerprinted_programs_that_are_waiver_artifacts": [],
+    "order_dependencies": [
+      "post-delete-rehearsal",
+      "runbook-rehearsal",
+      "waiver-owner-package"
+    ],
+    "reading": "the retake's fingerprint is its programs and the report files under the two directories; the upstream waiver steps are a sequencing dependency of the close order, enforced by the held-run package's preflight, not an input of the measurement",
+    "out_of_order_rule": {
+      "label": "worker-scope freshness retake; not a close-order rehearsal",
+      "applies_when": "the two-commit retake is run while `upstream-steps-complete` does not hold for `held-run-history-rehearsal`",
+      "consequence": "it can make the packet's own freshness gates current and is a deviation to disclose in a decision entry; it does not complete `held-run-history-rehearsal` in this sequence, and `--preflight` keeps answering NO-GO for the step until the upstream steps are complete"
+    },
+    "live_reading_is_printed_by": "python3 scripts/closeorder_rehearsal_sequence.py --preflight --step held-run-history-rehearsal"
+  },
+  "evidence_classes": {
+    "completed": "the command reached its end and its record is committed; green or red as recorded",
+    "interrupted": "incomplete: neither red nor green, never read as a completed positive or negative rehearsal, and retaken from the same step",
+    "provisional": "a later record that reads current while an earlier step is owed; asked again after the earlier step is committed"
+  },
+  "outside_this_sequence": [
+    "a test expectation that pins an earlier recorded observation is reset only in the open, with a decision entry, never by this sequence",
+    "an owner ruling (a waiver, a held-run disposition) is the owner's dated entry; no step here stands for it",
+    "if no green exact-head validation log can exist, admission stays NO-GO and the sequence does not start; this module does not resolve that"
+  ],
+  "execution": {
+    "rehearsals_executed": [],
+    "validation_executed": false,
+    "network_used": false,
+    "tracked_files_written_by_preflight": []
+  },
+  "not_decided": [
+    "owner",
+    "waiver",
+    "held-run",
+    "publication",
+    "deposit",
+    "tag",
+    "pull-request",
+    "arXiv",
+    "close"
+  ]
+}
