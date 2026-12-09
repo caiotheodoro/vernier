@@ -1,0 +1,203 @@
+F....................F...........F.FFFF.......................F......... [ 75%]
+....F............FF.....                                                 [100%]
+=================================== FAILURES ===================================
+_ test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole _
+
+record = {'decision': {'status': 'NOT DECIDED', 'whose': "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141...rt(s)', 'holds': True}, ...], 'commit': '49975583f786cc37014cba2dbd23f56b6fef7875', ...}}, 'evidence_whole': True, ...}
+
+    def test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole(record: dict[str, Any]) -> None:
+        findings, notes = packet.check(_REPO)
+>       assert findings == []
+E       AssertionError: assert ['docs/observ...-in-history`'] == []
+E         
+E         Left contains one more item: 'docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate p...tions.py, scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`'
+E         Use -v to get more diff
+
+tests/test_ci_held_owner_packet.py:62: AssertionError
+_ test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held _
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-1049/test_check_refuses_a_stale_rec0')
+
+    def test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held(tmp_path: Path) -> None:
+        root = _copy(tmp_path)
+        (root / packet.RENDERING).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(_REPO / packet.RENDERING, root / packet.RENDERING)
+>       assert packet.check(root, env={})[0] == []
+E       AssertionError: assert ['docs/observ...-in-history`'] == []
+E         
+E         Left contains one more item: 'docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate p...tions.py, scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`'
+E         Use -v to get more diff
+
+tests/test_ci_held_owner_packet.py:242: AssertionError
+____________ test_nothing_was_decided_and_nothing_knows_the_packet _____________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x761923955bd0>
+record = {'decision': {'status': 'NOT DECIDED', 'whose': "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141...rt(s)', 'holds': True}, ...], 'commit': '49975583f786cc37014cba2dbd23f56b6fef7875', ...}}, 'evidence_whole': True, ...}
+
+    def test_nothing_was_decided_and_nothing_knows_the_packet(capsys: pytest.CaptureFixture[str], record: dict[str, Any]) -> None:
+        assert record["decision"] == {"status": packet.NOT_DECIDED, "whose": record["decision"]["whose"], "written_here": "none"}
+        for rel in ("scripts/dinov2_observations.py", "scripts/check_ci_observations.py", "scripts/check_dinov2_reextraction.py", "scripts/dinov2_owner_decision.py", "scripts/evidence_archive.py"):
+            assert "ci_held_owner_packet" not in (_REPO / rel).read_text(), rel
+        assert obs.HEADROOM_MIN == 5.0 and obs.HEADROOM_MAX == 10.0
+        assert obs.held_runs(_REPO) == [_HELD]
+>       assert packet.main(["--check"]) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function main at 0x761923b4e8e0>(['--check'])
+E        +    where <function main at 0x761923b4e8e0> = packet.main
+
+tests/test_ci_held_owner_packet.py:434: AssertionError
+----------------------------- Captured stdout call -----------------------------
+ci-held-owner-packet: evidence hashes: the owner dossier's byte bindings of this packet are current
+ci-held-owner-packet: evidence rollback: a mistaken retake is reversed only by a new commit that restores the prior rehearsal, packet and dossier bytes; the superseded rehearsal remains in git history and no pushed or archived evidence is rewritten
+ci-held-owner-packet: run 46605091535: docs/CI-RUNS.json lists it under hillclimb/w5-integrated-vernier, 4 of 9 from the newest, 10 kept per branch: 6 newer run(s) of that branch before a retake drops it
+ci-held-owner-packet: run 46605091535: named by 13 archived report(s) (waves 5, 8, 12, 13, 14, 15, 26); observation in the archive: yes
+ci-held-owner-packet: run 46605091535: artifact digests in its provenance record against the bytes at its commit: 88 of 88 match
+ci-held-owner-packet: archive: the newest integration this tree is of is wave 26 (docs/archive/ holds a report of it about a commit this one descends from; the run record names an older wave or none); the newest wave closed in docs/archive/ is wave 26: 0 wave(s) behind
+ci-held-owner-packet: archive: wave 26 independent verifier report names `/home/ubuntu/.devin-files/devin-remote-0.37.179-overflows-1000/shell-71a666-9d30fc921576a712/content.txt`: held as a cited file
+ci-held-owner-packet: archive: wave 26 independent verifier report names `/tmp/w26-final-focused-pytest.log`: held as a cited file
+ci-held-owner-packet: rehearsed in clones of 76ac63611472 (2026-12-07T09:01:03Z): after `retain`, the rewrites and completion, 1 of 4 gate(s) refuse (scripts/ci_held_owner_packet.py --check)
+ci-held-owner-packet: rehearsed in clones of 76ac63611472 (2026-12-07T09:01:03Z): after `release`, the rewrites and completion, 1 of 4 gate(s) refuse (scripts/check_ci_observations.py)
+ci-held-owner-packet: rehearsed in clones of 76ac63611472 (2026-12-07T09:01:03Z): after `withdraw`, the rewrites and completion, 0 of 4 gate(s) refuse
+----------------------------- Captured stderr call -----------------------------
+ci-held-owner-packet: docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here (gate/tolerance program input(s): changed scripts/check_ci_observations.py, scripts/dinov2_observations.py, scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`
+ci-held-owner-packet: REFUSING, 1 finding(s).
+______ test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing ______
+
+record = {'decision': {'status': 'NOT DECIDED', 'whose': "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141...rt(s)', 'holds': True}, ...], 'commit': '49975583f786cc37014cba2dbd23f56b6fef7875', ...}}, 'evidence_whole': True, ...}
+
+    def test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing(record: dict[str, Any]) -> None:
+        stored = _rehearsal()
+        findings, notes = packet.rehearsal_errors(_REPO)
+>       assert findings == [] and len(notes) == len(packet.DISPOSITIONS)
+E       AssertionError: assert (['docs/observ...-in-history`'] == []
+E         
+E         Left contains one more item: 'docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate p...tions.py, scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`'
+E         Use -v to get more diff)
+
+tests/test_ci_held_owner_packet.py:462: AssertionError
+_ test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history _
+
+record = {'decision': {'status': 'NOT DECIDED', 'whose': "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141...rt(s)', 'holds': True}, ...], 'commit': '49975583f786cc37014cba2dbd23f56b6fef7875', ...}}, 'evidence_whole': True, ...}
+
+    def test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history(record: dict[str, Any]) -> None:
+        stored = _rehearsal()["dispositions"]
+        held_files = sorted(p.name for p in (_REPO / obs.HELD_DIR / _HELD).iterdir())
+        assert stored["retain"]["changed_by_the_step"] == [] and stored["retain"]["changed_further_by_the_rewrites"] == []
+>       assert all(v["exit_code"] == 0 for v in stored["retain"]["gates_after_the_rewrites"].values())
+E       assert False
+E        +  where False = all(<generator object test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history.<locals>.<genexpr> at 0x761923a96260>)
+
+tests/test_ci_held_owner_packet.py:480: AssertionError
+_ test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state _
+
+    def test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state() -> None:
+        """The negative intermediate state stays visible: the packet refuses until its files are removed; completion is then rehearsed."""
+        assert "FileNotFoundError" not in json.dumps(_rehearsal())
+        stored = _rehearsal()["dispositions"]
+        rm_packet = f"git rm -q -r {packet.PACKET_DIR}"
+        rm_page = f"git rm -q {packet.RENDERING}"
+        for name in ("release", "withdraw"):
+            assert stored[name]["gates_after_the_rewrites"]["scripts/ci_held_owner_packet.py --check"]["exit_code"] != 0
+            assert stored[name]["gates_after_the_rewrites"]["scripts/dinov2_owner_decision.py --check"]["exit_code"] == 0
+            assert stored[name]["rewrites"]["scripts/dinov2_owner_decision.py --write"] == 0
+            assert stored[name]["completion_steps"] == [rm_packet, rm_page]
+            assert any(line.startswith(f"D  {packet.PACKET_DIR}/") for line in stored[name]["changed_by_completion"])
+            assert any(line == f"D  {packet.RENDERING}" for line in stored[name]["changed_by_completion"])
+            final = stored[name]["gates_after_completion"]
+            assert final["scripts/ci_held_owner_packet.py --check"]["exit_code"] == 0
+            assert final["scripts/dinov2_owner_decision.py --check"]["exit_code"] == 0
+            assert final["scripts/evidence_archive.py --check"]["exit_code"] == 0
+            assert set(stored[name]["rewrites"]) == {" ".join(c) for c in packet.REHEARSAL_REWRITES}
+        assert stored["release"]["gates_after_completion"]["scripts/check_ci_observations.py"]["exit_code"] == 1
+        assert stored["withdraw"]["gates_after_completion"]["scripts/check_ci_observations.py"]["exit_code"] == 0
+>       assert stored["retain"]["completion_steps"] == [] and all(v["exit_code"] == 0 for v in stored["retain"]["gates_after_completion"].values())
+E       assert ([] == []
+E         
+E         Use -v to get more diff and False)
+E        +  where False = all(<generator object test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state.<locals>.<genexpr> at 0x761923a28a00>)
+
+tests/test_ci_held_owner_packet.py:511: AssertionError
+__ test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused __
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-1049/test_a_rehearsal_of_other_byte0')
+
+    def test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused(tmp_path: Path) -> None:
+        root = _copy(tmp_path)
+>       assert packet.rehearsal_errors(root)[0] == []
+E       AssertionError: assert ['docs/observ...-in-history`'] == []
+E         
+E         Left contains one more item: 'docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate p...tions.py, scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`'
+E         Use -v to get more diff
+
+tests/test_ci_held_owner_packet.py:516: AssertionError
+__ test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes ___
+
+    def test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes() -> None:
+        assert (_REPO / hwf.REPORT_MD).read_text() == hwf.render(_record())
+>       assert hwf.check(_REPO) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function check at 0x761923c63b00>(PosixPath('/home/ubuntu/repos/w28-shared-work/vernier-adversarial-w27-needsfix-verifier-integration-audit'))
+E        +    where <function check at 0x761923c63b00> = hwf.check
+
+tests/test_history_waiver_followup.py:397: AssertionError
+----------------------------- Captured stderr call -----------------------------
+history-waiver-followup: removal rehearsal: it appended D331, and the next free entry in docs/DECISIONS.md is now D339; run `make waiver-followup-rehearse`
+_ test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history _
+
+    def test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history() -> None:
+        record = _record()
+        if not secret_scan.HISTORY_WAIVERS:
+            pytest.skip("the waiver is removed: the record is what was observed before it")
+        rehearsal = record["removal_rehearsal"]
+        if rehearsal:
+            expected = f"D{hwc._next_decision((_REPO / hwc.DECISIONS_DOC).read_text()):03d}"
+>           assert hwf.rehearsed_entry(rehearsal) == [expected], "run `make waiver-followup-rehearse`"
+E           AssertionError: run `make waiver-followup-rehearse`
+E           assert ['D331'] == ['D339']
+E             
+E             At index 0 diff: 'D331' != 'D339'
+E             Use -v to get more diff
+
+tests/test_history_waiver_followup.py:669: AssertionError
+__ test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes ___
+
+    def test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes() -> None:
+        assert (_REPO / hwo.REPORT_MD).read_text() == hwo.render(hwo.load(_REPO))
+>       assert hwo.check(_REPO) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function check at 0x761923cb2980>(PosixPath('/home/ubuntu/repos/w28-shared-work/vernier-adversarial-w27-needsfix-verifier-integration-audit'))
+E        +    where <function check at 0x761923cb2980> = hwo.check
+
+tests/test_history_waiver_owner.py:303: AssertionError
+----------------------------- Captured stderr call -----------------------------
+history-waiver-owner: runbook rehearsal: the removal edit changed since it was rehearsed; run `make waiver-runbook-rehearse`
+_ test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now _
+
+    def test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now() -> None:
+        record = hwo.load(_REPO)
+        rehearsal = record["runbook_rehearsal"]
+        assert rehearsal and rehearsal["all_ok"] and all(s["ok"] for s in rehearsal["steps"])
+        assert rehearsal["worktree_clean"]
+        if secret_scan.HISTORY_WAIVERS:
+            assert rehearsal["runbook_sha256"] == hwo.runbook_digest(hwo.current_runbook(_REPO)), "run `make waiver-runbook-rehearse`"
+>           assert rehearsal["removal_inputs_sha256"] == hwf.removal_inputs_digest(_REPO), "run `make waiver-runbook-rehearse`"
+E           AssertionError: run `make waiver-runbook-rehearse`
+E           assert 'f372e2c19891...55f7a9ab0b9a1' == '93b818efcfa4...826004aebbf67'
+E             
+E             - 93b818efcfa4ec1f50ae94037e3dba5ea4bce975743b5153276826004aebbf67
+E             + f372e2c1989180aebaa47ca7e5e496db81e06b3dd1299dc8cdc55f7a9ab0b9a1
+
+tests/test_history_waiver_owner.py:313: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_ci_held_owner_packet.py::test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole
+FAILED tests/test_ci_held_owner_packet.py::test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held
+FAILED tests/test_ci_held_owner_packet.py::test_nothing_was_decided_and_nothing_knows_the_packet
+FAILED tests/test_ci_held_owner_packet.py::test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing
+FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history
+FAILED tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state
+FAILED tests/test_ci_held_owner_packet.py::test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused
+FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes
+FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history
+FAILED tests/test_history_waiver_owner.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes
+FAILED tests/test_history_waiver_owner.py::test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now
+11 failed, 85 passed in 258.90s (0:04:18)

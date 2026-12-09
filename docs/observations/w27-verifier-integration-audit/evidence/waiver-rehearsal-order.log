@@ -1,0 +1,3 @@
+  post-delete rehearsal: `make validate` was not part of the run; removal rehearsal: it appended D331, and the next free entry in docs/DECISIONS.md is now D339; run `make waiver-followup-rehearse`
+  runbook rehearsal: the removal edit changed since it was rehearsed
+history-waiver-owner: rerun, in this order, committing each record before the next: `make waiver-followup-rehearse`, then `make waiver-runbook-rehearse` (the runbook record exists and holds no failed step, which is all the suite asks of it on the tree the removal leaves).

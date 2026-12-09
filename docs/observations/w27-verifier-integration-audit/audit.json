@@ -1,0 +1,338 @@
+{
+  "audited_head": "54411056f3d97a80a4700c48d12c40d547fd1dc1",
+  "base": "408fc4f6f8317791549c630a36b35492d2ce1251",
+  "bottom_line": "wave 27 remains needs-fix: exact-head validation is red, close-order rehearsals are unrun, six hosted red runs are unledgered, wave-27 reports are not archive-closed, and the paper stamp is due; this packet corrects the diff-check classification and restores the integrated-tree pin without greenwashing any debt",
+  "close_and_archive_debt": {
+    "all_six_absent": true,
+    "archive_check_mentions_wave27": false,
+    "archive_check_passed_as_internal_consistency": true,
+    "archive_check_wave26_closed_line_present": true,
+    "classification": "close-order, ledger, archive and stamp debt is carried as debt; the waiver-order log is pre-D339 evidence about the audited content, and none is rehearsed, ledgered, archived or stamped away by this audit",
+    "held_run_rehearsal_is_also_stale_in_focused_tests": true,
+    "hosted_run_existence_or_conclusion_refetched_by_this_audit": false,
+    "paper_stamp_retake_due": true,
+    "postdelete_then_runbook_order_present": true,
+    "six_reported_red_runs_absent_from_committed_run_record_and_ledger": {
+      "48166029270": true,
+      "48188522675": true,
+      "48188625459": true,
+      "48188663523": true,
+      "48188719762": true,
+      "48188975746": true
+    },
+    "strict_red_history_refuses": true,
+    "waiver_order_evidence_is_pre_d339_audited_content": true,
+    "waiver_order_exit_is_refusal_by_design": true,
+    "wave27_reports_archived": {
+      "integration": false,
+      "verifier": false
+    }
+  },
+  "diffcheck_correction": {
+    "byte_preserved_evidence_findings": 150,
+    "classification": "N1 corrected by precise classification; the whitespace is visible rather than hidden and no blanket diff-check pass is claimed",
+    "corrected_successor_wording": "the audited whole-range diff-check exits 2: 150 findings are in byte-preserved evidence copies or archive objects, and 3 are generated Markdown hard-line-break whitespace in the byte-current waiver owner page; neither class is cleaned by rewriting evidence or hand-editing generated output",
+    "exit_code": 2,
+    "finding_counts_by_file": {
+      "docs/WAIVER-OWNER-D149-D211.md": 3,
+      "docs/archive/objects/4fdc0b9af1a8f03009fcbaa3143d28a61f99ec01ae7e46e87e80b095263e6a0b.log": 12,
+      "docs/archive/objects/b4ee25c2cf53a550910413f2baa17a0c9e97b33e792e6e0728360b998d2fb7d1.md": 4,
+      "docs/observations/w26-verifier-integration-audit/reports/vernier-integration.md": 4,
+      "docs/observations/w26-verifier-integration-audit/verifier-logs/check-deterministic.log": 1,
+      "docs/observations/w26-verifier-integration-audit/verifier-logs/diffcheck-full.txt": 36,
+      "docs/observations/w26-verifier-integration-audit/verifier-logs/fixedpoints.log": 1,
+      "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest-exact.log": 12,
+      "docs/observations/w26-verifier-integration-audit/verifier-logs/focused-pytest.log": 13,
+      "docs/observations/w26-verifier-integration-audit/verifier-logs/static-accounting.log": 36,
+      "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log": 31
+    },
+    "generated_file_is_current_rendering": true,
+    "generated_markdown_findings": 3,
+    "integration_report_sentence_is_false_in_letter": true,
+    "trailing_whitespace_findings": 153,
+    "unexpected_source_or_test_files": []
+  },
+  "evidence_files": {
+    "all_present": true,
+    "classification": "noncanonical lane evidence copied byte for byte; preserved whitespace is not cleaned",
+    "files": [
+      {
+        "bytes": 16367,
+        "path": "docs/observations/w27-verifier-integration-audit/evidence/focused-red-pytest.log",
+        "sha256": "46e21703873b4d3f01d34014058ee7ebf3ab8c88ddc2dd70af84adb28e1288be",
+        "trailing_whitespace_lines": 7
+      },
+      {
+        "bytes": 539,
+        "path": "docs/observations/w27-verifier-integration-audit/evidence/waiver-rehearsal-order.log",
+        "sha256": "0a976e0af3679a01477e49589636ad9a94892f3ab240b262ea63053dbe557375",
+        "trailing_whitespace_lines": 0
+      },
+      {
+        "bytes": 1915,
+        "path": "docs/observations/w27-verifier-integration-audit/evidence/strict-red-history.log",
+        "sha256": "0e231d610fd2e547cc425e7a8822a7bfe7690b8dd6b3a82a844a800a8d2ef95b",
+        "trailing_whitespace_lines": 0
+      },
+      {
+        "bytes": 229,
+        "path": "docs/observations/w27-verifier-integration-audit/evidence/paper-stamp.log",
+        "sha256": "17a06f46ec641308a0c5f1e29f512eb89a2327cd3f8ba54445c1076128bc7d28",
+        "trailing_whitespace_lines": 0
+      },
+      {
+        "bytes": 9904,
+        "path": "docs/observations/w27-verifier-integration-audit/evidence/evidence-archive-check.log",
+        "sha256": "515e357444fd785481a1200eb4bd4c5a373fefa6fbe128e4dc338595949eca97",
+        "trailing_whitespace_lines": 0
+      },
+      {
+        "bytes": 252,
+        "path": "docs/observations/w27-verifier-integration-audit/evidence/release-metadata-after-stats.log",
+        "sha256": "c41b1cf9e6fcfc0c59bf2faf441ac5a6c0ceea07f69c459212564686d6918e82",
+        "trailing_whitespace_lines": 0
+      },
+      {
+        "bytes": 237,
+        "path": "docs/observations/w27-verifier-integration-audit/evidence/hf-publish-after-stats.log",
+        "sha256": "c5f62315fc97a59eb425677e76dc7e4f8bfb6e9345f10ff6663ef0ea4b265fd7",
+        "trailing_whitespace_lines": 0
+      },
+      {
+        "bytes": 838,
+        "path": "docs/observations/w27-verifier-integration-audit/evidence/hf-plan-drift-after-stats.log",
+        "sha256": "d25432d75bf527dfd70326610c0c23d9643ad8ca8b065a76ab9eaabac16e88fe",
+        "trailing_whitespace_lines": 0
+      },
+      {
+        "bytes": 3490,
+        "path": "docs/observations/w27-verifier-integration-audit/evidence/snapshot-plan-red-pytest.log",
+        "sha256": "ff88d10a9ee9cf84b6fee7a0b016d34a1218f843aae8aeca93255387661eb2c4",
+        "trailing_whitespace_lines": 4
+      }
+    ],
+    "total_trailing_whitespace_lines": 11
+  },
+  "focused_red_reproduction": {
+    "classification": "independent focused reproduction of all eleven reported failing tests at the audited tree content; red evidence only, never validation-green evidence",
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_ci_held_owner_packet.py tests/test_history_waiver_followup.py tests/test_history_waiver_owner.py",
+    "distribution_matches_verifier": true,
+    "failed_nodeid_count": 11,
+    "failed_nodeids": [
+      "tests/test_ci_held_owner_packet.py::test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole",
+      "tests/test_ci_held_owner_packet.py::test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held",
+      "tests/test_ci_held_owner_packet.py::test_nothing_was_decided_and_nothing_knows_the_packet",
+      "tests/test_ci_held_owner_packet.py::test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing",
+      "tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history",
+      "tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state",
+      "tests/test_ci_held_owner_packet.py::test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused",
+      "tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes",
+      "tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history",
+      "tests/test_history_waiver_owner.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes",
+      "tests/test_history_waiver_owner.py::test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now"
+    ],
+    "failure_distribution_by_file": {
+      "tests/test_ci_held_owner_packet.py": 7,
+      "tests/test_history_waiver_followup.py": 2,
+      "tests/test_history_waiver_owner.py": 2
+    },
+    "full_suite_rerun_by_this_audit": false,
+    "log": "docs/observations/w27-verifier-integration-audit/evidence/focused-red-pytest.log",
+    "summary": {
+      "failed": 11,
+      "passed": 85,
+      "seconds": 258.9
+    }
+  },
+  "frozen_surface": {
+    "classification": "negative-diff evidence over the audited range only; not a freeze-gate rerun and not validation evidence",
+    "commits_touching_paths": [],
+    "net_diff_files": [],
+    "no_commit_in_range_touches_frozen_paths": true,
+    "paths": [
+      "docs/PRE-REGISTRATION.md",
+      "docs/PREREG-V2.md",
+      "docs/PREREG-V2.md.sha256",
+      "docs/RUBRIC.md",
+      "docs/FROZEN.sha256",
+      "release/FROZEN-INPUTS.sha256",
+      "data/membership",
+      "data/labels"
+    ],
+    "scientific_surface_files_changed": []
+  },
+  "integration_range": {
+    "accepted_lane_ancestry": [
+      {
+        "ancestor": true,
+        "head": "c156d376225e68dffea05de58dcd5ac31050421f"
+      },
+      {
+        "ancestor": true,
+        "head": "5f60e072ae73503bb80de749ad256e0141d581d8"
+      },
+      {
+        "ancestor": true,
+        "head": "6c978fbd5a84bf1cb66d9c9ec920b12a7f6d85b8"
+      },
+      {
+        "ancestor": true,
+        "head": "d0d004ce0d9385ce50c4ebd13b9bdf1641f14e2c"
+      },
+      {
+        "ancestor": true,
+        "head": "e0ba697b55727c562cb9a7714595027e338f7ec6"
+      },
+      {
+        "ancestor": true,
+        "head": "d2b1ddf6171a761fc09ad6e24116b2a1fd94f647"
+      },
+      {
+        "ancestor": true,
+        "head": "97d8c383903c38e3b43175321c236583350d35b7"
+      },
+      {
+        "ancestor": true,
+        "head": "b544e0f942d8de70afa9755acf4c9f67190e9573"
+      },
+      {
+        "ancestor": true,
+        "head": "22f4fe9712cef95c478aad6f988c1d755bac9bf0"
+      },
+      {
+        "ancestor": true,
+        "head": "e9ec9ea61316d44142f58cce50e351a7c3ec1bba"
+      }
+    ],
+    "all_ten_accepted_heads_are_ancestors": true,
+    "base_is_ancestor": true,
+    "commit_count": 45,
+    "deletions": 5889,
+    "files_changed": 121,
+    "insertions": 13981,
+    "matches_verifier_accounting": true,
+    "merge_commit_count": 10
+  },
+  "lane_snapshot_debt": {
+    "build_inputs_unchanged_since_plan": true,
+    "classification": "adding the audit's test file and decision entry lawfully retook space statistics; the resulting availability/publish-plan staleness is disclosed downstream integration debt, not concealed and not validation evidence",
+    "drift_names_stats_decision_and_test_leaves": true,
+    "focused_snapshot_plan_test_summary": {
+      "failed": 4,
+      "passed": 81,
+      "skipped": 1
+    },
+    "hf_publish_refuses_after_stats_retake": true,
+    "release_metadata_refuses_after_stats_retake": true,
+    "snapshot_or_plan_retake_by_this_lane": false
+  },
+  "machine_local_paths": {
+    "classification": "N3/N6 are bounded as machine-local citation residue: real paths are evidence provenance, not durable citations; no path is rewritten in byte-preserved evidence",
+    "files": [
+      {
+        "home_path_mentions": 3,
+        "path": "docs/observations/w27-verifier-integration-audit/reports/vernier-verifier.md",
+        "tmp_path_mentions": 0
+      },
+      {
+        "home_path_mentions": 1,
+        "path": "docs/observations/w27-verifier-integration-audit/reports/vernier-integration.md",
+        "tmp_path_mentions": 0
+      },
+      {
+        "home_path_mentions": 3,
+        "path": "docs/observations/w27-verifier-integration-audit/evidence/focused-red-pytest.log",
+        "tmp_path_mentions": 3
+      }
+    ]
+  },
+  "pin_correction": {
+    "agreement_only_form_absent": true,
+    "classification": "N2's pin weakening is corrected in the test and openly recorded forward; the original wave-27 omission remains disclosed procedural history",
+    "decision_entry_added_by_this_lane": true,
+    "fixed_integrated_pin_present": true,
+    "integrated_handoff_warns": true,
+    "test_file": "tests/test_w24_verifier_integration_audit.py"
+  },
+  "report_preservation": {
+    "canonical_archive_objects_present": {
+      "integration": false,
+      "verifier": false
+    },
+    "classification": "byte-preserved noncanonical copies of outside reports; preservation is not endorsement, archive closure or validation evidence",
+    "files": [
+      {
+        "bytes": 13505,
+        "path": "docs/observations/w27-verifier-integration-audit/reports/vernier-verifier.md",
+        "sha256": "ac005b5a236b79f006f61f80d6bfeb5ded3ced05856655d9a29c381ae76137e8",
+        "trailing_whitespace_lines": 0
+      },
+      {
+        "bytes": 10793,
+        "path": "docs/observations/w27-verifier-integration-audit/reports/vernier-integration.md",
+        "sha256": "cd75e31289a642d236e14f8669eb08827ac69e1dc09a718c1a52cf672226310a",
+        "trailing_whitespace_lines": 0
+      }
+    ],
+    "integration_digest_matches": true,
+    "integration_needs_fix_present": true,
+    "verifier_digest_matches": true,
+    "verifier_needs_fix_present": true
+  },
+  "schema": "vernier.w27-verifier-integration-audit/1",
+  "supply_chain_and_unrun_boundaries": {
+    "classification": "N4 and N5 remain honestly open boundaries; this audit neither hides nor claims to close them",
+    "heavyweight_evidence_rerun_by_this_audit": false,
+    "npm_audit_in_validate_target": false,
+    "npm_ci_rerun_by_this_audit": false,
+    "npm_vulnerabilities_reported_by_verifier": {
+      "critical": 1,
+      "high": 3,
+      "total": 4
+    },
+    "slow_or_heavy_not_run": {
+      "SLOW_deterministic_half": true,
+      "dinov2_reextraction": true,
+      "h2_replays": true,
+      "multi_clone_reproduction": true,
+      "mutation_suites": true
+    },
+    "vulnerability_boundary_classification": "dependency-tree risk disclosed outside the validation gate; absence from validate is a boundary, not a clean supply-chain claim"
+  },
+  "verifier_omissions": {
+    "all_present_in_authoritative_report": true,
+    "classification": "verifier omissions are explicit bounds on verification, not concealed contradictions; this audit does not invent the missing evidence",
+    "rows": [
+      {
+        "id": "W27-V1",
+        "omission": "inherited-head validation, finisher log digests and preflight NO-GO not independently verified",
+        "present": true
+      },
+      {
+        "id": "W27-V2",
+        "omission": "waiver-rehearsal-preflight not checked",
+        "present": true
+      },
+      {
+        "id": "W27-V3",
+        "omission": "integration report lint result not checked because the report file was unavailable to the verifier",
+        "present": true
+      },
+      {
+        "id": "W27-V4",
+        "omission": "the three close-order rehearsals were not run",
+        "present": true
+      },
+      {
+        "id": "W27-V5",
+        "omission": "slow deterministic half, h2 replays, DINOv2 re-extraction, mutation suites and multi-clone reproduction not run",
+        "present": true
+      },
+      {
+        "id": "W27-V6",
+        "omission": "finisher and verifier full validation logs remain machine-local",
+        "present": true
+      }
+    ]
+  }
+}

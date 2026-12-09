@@ -1,0 +1,2 @@
+hf-publish: docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 60caae8f179a; `space/public/data/stats.json` has changed since: run `make space` and `make hf-plan` on the committed tree and commit the plan
+hf-publish check: FAIL

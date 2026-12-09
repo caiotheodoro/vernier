@@ -1,0 +1,2 @@
+paper stamp: paper/generated/provenance.tex at HEAD says 1ac36646919d, the content commit is 54411056f3d9.
+Run `make paper-tables` on a clean tree and commit paper/generated/provenance.tex alone, in its own commit (never amend).
