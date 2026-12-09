@@ -105,7 +105,7 @@
     "22b871346b0e670c2a93c97bdf7e491246e708a0"
    ]
   },
-  "plans_read": 31,
+  "plans_read": 32,
   "plans_recording_an_upload": [],
   "plans_taken_from_a_tree_with_uncommitted_changes": [],
   "plans_taken_with_a_credential": []
@@ -873,14 +873,37 @@
     "model": 3,
     "space": 9
    }
+  },
+  {
+   "built_from_commit": "67fcd37d53366af0fe013711f869a955a055eb20",
+   "hub_revision": {
+    "dataset": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
+    "model": "e3e5a498a46a8b4c2411b76c8e61aa6673237c6d",
+    "space": "22b871346b0e670c2a93c97bdf7e491246e708a0"
+   },
+   "observed_at": "2026-12-09T15:06:01Z",
+   "package_digest": "sha256:0f381bb83c090f31bc6b45adc07e1022b1d14a1863b68f4769e3f24117851de4",
+   "plan_blob": "cb17bfcef6d20e13d4e95fc8231259103d6b1483",
+   "plan_commit": "0de5a86487db49064a5016826241175cde134dfe",
+   "plan_schema": 2,
+   "space_build": {
+    "node": "v22.12.0",
+    "npm": "10.9.0",
+    "package_lock_sha256": "0c623afdd621e5277040a8ddbd4e191466dffb2851faaf9e85739a174f487679"
+   },
+   "staged_files": {
+    "dataset": 27,
+    "model": 3,
+    "space": 9
+   }
   }
  ],
  "schema": 1,
  "through": {
-  "built_from_commit": "aa62466e46c1c8da29a27a440a007d52bf40470e",
-  "package_digest": "sha256:7f6160861b4ddf7a5a349a37dd77ebca4e1ad0f2a0a08a0abfe9d00cc4ac8485",
-  "plan_blob": "ee5d01ba6604458bc83fe9fc05f833f38a5a220c",
-  "plan_commit": "cc63c66642f53589625cbf48232a12c695ce5d56"
+  "built_from_commit": "67fcd37d53366af0fe013711f869a955a055eb20",
+  "package_digest": "sha256:0f381bb83c090f31bc6b45adc07e1022b1d14a1863b68f4769e3f24117851de4",
+  "plan_blob": "cb17bfcef6d20e13d4e95fc8231259103d6b1483",
+  "plan_commit": "0de5a86487db49064a5016826241175cde134dfe"
  },
  "transitions": [
   {
@@ -2818,6 +2841,61 @@
    },
    "to_built_from_commit": "aa62466e46c1c8da29a27a440a007d52bf40470e",
    "to_plan_commit": "cc63c66642f53589625cbf48232a12c695ce5d56"
+  },
+  {
+   "from_built_from_commit": "aa62466e46c1c8da29a27a440a007d52bf40470e",
+   "from_plan_commit": "cc63c66642f53589625cbf48232a12c695ce5d56",
+   "space": {
+    "build_inputs_changed": [],
+    "differences": [
+     {
+      "kind": "tracked",
+      "leaves_changed": [
+       {
+        "leaf": "repo.n_decisions",
+        "new": 348,
+        "old": 347
+       }
+      ],
+      "new_sha256": "50a2ed6ec269ce4d91abca486b689740216a02f943f0b9f914bcacd4c70a9dcd",
+      "new_source_sha256": "50a2ed6ec269ce4d91abca486b689740216a02f943f0b9f914bcacd4c70a9dcd",
+      "old_sha256": "3cf9dabf433e8042883c8402a0ecaa761cd7fafd86e387d86689d0d9749c1495",
+      "old_source_sha256": "3cf9dabf433e8042883c8402a0ecaa761cd7fafd86e387d86689d0d9749c1495",
+      "path": "data/stats.json",
+      "source": "space/public/data/stats.json"
+     }
+    ],
+    "unchanged_tracked_paths_not_the_blob_at_the_new_commit": [],
+    "unexplained": []
+   },
+   "targets": {
+    "dataset": {
+     "added": [],
+     "changed": [],
+     "removed": [],
+     "unchanged": 27
+    },
+    "model": {
+     "added": [],
+     "changed": [],
+     "removed": [],
+     "unchanged": 3
+    },
+    "space": {
+     "added": [],
+     "changed": [
+      {
+       "new_sha256": "50a2ed6ec269ce4d91abca486b689740216a02f943f0b9f914bcacd4c70a9dcd",
+       "old_sha256": "3cf9dabf433e8042883c8402a0ecaa761cd7fafd86e387d86689d0d9749c1495",
+       "path": "data/stats.json"
+      }
+     ],
+     "removed": [],
+     "unchanged": 8
+    }
+   },
+   "to_built_from_commit": "67fcd37d53366af0fe013711f869a955a055eb20",
+   "to_plan_commit": "0de5a86487db49064a5016826241175cde134dfe"
   }
  ],
  "unexplained_space_differences": []

@@ -152,10 +152,10 @@
    "sha256": "d284e2b0758d15c25f9d1ec48c40423297983ea2a2d3c2599ce0267aa2452947"
   },
   {
-   "bytes": 24444,
+   "bytes": 24825,
    "file": "docs/observations/held-run-owner-packet/packet.json",
    "role": "the held-run owner packet",
-   "sha256": "1feffa51af8a9b8e42d8be96923e8a19070ca250031a3870de58c386b30cba63"
+   "sha256": "732d4731ac7750b34530982903ae18bbc5e250abc0654efe52ac5e68e2565eec"
   },
   {
    "bytes": 1618,
@@ -164,16 +164,16 @@
    "sha256": "6e8d8fa6d1f5399f4c37bdb976067aa7b2441f63a09709b62ac0d2dc9690e0d1"
   },
   {
-   "bytes": 14340,
+   "bytes": 14721,
    "file": "docs/observations/held-run-owner-packet/history-rehearsal.json",
    "role": "the in-history rehearsal of the held-run dispositions",
-   "sha256": "b4841e8925008403b647010f78e7426bd2355064b091ae191c49db8945006a61"
+   "sha256": "a3162e76dd58528ace643c94baff7cd9a4215672a188d1c3044774e43e699cf4"
   },
   {
-   "bytes": 14650,
+   "bytes": 14777,
    "file": "docs/CI-HELD-RUN-OWNER-PACKET.md",
    "role": "the rendering of the held-run owner packet",
-   "sha256": "201d35635cbc8979fa2f961627ec022d941e0567a959e4cf190b8228a7dc1fbc"
+   "sha256": "43d08948067fe9e98f1089fe9f307d3c6faabf4beac1fa7827cc1bc347b6cda2"
   },
   {
    "bytes": 17377,
@@ -212,16 +212,16 @@
    "sha256": "9ccaedd360f3e40f3462c8272a65ae8c102a0c16555987013bce4109b3c568ea"
   },
   {
-   "bytes": 89585,
+   "bytes": 92005,
    "file": "docs/HF-PLAN-CONTINUITY.json",
    "role": "the continuity record over committed publish plans",
-   "sha256": "ee310282e6dc68cd5565c5037a454fcb5288591d2ac457f9ac46c87356616185"
+   "sha256": "104cbb6bbe56a9cd418c0dfdd6ab849624f22f1d1f4acede0b5777cc99cac845"
   },
   {
-   "bytes": 8085,
+   "bytes": 8149,
    "file": "docs/HF-PLAN-CONTINUITY.md",
    "role": "the rendering of Hub publish-plan continuity",
-   "sha256": "64062649ada444d41b3783a38d46867c1d6d2967bdceb4df12a493d38f55003d"
+   "sha256": "7faf1144ef5f9854e867abed06d6de88e881a406f2fb0acce6ce014b727b6d7f"
   },
   {
    "bytes": 10769,

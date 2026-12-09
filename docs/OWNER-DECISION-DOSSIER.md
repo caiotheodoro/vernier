@@ -488,18 +488,18 @@ Reversal:
 | `docs/WAIVER-OWNER-D149-D211.json` | `c26528942bb8a611fcf5358cc684959a226b7d5da94039e14d53524405e52428` | 59203 | the waiver-rule owner package |
 | `docs/WAIVER-OWNER-D149-D211.md` | `a74d0c3f95c5318dfd2e73b8d57c0c7ef3c9d21e6cff97e40157bae65c7490c0` | 24772 | the rendering of the waiver-rule owner package |
 | `docs/HISTORY-WAIVER-FOLLOWUP.json` | `d284e2b0758d15c25f9d1ec48c40423297983ea2a2d3c2599ce0267aa2452947` | 20730 | the committed post-delete waiver rehearsal record |
-| `docs/observations/held-run-owner-packet/packet.json` | `1feffa51af8a9b8e42d8be96923e8a19070ca250031a3870de58c386b30cba63` | 24444 | the held-run owner packet |
+| `docs/observations/held-run-owner-packet/packet.json` | `732d4731ac7750b34530982903ae18bbc5e250abc0654efe52ac5e68e2565eec` | 24825 | the held-run owner packet |
 | `docs/observations/held-run-owner-packet/artifact-receipt.json` | `6e8d8fa6d1f5399f4c37bdb976067aa7b2441f63a09709b62ac0d2dc9690e0d1` | 1618 | the dated artifact receipt binding held bytes to GitHub |
-| `docs/observations/held-run-owner-packet/history-rehearsal.json` | `b4841e8925008403b647010f78e7426bd2355064b091ae191c49db8945006a61` | 14340 | the in-history rehearsal of the held-run dispositions |
-| `docs/CI-HELD-RUN-OWNER-PACKET.md` | `201d35635cbc8979fa2f961627ec022d941e0567a959e4cf190b8228a7dc1fbc` | 14650 | the rendering of the held-run owner packet |
+| `docs/observations/held-run-owner-packet/history-rehearsal.json` | `a3162e76dd58528ace643c94baff7cd9a4215672a188d1c3044774e43e699cf4` | 14721 | the in-history rehearsal of the held-run dispositions |
+| `docs/CI-HELD-RUN-OWNER-PACKET.md` | `43d08948067fe9e98f1089fe9f307d3c6faabf4beac1fa7827cc1bc347b6cda2` | 14777 | the rendering of the held-run owner packet |
 | `docs/PAPER-PERSON-READ-OWNER-PACKET.json` | `736087761858b18c9f4f758319763bfdde5dcaf14a2d2a0d4ff0bf9a6a20471d` | 17377 | the executable packet for the paper read by a person |
 | `docs/PAPER-PERSON-READ-OWNER-PACKET.md` | `c3ebd8c373f07d2033ca90bc6e06d1755e87c01ae3257d26fe802e2a4976e27a` | 11478 | the rendering of the paper person-read packet |
 | `docs/PRIVACY-COMPARISON-PATH.json` | `3000a6a3fb04cd66e35da5f511153f29b4edad7280b9fafc27ecdacff940403b` | 12439 | the synthetic private-comparison transport rehearsal |
 | `docs/PRIVACY-COMPARISON-PATH.md` | `70334004f7052079bbebec22314cbf5db4dca39fc929f7a0d4d354cb1f668fd1` | 10681 | the rendering of the privacy-comparison path |
 | `docs/HF-PUBLISH-PLAN.json` | `8702a69d459a01ca5f79dd0f941c60c1f6c703d5d00b06c202b1aa93a7960019` | 18955 | the committed Hub publish plan |
 | `docs/HF-PUBLISH-PLAN.md` | `9ccaedd360f3e40f3462c8272a65ae8c102a0c16555987013bce4109b3c568ea` | 11060 | the rendering of the Hub publish plan |
-| `docs/HF-PLAN-CONTINUITY.json` | `ee310282e6dc68cd5565c5037a454fcb5288591d2ac457f9ac46c87356616185` | 89585 | the continuity record over committed publish plans |
-| `docs/HF-PLAN-CONTINUITY.md` | `64062649ada444d41b3783a38d46867c1d6d2967bdceb4df12a493d38f55003d` | 8085 | the rendering of Hub publish-plan continuity |
+| `docs/HF-PLAN-CONTINUITY.json` | `104cbb6bbe56a9cd418c0dfdd6ab849624f22f1d1f4acede0b5777cc99cac845` | 92005 | the continuity record over committed publish plans |
+| `docs/HF-PLAN-CONTINUITY.md` | `7faf1144ef5f9854e867abed06d6de88e881a406f2fb0acce6ce014b727b6d7f` | 8149 | the rendering of Hub publish-plan continuity |
 | `docs/HF-PUBLISH-RUNBOOK.md` | `44c69d8f30cc2d977976fffd4f7c9dfd39504a2d778e4244261ec5750d55b877` | 10769 | the owner's Hub upload and rollback runbook |
 | `docs/HISTORY-WAIVER-CLEANUP.json` | `3bc134c47810799754d477817adf6513df835774372bae213c2cbcc8e0fa79f3` | 13258 | the waiver cleanup evidence and deletion rehearsal |
 | `docs/HISTORY-WAIVER-CLEANUP.md` | `9b9d82c750b61c2632372c0882ce2fd0017ccec2865faba8e762480e10766efe` | 11805 | the waiver branch deletion runbook |
