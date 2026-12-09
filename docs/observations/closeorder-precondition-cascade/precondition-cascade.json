@@ -3,7 +3,7 @@
   "generated_by": "python3 scripts/closeorder_rehearsal_precondition_cascade.py --write",
   "purpose": "encode the close-order rehearsal cascade, its strict validation precondition, input freshness and exact blockers; do not execute the rehearsals while exact validation is red or unproven",
   "validation_evidence": {
-    "source": "docs/observations/closeorder-precondition-cascade/w27-verifier.md",
+    "source": "docs/observations/w27-verifier-integration-audit/reports/vernier-verifier.md",
     "source_sha256": "ac005b5a236b79f006f61f80d6bfeb5ded3ced05856655d9a29c381ae76137e8",
     "copy_provenance": {
       "authoritative_lane_input": "/home/ubuntu/repos/hillclimb-notes/w27-reports/vernier-verifier.md",
@@ -240,8 +240,6 @@
             "report_fingerprint_recorded": true
           },
           "packet_gate_findings": [
-            "docs/observations/held-run-owner-packet/packet.json is not what the committed files give now: regenerate it with `python3 scripts/ci_held_owner_packet.py --write`",
-            "docs/CI-HELD-RUN-OWNER-PACKET.md is not what the committed files give now: regenerate it with `python3 scripts/ci_held_owner_packet.py --write`",
             "docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here (gate/tolerance program input(s): changed scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`"
           ],
           "meaning": "stale fingerprinted input is the retake trigger; the readiness package's two-commit procedure is the only execution path"
@@ -549,10 +547,7 @@
       },
       "heldrun": {
         "path": "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json",
-        "check_problems": [
-          "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json is not what the committed procedure inputs give now: regenerate it with `python3 scripts/heldrun_rehearsal_execution_readiness.py --write`",
-          "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.md is not what the committed procedure inputs give now: regenerate it with `python3 scripts/heldrun_rehearsal_execution_readiness.py --write`"
-        ]
+        "check_problems": []
       }
     }
   },
@@ -665,8 +660,6 @@
         "id": "held-run-history-rehearsal",
         "command": "python3 scripts/ci_held_owner_packet.py --rehearse-in-history",
         "specific_stale_inputs": [
-          "docs/observations/held-run-owner-packet/packet.json is not what the committed files give now: regenerate it with `python3 scripts/ci_held_owner_packet.py --write`",
-          "docs/CI-HELD-RUN-OWNER-PACKET.md is not what the committed files give now: regenerate it with `python3 scripts/ci_held_owner_packet.py --write`",
           "docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here (gate/tolerance program input(s): changed scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`"
         ]
       }
@@ -728,7 +721,7 @@
   "negative_evidence_note": "the completed red validation remains red evidence; stale successful rehearsals remain evidence only of the commits they name; failed and interrupted rehearsals are not rewritten or laundered",
   "evaluated_input_digests": [
     {
-      "path": "docs/observations/closeorder-precondition-cascade/w27-verifier.md",
+      "path": "docs/observations/w27-verifier-integration-audit/reports/vernier-verifier.md",
       "sha256": "ac005b5a236b79f006f61f80d6bfeb5ded3ced05856655d9a29c381ae76137e8"
     },
     {
@@ -737,7 +730,7 @@
     },
     {
       "path": "docs/HANDOFF.md",
-      "sha256": "9ba34d55f0129723523337ec983549d41f3554acb42cbf43e268db7ced90c4c3"
+      "sha256": "3d7c4dbc966921a0b152df8c95600f1c4acacde7db9d3448d9b4130c5dd25f54"
     },
     {
       "path": "docs/HISTORY-WAIVER-CLEANUP.json",
@@ -757,11 +750,11 @@
     },
     {
       "path": "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json",
-      "sha256": "2c9187132c7b3214b301d598582718430b7ee1826a08a9dc4a8aad945da5dec8"
+      "sha256": "791bb3e8871e48126ada07b0ebf40bcf1161f9b754c5306d5b5486c53ef281a0"
     },
     {
       "path": "docs/POSTDELETE-EXECUTION-READINESS.json",
-      "sha256": "371cf00703e98b5522118e3e6fcdb4bdbf9c2ff930481ff0511255fb058374b9"
+      "sha256": "b84f17cada98d18c635345e54488562dbb4d63a03b8e68b802e43167f6438e34"
     },
     {
       "path": "docs/PRIVACY-CI.md",
@@ -779,7 +772,7 @@
   "generator_input_digests": [
     {
       "path": "scripts/closeorder_rehearsal_precondition_cascade.py",
-      "sha256": "da0c7c042804565ad9f4076356f088317539ac499f98336b14c93ff4eb5ef6dd"
+      "sha256": "d196d27ab3c38f1c904bfae85d35065652ac2a0da6b2f436d4cdfb1497f88a84"
     },
     {
       "path": "scripts/ci_held_owner_packet.py",
@@ -827,7 +820,7 @@
     },
     {
       "path": "scripts/snapshot_claims.py",
-      "sha256": "9251dac9773fcd45b4e85b0ba438741198ff4cd1e3d6312c6437a0ea4e4db04e"
+      "sha256": "8acc0c0779b66dfb0a7c81249bd6f451be2274209c06a8851109d6b957747af0"
     },
     {
       "path": "scripts/validation_log.py",

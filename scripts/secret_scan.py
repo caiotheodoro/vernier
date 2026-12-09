@@ -63,6 +63,16 @@ ALLOWLIST: dict[tuple[str, str, str], str] = {
         "token generated inside the test, not a credential; the archive object path is content-addressed, "
         "so this waiver covers those bytes only"
     ),
+    (
+        "credential-assignment",
+        "docs/archive/objects/2db1be1e8116149afab182f95854b2f27f13776ea4434adc05455d9bce639953.zip!validate.log",
+        "9e8a87bb9b62",
+    ): (
+        "archived hosted validation log of run 47625766055 (one-member validate.log zip): the value is the "
+        "random token scripts/privacy_comparison_path.py builds as 'synthetic' + secrets.token_hex(8) inside "
+        "its rehearsal, printed six times by pytest as a local of a failing test, not a credential; the archive "
+        "object path is content-addressed, so this waiver covers those bytes only (D347)"
+    ),
 }
 
 

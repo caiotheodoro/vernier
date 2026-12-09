@@ -6,7 +6,7 @@ This packet is procedural admission machinery. It runs no validation and none of
 
 ## Validation stop rule
 
-The committed wave-27 verifier copy (`docs/observations/closeorder-precondition-cascade/w27-verifier.md`, SHA-256 `ac005b5a236b79f006f61f80d6bfeb5ded3ced05856655d9a29c381ae76137e8`) is about `54411056f3d97a80a4700c48d12c40d547fd1dc1`. Its classification is **completed red (rc=2). Not interrupted, not green.**
+The committed wave-27 verifier copy (`docs/observations/w27-verifier-integration-audit/reports/vernier-verifier.md`, SHA-256 `ac005b5a236b79f006f61f80d6bfeb5ded3ced05856655d9a29c381ae76137e8`) is about `54411056f3d97a80a4700c48d12c40d547fd1dc1`. Its classification is **completed red (rc=2). Not interrupted, not green.**
 
 - **B1 — exact-head validation is completed red, locally (twice, independently) and hosted.** 11 tests fail in `make validate`; run `48188975746` is failure. No green exact-head validation exists.
 - **B2 — close remains stopped on unrun rehearsals and an unledgered tail.** `make waiver-followup-rehearse`, `make waiver-runbook-rehearse` and `ci_held_owner_packet.py --rehearse-in-history` were not run; the six red runs on this branch are not in the red ledger or archive; wave 27 is not yet closed in `docs/archive/`; `paper-stamp` retake is due.
@@ -40,8 +40,6 @@ The red validation files mechanically extracted from the report are `tests/test_
 - `make waiver-runbook-rehearse` at close-chain position 6: input current: **true**.
 - `python3 scripts/ci_held_owner_packet.py --rehearse-in-history` at close-chain position 8: input current: **false**.
   - program changed: `scripts/evidence_archive.py`
-  - docs/observations/held-run-owner-packet/packet.json is not what the committed files give now: regenerate it with `python3 scripts/ci_held_owner_packet.py --write`
-  - docs/CI-HELD-RUN-OWNER-PACKET.md is not what the committed files give now: regenerate it with `python3 scripts/ci_held_owner_packet.py --write`
   - docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here (gate/tolerance program input(s): changed scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`
 
 Direct pre-rehearsal inputs from the waiver chain:

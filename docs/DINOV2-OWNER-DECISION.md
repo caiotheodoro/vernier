@@ -202,10 +202,9 @@ Were the comparison kept and the lower factor raised to the spread measured, the
 
 On a scratch copy of docs/observations/, docs/CI-RUNS.json and scripts/check_dinov2_reextraction.py; the held run(s) moved to docs/observations/ci-runs/ and docs/observations/ci-runs-held/ removed, which is the step D164 leaves to the owner. The copy has no git history, so the gate does not check artifact digests against their commits there; the committed tree's gate does. Runs moved: 46605091535.
 
-The unchanged gate refuses there, with 2 finding(s):
+The unchanged gate refuses there, with 1 finding(s):
 
 - FEATURE_ABS_TOL: the 4 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry
-- docs/observations/closeorder-precondition-cascade/w27-verifier.md, docs/observations/w27-verifier-integration-audit/reports/vernier-verifier.md are the same bytes: an observation is committed once, where its kind is filed
 
 | option | refuses after the step |
 |---|---|

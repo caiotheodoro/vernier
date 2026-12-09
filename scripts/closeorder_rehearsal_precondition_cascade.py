@@ -40,7 +40,9 @@ import waiver_rehearsal_chain as waiver_chain  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = Path("docs/observations/closeorder-precondition-cascade")
-VERIFIER_REPORT = OUT_DIR / "w27-verifier.md"
+# One committed copy of the wave-27 verifier report (check-ci-observations: an observation is
+# committed once): the hostile wave-27 audit files it; this packet reads the same bytes.
+VERIFIER_REPORT = Path("docs/observations/w27-verifier-integration-audit/reports/vernier-verifier.md")
 JSON_PATH = OUT_DIR / "precondition-cascade.json"
 MD_PATH = OUT_DIR / "precondition-cascade.md"
 SCHEMA = "vernier.closeorder-rehearsal-precondition-cascade/1"
