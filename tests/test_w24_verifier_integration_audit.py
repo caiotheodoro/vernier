@@ -83,14 +83,13 @@ def test_archive_completeness_and_close_order_semantics_remain_hostilely_separat
     assert accretion["archive_check_passed_in_verifier_input"] is True
     assert accretion["wave24_verifier_report_object_bytes_present"] is True
     assert accretion["wave24_integration_report_object_bytes_present"] is True
-    # Follows the handoff's generated archive-status block: a worker tree with no merge past
-    # the newest archived wave carries no warning, an integration tree carries it.
-    handoff_warns = "**The archive predates an integration:**" in (_REPO / "docs/HANDOFF.md").read_text()
-    assert accretion["handoff_archive_predates_integration_visible"] is handoff_warns
-    if handoff_warns:
-        assert "archive predates this integration" in accretion["classification"]
-    else:
-        assert "record completeness only" in accretion["classification"]
+    # Pin the integrated-tree state rather than merely agreeing with either state: on this
+    # tree the handoff's generated archive-status block carries the warning, and a future
+    # tree whose archive catches up must make that change explicitly rather than slipping
+    # past this pin.
+    assert "**The archive predates an integration:**" in (_REPO / "docs/HANDOFF.md").read_text()
+    assert accretion["handoff_archive_predates_integration_visible"] is True
+    assert "archive predates this integration" in accretion["classification"]
     assert "not be read as evidence completeness" in accretion["classification"]
     assert "green validation" in accretion["classification"]
 
