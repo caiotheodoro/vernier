@@ -6225,6 +6225,27 @@
     },
     {
       "archived": {
+        "at_commit": "3a35a6036c8fc0a46ebd96073bc608acee758aa7",
+        "utc": "2026-12-09T14:18:09Z"
+      },
+      "bytes": 8593,
+      "describes": {
+        "branch": "hillclimb/w28-integrated-vernier",
+        "commit": "eef0033492e33e79c6281b45766bf20d90d93b48"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/56560e4884066480dec8eea40fb34f871cccd477de344503b6260a3614016873.md",
+      "role": "integration-report",
+      "sha256": "56560e4884066480dec8eea40fb34f871cccd477de344503b6260a3614016873",
+      "source": {
+        "file_name": "w28-vernier-integration-report.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 28 integration report",
+      "wave": 28
+    },
+    {
+      "archived": {
         "at_commit": "fdcdbc8366c04e8bf7588632831a3e9494dc8b32",
         "utc": "2026-12-01T10:44:00Z"
       },
