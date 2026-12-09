@@ -1,0 +1,5 @@
+hf-plan-drift: plan built from 60caae8f179a; HEAD is 4 commit(s) past it
+hf-plan-drift: Space `data/stats.json`: `space/public/data/stats.json` no longer has the plan's bytes; leaves: `repo.n_decisions` 338 → 339, `repo.n_tests` 3119 → 3127
+hf-plan-drift: build inputs: unchanged since the plan's commit, so `make space` gives the bundle the plan names
+hf-plan-drift: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 10ed6f42efca; the file has changed since: run `make availability` on the committed tree and commit the snapshot
+hf-plan-drift: a retake would change the Space part of the plan: run `make space-stats`, `make space`, then `make hf-plan` on the pushed commit; until then `make validate` refuses, and CI's `space` job does once a staged Space file has other bytes

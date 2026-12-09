@@ -134,7 +134,7 @@
     },
     {
       "path": "scripts/snapshot_claims.py",
-      "sha256": "f7bd1cdce67da40ceaeb965dbd7498215c16b016102d09afb957b41a38329233"
+      "sha256": "133e95ec3d77062ed83b1903127b793fbc425df4767c4b1dfa8060a0364aaeca"
     },
     {
       "path": "scripts/history_waiver_owner.py",

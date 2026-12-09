@@ -1,0 +1,53 @@
+F.....................................F..................sFF............ [ 83%]
+..............                                                           [100%]
+=================================== FAILURES ===================================
+____________________________ test_repository_passes ____________________________
+
+    def test_repository_passes() -> None:
+>       assert crm.run() == []
+E       AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+E         
+E         Left contains one more item: 'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 10ed6f42efca; the file has changed since: run `make availability` on the committed tree and commit the snapshot'
+E         Use -v to get more diff
+
+tests/test_check_release_metadata.py:63: AssertionError
+________________ test_offline_gate_passes_on_the_committed_tree ________________
+
+    def test_offline_gate_passes_on_the_committed_tree() -> None:
+>       assert hf_publish.check() == []
+E       AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+E         
+E         Left contains one more item: 'docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 60caae8f179a; `space/public/data/stats.json` has changed since: run `make space` and `make hf-plan` on the committed tree and commit the plan'
+E         Use -v to get more diff
+
+tests/test_hf_publish.py:223: AssertionError
+_______________ test_the_committed_snapshots_describe_this_tree ________________
+
+    def test_the_committed_snapshots_describe_this_tree() -> None:
+>       assert sf.availability_errors() == []
+E       AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+E         
+E         Left contains one more item: 'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 10ed6f42efca; the file has changed since: run `make availability` on the committed tree and commit the snapshot'
+E         Use -v to get more diff
+
+tests/test_snapshot_freshness.py:113: AssertionError
+____ test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages _____
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-1155/test_the_committed_plan_staged0')
+
+    def test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages(tmp_path: Path) -> None:
+        trees = {"dataset": hf_publish.stage_dataset(tmp_path / "ds"), "model": hf_publish.stage_model(tmp_path / "m")}
+        staged = {n: {p: e["sha256"] for p, e in hf_publish.manifest(t).items()} for n, t in trees.items()}
+>       assert sf.plan_errors(_ROOT, None, staged) == []
+E       AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+E         
+E         Left contains one more item: 'docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 60caae8f179a; `space/public/data/stats.json` has changed since: run `make space` and `make hf-plan` on the committed tree and commit the plan'
+E         Use -v to get more diff
+
+tests/test_snapshot_freshness.py:121: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_check_release_metadata.py::test_repository_passes - Asserti...
+FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree
+FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree
+FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages
+4 failed, 81 passed, 1 skipped in 58.48s

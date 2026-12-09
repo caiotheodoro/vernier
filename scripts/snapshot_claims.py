@@ -114,6 +114,10 @@ NOT_HELD = {
     # not fresh readings of the snapshots they mention.
     "docs/observations/w26-verifier-integration-audit/reports/vernier-integration.md": "byte-preserved noncanonical copy of the outside wave-26 integration report: it names snapshot files in dated close-order prose and states no new current observation; pinned byte-for-byte by scripts/w26_verifier_integration_audit.py",
     "docs/observations/w26-verifier-integration-audit/reports/vernier-verifier.md": "byte-preserved noncanonical copy of the outside wave-26 verifier report: it names snapshot files while classifying dated evidence and states no new current observation; pinned byte-for-byte by scripts/w26_verifier_integration_audit.py",
+    # Wave 27 hostile-audit preservation: the outside reports are immutable dated evidence copies,
+    # not fresh readings of the snapshots they mention.
+    "docs/observations/w27-verifier-integration-audit/reports/vernier-integration.md": "byte-preserved noncanonical copy of the outside wave-27 integration report: it names snapshot files in dated close-order prose and states no new current observation; pinned byte-for-byte by scripts/w27_verifier_integration_audit.py",
+    "docs/observations/w27-verifier-integration-audit/reports/vernier-verifier.md": "byte-preserved noncanonical copy of the outside wave-27 verifier report: it names snapshot files while classifying dated evidence and states no new current observation; pinned byte-for-byte by scripts/w27_verifier_integration_audit.py",
 }
 # Rule C's one class (D151): why an archived object is not held to the snapshots it names.
 ARCHIVED_OBJECT = (
