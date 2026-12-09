@@ -312,6 +312,7 @@ HOSTED_VALIDATION_LOG = "hosted-validation-log-artifact"
 VALIDATION_LOG_ARTIFACT_PREFIX = "validation-log-"
 VALIDATION_LOG_MEMBER = "validate.log"
 VALIDATE_STEP_NAME = "make validate (self-attributing validation log)"
+CASCADE_REJECTIONS = "validation_log_cascade_rejections"
 # Rule 14: the unprovenanced validation logs already archived when the rule was adopted.
 # Adding a digest here is a deliberate dated decision, never a convenience bypass in add-cited.
 LEGACY_UNPROVENANCED_VALIDATION_LOGS = frozenset(
@@ -404,6 +405,8 @@ def _write_manifest(root: Path, manifest: dict[str, Any]) -> None:
         manifest["settlements"] = sorted(manifest["settlements"], key=_settlement_key)
     if "not_held" in manifest:
         manifest["not_held"] = sorted(manifest["not_held"], key=_not_held_key)
+    if CASCADE_REJECTIONS in manifest:
+        manifest[CASCADE_REJECTIONS] = sorted(manifest[CASCADE_REJECTIONS], key=lambda row: (int((row.get("run") or {}).get("id") or 0), int((row.get("artifact") or {}).get("id") or 0)))
     (root / MANIFEST).parent.mkdir(parents=True, exist_ok=True)
     (root / MANIFEST).write_text(_dump(manifest))
     (root / INDEX).write_text(render(root, manifest))
@@ -882,6 +885,236 @@ def hosted_validation_log_errors(root: Path, manifest: dict[str, Any]) -> tuple[
                 }
             )
     return findings, held
+
+
+def _cascade_rejection_key(row: dict[str, Any]) -> tuple[str, str]:
+    return (str((row.get("run") or {}).get("id")), str((row.get("artifact") or {}).get("id")))
+
+
+def _cascade_rejections(manifest: dict[str, Any]) -> dict[tuple[str, str], dict[str, Any]]:
+    rows = manifest.get(CASCADE_REJECTIONS) or []
+    return {_cascade_rejection_key(row): row for row in rows if isinstance(row, dict)}
+
+
+def record_validation_log_cascade_rejection(root: Path, row: dict[str, Any], refusal: str, *, now: str | None = None) -> dict[str, Any]:
+    """Record that the served validation-log artifact of one run failed rule 15.
+
+    This is negative cascade evidence, not validation evidence and not an archived log. It exists
+    so a malformed artifact does not become either an endless duplicate work item or a silent
+    hole. The artifact zip is not stored under the rule-15 kind, because it is precisely not an
+    acceptable validation-log artifact.
+    """
+    artifact = row.get("listed_artifact") or {}
+    if row.get("state") != "artifact-listed-not-archived" or not artifact.get("id"):
+        raise SystemExit("evidence-archive: a cascade rejection needs a run observation row whose exact validation-log artifact is listed and not archived")
+    marker = "the artifact GitHub served is not acceptable under rule 15"
+    if marker not in refusal:
+        raise SystemExit("evidence-archive: only a structural rule-15 refusal of the served artifact is a cascade rejection; a network or ordering failure remains pending")
+    first_failure = refusal.split("first failure: ", 1)[1] if "first failure: " in refusal else refusal
+    if first_failure.endswith(")"):
+        first_failure = first_failure[:-1]
+    head_proc = _git(root, "rev-parse", "HEAD")
+    if head_proc.returncode != 0:
+        raise SystemExit("evidence-archive: cannot record a cascade rejection without a git head")
+    manifest = load_manifest(root)
+    entry = {
+        "run": {"id": int(row["run"]), "head_sha": row.get("head_sha"), "head_branch": row.get("head_branch")},
+        "artifact": {"id": int(artifact["id"]), "name": artifact.get("name"), "digest": artifact.get("digest")},
+        "first_failure": first_failure,
+        "meaning": "the served artifact was rejected under rule 15; it is not validation evidence",
+        "recorded": {"at_commit": head_proc.stdout.decode().strip(), "utc": now or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")},
+    }
+    rows = [existing for existing in manifest.get(CASCADE_REJECTIONS) or [] if _cascade_rejection_key(existing) != _cascade_rejection_key(entry)]
+    rows.append(entry)
+    manifest[CASCADE_REJECTIONS] = rows
+    _write_manifest(root, manifest)
+    return entry
+
+
+def validation_log_cascade_rejection_errors(root: Path, manifest: dict[str, Any], *, head: str | None) -> list[str]:
+    """Rejections cannot hide a missing valid artifact or attach to an artifact GitHub did not list."""
+    findings: list[str] = []
+    rows = manifest.get(CASCADE_REJECTIONS) or []
+    if not isinstance(rows, list):
+        return [f"{MANIFEST}: {CASCADE_REJECTIONS} is not a list"]
+    observations = _observations(root, manifest)
+    held = {str((e.get("run") or {}).get("id")) for e in manifest["objects"] if e.get("kind") == HOSTED_VALIDATION_LOG}
+    seen: set[tuple[str, str]] = set()
+    for index, row in enumerate(rows):
+        name = f"{CASCADE_REJECTIONS}[{index}]"
+        if set(row) != {"run", "artifact", "first_failure", "meaning", "recorded"}:
+            findings.append(f"{name}: fields are run, artifact, first_failure, meaning and recorded, and no other")
+            continue
+        key = _cascade_rejection_key(row)
+        if key in seen:
+            findings.append(f"{name}: duplicate run/artifact rejection")
+        seen.add(key)
+        run = row.get("run") or {}
+        artifact = row.get("artifact") or {}
+        recorded = row.get("recorded") or {}
+        if set(run) != {"id", "head_sha", "head_branch"} or set(artifact) != {"id", "name", "digest"} or set(recorded) != {"at_commit", "utc"}:
+            findings.append(f"{name}: run, artifact and recorded blocks have fixed fields")
+            continue
+        run_id = str(run.get("id"))
+        if row.get("meaning") != "the served artifact was rejected under rule 15; it is not validation evidence":
+            findings.append(f"{name}: the fixed meaning sentence changed")
+        if not isinstance(row.get("first_failure"), str) or not row["first_failure"]:
+            findings.append(f"{name}: first_failure is empty")
+        try:
+            datetime.strptime(str(recorded.get("utc")), "%Y-%m-%dT%H:%M:%SZ")
+        except ValueError:
+            findings.append(f"{name}: recorded UTC is not in YYYY-MM-DDTHH:MM:SSZ form")
+        if head is not None and (not _FULL_COMMIT.fullmatch(str(recorded.get("at_commit"))) or not _is_commit(root, str(recorded.get("at_commit"))) or not _is_ancestor(root, str(recorded.get("at_commit")), head)):
+            findings.append(f"{name}: HEAD does not descend from the commit the rejection was recorded at")
+        held_pair = observations.get(run_id)
+        if held_pair is None:
+            findings.append(f"{name}: no archived run observation of run {run_id}; an explicit run cannot be rejected from thin air")
+            continue
+        body = held_pair[1]
+        observed_run = body.get("run") or {}
+        expected = f"{VALIDATION_LOG_ARTIFACT_PREFIX}{observed_run.get('head_sha')}"
+        exact = [a for a in body.get("artifacts") or [] if a.get("name") == expected]
+        if len(exact) != 1:
+            findings.append(f"{name}: the archived observation of run {run_id} does not list exactly one validation-log artifact of its head")
+            continue
+        listed = exact[0]
+        if observed_run.get("head_sha") != run.get("head_sha") or observed_run.get("head_branch") != run.get("head_branch"):
+            findings.append(f"{name}: run head or branch is not the archived observation's")
+        if artifact.get("id") != listed.get("id") or artifact.get("name") != listed.get("name") or artifact.get("digest") != listed.get("digest"):
+            findings.append(f"{name}: artifact id, name or digest is not the archived observation's")
+        if run_id in held:
+            findings.append(f"{name}: run {run_id} also has an accepted rule-15 artifact; it cannot be both accepted and rejected")
+    return findings
+
+
+def validation_log_cascade_plan(root: Path, manifest: dict[str, Any], extra_run_ids: list[int] | tuple[int, ...] = ()) -> list[dict[str, Any]]:
+    """Which hosted validation-log artifacts the archive holds, lacks, or cannot infer.
+
+    The plan is derived only from already archived run observations plus explicitly supplied run
+    ids. A run observation is never rewritten to close a gap: when its artifact listing names
+    `validation-log-<head>` and no rule-15 zip of that run is archived, the state is
+    `artifact-listed-not-archived`. That row is the repeatable cascade's work item. Older runs
+    whose artifact listing has no validation-log artifact are historical absence, not a defect
+    the cascade can repair by invention.
+    """
+    observations = _observations(root, manifest)
+    held = {str((e.get("run") or {}).get("id")): e for e in manifest["objects"] if e.get("kind") == HOSTED_VALIDATION_LOG}
+    rejections = _cascade_rejections(manifest)
+    rows: list[dict[str, Any]] = []
+    for run_id, (observation_entry, body) in sorted(observations.items(), key=lambda item: int(item[0])):
+        run = body.get("run") or {}
+        head = str(run.get("head_sha") or "")
+        artifacts = body.get("artifacts") or []
+        expected = f"{VALIDATION_LOG_ARTIFACT_PREFIX}{head}" if _FULL_COMMIT.fullmatch(head) else ""
+        exact = [a for a in artifacts if a.get("name") == expected] if expected else []
+        prefixed = [a for a in artifacts if str(a.get("name", "")).startswith(VALIDATION_LOG_ARTIFACT_PREFIX)]
+        row: dict[str, Any] = {
+            "run": int(run_id),
+            "head_sha": head,
+            "head_branch": run.get("head_branch"),
+            "run_conclusion": run.get("conclusion"),
+            "run_status": run.get("status"),
+            "run_observation": str(observation_entry.get("object")),
+            "expected_artifact": expected or None,
+            "listed_artifact": None,
+            "state": "no-validation-log-artifact-in-observation",
+            "object": None,
+        }
+        if run_id in held:
+            entry = held[run_id]
+            row.update(
+                {
+                    "state": "archived",
+                    "object": str(entry.get("object")),
+                    "listed_artifact": {"id": (entry.get("artifact") or {}).get("id"), "name": (entry.get("artifact") or {}).get("name"), "digest": (entry.get("artifact") or {}).get("digest")},
+                }
+            )
+        elif len(exact) == 1:
+            artifact = exact[0]
+            row.update(
+                {
+                    "state": "artifact-listed-not-archived",
+                    "listed_artifact": {"id": artifact.get("id"), "name": artifact.get("name"), "digest": artifact.get("digest")},
+                }
+            )
+            rejection = rejections.get((run_id, str(artifact.get("id"))))
+            if rejection is not None:
+                row["state"] = "artifact-rejected-not-validation-evidence"
+                row["first_failure"] = rejection.get("first_failure")
+        elif not expected:
+            row["state"] = "run-observation-has-no-full-head"
+        elif prefixed:
+            row["state"] = "validation-artifact-name-does-not-match-run-head"
+            artifact = prefixed[0]
+            row["listed_artifact"] = {"id": artifact.get("id"), "name": artifact.get("name"), "digest": artifact.get("digest")}
+        rows.append(row)
+
+    known = set(observations) | set(held)
+    for explicit_run_id in sorted(set(int(run) for run in extra_run_ids)):
+        if str(explicit_run_id) in known:
+            continue
+        rows.append(
+            {
+                "run": explicit_run_id,
+                "head_sha": None,
+                "head_branch": None,
+                "run_conclusion": None,
+                "run_status": None,
+                "run_observation": None,
+                "expected_artifact": None,
+                "listed_artifact": None,
+                "state": "explicit-run-not-yet-observed",
+                "object": None,
+            }
+        )
+    return rows
+
+
+def cascade_validation_logs(
+    root: Path,
+    *,
+    run_ids: list[int] | tuple[int, ...] = (),
+    dry_run: bool = False,
+    now: str | None = None,
+    get: Callable[..., tuple[int, Any]] | None = None,
+) -> dict[str, Any]:
+    """NETWORK, read-only: archive every validation-log artifact a committed run observation lists.
+
+    `observe_validation_log_artifact` remains the single writer and rule-15 gate. This cascade
+    only chooses work items, repeats safely, and reports what remains. An explicit run id is for
+    evidence whose run observation is not archived yet; the artifact itself is still read from
+    GitHub and held to the same served-bytes rule. Failures are returned, not hidden, and a
+    failure never deletes or edits an earlier object.
+    """
+    before = validation_log_cascade_plan(root, load_manifest(root), run_ids)
+    targets = [row for row in before if row["state"] in {"artifact-listed-not-archived", "explicit-run-not-yet-observed"}]
+    result: dict[str, Any] = {"planned": before, "targets": targets, "archived": [], "rejected": [], "failed": [], "remaining": [], "dry_run": dry_run}
+    if dry_run:
+        result["remaining"] = targets
+        return result
+    for row in targets:
+        run_id = int(row["run"])
+        try:
+            rel = observe_validation_log_artifact(root, run_id, now=now, get=get)
+        except SystemExit as exc:
+            refusal = str(exc)
+            if row["state"] == "artifact-listed-not-archived" and "the artifact GitHub served is not acceptable under rule 15" in refusal:
+                try:
+                    rejection = record_validation_log_cascade_rejection(root, row, refusal, now=now)
+                except SystemExit as record_exc:
+                    result["failed"].append({"run": run_id, "refusal": refusal + "; cascade rejection was not recorded: " + str(record_exc)})
+                else:
+                    result["rejected"].append({"run": run_id, "first_failure": rejection["first_failure"]})
+            else:
+                result["failed"].append({"run": run_id, "refusal": refusal})
+        else:
+            result["archived"].append({"run": run_id, "object": rel})
+    after = validation_log_cascade_plan(root, load_manifest(root), run_ids)
+    result["remaining"] = [
+        row for row in after if row["state"] == "artifact-listed-not-archived" or (row["state"] == "explicit-run-not-yet-observed" and int(row["run"]) in set(run_ids))
+    ]
+    result["planned"] = after
+    return result
 
 
 def file_hosted_validation_log_artifact(root: Path, entry: dict[str, Any], data: bytes) -> str:
@@ -2122,6 +2355,28 @@ def render(root: Path, manifest: dict[str, Any]) -> str:
                 f"| {artifact['run']} | `{artifact['head'][:12]}` | `{artifact['artifact']}` | {artifact['rc']} | {artifact['conclusion']} "
                 f"| {_short(artifact['object'])} | {artifact['retrieved_utc']} |"
             )
+    cascade_rejections = manifest.get(CASCADE_REJECTIONS) or []
+    if cascade_rejections:
+        lines += [
+            "",
+            "## Validation-log artifacts rejected by the cascade",
+            "",
+            "These served artifacts failed rule 15 when the cascade read them. The zip is not archived",
+            "as a validation-log artifact and the row is not validation evidence: it is negative evidence",
+            "that GitHub's artifact could not carry the canonical log it promised. The artifact id, name",
+            "and digest are held to the archived run observation; the first failure is the cascade's.",
+            "",
+            "| Run | Head | Artifact | First failure | Recorded at commit | Recorded (UTC) |",
+            "|---|---|---|---|---|---|",
+        ]
+        for row in sorted(cascade_rejections, key=lambda item: int((item.get("run") or {}).get("id") or 0)):
+            run = row.get("run") or {}
+            artifact = row.get("artifact") or {}
+            recorded = row.get("recorded") or {}
+            lines.append(
+                f"| {run.get('id')} | `{str(run.get('head_sha'))[:12]}` | `{artifact.get('name')}` (`{artifact.get('digest')}`) "
+                f"| {row.get('first_failure')} | `{str(recorded.get('at_commit'))[:12]}` | {recorded.get('utc')} |"
+            )
     not_held = manifest.get("not_held") or []
     if not_held:
         by_report = {e["object"]: e for e in reports}
@@ -2400,6 +2655,9 @@ def check(root: Path) -> tuple[list[str], list[str]]:
     # 15. a hosted validation-log artifact is the zip GitHub served, with its v2 provenance.
     validation_artifact_findings, validation_artifacts = hosted_validation_log_errors(root, manifest)
     findings += validation_artifact_findings
+    # A structural refusal of a served validation-log artifact is negative cascade evidence;
+    # it can never masquerade as either an accepted artifact or an unrelated run.
+    findings += validation_log_cascade_rejection_errors(root, manifest, head=head)
     # 13. what is cited and not held is said in fixed words.
     findings += not_held_errors(root, manifest, head=head)
     # 11. the tree of an integration holds the closed record of every wave before it.
@@ -2451,6 +2709,12 @@ def main(argv: list[str] | None = None) -> int:
     observe.add_argument("--for", dest="for_object", help="file it under this report only (object path or digest prefix)")
     observe_vlog = commands.add_parser("observe-validation-log", help="NETWORK, read-only: archive the validation-log artifact zip of one finished run")
     observe_vlog.add_argument("run_id", type=int)
+    cascade_vlogs = commands.add_parser(
+        "cascade-validation-logs",
+        help="NETWORK, read-only: archive every validation-log artifact listed by archived run observations; repeatable",
+    )
+    cascade_vlogs.add_argument("--run", dest="run_ids", type=int, action="append", default=[], help="also cascade this explicit run id (repeatable), even before its run observation is archived")
+    cascade_vlogs.add_argument("--dry-run", action="store_true", help="print the work items and write nothing")
     wave = commands.add_parser("archive-wave", help="NETWORK, read-only: archive a wave's reports and observe every run the archive names and lacks; repeatable")
     wave.add_argument("--wave", type=int, required=True)
     wave.add_argument("--describes-branch", required=True)
@@ -2576,6 +2840,26 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "observe-validation-log":
         rel = observe_validation_log_artifact(root, args.run_id)
         print(f"evidence-archive: validation-log artifact of run {args.run_id} observed and archived as {rel}")
+        return 0
+    if args.command == "cascade-validation-logs":
+        result = cascade_validation_logs(root, run_ids=args.run_ids, dry_run=args.dry_run)
+        for row in result["targets"]:
+            artifact = row.get("listed_artifact") or {}
+            detail = f" artifact {artifact.get('id')} `{artifact.get('name')}`" if artifact else ""
+            print(f"evidence-archive: cascade work item: run {row['run']} ({row['state']}){detail}")
+        for row in result["archived"]:
+            print(f"evidence-archive: validation-log artifact of run {row['run']} observed and archived as {row['object']}")
+        for row in result["rejected"]:
+            print(f"evidence-archive: validation-log artifact of run {row['run']} REJECTED as not validation evidence: {row['first_failure']}")
+        for row in result["failed"]:
+            print(f"evidence-archive: cascade REFUSED run {row['run']}: {row['refusal']}", file=sys.stderr)
+        if args.dry_run:
+            print(f"evidence-archive: dry run; {len(result['targets'])} validation-log artifact(s) would be observed, nothing written")
+            return 1 if result["targets"] else 0
+        if result["remaining"] or result["failed"]:
+            print(f"evidence-archive: cascade incomplete: {len(result['remaining'])} listed artifact(s) still not archived, {len(result['failed'])} refusal(s)", file=sys.stderr)
+            return 1
+        print("evidence-archive: validation-log cascade complete for every artifact the archived run observations list")
         return 0
     if args.render:
         (root / INDEX).write_text(render(root, load_manifest(root)))

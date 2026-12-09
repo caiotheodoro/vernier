@@ -85,6 +85,22 @@ When writing or verifying a new report:
 
 `add-cited` refuses a new local file whose name marks it as validation/orchestrator evidence when the envelope is absent or malformed. That refusal is the migration enforcement point: future evidence is attributable without trusting the report author's memory.
 
+## Portable successor references and the log cascade
+
+`python_executable` and `cwd` are deliberately kept in the v2 envelope: they are evidence of the producing machine. They are not portable references. Once a log is archived, later prose and generated evidence cite the archive object and digest — `docs/archive/objects/<sha256><suffix> (sha256:<digest>)` — not the `/tmp/`, `/home/`, `.git/` or runner-local path in the original report. Historical reports are never edited to make that correction; `docs/observations/evidence-path-portability/cascade.json` and `.md` are the generated successor-reference tables.
+
+The portable execution comparison key of a canonical log is only `head`, `python`, `worktree`, `command` and `rc`. It excludes the machine-local paths and the timestamps. It is a comparison key, not an identity or a validation verdict: the byte identity remains the SHA-256 of the whole log, and a dirty worktree remains dirty evidence.
+
+For hosted runs the durable cascade is:
+
+```bash
+make evidence-archive-cascade-validation-logs
+# or, before a run observation has been archived:
+make evidence-archive-cascade-validation-logs RUNS='<run id> [<run id>...]'
+```
+
+The cascade reads artifact names already recorded in committed run observations, plus any explicit run ids given to it, and then uses the same rule-15 observer as the single-run command. It stores only the zip GitHub serves, never extracts it to disk, never rewrites red output into green, and can be repeated after an interruption. `make check-evidence-path-portability` is offline and fails when a validation-log artifact listed by an archived run observation remains outside the evidence archive. A local verifier log that was never captured is not invented by this cascade: it remains absent or must be declared not held under the report that cites it.
+
 ## What this does not prove
 
 The envelope does not prove that a command measured what its name claims, that the dirty bit covers every side effect outside git, or that nobody edited the log between the run and archiving. The archive's content address covers post-archiving edits; CI's artifact and run observation cover the hosted path. The envelope closes the narrower gap D230 left visible: a local validation log no longer has to be anonymous about head, interpreter and command.

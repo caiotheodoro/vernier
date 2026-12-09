@@ -451,7 +451,7 @@ release: check-paper-stamp  ## Build the deterministic public bundles + RELEASE_
 release-verify: ## Re-hash release/dist/ against its own index and checksums.
 	python3 scripts/build_release.py --verify release/dist
 
-validate: privacy-gate secret-scan check-frozen check-ci-workflow check-ci-observations check-ci-runs-status check-evidence-archive release-hygiene test typecheck fixtures check-focused-pytest-command-manifest check-replay-scope-provenance check-stale-prose check-prose-figures check-coverage-caveat check-posthoc-companion coverage-accounting check-release-metadata check-paper-rc-status check-paper-read-accounts check-hf-publish check-deterministic check-reproduction check-r2-rehearsal check-deff-interval-freshness check-registered-boundaries  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
+validate: privacy-gate secret-scan check-frozen check-ci-workflow check-ci-observations check-ci-runs-status check-evidence-archive check-evidence-path-portability release-hygiene test typecheck fixtures check-focused-pytest-command-manifest check-replay-scope-provenance check-stale-prose check-prose-figures check-coverage-caveat check-posthoc-companion coverage-accounting check-release-metadata check-paper-rc-status check-paper-read-accounts check-hf-publish check-deterministic check-reproduction check-r2-rehearsal check-deff-interval-freshness check-registered-boundaries  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
 
 validate-log:  ## Run `make -k validate` under the validation-log-v2 provenance envelope; writes scratch/validate-<head>.log (D236).
 	python3 scripts/validation_log.py run --output scratch/validate-$$(git rev-parse --short=12 HEAD).log -- make -k validate
@@ -930,6 +930,13 @@ ci-record-close-plan:  ## Offline: where the run record stands for this head, an
 check-evidence-archive:  ## Offline, in validate (D151): every report archived under docs/archive/objects/ is named by the SHA-256 of its bytes, is about a commit of this history, and has an archived observation of every workflow run it names; docs/archive/README.md is the rendering of the manifest. Rule 11: the tree of wave N's integration (read from docs/CI-RUNS.json, the workflow's branch or the checkout) holds the closed record of every wave from 5 to N-1, so an integration cannot close on an unarchived predecessor.
 	python3 scripts/evidence_archive.py --check
 
+.PHONY: check-evidence-path-portability evidence-path-portability
+check-evidence-path-portability:  ## Offline, in validate (D339): generated portable successor references are current; the newest archived wave has no unresolved scratch citation, and every validation-log artifact listed by an archived run observation has been cascaded byte-for-byte into the archive.
+	python3 scripts/evidence_path_portability.py --check
+
+evidence-path-portability:  ## Offline: regenerate docs/observations/evidence-path-portability/cascade.{json,md}; never edits historical report bytes or archive objects.
+	python3 scripts/evidence_path_portability.py --write
+
 evidence-archive-index:  ## Offline (D151): rewrite docs/archive/README.md from docs/archive/MANIFEST.json and the objects. Archiving a report and observing a run (network, read-only) are `python3 scripts/evidence_archive.py add|observe-run`; see its docstring.
 	python3 scripts/evidence_archive.py --render
 
@@ -945,6 +952,10 @@ evidence-archive-cite:  ## Offline: archive one file a report cites (a log in it
 .PHONY: evidence-archive-observe-validation-log
 evidence-archive-observe-validation-log:  ## NETWORK, read-only GETs (rule 15): archive the exact validation-log artifact zip of one finished run. `make evidence-archive-observe-validation-log RUN=<run id>`; a download needs GITHUB_TOKEN. Refuses an unfinished run, a missing or ambiguous artifact, a changed zip, a noncanonical log and any head/command/step mismatch; writes nothing then.
 	python3 scripts/evidence_archive.py observe-validation-log $(RUN)
+
+.PHONY: evidence-archive-cascade-validation-logs
+evidence-archive-cascade-validation-logs:  ## NETWORK, read-only GETs (D339): archive every validation-log artifact zip already listed by committed run observations. Repeatable; `RUN=<id>` may be repeated as `RUNS='<id> <id>'` for explicit runs whose run observation is not archived yet. Writes only rule-15 served zips; a refusal leaves earlier evidence untouched.
+	python3 scripts/evidence_archive.py cascade-validation-logs $(foreach run,$(RUNS) $(RUN),--run $(run))
 
 .PHONY: evidence-archive-not-held evidence-archive-citations
 evidence-archive-not-held:  ## Offline: record that a file or directory a report cites is not in the archive. `make evidence-archive-not-held BY=<report object or digest prefix> AS='<the report's words for it>' REASON=<removed|too-large|not-a-kind>`. The gate holds the words to one line of the report and the reason to a fixed list (rule 13); it is a statement of absence, not evidence of what the file held.

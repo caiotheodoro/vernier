@@ -292,14 +292,58 @@ below is the workflow run's, not a validation verdict typed here.
 | 47569991540 | `724980b4f708` | `validation-log-724980b4f708adb4871bfb40861de0d93c1d53af` | 2 | failure | [`78283fd8cc9a`](objects/78283fd8cc9ab62d731cccd73ad28c5031a484cce933ff817049ff09a54c63bf.zip) | 2026-12-06T02:13:47Z |
 | 47571117296 | `a88a8b6eeee6` | `validation-log-a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9` | 2 | failure | [`ec1998f5b97b`](objects/ec1998f5b97b1650830cb685d2c4f9b8e6e8fcd252a80ed336484557f55833ee.zip) | 2026-12-06T02:13:49Z |
 | 47571313754 | `e2aeade1dd32` | `validation-log-e2aeade1dd323d93c058d0de84d11a562cf87cc1` | 2 | failure | [`2f7c98b49566`](objects/2f7c98b49566ccd26aa1c67e76d0d36c62dc3cf26d82bed6cc491d1fcfb41935.zip) | 2026-12-06T02:08:34Z |
+| 47604959066 | `a3fe20ab6b7a` | `validation-log-a3fe20ab6b7ad74ecb112788992641ba19a420bf` | 2 | failure | [`e48f953f4565`](objects/e48f953f4565bba0c5c9a6a6e0aaec72d77aaca11723e236e8730cffd85cde07.zip) | 2026-12-09T03:30:30Z |
+| 47625766055 | `c932987be929` | `validation-log-c932987be92983fd6e97a6c478de4420a66d5bed` | 2 | failure | [`2db1be1e8116`](objects/2db1be1e8116149afab182f95854b2f27f13776ea4434adc05455d9bce639953.zip) | 2026-12-09T03:30:33Z |
+| 47630389814 | `c498f335552b` | `validation-log-c498f335552b943fe97b364b6dc02b2142a90cbd` | 2 | failure | [`1ce344ad79c7`](objects/1ce344ad79c7c63af065b799b9150a4b877323881f24835363539a1d694dff5e.zip) | 2026-12-09T03:30:37Z |
+| 47638411524 | `3e107a9ac51c` | `validation-log-3e107a9ac51c0b92692a74701fcb961eab9001a1` | 2 | failure | [`34cee1a33360`](objects/34cee1a3336069d3d39fcae3e241a1428fb384794fd868457e6f5676128975b5.zip) | 2026-12-09T03:30:40Z |
+| 47641499017 | `f69872cd00a6` | `validation-log-f69872cd00a6bcde8112f7e7ff07412201ab267c` | 2 | failure | [`faf537493c14`](objects/faf537493c14e1d965044538bb8fe9f7283caaa17aef266eeb454d6dd144c501.zip) | 2026-12-09T03:30:44Z |
 | 47645210443 | `aabe389e4964` | `validation-log-aabe389e4964d91ab38764eb3cf306085f792b4f` | 2 | failure | [`394ea144578f`](objects/394ea144578fd9b4d333c01700e1e3dd493f8f89fbda851cf51e799880030cbd.zip) | 2026-12-06T12:45:12Z |
+| 47658619664 | `7f300c3aa5ce` | `validation-log-7f300c3aa5ced6d8d917c6a1b2703bdc34909585` | 2 | failure | [`1dc7868f9143`](objects/1dc7868f9143a7591a1e025b067e1883c28560a84b7f9ac4978d7a2f7219de67.zip) | 2026-12-09T03:30:47Z |
+| 47676804292 | `7f300c3aa5ce` | `validation-log-7f300c3aa5ced6d8d917c6a1b2703bdc34909585` | 2 | failure | [`91da3633dd21`](objects/91da3633dd21872b41bd19c12419342405da9427404adcbcb8df68fb2951d5d6.zip) | 2026-12-09T03:30:51Z |
+| 47678871858 | `d162c1b2dcfb` | `validation-log-d162c1b2dcfba6b007a3752c2c84c87c7bf20bcd` | 2 | failure | [`41e5098342c5`](objects/41e5098342c505b0c8cf2c285de50e55e7b49f64555233d6f90b7b8ddd4f823e.zip) | 2026-12-09T03:30:54Z |
 | 47685294283 | `8104946be5b9` | `validation-log-8104946be5b91b0400ca157ff956a7d3e8ae935b` | 2 | failure | [`79a6c860500f`](objects/79a6c860500f903fa910abd12327091e2642fe7ef75e882cfd43f91b844b2e71.zip) | 2026-12-06T20:47:27Z |
 | 47710021766 | `6469fa7840d6` | `validation-log-6469fa7840d6bdb78c087f94a07c99e7e6a60634` | 2 | failure | [`41f9a34a6813`](objects/41f9a34a681320ec6659819e84276ae60769ee3f811918c63e62628bbdc6b95b.zip) | 2026-12-07T00:52:01Z |
 | 47716097675 | `57f460fb3a80` | `validation-log-57f460fb3a802855eb807810be62fdbbe6125ee1` | 2 | failure | [`23258519e71f`](objects/23258519e71f1f2734bbc2d759a9473933d5876a6d031878f487aea10cbf7898.zip) | 2026-12-07T00:52:04Z |
 | 47742503708 | `186e405d145f` | `validation-log-186e405d145f3f3b142ad2335094414f607b0d23` | 2 | failure | [`99dcc2275642`](objects/99dcc2275642b6c9b4fba63140662b9be87c5877b5db174019b0c0911c182519.zip) | 2026-12-07T06:12:07Z |
 | 47786159957 | `3c3e7ecb1538` | `validation-log-3c3e7ecb1538a81f4af8ff9ec9973c3f8dfd3312` | 2 | failure | [`48f6644e560f`](objects/48f6644e560f5c2330375dc26f1e66400f7dae6a57b8e2ed18e34b62c6d035e0.zip) | 2026-12-08T05:57:26Z |
+| 47998147248 | `75390920f216` | `validation-log-75390920f216ac822690d7f4a9a3133166616bf1` | 2 | failure | [`688e1a24aa50`](objects/688e1a24aa50add7cf5f6dfb01a119eb03071049717039ddf2a93dcf12628616.zip) | 2026-12-09T03:30:58Z |
+| 47998399789 | `8125d58ebb86` | `validation-log-8125d58ebb869bb35af5230a350b518f95529a67` | 2 | failure | [`7547e206fb12`](objects/7547e206fb1284d9143fe1ae5145a6cbf0212ff06a583aaae09123c09dfd60c0.zip) | 2026-12-09T03:31:02Z |
+| 47998486827 | `274c1de5424b` | `validation-log-274c1de5424bdf209168c3d712ba61f039836384` | 2 | failure | [`a3bdd1243422`](objects/a3bdd12434229166fb67534642bcab83b4ca89fe0c760490e4669eaf40f0653d.zip) | 2026-12-09T03:31:06Z |
+| 47999168547 | `a24787f460af` | `validation-log-a24787f460af0340ce3971d81b88b389fb43c195` | 2 | failure | [`66bf4927cbac`](objects/66bf4927cbacd674133bd74048cd9943b1e83f47f60f562d32be994464593325.zip) | 2026-12-09T03:31:09Z |
+| 48000225734 | `1c0bcc8430ca` | `validation-log-1c0bcc8430ca5cc874e62eb260955eb6a4c95491` | 2 | failure | [`1f1249501e43`](objects/1f1249501e43a53ca0200addaa05f22034fd52cc39f1bd3ec070c42264310ee5.zip) | 2026-12-09T03:31:13Z |
+| 48001500699 | `34f034c4f329` | `validation-log-34f034c4f329aa912fcf20057046cda048fb6b44` | 2 | failure | [`0156328384a5`](objects/0156328384a5a706d06134e3c16fecff4438c8c31b6f32e6c6219586a0623294.zip) | 2026-12-09T03:31:17Z |
+| 48001894233 | `add3d51128ef` | `validation-log-add3d51128ef73c78b2ccc921837ebf45b2d3217` | 2 | failure | [`cb9e6e9aed5a`](objects/cb9e6e9aed5afec7d37a4edddf6253dec994449ea76e79de35e7b58fa2d9e8f4.zip) | 2026-12-09T03:31:20Z |
 | 48016553768 | `ea24883a2c5f` | `validation-log-ea24883a2c5fe17b4dea75d368e1c04d4a1830b3` | 2 | failure | [`f3ee70ce0c1d`](objects/f3ee70ce0c1d49cbae8e1fc2e10fee825e408fcc7a3170765e68d4268bfb2436.zip) | 2026-12-08T09:26:38Z |
+| 48029939878 | `e3e5208ea2fe` | `validation-log-e3e5208ea2fe79ae72e479df11ffa128ced922a7` | 2 | failure | [`b4c91a700fcc`](objects/b4c91a700fcc63d7c5bbba8a46751b52c56136572815fd9db04c0c68a6998dbc.zip) | 2026-12-09T03:31:28Z |
+| 48032109432 | `20ec376972bc` | `validation-log-20ec376972bcc84fa7bdb5a83a9f1ff847f21e88` | 2 | failure | [`0463ab743e39`](objects/0463ab743e39f5ab8dd3328dc3c8d0fa96e941d67422f68ef3203b7f5be0093a.zip) | 2026-12-09T03:31:31Z |
+| 48033828604 | `61991278a238` | `validation-log-61991278a2383cff1cf3d6da0c9f460b9593c962` | 2 | failure | [`27577c2fede3`](objects/27577c2fede340b987618b8fe3ec36cf7b16756b01ca448d11e02769f2508dc9.zip) | 2026-12-09T03:31:36Z |
+| 48033924029 | `92fecd7e9fa0` | `validation-log-92fecd7e9fa0bb78ec2ff220124dabfe87054e49` | 2 | failure | [`e60b5b873939`](objects/e60b5b87393905598bf78b05f26070a758070244f53bd546cad7d06c53636ecc.zip) | 2026-12-09T03:31:39Z |
+| 48034662097 | `6c674290a6cb` | `validation-log-6c674290a6cb04ef2e648abfc667c1bb8544b875` | 2 | failure | [`33e9ecf59a88`](objects/33e9ecf59a8817430276d44f0c33b192e44755a33593c830e51ccbe79d969ebf.zip) | 2026-12-09T03:31:46Z |
+| 48035060925 | `a6cf8803c6a9` | `validation-log-a6cf8803c6a9da504cdd21dfd5940e441fe3202e` | 2 | failure | [`9a4b0385d363`](objects/9a4b0385d363d50e10be2b89b3175359bc9388b5395fdd52529143cbd8c4f3e7.zip) | 2026-12-09T03:31:50Z |
 | 48050750295 | `b4f11d827b61` | `validation-log-b4f11d827b61c192adc3b5fddb030d969a6268ed` | 2 | failure | [`4b5c3992ba1b`](objects/4b5c3992ba1b066c3ba56e7c28305fdc94b338a1562f7651c9e2c14942adf30f.zip) | 2026-12-08T12:59:47Z |
+| 48100204170 | `408fc4f6f831` | `validation-log-408fc4f6f8317791549c630a36b35492d2ce1251` | 2 | failure | [`31c1d4149ded`](objects/31c1d4149dedc62b477aa680c0586350a27c5eb0ab0c503438adaa684fb6aaf8.zip) | 2026-12-09T03:31:57Z |
+| 48166029270 | `3dbcba380d11` | `validation-log-3dbcba380d114e1abd463970c05f122b9a7001e3` | 2 | failure | [`ad7d3d6a88c5`](objects/ad7d3d6a88c5ded1c3af67639f98948ae47aa2823f8804c9f22ddd135300515e.zip) | 2026-12-09T03:39:13Z |
+| 48188522675 | `60caae8f179a` | `validation-log-60caae8f179aa71fe7b87f53f52f4ee747b6d982` | 2 | failure | [`38295d252f6c`](objects/38295d252f6cc9032fe70cc063c8fe7f2eeb9d296baabac3b1b95c8517c265a7.zip) | 2026-12-09T03:39:18Z |
+| 48188625459 | `aec8ca363e6b` | `validation-log-aec8ca363e6b6ecbcef914af7fce4cc50acef2a5` | 2 | failure | [`56266519a62f`](objects/56266519a62fb130229045a17f836fc408f398f8ae7dd845d4b784a25cad2192.zip) | 2026-12-09T03:39:22Z |
+| 48188663523 | `10ed6f42efca` | `validation-log-10ed6f42efca8f0bc637b05de0257965c26369d5` | 2 | failure | [`2473fe38f4f2`](objects/2473fe38f4f2152a1555e634e34af726e109c502f492a80d6543cac3915e6e3e.zip) | 2026-12-09T03:39:25Z |
+| 48188719762 | `c955a9b5d93b` | `validation-log-c955a9b5d93b038e21776888b61550bd916a0470` | 2 | failure | [`fd619718bdcf`](objects/fd619718bdcf91eab326f28ed32848764cfae88545980d7a8ed4892b15364777.zip) | 2026-12-09T03:39:28Z |
+| 48188975746 | `54411056f3d9` | `validation-log-54411056f3d97a80a4700c48d12c40d547fd1dc1` | 2 | failure | [`0b08971996bb`](objects/0b08971996bb725a6be6cb8364bcc73c0d0045d492ab394832eaeab771b966ed.zip) | 2026-12-09T03:39:33Z |
+
+## Validation-log artifacts rejected by the cascade
+
+These served artifacts failed rule 15 when the cascade read them. The zip is not archived
+as a validation-log artifact and the row is not validation evidence: it is negative evidence
+that GitHub's artifact could not carry the canonical log it promised. The artifact id, name
+and digest are held to the archived run observation; the first failure is the cascade's.
+
+| Run | Head | Artifact | First failure | Recorded at commit | Recorded (UTC) |
+|---|---|---|---|---|---|
+| 48005127732 | `ad60a7672fb0` | `validation-log-ad60a7672fb06db74c27c0c7ea6c02fa6c32a94b` (`sha256:0245f3dd54ecb444ed94737c74701a1c1dd197eabe9ef3fc51ccbb2a83ff919f`) | validate.log is not canonical validation-log-v2: last line is not `validation-log-v2 rc=... end=...` | `54411056f3d9` | 2026-12-09T03:38:33Z |
+| 48022881658 | `e4e4588b8c37` | `validation-log-e4e4588b8c37f099ebd2997a7b29e67968bc5acc` (`sha256:e8db17de678b97a3eea5fbc96f411c911bef678589848298f5664dd59da858c2`) | validate.log is not canonical validation-log-v2: last line is not `validation-log-v2 rc=... end=...` | `54411056f3d9` | 2026-12-09T03:38:37Z |
+| 48032364451 | `7906d4cf7afa` | `validation-log-7906d4cf7afa4b841c2326dcf03462b9e67e65c9` (`sha256:647a228540962a4c93dfa08441483c5c3e9f305c0ce5690b62e66e9053eb015c`) | validate.log is not canonical validation-log-v2: last line is not `validation-log-v2 rc=... end=...` | `54411056f3d9` | 2026-12-09T03:38:39Z |
+| 48034135756 | `334afba86157` | `validation-log-334afba861576c075c28f6a1382c86b7d77a2257` (`sha256:ca07767bb881c68b2dd43d76f034df93e9032c817530a90250680990c3cc97a8`) | validate.log is not canonical validation-log-v2: last line is not `validation-log-v2 rc=... end=...` | `54411056f3d9` | 2026-12-09T03:38:43Z |
+| 48035780718 | `39bcbc5bd2dd` | `validation-log-39bcbc5bd2dd98da1b6a827f9ec09a29ffcff86d` (`sha256:665b6777f12212b09b890ab33005dbcfc8c3f6ad3b72760ab32ed71d668c5ea7`) | validate.log is not canonical validation-log-v2: last line is not `validation-log-v2 rc=... end=...` | `54411056f3d9` | 2026-12-09T03:38:48Z |
+| 48038376107 | `e237ba030605` | `validation-log-e237ba03060509d9f0d541050f1ea085d8db3d63` (`sha256:7a1d6b030ccd40fe83fc9efaf33f897c8b699f86a0a5fd029ab23c417586d058`) | validate.log is not canonical validation-log-v2: last line is not `validation-log-v2 rc=... end=...` | `54411056f3d9` | 2026-12-09T03:38:51Z |
 
 ## Cited and not held
 

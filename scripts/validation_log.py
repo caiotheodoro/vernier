@@ -34,6 +34,8 @@ from pathlib import Path
 
 FORMAT = "validation-log-v2"
 TIME_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
+MACHINE_LOCAL_PROVENANCE_FIELDS = ("python_executable", "cwd")
+PORTABLE_EXECUTION_FIELDS = ("head", "python", "worktree", "command", "rc")
 _HEADER_RE = re.compile(
     r"^validation-log-v2 start=(?P<start>\S+) head=(?P<head>[0-9a-f]{40}) "
     r"python=(?P<python>Python \d+\.\d+\.\d+) python_executable=(?P<python_executable>.*?) "
@@ -126,6 +128,29 @@ def parse_provenance(text: str) -> dict[str, str] | None:
     if first is None or last is None:
         return None
     return {**first.groupdict(), **last.groupdict()}
+
+
+def portable_execution_key(text: str) -> dict[str, str] | None:
+    """The execution fields of a canonical log that can be compared across machines.
+
+    This is not a content identity and never replaces the SHA-256 of the log bytes: two runs of
+    the same command on the same clean head can have the same key. It deliberately excludes the
+    machine-local `python_executable` and `cwd` fields and the start/end times so a verifier can
+    say whether two logs purport to measure the same execution without depending on paths that
+    exist only on the machine that produced them.
+    """
+    fields = parse_provenance(text)
+    if fields is None:
+        return None
+    return {key: fields[key] for key in PORTABLE_EXECUTION_FIELDS}
+
+
+def machine_local_provenance(text: str) -> dict[str, str] | None:
+    """The canonical provenance fields whose paths are local to the producing machine."""
+    fields = parse_provenance(text)
+    if fields is None:
+        return None
+    return {key: fields[key] for key in MACHINE_LOCAL_PROVENANCE_FIELDS}
 
 
 def validate_text(text: str) -> list[str]:
