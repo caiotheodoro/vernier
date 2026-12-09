@@ -443,6 +443,28 @@ def test_carried_validation_is_exactly_the_source_rehearsal_and_never_a_new_vali
     unnested = hwf.with_carried_validation(fresh, {**source, "validate_ran": False})
     assert hwf.carried_validation(unnested) is None
 
+    # A second mechanics-only retake carries the same original validation-bearing source forward;
+    # it does not nest the first composite inside the second, and it does not propagate a corrupted carry.
+    second_fresh = {
+        **fresh,
+        "observed_at": "newer",
+        "head_commit": "2" * 40,
+        "steps": [{"step": "mechanics retake", "expect": "e", "observed": 2, "ok": True}],
+    }
+    second = hwf.with_carried_validation(second_fresh, combined)
+    second_carried = hwf.carried_validation(second)
+    assert second_carried is not None and hwf.carried_validation_problems(second) == []
+    assert second_carried["source_head_commit"] == source["head_commit"]
+    assert second_carried["not_validation_of_head_commit"] == second_fresh["head_commit"]
+    assert hwf.CARRIED_VALIDATION not in second_carried["source_rehearsal"]
+    for name in hwf.CARRIED_VALIDATION_STEPS:
+        copied = next(s for s in second["steps"] if s["step"] == name)
+        original = next(s for s in source["steps"] if s["step"] == name)
+        assert copied == original
+    corrupted = json.loads(json.dumps(combined))
+    next(s for s in corrupted["steps"] if s["step"] == hwf.VALIDATE_STEP)["observed"]["exit"] = 99
+    assert hwf.with_carried_validation(second_fresh, corrupted) == second_fresh
+
 
 def test_a_stale_or_failed_record_fails_the_offline_check(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     for path in (hwc.SCAN_PATH, hwc.PRIVACY_DOC, hwc.HANDOFF_DOC):

@@ -636,18 +636,41 @@ def carried_validation(rehearsal: dict[str, Any]) -> dict[str, Any] | None:
     return carried if isinstance(carried, dict) else None
 
 
+def _validation_source_for_carry(previous: dict[str, Any]) -> dict[str, Any] | None:
+    """The original validation-bearing rehearsal a retake may carry, or `None`.
+
+    The predecessor may itself be a mechanics-only composite. In that case the source is the
+    validation-bearing rehearsal embedded in its carry, never a nested copy of the composite;
+    a corrupted or unprovenanced carry is not propagated.
+    """
+    if previous.get("validate_ran"):
+        return _without_carried_validation(previous)
+    if carried_validation_problems(previous):
+        return None
+    carried = carried_validation(previous)
+    if not carried:
+        return None
+    source = carried.get("source_rehearsal")
+    if not isinstance(source, dict) or not source.get("validate_ran"):
+        return None
+    return _without_carried_validation(source)
+
+
 def with_carried_validation(rehearsal: dict[str, Any], previous: dict[str, Any] | None) -> dict[str, Any]:
     """Compose a mechanics-only retake with the validation evidence of the record it replaces.
 
     The composition is explicit, not a claim that `make validate` ran in the new rehearsal: the
-    three validation-only steps are copied byte-for-byte from the previous validation-bearing
-    record, and the previous rehearsal is embedded as their provenance. A full retake
-    (`--validate`) never uses this path. A record with no validation-bearing predecessor gains
-    nothing here.
+    three validation-only steps are copied byte-for-byte from the original validation-bearing
+    record, and that rehearsal is embedded as their provenance. When the immediate predecessor
+    is itself a mechanics-only composite, the same original source is carried forward rather
+    than nesting one carry inside another. A full retake (`--validate`) never uses this path.
+    A record with no validation-bearing predecessor gains nothing here.
     """
-    if rehearsal.get("validate_ran") or not previous or not previous.get("validate_ran"):
+    if rehearsal.get("validate_ran") or not previous:
         return rehearsal
-    source = _without_carried_validation(previous)
+    source = _validation_source_for_carry(previous)
+    if source is None:
+        return rehearsal
     by_name = {s.get("step"): s for s in source.get("steps") or []}
     if any(name not in by_name for name in CARRIED_VALIDATION_STEPS):
         return rehearsal
