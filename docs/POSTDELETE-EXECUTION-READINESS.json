@@ -70,7 +70,7 @@
     },
     {
       "path": "scripts/history_waiver_followup.py",
-      "sha256": "a13261e827da5742c62d7c408a22ce9785cc4879481e2de7e3b022505f0f4414"
+      "sha256": "b4b9e297327a2f1e291769bc358287c83df34004c15da1cb144e28d0548952e3"
     },
     {
       "path": "scripts/post_delete_cascade.py",
