@@ -1,0 +1,161 @@
+{
+  "decision_entry": {
+    "heading": "## D347 \u2014 Wave-28 integration files the wave-27 verifier report once and narrows one secret-scan allowlist entry to an archived synthetic token (2026-12-09 UTC)",
+    "id": "D347",
+    "says_owner_may_reverse": true
+  },
+  "entry": {
+    "history_waiver_entries": 1,
+    "match_digest": "9e8a87bb9b62",
+    "match_digest_hex_chars": 12,
+    "path": "docs/archive/objects/2db1be1e8116149afab182f95854b2f27f13776ea4434adc05455d9bce639953.zip!validate.log",
+    "present": true,
+    "reason": "archived hosted validation log of run 47625766055 (one-member validate.log zip): the value is the random token scripts/privacy_comparison_path.py builds as 'synthetic' + secrets.token_hex(8) inside its rehearsal, printed six times by pytest as a local of a failing test, not a credential; the archive object path is content-addressed, so this waiver covers those bytes only (D347)",
+    "rule": "credential-assignment",
+    "rules": 11,
+    "worktree_allowlist_entries": 2
+  },
+  "integrity": {
+    "pre_commit_runs_check_evidence_archive": false,
+    "pre_commit_runs_release_hygiene": true,
+    "pre_commit_runs_secret_scan": true,
+    "secret_scan_hashes_the_object": false,
+    "what": "The entry is keyed to the path string and the 12-hex match digest. scripts/secret_scan.py does not itself check that the file at that path still hashes to its name; `make release-hygiene` (D252) and `make check-evidence-archive` (D151) do, and both are in `make validate`."
+  },
+  "not_done_here": [
+    "No ruling: approve, narrow and reject are all open.",
+    "No edit to scripts/secret_scan.py, the allowlist, the archive, the wave-20 control or any pin.",
+    "No full-history scan is run by this generator; it reads the work tree."
+  ],
+  "object": {
+    "bytes": 15208,
+    "file_name_is_sha256_of_bytes": true,
+    "git_blob_id": "57d2de404f2229ffa2d03b8004c9850f87fc08fa",
+    "manifest_row": {
+      "artifact_digest": "sha256:2db1be1e8116149afab182f95854b2f27f13776ea4434adc05455d9bce639953",
+      "artifact_digest_is_object_sha256": true,
+      "artifact_id": 15979016549,
+      "kind": "hosted-validation-log-artifact",
+      "member_sha256_agrees": true,
+      "retrieved_utc": "2026-12-09T03:30:33Z",
+      "run_conclusion": "failure",
+      "run_head_branch": "hillclimb/w18-integrated-vernier",
+      "run_head_sha": "c932987be92983fd6e97a6c478de4420a66d5bed",
+      "run_id": 47625766055
+    },
+    "member": "validate.log",
+    "member_bytes": 106702,
+    "member_sha256": "f1d74dc172433cd557a801cf13c0bad97a22e3c9b99e1e95ae970cb9fe9c9372",
+    "path": "docs/archive/objects/2db1be1e8116149afab182f95854b2f27f13776ea4434adc05455d9bce639953.zip",
+    "sha256": "2db1be1e8116149afab182f95854b2f27f13776ea4434adc05455d9bce639953"
+  },
+  "object_cited_by": [
+    "docs/DECISIONS.md",
+    "docs/archive/MANIFEST.json",
+    "docs/archive/README.md",
+    "docs/archive/objects/1b910daaaea66255f63947bcfa9910cb0ea8595df4542d0ec7579a1c75e0a208.json",
+    "docs/observations/evidence-path-portability/cascade.json",
+    "docs/observations/evidence-path-portability/cascade.md",
+    "scripts/secret_scan.py",
+    "tests/test_validation_log_hosted_artifact.py"
+  ],
+  "options": [
+    {
+      "id": "approve-as-written",
+      "leaves_open": "The entry trusts the path to mean those bytes; scripts/secret_scan.py does not hash the object itself (see `integrity`). A later archived red log that prints the same kind of token needs its own entry.",
+      "requires_next": [
+        "The wave-20 control tests/test_w20_integration_audit.py pins one work-tree waiver and scripts/w20_integration_audit.py calls the surface narrow only for exactly one entry; with two entries both stay red until they are reset in the open with their own decision entry. That reset is a methodology record, separate from this ruling.",
+        "Nothing else in the scan changes: rules, patterns, HISTORY_WAIVERS and the first entry are as committed."
+      ],
+      "what": "The owner ratifies the D347 entry unchanged, in a dated entry of the owner's in docs/DECISIONS.md."
+    },
+    {
+      "id": "approve-with-tightening",
+      "leaves_open": "More machinery in a gate that is otherwise dependency-free; the archived bytes still contain the string.",
+      "requires_next": [
+        "A change to scripts/secret_scan.py that only adds refusals, with tests and a decision entry; it would apply to the wave-20 entry too.",
+        "The same wave-20 control reset as approve-as-written."
+      ],
+      "what": "The owner ratifies the reading that the value is not a credential, and asks for the entry to be narrowed further before it stands: the scan itself refuses the waiver unless the object's bytes hash to its file name, and/or the key carries the full 64-hex digest instead of 12."
+    },
+    {
+      "id": "reject-revert-entry-only",
+      "leaves_open": "No machine path to a green exact-head validation while the object is tracked; this is the state D347 found at 2139a3147b24.",
+      "requires_next": [
+        "scripts/secret_scan.py refuses the findings counted under `without_entry` in the work tree and in history. `make validate` and the pre-commit hook (scripts/pre-commit runs secret-scan) refuse while the object is tracked.",
+        "The wave-20 control returns to one entry and passes on that count."
+      ],
+      "what": "The owner rejects the entry and it is reverted; the archived object stays."
+    },
+    {
+      "id": "reject-remove-object",
+      "leaves_open": "Removing a tracked file does not unpublish bytes already pushed to the integration branch.",
+      "requires_next": [
+        "docs/archive/MANIFEST.json, docs/archive/README.md and every file under `object_cited_by` are retaken by their generators; the archive no longer holds the byte-for-byte artifact GitHub served for that run, and the artifact's own digest (in the manifest row) would not match an edited copy.",
+        "The blob stays reachable from history, so `python3 scripts/secret_scan.py --history` (the CI `history` job) still refuses it unless a HISTORY_WAIVERS entry is added for the blob id under `object.git_blob_id` (another waiver, with the same question attached) or the branch history is rewritten.",
+        "D347 states the archived bytes are not edited or dropped; this option reverses that sentence in the open."
+      ],
+      "what": "The owner rejects the entry and the archived object leaves the work tree (dropped, or replaced by an edited copy under a new digest)."
+    }
+  ],
+  "question": "Does the one work-tree secret-scan allowlist entry D347 added stand, stand narrowed further, or leave?",
+  "recommendation": null,
+  "rollback": {
+    "effect": "The scan refuses the `without_entry` findings again. No archived byte, rule, pattern or history waiver changes.",
+    "of_the_entry": "Delete the one ALLOWLIST entry keyed above from scripts/secret_scan.py (D347's reversal reverts its whole commit, which also restores the duplicate verifier-report copy that check-ci-observations refuses; deleting only the entry does not).",
+    "of_this_packet": "Delete this directory, scripts/d347_allowlist_owner_packet.py and tests/test_d347_allowlist_owner_packet.py. Nothing imports them."
+  },
+  "schema": "d347-secret-allowlist-owner-packet-v1",
+  "state": "NOT DECIDED",
+  "value": {
+    "distinct_values": 1,
+    "every_value_has_that_shape": true,
+    "generator_expression": "\"synthetic\" + secrets.token_hex(8)",
+    "generator_expression_occurrences": 1,
+    "generator_file": "scripts/privacy_comparison_path.py",
+    "limit": "Shape, length and generator agree with a per-run random test token. That is an inference: no check can prove a random string was never used as a credential anywhere.",
+    "printed_here": false,
+    "shape": "synthetic + 16 lowercase hex characters",
+    "tracked_files_holding_it_elsewhere": []
+  },
+  "wave20_control": {
+    "agrees": false,
+    "committed_audit_narrow": false,
+    "committed_audit_worktree_waiver_count": 2,
+    "test_pins_worktree_waiver_count": 1,
+    "what": "Left red by D347 rather than moved. It cannot agree until this question is ruled on and, if the entry stands, the control is reset in the open."
+  },
+  "width": {
+    "another_value_at_this_path_findings": 6,
+    "another_value_digests_differ_from_entry": true,
+    "same_bytes_at_another_path_findings": 6,
+    "what": "Computed in memory with scripts/secret_scan.py's own scan_text and the committed allowlist: the same log under a different path, and the same log at this path with the value's last character changed, are both refused."
+  },
+  "with_entry": {
+    "findings": 0
+  },
+  "without_entry": {
+    "assigned_to_names": [
+      "token"
+    ],
+    "digests": [
+      "9e8a87bb9b62"
+    ],
+    "findings": 6,
+    "lines_in_member": [
+      470,
+      503,
+      536,
+      569,
+      602,
+      635
+    ],
+    "pytest_sections": [
+      "ERROR at setup of test_the_committed_report_is_what_this_tree_generates",
+      "ERROR at setup of test_every_rehearsal_held_and_the_counts_are_the_rows"
+    ],
+    "rules": [
+      "credential-assignment"
+    ]
+  }
+}
