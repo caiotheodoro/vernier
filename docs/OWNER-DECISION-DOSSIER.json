@@ -137,7 +137,7 @@
    "bytes": 59203,
    "file": "docs/WAIVER-OWNER-D149-D211.json",
    "role": "the waiver-rule owner package",
-   "sha256": "2725b6ce7e90bf7e5cfd8ef05d10be0d91402242a47a4014e9e3f67c00abde4f"
+   "sha256": "b43386a5a2563b8952880c3348f881beb7ba37a932c370b6eff71ca3b25650cb"
   },
   {
    "bytes": 24772,
@@ -149,7 +149,7 @@
    "bytes": 20730,
    "file": "docs/HISTORY-WAIVER-FOLLOWUP.json",
    "role": "the committed post-delete waiver rehearsal record",
-   "sha256": "a4f2145634eba910a36cb3a511806328023e72f0b9de4b8f87ff338574f917ae"
+   "sha256": "304f2e7493103c51688a9c97217c444528e150a84e2d2332c10f61a4330d4141"
   },
   {
    "bytes": 24444,

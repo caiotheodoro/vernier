@@ -22,8 +22,8 @@
   "evidence": [
     {
       "file": "docs/HISTORY-WAIVER-FOLLOWUP.json",
-      "origin": "the committed record of the waiver rehearsal: a mechanics-only retake observed at 2026-12-08T18:48:53Z on 935c6ed, carrying validation evidence observed at 2026-12-06T08:59:03Z on c498f33 without making it current",
-      "sha256": "a4f2145634eba910a36cb3a511806328023e72f0b9de4b8f87ff338574f917ae"
+      "origin": "the committed record of the waiver rehearsal: a mechanics-only retake observed at 2026-12-09T03:22:05Z on 4ed2d85, carrying validation evidence observed at 2026-12-06T08:59:03Z on c498f33 without making it current",
+      "sha256": "304f2e7493103c51688a9c97217c444528e150a84e2d2332c10f61a4330d4141"
     },
     {
       "file": "docs/observations/waiver-rehearsal/w14-committed-record-b98baf3.json",

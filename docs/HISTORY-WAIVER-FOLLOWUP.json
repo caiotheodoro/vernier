@@ -102,8 +102,8 @@
   },
   "removal_rehearsal": {
     "generated_by": "scripts/history_waiver_followup.py rehearse-removal",
-    "observed_at": "2026-12-08T18:48:53Z",
-    "head_commit": "935c6edf2cde38191d5e03b3ed6f899fe02e92d3",
+    "observed_at": "2026-12-09T03:22:05Z",
+    "head_commit": "4ed2d85f085d8da7057041db897db44498a7d2c9",
     "worktree_clean": true,
     "removal_inputs_sha256": "93b818efcfa4ec1f50ae94037e3dba5ea4bce975743b5153276826004aebbf67",
     "python": "3.11.18",
@@ -184,20 +184,20 @@
             "cascade_moved_not_in_status": [],
             "cascade_unmoved_in_status": [],
             "cascade_before_sha256": {
-              "docs/POSTDELETE-EXECUTION-READINESS.json": "e5c9aa7cdc95d9780bdcb9b63fc3a769d79881670e86133757d3e46ec5f60e38",
+              "docs/POSTDELETE-EXECUTION-READINESS.json": "dfd3cfff8bfb6a1ff56b9b1ba3a25061c379b07772374054970bfee6fdaeae70",
               "docs/POSTDELETE-EXECUTION-READINESS.md": "e3bcb233edd8bca071464731b12a0140e7c5c5b00118a185193df8a196c012a3",
-              "docs/OWNER-DECISION-DOSSIER.json": "f86c60f83fd00fe2db177a1d483b7161b55e5390759196387307df2444c13872",
-              "docs/OWNER-DECISION-DOSSIER.md": "74e61f5778fa00bee0df00350cd419a283adf818da689f387f91ef5dcd7bdb13"
+              "docs/OWNER-DECISION-DOSSIER.json": "fa77c504a3fbdb83bf92506143de8a25fcd01486ffad06bfeea20f03d33c422c",
+              "docs/OWNER-DECISION-DOSSIER.md": "0586df4ad4884eb78c1c88dc9454dd17569fc23171801d0fabf2c4a4a9cebc02"
             },
             "cascade_after_sha256": {
-              "docs/POSTDELETE-EXECUTION-READINESS.json": "cb0c7e6822e8b94c784c8625a426c6e87f5b345ffc11d2a53329df403ccfd113",
+              "docs/POSTDELETE-EXECUTION-READINESS.json": "7a9a519eb3b4b2b79b98f3f07acca583309e52a0daa1092c31bdaa9c90f195aa",
               "docs/POSTDELETE-EXECUTION-READINESS.md": "e3bcb233edd8bca071464731b12a0140e7c5c5b00118a185193df8a196c012a3",
-              "docs/OWNER-DECISION-DOSSIER.json": "a92bbde72072295962ac67f569c9f3d8eb61a5e5fc8e7052d35aee415ad5077f",
-              "docs/OWNER-DECISION-DOSSIER.md": "8c46e8ab6b506fd1c0973b5eedf3cdeef5097d586d5f9f8c8faad8c006625644"
+              "docs/OWNER-DECISION-DOSSIER.json": "38570f05aecf97ce396f0799d5a45927248fe389073cb02421f56e0e21feb3e4",
+              "docs/OWNER-DECISION-DOSSIER.md": "0426b3e134c6064ad9467c49d0d2f6f3baeda08a6670df054ede31f4f85ebd05"
             },
             "cascade_ok": true
           },
-          "said": "history-waiver-cleanup: waiver removed; D331 appended; post-delete cascade regenerated 4 declared output(s): 3 moved, 1 byte-identical. Next: steps 5 and 6 of docs/HISTORY-WAIVER-CLEANUP.md."
+          "said": "history-waiver-cleanup: waiver removed; D340 appended; post-delete cascade regenerated 4 declared output(s): 3 moved, 1 byte-identical. Next: steps 5 and 6 of docs/HISTORY-WAIVER-CLEANUP.md."
         },
         "ok": true
       },
@@ -206,7 +206,7 @@
         "expect": "the text before is a prefix of the text after; one entry appended, numbered next",
         "observed": {
           "appended": [
-            "D331"
+            "D340"
           ]
         },
         "ok": true
@@ -552,7 +552,7 @@
         "all_ok": true,
         "validate_ran": true
       },
-      "not_validation_of_head_commit": "935c6edf2cde38191d5e03b3ed6f899fe02e92d3"
+      "not_validation_of_head_commit": "4ed2d85f085d8da7057041db897db44498a7d2c9"
     }
   }
 }
