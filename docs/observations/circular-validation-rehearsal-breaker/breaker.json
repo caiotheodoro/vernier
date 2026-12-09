@@ -1,0 +1,614 @@
+{
+  "schema": "vernier.circular-validation-rehearsal-breaker/1",
+  "generated_by": "python3 scripts/circular_validation_rehearsal_breaker.py --write",
+  "purpose": "state the circular validation/rehearsal blocker as actions with preconditions, and derive the smallest lawful inputs that break it; execute nothing",
+  "open_state": "no state held: the baseline the wave-28 verifier describes, where exact-head validation is completed red and no close-order rehearsal is validation-bearing",
+  "states": [
+    {
+      "key": "held-rehearsal-inputs-current",
+      "what": "the committed in-history held-run rehearsal carries the fingerprints of the gate programs and report files of this checkout",
+      "read_by": "tests/test_ci_held_owner_packet.py; scripts/ci_held_owner_packet.py rehearsal_input_drift"
+    },
+    {
+      "key": "retain-pins-equal-the-record",
+      "what": "the openly pinned per-disposition refusal counts equal the committed rehearsal's",
+      "read_by": "tests/test_held_run_report_wording.py, tests/test_w23_verifier_integration_audit.py"
+    },
+    {
+      "key": "d347-ruled-by-the-owner",
+      "what": "the owner has accepted or reversed the second work-tree secret-scan allowlist entry",
+      "read_by": "docs/DECISIONS.md D347 (`the owner may reverse it`); no program reads a ruling"
+    },
+    {
+      "key": "waiver-count-control-equals-the-allowlist",
+      "what": "the wave-20 control's count of work-tree waivers equals scripts/secret_scan.py ALLOWLIST",
+      "read_by": "tests/test_w20_integration_audit.py"
+    },
+    {
+      "key": "generated-followers-current",
+      "what": "every generated follower of the commits above is retaken by its own generator",
+      "read_by": "the `--check` of each generator inside `make validate`"
+    },
+    {
+      "key": "green-exact-head-log",
+      "what": "a canonical validation-log-v2 with rc 0, clean worktree, an accepted validate command and Python 3.11 names the checkout HEAD",
+      "read_by": "scripts/closeorder_rehearsal_precondition_cascade.py validation_log_blockers"
+    },
+    {
+      "key": "strict-admission",
+      "what": "the close-order admission gate admits this HEAD",
+      "read_by": "scripts/closeorder_rehearsal_precondition_cascade.py --admit --validation-log FILE"
+    },
+    {
+      "key": "post-delete-record-validation-bearing",
+      "what": "the committed post-delete record is of this checkout and its run included `make validate`",
+      "read_by": "scripts/history_waiver_owner.py post_delete_rehearsal_problems"
+    },
+    {
+      "key": "runbook-record-current",
+      "what": "the committed runbook rehearsal is of this checkout",
+      "read_by": "scripts/history_waiver_owner.py runbook_rehearsal_problems"
+    },
+    {
+      "key": "waiver-owner-package-current",
+      "what": "the waiver owner package is the rendering of the two records",
+      "read_by": "scripts/waiver_owner_decision_package.py check"
+    },
+    {
+      "key": "held-run-rehearsed-in-close-order",
+      "what": "the held-run rehearsal was retaken after the three upstream records, with its preflight GO",
+      "read_by": "scripts/heldrun_rehearsal_execution_readiness.py --preflight; scripts/close_chain.py ORDER"
+    },
+    {
+      "key": "close-order-rehearsals-complete-on-a-green-head",
+      "what": "the three close-order rehearsals are executed in order and a fresh exact-head validation of the resulting head is green",
+      "read_by": "a second canonical log, of the head the rehearsal commits leave"
+    }
+  ],
+  "actions": [
+    {
+      "key": "owner-rules-on-d347",
+      "command": "owner input: accept the D347 allowlist entry, or reverse it and say what becomes of the archived object it covers",
+      "authority": "owner",
+      "needs": [],
+      "gives": [
+        "d347-ruled-by-the-owner"
+      ],
+      "voids": [],
+      "commits": false,
+      "rule": "D347 is the integration's reading and says the owner may reverse it; with the entry the count control is red by design, without it secret-scan refuses the archived bytes, so neither side is green without the ruling"
+    },
+    {
+      "key": "waiver-count-control-follows-the-ruling",
+      "command": "a decision entry citing the ruling, then the count control (or the allowlist and the archive object) brought to what was ruled",
+      "authority": "methodology-record",
+      "needs": [
+        "d347-ruled-by-the-owner"
+      ],
+      "gives": [
+        "waiver-count-control-equals-the-allowlist"
+      ],
+      "voids": [
+        "green-exact-head-log",
+        "strict-admission",
+        "generated-followers-current"
+      ],
+      "commits": true,
+      "rule": "tests/test_w20_integration_audit.py pins the count; moving it, or the allowlist, without the ruling is the expectation-moving the control exists to refuse"
+    },
+    {
+      "key": "held-run-worker-scope-freshness-retake",
+      "command": "the two-commit procedure of docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.md run while its preflight says NO-GO, with a decision entry stating the close-order deviation",
+      "authority": "disclosed-deviation",
+      "needs": [],
+      "gives": [
+        "held-rehearsal-inputs-current"
+      ],
+      "voids": [
+        "green-exact-head-log",
+        "strict-admission",
+        "generated-followers-current",
+        "retain-pins-equal-the-record"
+      ],
+      "commits": true,
+      "rule": "D342 precedent: the rehearsal's fingerprinted inputs are gate programs and held/admitted report bytes, not the waiver artifacts; it is a freshness repair, completes no close-chain phase and is never reported as a close-order rehearsal"
+    },
+    {
+      "key": "retain-pins-reset-in-the-open",
+      "command": "a decision entry naming the old and new recorded observation, then the pins of tests/test_held_run_report_wording.py and tests/test_w23_verifier_integration_audit.py set to the committed rehearsal",
+      "authority": "methodology-record",
+      "needs": [
+        "held-rehearsal-inputs-current"
+      ],
+      "gives": [
+        "retain-pins-equal-the-record"
+      ],
+      "voids": [
+        "green-exact-head-log",
+        "strict-admission",
+        "generated-followers-current"
+      ],
+      "commits": true,
+      "rule": "the pinning test's own docstring: a retaken rehearsal fails there until the pins are reset in the open with it; the reset follows the retake it describes, never precedes it, changes what the owner packet shows and so is reviewed; it is asked again after every retake and is no edit when the retake records what the pins hold"
+    },
+    {
+      "key": "generated-followers-retaken",
+      "command": "each stale generator's own write command, in dependency order, committed",
+      "authority": "machine",
+      "needs": [],
+      "gives": [
+        "generated-followers-current"
+      ],
+      "voids": [
+        "green-exact-head-log",
+        "strict-admission"
+      ],
+      "commits": true,
+      "rule": "a follower is retaken by its generator, never edited"
+    },
+    {
+      "key": "exact-head-validation",
+      "command": "make validate-log",
+      "authority": "machine",
+      "needs": [
+        "held-rehearsal-inputs-current",
+        "retain-pins-equal-the-record",
+        "waiver-count-control-equals-the-allowlist",
+        "generated-followers-current"
+      ],
+      "gives": [
+        "green-exact-head-log"
+      ],
+      "voids": [],
+      "commits": false,
+      "rule": "the log is green only if every gate is; it is written under scratch/ (ignored) or outside the checkout and is never committed before admission, because a commit moves HEAD past the head the log names"
+    },
+    {
+      "key": "close-order-admission",
+      "command": "python3 scripts/closeorder_rehearsal_precondition_cascade.py --admit --validation-log <log>",
+      "authority": "machine",
+      "needs": [
+        "green-exact-head-log"
+      ],
+      "gives": [
+        "strict-admission"
+      ],
+      "voids": [],
+      "commits": false,
+      "rule": "the strict red-stop rule: red, absent, dirty, wrong-head, wrong-command or wrong-Python evidence is NO-GO"
+    },
+    {
+      "key": "post-delete-rehearsal",
+      "command": "make waiver-followup-rehearse",
+      "authority": "machine",
+      "needs": [
+        "strict-admission",
+        "held-rehearsal-inputs-current",
+        "retain-pins-equal-the-record",
+        "waiver-count-control-equals-the-allowlist",
+        "generated-followers-current"
+      ],
+      "gives": [
+        "post-delete-record-validation-bearing"
+      ],
+      "voids": [
+        "green-exact-head-log",
+        "strict-admission"
+      ],
+      "commits": true,
+      "rule": "admission first; D211's equality then holds only if the tree the removal leaves fails the snapshot gates and files and nothing else, so every failure of the commit itself is carried into the rehearsal and refuses it"
+    },
+    {
+      "key": "runbook-rehearsal",
+      "command": "make waiver-runbook-rehearse",
+      "authority": "machine",
+      "needs": [
+        "post-delete-record-validation-bearing"
+      ],
+      "gives": [
+        "runbook-record-current"
+      ],
+      "voids": [
+        "green-exact-head-log",
+        "strict-admission"
+      ],
+      "commits": true,
+      "rule": "scripts/close_chain.py ORDER: after the post-delete record"
+    },
+    {
+      "key": "waiver-owner-package",
+      "command": "make waiver-owner-d149-d211 && make check-waiver-owner-d149-d211",
+      "authority": "machine",
+      "needs": [
+        "post-delete-record-validation-bearing",
+        "runbook-record-current"
+      ],
+      "gives": [
+        "waiver-owner-package-current"
+      ],
+      "voids": [
+        "green-exact-head-log",
+        "strict-admission"
+      ],
+      "commits": true,
+      "rule": "scripts/close_chain.py ORDER: after both records"
+    },
+    {
+      "key": "held-run-rehearsal-in-close-order",
+      "command": "python3 scripts/ci_held_owner_packet.py --rehearse-in-history",
+      "authority": "machine",
+      "needs": [
+        "post-delete-record-validation-bearing",
+        "runbook-record-current",
+        "waiver-owner-package-current"
+      ],
+      "gives": [
+        "held-rehearsal-inputs-current",
+        "held-run-rehearsed-in-close-order"
+      ],
+      "voids": [
+        "green-exact-head-log",
+        "strict-admission",
+        "generated-followers-current",
+        "retain-pins-equal-the-record"
+      ],
+      "commits": true,
+      "rule": "the preflight of docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.md is GO only when the three upstream records stand; two commits"
+    },
+    {
+      "key": "final-exact-head-validation",
+      "command": "make validate-log",
+      "authority": "machine",
+      "needs": [
+        "post-delete-record-validation-bearing",
+        "runbook-record-current",
+        "waiver-owner-package-current",
+        "held-run-rehearsed-in-close-order",
+        "held-rehearsal-inputs-current",
+        "retain-pins-equal-the-record",
+        "waiver-count-control-equals-the-allowlist",
+        "generated-followers-current"
+      ],
+      "gives": [
+        "close-order-rehearsals-complete-on-a-green-head"
+      ],
+      "voids": [],
+      "commits": false,
+      "rule": "the admission log is of the head before the rehearsal commits; only a log of the head they leave says that head is green"
+    }
+  ],
+  "relaxable_inputs": [
+    "owner-rules-on-d347",
+    "held-run-worker-scope-freshness-retake"
+  ],
+  "derived_from_the_open_state": {
+    "strict_rule_set": {
+      "reaches_goal": false,
+      "order": [
+        "generated-followers-retaken"
+      ],
+      "holds_at_stop": [
+        "generated-followers-current"
+      ],
+      "blocked_at_stop": [
+        {
+          "action": "waiver-count-control-follows-the-ruling",
+          "lacks": [
+            "d347-ruled-by-the-owner"
+          ]
+        },
+        {
+          "action": "retain-pins-reset-in-the-open",
+          "lacks": [
+            "held-rehearsal-inputs-current"
+          ]
+        },
+        {
+          "action": "exact-head-validation",
+          "lacks": [
+            "held-rehearsal-inputs-current",
+            "retain-pins-equal-the-record",
+            "waiver-count-control-equals-the-allowlist"
+          ]
+        },
+        {
+          "action": "close-order-admission",
+          "lacks": [
+            "green-exact-head-log"
+          ]
+        },
+        {
+          "action": "post-delete-rehearsal",
+          "lacks": [
+            "held-rehearsal-inputs-current",
+            "retain-pins-equal-the-record",
+            "strict-admission",
+            "waiver-count-control-equals-the-allowlist"
+          ]
+        },
+        {
+          "action": "runbook-rehearsal",
+          "lacks": [
+            "post-delete-record-validation-bearing"
+          ]
+        },
+        {
+          "action": "waiver-owner-package",
+          "lacks": [
+            "post-delete-record-validation-bearing",
+            "runbook-record-current"
+          ]
+        },
+        {
+          "action": "held-run-rehearsal-in-close-order",
+          "lacks": [
+            "post-delete-record-validation-bearing",
+            "runbook-record-current",
+            "waiver-owner-package-current"
+          ]
+        },
+        {
+          "action": "final-exact-head-validation",
+          "lacks": [
+            "held-rehearsal-inputs-current",
+            "held-run-rehearsed-in-close-order",
+            "post-delete-record-validation-bearing",
+            "retain-pins-equal-the-record",
+            "runbook-record-current",
+            "waiver-count-control-equals-the-allowlist",
+            "waiver-owner-package-current"
+          ]
+        }
+      ],
+      "cycle": [
+        "post-delete-record-validation-bearing <- post-delete-rehearsal",
+        "strict-admission <- close-order-admission",
+        "green-exact-head-log <- exact-head-validation",
+        "held-rehearsal-inputs-current <- held-run-rehearsal-in-close-order"
+      ]
+    },
+    "minimal_breaks": [
+      {
+        "inputs": [
+          "owner-rules-on-d347",
+          "held-run-worker-scope-freshness-retake"
+        ],
+        "authorities": [
+          "disclosed-deviation",
+          "owner"
+        ],
+        "order": [
+          "owner-rules-on-d347",
+          "waiver-count-control-follows-the-ruling",
+          "held-run-worker-scope-freshness-retake",
+          "retain-pins-reset-in-the-open",
+          "generated-followers-retaken",
+          "exact-head-validation",
+          "close-order-admission",
+          "post-delete-rehearsal",
+          "runbook-rehearsal",
+          "waiver-owner-package",
+          "held-run-rehearsal-in-close-order",
+          "retain-pins-reset-in-the-open",
+          "generated-followers-retaken",
+          "final-exact-head-validation"
+        ],
+        "authorities_along_the_order": [
+          "disclosed-deviation",
+          "machine",
+          "methodology-record",
+          "owner"
+        ]
+      }
+    ],
+    "each_input_alone": {
+      "owner-rules-on-d347": {
+        "reaches_goal": false,
+        "order": [
+          "owner-rules-on-d347",
+          "waiver-count-control-follows-the-ruling",
+          "generated-followers-retaken"
+        ],
+        "blocked_at_stop": [
+          {
+            "action": "retain-pins-reset-in-the-open",
+            "lacks": [
+              "held-rehearsal-inputs-current"
+            ]
+          },
+          {
+            "action": "exact-head-validation",
+            "lacks": [
+              "held-rehearsal-inputs-current",
+              "retain-pins-equal-the-record"
+            ]
+          },
+          {
+            "action": "close-order-admission",
+            "lacks": [
+              "green-exact-head-log"
+            ]
+          },
+          {
+            "action": "post-delete-rehearsal",
+            "lacks": [
+              "held-rehearsal-inputs-current",
+              "retain-pins-equal-the-record",
+              "strict-admission"
+            ]
+          },
+          {
+            "action": "runbook-rehearsal",
+            "lacks": [
+              "post-delete-record-validation-bearing"
+            ]
+          },
+          {
+            "action": "waiver-owner-package",
+            "lacks": [
+              "post-delete-record-validation-bearing",
+              "runbook-record-current"
+            ]
+          },
+          {
+            "action": "held-run-rehearsal-in-close-order",
+            "lacks": [
+              "post-delete-record-validation-bearing",
+              "runbook-record-current",
+              "waiver-owner-package-current"
+            ]
+          },
+          {
+            "action": "final-exact-head-validation",
+            "lacks": [
+              "held-rehearsal-inputs-current",
+              "held-run-rehearsed-in-close-order",
+              "post-delete-record-validation-bearing",
+              "retain-pins-equal-the-record",
+              "runbook-record-current",
+              "waiver-owner-package-current"
+            ]
+          }
+        ]
+      },
+      "held-run-worker-scope-freshness-retake": {
+        "reaches_goal": false,
+        "order": [
+          "held-run-worker-scope-freshness-retake",
+          "retain-pins-reset-in-the-open",
+          "generated-followers-retaken"
+        ],
+        "blocked_at_stop": [
+          {
+            "action": "waiver-count-control-follows-the-ruling",
+            "lacks": [
+              "d347-ruled-by-the-owner"
+            ]
+          },
+          {
+            "action": "exact-head-validation",
+            "lacks": [
+              "waiver-count-control-equals-the-allowlist"
+            ]
+          },
+          {
+            "action": "close-order-admission",
+            "lacks": [
+              "green-exact-head-log"
+            ]
+          },
+          {
+            "action": "post-delete-rehearsal",
+            "lacks": [
+              "strict-admission",
+              "waiver-count-control-equals-the-allowlist"
+            ]
+          },
+          {
+            "action": "runbook-rehearsal",
+            "lacks": [
+              "post-delete-record-validation-bearing"
+            ]
+          },
+          {
+            "action": "waiver-owner-package",
+            "lacks": [
+              "post-delete-record-validation-bearing",
+              "runbook-record-current"
+            ]
+          },
+          {
+            "action": "held-run-rehearsal-in-close-order",
+            "lacks": [
+              "post-delete-record-validation-bearing",
+              "runbook-record-current",
+              "waiver-owner-package-current"
+            ]
+          },
+          {
+            "action": "final-exact-head-validation",
+            "lacks": [
+              "held-run-rehearsed-in-close-order",
+              "post-delete-record-validation-bearing",
+              "runbook-record-current",
+              "waiver-count-control-equals-the-allowlist",
+              "waiver-owner-package-current"
+            ]
+          }
+        ]
+      }
+    },
+    "irreducible_owner_inputs": [
+      "owner-rules-on-d347"
+    ],
+    "machine_only_path_exists": false
+  },
+  "forbidden_breaks": [
+    {
+      "id": "admit-on-red-or-absent-log",
+      "would_cut": "strict-admission needs green-exact-head-log",
+      "refused_by": "scripts/closeorder_rehearsal_precondition_cascade.py validation_log_blockers / live_admission",
+      "why": "weakens the strict red-stop rule"
+    },
+    {
+      "id": "admit-on-a-log-of-another-head",
+      "would_cut": "the log must name the checkout HEAD",
+      "refused_by": "scripts/closeorder_rehearsal_precondition_cascade.py validation_log_blockers",
+      "why": "a green log of an ancestor says nothing of the commits after it"
+    },
+    {
+      "id": "widen-the-d211-equality",
+      "would_cut": "post-delete-rehearsal carries the commit's own failures",
+      "refused_by": "scripts/history_waiver_followup.py expected_test_files",
+      "why": "tolerating a non-snapshot failure on the removal tree is the owner's undecided waiver rule, and hides red"
+    },
+    {
+      "id": "move-the-waiver-count-pin-without-a-ruling",
+      "would_cut": "waiver-count-control needs the D347 ruling",
+      "refused_by": "tests/test_w20_integration_audit.py",
+      "why": "moves an expectation to hide a waiver added during integration"
+    },
+    {
+      "id": "move-the-retain-pins-silently",
+      "would_cut": "retain pins need an open reset",
+      "refused_by": "tests/test_held_run_report_wording.py",
+      "why": "changes what the owner packet shows under `retain` with no record"
+    },
+    {
+      "id": "mechanics-only-post-delete-as-validation-bearing",
+      "would_cut": "the post-delete record must include `make validate`",
+      "refused_by": "scripts/history_waiver_owner.py post_delete_rehearsal_problems",
+      "why": "a narrowed or mechanics-only run cannot see a further failing gate"
+    },
+    {
+      "id": "report-the-freshness-retake-as-close-order",
+      "would_cut": "the held-run phase needs its preflight GO",
+      "refused_by": "scripts/heldrun_rehearsal_execution_readiness.py preflight",
+      "why": "D342: the deviation completes no close-chain phase"
+    }
+  ],
+  "validation_log_placement": {
+    "rule": "the admission log names HEAD and the admission refuses a dirty tree, so the log is ignored by git or outside the checkout, and is archived only after the cascade it admits has been admitted",
+    "asked_by": "python3 scripts/circular_validation_rehearsal_breaker.py --log-placement FILE"
+  },
+  "live_state_is_not_stored": "python3 scripts/circular_validation_rehearsal_breaker.py --status replans from this checkout; no live fact is in this packet",
+  "execution": {
+    "rehearsal_run": false,
+    "validation_run": false,
+    "tests_run_by_the_generator": false,
+    "network_used": false,
+    "pins_records_or_allowlist_edited": false
+  },
+  "not_decided_by_this_lane": [
+    "owner",
+    "waiver",
+    "held-run",
+    "publication",
+    "deposit",
+    "tag",
+    "pull-request",
+    "arXiv",
+    "close"
+  ],
+  "decision_entry_policy": "no docs/DECISIONS.md entry is added in this worker lane: the append would move the post-delete rehearsal's next-free-entry input. Each deviation and methodology action above carries its own entry when it is taken."
+}
