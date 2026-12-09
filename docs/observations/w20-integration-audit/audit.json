@@ -212,28 +212,11 @@
   "schema": "vernier.w20-integration-audit/1",
   "secret_waiver": {
     "full_history_scan_rerun_by_this_audit": "no",
-    "narrow": true,
+    "narrow": false,
     "synthetic_positive_control_generator_present": true,
-    "waiver": {
-      "lines_inside_those_bytes": [
-        302,
-        335,
-        368,
-        401,
-        434,
-        467
-      ],
-      "match_digest": "ac1ae4862946",
-      "matching_occurrences_inside_those_bytes": 6,
-      "path": "docs/archive/objects/83ba87b974a9468f4a4a6ed62c87c8bbeb74134239b8dc2e1a8ac99c62a10825.log",
-      "path_exists": true,
-      "path_is_its_own_content_digest": true,
-      "reason": "archived postdelete validation evidence: the value is a random synthetic positive-control token generated inside the test, not a credential; the archive object path is content-addressed, so this waiver covers those bytes only",
-      "reason_mentions_synthetic_positive_control": true,
-      "rule": "credential-assignment"
-    },
+    "waiver": null,
     "what": "Narrow means one credential shape at one content-addressed path and one match digest. Occurrences inside those exact bytes are counted; the secret-shaped string does not appear in this packet.",
-    "worktree_waiver_count": 1
+    "worktree_waiver_count": 2
   },
   "snapshot_fixed_point": {
     "actual_parent": "530cf1b012dfdaa341448eb2190ae341dbf70af3",

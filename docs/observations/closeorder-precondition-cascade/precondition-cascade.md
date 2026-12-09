@@ -36,7 +36,6 @@ The red validation files mechanically extracted from the report are `tests/test_
 
 - `make waiver-followup-rehearse` at close-chain position 5: input current: **false**.
   - `make validate` was not part of the run
-  - removal rehearsal: it appended D340, and the next free entry in docs/DECISIONS.md is now D347; run `make waiver-followup-rehearse`
 - `make waiver-runbook-rehearse` at close-chain position 6: input current: **true**.
 - `python3 scripts/ci_held_owner_packet.py --rehearse-in-history` at close-chain position 8: input current: **false**.
   - program changed: `scripts/evidence_archive.py`
@@ -50,10 +49,6 @@ Direct pre-rehearsal inputs from the waiver chain:
 - `followup-github` (`make waiver-followup-github`): current **true**.
 
 Downstream close records already stale, but not blockers to starting the rehearsal cascade:
-- `hf-plan` (`make hf-plan`)
-  - `python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL
-- `availability` (`make availability`)
-  - `python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 10ed6f42efca; the file has changed since: run `make availability` on the committed tree and commit the snapshot
 - `paper-stamp` (`make paper-tables`)
   - `make check-paper-stamp` exits 1: Run `make paper-tables` on a clean tree and commit paper/generated/provenance.tex alone, in its own commit (never amend).
 

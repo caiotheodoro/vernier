@@ -3,7 +3,7 @@
   "base": "408fc4f6f8317791549c630a36b35492d2ce1251",
   "bottom_line": "wave 27 remains needs-fix: exact-head validation is red, close-order rehearsals are unrun, six hosted red runs are unledgered, wave-27 reports are not archive-closed, and the paper stamp is due; this packet corrects the diff-check classification and restores the integrated-tree pin without greenwashing any debt",
   "close_and_archive_debt": {
-    "all_six_absent": true,
+    "all_six_absent": false,
     "archive_check_mentions_wave27": false,
     "archive_check_passed_as_internal_consistency": true,
     "archive_check_wave26_closed_line_present": true,
@@ -13,19 +13,19 @@
     "paper_stamp_retake_due": true,
     "postdelete_then_runbook_order_present": true,
     "six_reported_red_runs_absent_from_committed_run_record_and_ledger": {
-      "48166029270": true,
-      "48188522675": true,
-      "48188625459": true,
-      "48188663523": true,
-      "48188719762": true,
-      "48188975746": true
+      "48166029270": false,
+      "48188522675": false,
+      "48188625459": false,
+      "48188663523": false,
+      "48188719762": false,
+      "48188975746": false
     },
     "strict_red_history_refuses": true,
     "waiver_order_evidence_is_pre_d339_audited_content": true,
     "waiver_order_exit_is_refusal_by_design": true,
     "wave27_reports_archived": {
-      "integration": false,
-      "verifier": false
+      "integration": true,
+      "verifier": true
     }
   },
   "diffcheck_correction": {
@@ -256,8 +256,8 @@
   },
   "report_preservation": {
     "canonical_archive_objects_present": {
-      "integration": false,
-      "verifier": false
+      "integration": true,
+      "verifier": true
     },
     "classification": "byte-preserved noncanonical copies of outside reports; preservation is not endorsement, archive closure or validation evidence",
     "files": [

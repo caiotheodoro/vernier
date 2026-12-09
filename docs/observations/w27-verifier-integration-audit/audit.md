@@ -11,8 +11,8 @@ wave 27 remains needs-fix: exact-head validation is red, close-order rehearsals 
 - Audited range `408fc4f6f831..54411056f3d9`: 45 commits, 10 merges, 121 files, +13981 / −5889; all ten accepted lane heads are ancestors: true.
 - Frozen negative surface: 0 commits touch the pinned frozen paths; scientific-surface net diff entries: 0.
 - Focused red reproduction: 11 failed nodeids in the three named test files, distributed as tests/test_ci_held_owner_packet.py: 7, tests/test_history_waiver_followup.py: 2, tests/test_history_waiver_owner.py: 2; the full suite was not rerun by this audit.
-- Close debt: post-delete then runbook order present: true; strict red-history refusal present: true; all six reported hosted red runs absent from both committed ledgers: true.
-- Archive/paper state: wave-27 report objects archived — verifier: false, integration: false; paper-stamp retake due: true.
+- Close debt: post-delete then runbook order present: true; strict red-history refusal present: true; all six reported hosted red runs absent from both committed ledgers: false.
+- Archive/paper state: wave-27 report objects archived — verifier: true, integration: true; paper-stamp retake due: true.
 
 ## Corrections implemented
 

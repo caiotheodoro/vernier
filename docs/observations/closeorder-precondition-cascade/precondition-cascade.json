@@ -63,8 +63,7 @@
   "machine_readable_ordering": {
     "owner_retake_order": {
       "post_delete_problems": [
-        "`make validate` was not part of the run",
-        "removal rehearsal: it appended D340, and the next free entry in docs/DECISIONS.md is now D347; run `make waiver-followup-rehearse`"
+        "`make validate` was not part of the run"
       ],
       "runbook_problems": [],
       "order": [
@@ -168,8 +167,7 @@
         "input_freshness": {
           "current": false,
           "problems": [
-            "`make validate` was not part of the run",
-            "removal rehearsal: it appended D340, and the next free entry in docs/DECISIONS.md is now D347; run `make waiver-followup-rehearse`"
+            "`make validate` was not part of the run"
           ],
           "meaning": "stale input is the retake trigger, not a reason to edit evidence in place"
         },
@@ -305,17 +303,12 @@
         "followup-clone": [],
         "followup-github": [],
         "post-delete-rehearsal": [
-          "`make validate` was not part of the run",
-          "removal rehearsal: it appended D340, and the next free entry in docs/DECISIONS.md is now D347; run `make waiver-followup-rehearse`"
+          "`make validate` was not part of the run"
         ],
         "runbook-rehearsal": [],
         "owner-decision-dossier": [],
-        "hf-plan": [
-          "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
-        ],
-        "availability": [
-          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 10ed6f42efca; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
-        ],
+        "hf-plan": [],
+        "availability": [],
         "hf-plan-continuity": [],
         "paper-stamp": [
           "`make check-paper-stamp` exits 1: Run `make paper-tables` on a clean tree and commit paper/generated/provenance.tex alone, in its own commit (never amend)."
@@ -325,21 +318,16 @@
       "order": {
         "stale": [
           "post-delete-rehearsal",
-          "hf-plan",
-          "availability",
           "paper-stamp"
         ],
         "order": [
           "post-delete-rehearsal",
-          "hf-plan",
-          "availability",
           "paper-stamp"
         ],
         "blocked": {},
         "recheck": [
           "runbook-rehearsal",
-          "owner-decision-dossier",
-          "hf-plan-continuity"
+          "owner-decision-dossier"
         ]
       },
       "step_contracts": [
@@ -426,8 +414,7 @@
           "clean": true,
           "current": false,
           "problems": [
-            "`make validate` was not part of the run",
-            "removal rehearsal: it appended D340, and the next free entry in docs/DECISIONS.md is now D347; run `make waiver-followup-rehearse`"
+            "`make validate` was not part of the run"
           ]
         },
         {
@@ -480,10 +467,8 @@
           "slow": false,
           "network": true,
           "clean": true,
-          "current": false,
-          "problems": [
-            "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
-          ]
+          "current": true,
+          "problems": []
         },
         {
           "key": "availability",
@@ -499,10 +484,8 @@
           "slow": false,
           "network": true,
           "clean": true,
-          "current": false,
-          "problems": [
-            "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 10ed6f42efca; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
-          ]
+          "current": true,
+          "problems": []
         },
         {
           "key": "hf-plan-continuity",
@@ -652,8 +635,7 @@
         "id": "post-delete-rehearsal",
         "command": "make waiver-followup-rehearse",
         "specific_stale_inputs": [
-          "`make validate` was not part of the run",
-          "removal rehearsal: it appended D340, and the next free entry in docs/DECISIONS.md is now D347; run `make waiver-followup-rehearse`"
+          "`make validate` was not part of the run"
         ]
       },
       {
@@ -665,20 +647,6 @@
       }
     ],
     "downstream_retakes_not_rehearsal_blockers": [
-      {
-        "id": "hf-plan",
-        "command": "make hf-plan",
-        "specific_stale_inputs": [
-          "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
-        ]
-      },
-      {
-        "id": "availability",
-        "command": "make availability",
-        "specific_stale_inputs": [
-          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 10ed6f42efca; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
-        ]
-      },
       {
         "id": "paper-stamp",
         "command": "make paper-tables",
@@ -726,7 +694,7 @@
     },
     {
       "path": "docs/DECISIONS.md",
-      "sha256": "c3c1d6b5c612c9764974bd833424d98f7112c7a1eae5fbd1976054eda374bac5"
+      "sha256": "8daddcd30d5bbcd30b48d46113cd96fb28adaf27bd1c7d230f76a7f98e2a1657"
     },
     {
       "path": "docs/HANDOFF.md",
@@ -742,7 +710,7 @@
     },
     {
       "path": "docs/HISTORY-WAIVER-FOLLOWUP.json",
-      "sha256": "304f2e7493103c51688a9c97217c444528e150a84e2d2332c10f61a4330d4141"
+      "sha256": "d284e2b0758d15c25f9d1ec48c40423297983ea2a2d3c2599ce0267aa2452947"
     },
     {
       "path": "docs/HISTORY-WAIVER-OWNER-CHECK.json",
@@ -754,7 +722,7 @@
     },
     {
       "path": "docs/POSTDELETE-EXECUTION-READINESS.json",
-      "sha256": "b84f17cada98d18c635345e54488562dbb4d63a03b8e68b802e43167f6438e34"
+      "sha256": "b46a0e98b4b704464179e93b1dd4971b8705531dd3497bbee7e558da68e9b7b0"
     },
     {
       "path": "docs/PRIVACY-CI.md",
@@ -762,7 +730,7 @@
     },
     {
       "path": "scripts/secret_scan.py",
-      "sha256": "80a76e311afb644fa40b0925cf35a463f7f4a0d229eddaa488cd8d1911fa29dc"
+      "sha256": "599b8b081f5ed4e622df297e26e15fc24f7c4c44c983ff36fe5f93ca804ff720"
     },
     {
       "path": "docs/observations/held-run-owner-packet/history-rehearsal.json",

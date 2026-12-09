@@ -124,7 +124,7 @@
     "all_ten_worker_runs_in_red_ledger": true,
     "any_worker_run_green": false,
     "ci_runs_record_observed_at": "2026-12-08T12:47:23Z",
-    "classification": "all ten named wave-25 worker validations are red or cancelled in the later strict ledger, so none is hosted-green evidence; the in-progress horizon skew the verifier saw in the older dated CI-runs record has since been resolved by accretion: the record now carries the worker runs as completed with the same failure/cancelled conclusions as the strict ledger, which is evidence accretion rather than horizon skew, not contradictory current status and not close-order run-record completion; the strict-ledger horizon has since lawfully advanced by red-only accretion (runs 48050750295 added with non-green conclusions), which is further red evidence preserved rather than a contradiction of the verifier horizon",
+    "classification": "all ten named wave-25 worker validations are red or cancelled in the later strict ledger, so none is hosted-green evidence; the in-progress horizon skew the verifier saw in the older dated CI-runs record has since been resolved by accretion: the record now carries the worker runs as completed with the same failure/cancelled conclusions as the strict ledger, which is evidence accretion rather than horizon skew, not contradictory current status and not close-order run-record completion; the strict-ledger horizon has since lawfully advanced by red-only accretion (runs 48050750295, 48065000620, 48065975570, 48066371340, 48066430987, 48067331265, 48067557347, 48069406462, 48073495486, 48087409061, 48100204170, 48131516006, 48133094434, 48135575679, 48135867359, 48136967776, 48137750912, 48138376438, 48140746051, 48141456535, 48142595607, 48144506753, 48153006704, 48153687884, 48166029270, 48188522675, 48188625459, 48188663523, 48188719762, 48188975746 added with non-green conclusions), which is further red evidence preserved rather than a contradiction of the verifier horizon",
     "dated_ci_record_rows_superseded_by_later_red_ledger": [],
     "dated_ci_record_wave25_completion_rows": [
       {
@@ -204,18 +204,45 @@
     "dated_ci_record_wave25_rows_present": 9,
     "integrated_final_head_run_present_in_ledger": true,
     "latest_observation": {
-      "observed_at": "2026-12-08T12:54:27Z",
-      "red_runs_added": [
-        48050750295
-      ],
-      "runs_on_this_history": 397,
-      "runs_read": 438,
-      "taken_at_commit": "b50feef2a9161e6f191cc1a16016099d9b25e297",
+      "observed_at": "2026-12-09T03:34:49Z",
+      "red_runs_added": [],
+      "runs_on_this_history": 426,
+      "runs_read": 476,
+      "taken_at_commit": "256434fea1a0225bd925dabe99e5686736e06958",
       "unfinished": []
     },
     "matches_verifier_strict_red_facts": true,
     "post_horizon_added_run_ids": [
-      48050750295
+      48050750295,
+      48065000620,
+      48065975570,
+      48066371340,
+      48066430987,
+      48067331265,
+      48067557347,
+      48069406462,
+      48073495486,
+      48087409061,
+      48100204170,
+      48131516006,
+      48133094434,
+      48135575679,
+      48135867359,
+      48136967776,
+      48137750912,
+      48138376438,
+      48140746051,
+      48141456535,
+      48142595607,
+      48144506753,
+      48153006704,
+      48153687884,
+      48166029270,
+      48188522675,
+      48188625459,
+      48188663523,
+      48188719762,
+      48188975746
     ],
     "post_horizon_additions_all_red": true,
     "runs": [

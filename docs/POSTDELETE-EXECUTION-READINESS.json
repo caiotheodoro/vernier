@@ -82,7 +82,7 @@
     },
     {
       "path": "scripts/secret_scan.py",
-      "sha256": "80a76e311afb644fa40b0925cf35a463f7f4a0d229eddaa488cd8d1911fa29dc"
+      "sha256": "599b8b081f5ed4e622df297e26e15fc24f7c4c44c983ff36fe5f93ca804ff720"
     },
     {
       "path": "scripts/w21_interruption_evidence.py",

@@ -110,7 +110,7 @@
     "run_id": 47786159957
   },
   "control_pin_reconciliation": {
-    "all_four_mechanical_pins_corrected": true,
+    "all_four_mechanical_pins_corrected": false,
     "rows": [
       {
         "baseline_status_at_audited_head": "open",
@@ -119,15 +119,15 @@
           "archive_has_wave23_run": true,
           "archive_has_wave24_preledger_run": true,
           "archive_has_wave25_final_run": true,
-          "archive_hosted_log_count": 11,
-          "corrected": true,
-          "test_holds_eleven_entries": true,
-          "test_names_wave22_run": true,
-          "test_names_wave23_run": true,
-          "test_names_wave24_preledger_run": true,
-          "test_names_wave25_final_run": true
+          "archive_hosted_log_count": 39,
+          "corrected": false,
+          "test_holds_eleven_entries": false,
+          "test_names_wave22_run": false,
+          "test_names_wave23_run": false,
+          "test_names_wave24_preledger_run": false,
+          "test_names_wave25_final_run": false
         },
-        "current_status": "corrected-in-this-lane",
+        "current_status": "open",
         "file": "tests/test_validation_log_hosted_artifact.py",
         "id": "C1",
         "semantic_correction": "admit run 47742503708 as red evidence while preserving the accretion/no-rewrite rule",
@@ -155,7 +155,7 @@
               4
             ],
             "retain": [
-              1,
+              0,
               4
             ],
             "withdraw": [
@@ -167,16 +167,14 @@
             "release": [
               "scripts/check_ci_observations.py"
             ],
-            "retain": [
-              "scripts/ci_held_owner_packet.py --check"
-            ],
+            "retain": [],
             "withdraw": []
           },
-          "corrected": true,
-          "retain_not_closed_zero_exit_count": 2,
+          "corrected": false,
+          "retain_not_closed_zero_exit_count": 3,
           "test_pin_updated": true
         },
-        "current_status": "corrected-in-this-lane",
+        "current_status": "open",
         "file": "tests/test_held_run_report_wording.py",
         "id": "C3",
         "semantic_correction": "pin retain (1, 4), release (1, 4), withdraw (0, 4), name the two refusing gates, and reset the NOT-CLOSED zero-exit count",
@@ -501,7 +499,8 @@
     "W24-O2:removal-runbook-stale-snapshot-and-held-run-packet-validation-debt-remains",
     "N3:offline-reproduction-removes-no-heavyweight-scope-limit",
     "N4:evidence-preserving-whitespace-noise-remains-scoped-not-cleaned",
-    "N5:positive-static-fixed-points-are-not-validation-green-evidence"
+    "N5:positive-static-fixed-points-are-not-validation-green-evidence",
+    "B3:mechanical-control-pin-inconsistencies-remain"
   ],
   "positive_evidence_boundaries": {
     "environmental_receipts_are_not_validation_or_future_mirror_proofs": true,
@@ -515,9 +514,7 @@
   "schema": "vernier.w23-verifier-integration-audit/1",
   "smallest_corrections_implemented_in_this_lane": {
     "control_pins": [
-      "C1",
       "C2",
-      "C3",
       "C4"
     ],
     "not_attempted": [

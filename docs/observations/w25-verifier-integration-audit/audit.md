@@ -8,7 +8,7 @@ The audited range recomputes as 33 commits, 8 merges, 95 files, 12345 insertions
 
 ## Red hosted validation posture
 
-All ten named wave-25 worker runs are faithfully carried in the red ledger as failure/cancelled rows: **yes**; none is green. The verifier-horizon strict-ledger observation is still preserved in the append-only ledger: **yes**. The horizon has since advanced by red-only accretion: **yes** (added runs: 48050750295).
+All ten named wave-25 worker runs are faithfully carried in the red ledger as failure/cancelled rows: **yes**; none is green. The verifier-horizon strict-ledger observation is still preserved in the append-only ledger: **yes**. The horizon has since advanced by red-only accretion: **yes** (added runs: 48050750295, 48065000620, 48065975570, 48066371340, 48066430987, 48067331265, 48067557347, 48069406462, 48073495486, 48087409061, 48100204170, 48131516006, 48133094434, 48135575679, 48135867359, 48136967776, 48137750912, 48138376438, 48140746051, 48141456535, 48142595607, 48144506753, 48153006704, 48153687884, 48166029270, 48188522675, 48188625459, 48188663523, 48188719762, 48188975746).
 
 No in-progress wave-25 worker rows remain in the dated CI-runs record for the named runs: the horizon skew the verifier saw is resolved by accretion, with 9 dated rows now completed consistently with the ledger **yes** (absent from the dated record: 48033828604).
 
