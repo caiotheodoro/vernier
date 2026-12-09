@@ -1,0 +1,432 @@
+{
+  "schema": "vernier.postdelete-validation-log-precondition/1",
+  "generated_by": "python3 scripts/postdelete_validation_log_precondition.py --write",
+  "purpose": "state the exact validation-log-v2 a validation-bearing post-delete rehearsal must leave, read kept logs by that statement, and name what the committed record lacks; execute nothing",
+  "two_logs": {
+    "admission_log": {
+      "taken_on": "the integration checkout",
+      "head": "exactly the integration HEAD",
+      "rc": "0",
+      "worktree": "clean",
+      "commands": [
+        "make validate",
+        "make -k validate"
+      ],
+      "python": "Python 3.11.x",
+      "read_by": "python3 scripts/closeorder_rehearsal_precondition_cascade.py --admit --validation-log <log>"
+    },
+    "rehearsal_log": {
+      "taken_on": "the scratch clone, on the commit the removal leaves",
+      "head": "the scratch commit; never the integration HEAD",
+      "rc": "nonzero, as the record observed it",
+      "worktree": "clean",
+      "commands": [
+        "make -k validate"
+      ],
+      "python": "Python 3.11.x, as the record names it",
+      "read_by": "python3 scripts/postdelete_validation_log_precondition.py --verify-log <log>"
+    },
+    "not_interchangeable": "a green exact-head log says nothing of the tree the removal leaves; a rehearsal log says nothing of the integration HEAD and is red by design"
+  },
+  "rehearsal_log_properties": [
+    {
+      "id": "envelope-canonical",
+      "property": "the bytes are a well-formed validation-log-v2: one header line, one trailer line, UTC times in order, absolute paths, a final newline",
+      "source": "scripts/validation_log.py validate_text"
+    },
+    {
+      "id": "command-exact",
+      "property": "command is exactly `make -k validate`; `make validate` without -k stops at the first failing gate and cannot show that no other gate failed",
+      "source": "scripts/history_waiver_followup.py rehearse_removal: provenance_header(['make', '-k', 'validate'], work)"
+    },
+    {
+      "id": "worktree-clean",
+      "property": "worktree is `clean`: the scratch clone commits the removal before it validates",
+      "source": "scripts/history_waiver_followup.py rehearse_removal: the commit step precedes the header"
+    },
+    {
+      "id": "python-3-11-as-recorded",
+      "property": "python is `Python 3.11.x` and is the interpreter version the record names",
+      "source": "the record's `python` field and the header are written by the same process"
+    },
+    {
+      "id": "head-is-scratch-commit",
+      "property": "head is a full commit id that is neither the record's head_commit nor the integration HEAD: it is the commit made in the scratch clone, one the integration repository never holds",
+      "source": "scripts/history_waiver_followup.py rehearse_removal: `git commit` in the scratch clone before the header is read"
+    },
+    {
+      "id": "cwd-is-scratch-clone",
+      "property": "cwd ends in `vernier-waiver-removal-<random>/work`: the harness's own temporary clone, not the integration checkout",
+      "source": "scripts/history_waiver_followup.py rehearse_removal: tempfile.TemporaryDirectory(prefix='vernier-waiver-removal-')"
+    },
+    {
+      "id": "started-after-rehearsal",
+      "property": "start is not before the record's observed_at, which is taken when the rehearsal begins",
+      "source": "the record's `observed_at` is written before any step runs"
+    },
+    {
+      "id": "rc-as-recorded",
+      "property": "rc equals the exit status the record's validate step observed",
+      "source": "wrap_captured_output(..., run.returncode, ...) and the step's `exit`"
+    },
+    {
+      "id": "rc-nonzero",
+      "property": "rc is not 0: D211 requires the two snapshot gates and the test suite to fail on the tree the removal leaves, so a zero exit cannot be this log",
+      "source": "scripts/history_waiver_followup.py removal_leaves_only_the_snapshots"
+    },
+    {
+      "id": "digest-as-recorded",
+      "property": "the SHA-256 of the log's bytes is the record's validate-step `log_sha256`",
+      "source": "scripts/history_waiver_followup.py rehearse_removal: `log_sha256: _sha256(log)` of the wrapped bytes"
+    },
+    {
+      "id": "failures-as-recorded",
+      "property": "the failing make targets and failing test files read again from the log's bytes equal the record's, and every pytest summary the record holds is in the log",
+      "source": "the same expressions the rehearsal applies to the same bytes"
+    }
+  ],
+  "record_properties": [
+    {
+      "id": "record-validation-bearing",
+      "property": "validate_ran and validate_requested are true, generated_by is `scripts/history_waiver_followup.py rehearse-removal --validate`, and the record neither carries another record's validation rows nor is a narrowed probe"
+    },
+    {
+      "id": "record-steps-complete",
+      "property": "the baseline, scratch-commit and validate steps are each present exactly once and the scratch commit left a clean tree"
+    },
+    {
+      "id": "record-rule-consistent",
+      "property": "the record's own D211 reading and carried-validation provenance raise no problem (`rule_problems`, `carried_validation_problems`)"
+    }
+  ],
+  "verdict_property": {
+    "id": "d211-holds",
+    "property": "the failures read from the log are exactly D211's: the two snapshot gates and `test`, the three required snapshot test files, a conditional one if and only if it failed before the removal, and no tracked file written; and every recorded step is ok"
+  },
+  "classifications": {
+    "refused": "a required property is missing: the bytes are not evidence about this record, in either direction",
+    "validation-bearing-does-not-hold": "every property holds and the failures are not D211's: a completed rehearsal that does not hold; preserve it as failed evidence",
+    "validation-bearing-and-holds": "every property holds and the failures are exactly D211's: the only reading under which the record may be committed as the validation-bearing rehearsal"
+  },
+  "not_machine_checkable": [
+    "that the log's head is a child of the record's head_commit carrying exactly the removal edit: the scratch clone is deleted when the rehearsal ends, so no later reader holds that commit",
+    "that python_executable is the environment the heavyweight environment contract probed: the field is machine-local provenance"
+  ],
+  "committed_record": {
+    "path": "docs/HISTORY-WAIVER-FOLLOWUP.json",
+    "sha256": "d284e2b0758d15c25f9d1ec48c40423297983ea2a2d3c2599ce0267aa2452947",
+    "recorded": true,
+    "head_commit": "25f8e6519f7cc8f7f26306629bb53dc2812d1ce3",
+    "observed_at": "2026-12-09T07:42:57Z",
+    "generated_by": "scripts/history_waiver_followup.py rehearse-removal",
+    "validate_requested": false,
+    "validate_ran": false,
+    "all_ok": true,
+    "carried_validation": {
+      "source_head_commit": "c498f335552b943fe97b364b6dc02b2142a90cbd",
+      "source_observed_at": "2026-12-06T08:59:03Z",
+      "source_validate_ran": true,
+      "not_validation_of_head_commit": "25f8e6519f7cc8f7f26306629bb53dc2812d1ce3",
+      "source_validate_exit": 2,
+      "source_targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "source_test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "source_log_sha256": "684da2e15e7d2925c8c8cbc60381764d77ac220b71fd600123981596180de1f2"
+    },
+    "log_bytes_kept_in_tree": {
+      "digest": "684da2e15e7d2925c8c8cbc60381764d77ac220b71fd600123981596180de1f2",
+      "searched": "docs/observations/waiver-rehearsal/*.validate.log",
+      "found": []
+    },
+    "gap": [
+      {
+        "id": "record-validation-bearing",
+        "detail": "`make validate` was not part of the run (validate_ran is not true)"
+      },
+      {
+        "id": "record-validation-bearing",
+        "detail": "validate_requested is not true"
+      },
+      {
+        "id": "record-validation-bearing",
+        "detail": "generated_by is not `scripts/history_waiver_followup.py rehearse-removal --validate`"
+      },
+      {
+        "id": "record-validation-bearing",
+        "detail": "the validation rows are carried from another record; they are not validation of this record's head_commit"
+      },
+      {
+        "id": "log-bytes-not-kept",
+        "detail": "the validation log this record's rows were read from is in the tree only as its SHA-256; no kept file has that digest, so its properties cannot be read again"
+      }
+    ]
+  },
+  "current_gap": {
+    "validation_bearing_record_committed": false,
+    "findings": [
+      {
+        "id": "record-validation-bearing",
+        "detail": "`make validate` was not part of the run (validate_ran is not true)"
+      },
+      {
+        "id": "record-validation-bearing",
+        "detail": "validate_requested is not true"
+      },
+      {
+        "id": "record-validation-bearing",
+        "detail": "generated_by is not `scripts/history_waiver_followup.py rehearse-removal --validate`"
+      },
+      {
+        "id": "record-validation-bearing",
+        "detail": "the validation rows are carried from another record; they are not validation of this record's head_commit"
+      },
+      {
+        "id": "log-bytes-not-kept",
+        "detail": "the validation log this record's rows were read from is in the tree only as its SHA-256; no kept file has that digest, so its properties cannot be read again"
+      }
+    ]
+  },
+  "preserved_log_controls": {
+    "what": "every kept validation log of an earlier completed post-delete rehearsal, read by the same rules against the record kept beside it",
+    "rows": [
+      {
+        "log": "docs/observations/waiver-rehearsal/postdelete-failed-172c7976e291-20261207T080746Z.validate.log",
+        "log_bytes": 47626,
+        "record": "docs/observations/waiver-rehearsal/postdelete-failed-172c7976e291-20261207T080746Z.json",
+        "record_sha256": "4778e2b47d4fe234b81eb6753581ed574645306ec2255442a841bbf2226ec5ad",
+        "classification": "validation-bearing-does-not-hold",
+        "record_head_commit": "172c7976e291e2c08b2f52165722616441c452ea",
+        "log_execution_key": {
+          "head": "7231535a1c544a6f216c09c31d7b575fb995fa14",
+          "python": "Python 3.11.18",
+          "worktree": "clean",
+          "command": "make -k validate",
+          "rc": "2"
+        },
+        "log_sha256": "daa9a307a18992c5d11a9ee1e694cd5abefb85f85485be7a548a3a6ec27107c2",
+        "derived_from_log": {
+          "targets_failed": [
+            "check-hf-publish",
+            "check-release-metadata",
+            "test"
+          ],
+          "test_files_failed": [
+            "tests/test_check_release_metadata.py",
+            "tests/test_ci_held_owner_packet.py",
+            "tests/test_close_verifier_adversarial_audit.py",
+            "tests/test_heldrun_rehearsal_execution_readiness.py",
+            "tests/test_hf_publish.py",
+            "tests/test_snapshot_freshness.py",
+            "tests/test_w20_integration_audit.py"
+          ],
+          "pytest": [
+            "8 failed, 4013 passed, 25 skipped"
+          ]
+        },
+        "record_findings": [],
+        "log_findings": [],
+        "d211_holds": false,
+        "record_all_ok": false
+      },
+      {
+        "log": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log",
+        "log_bytes": 89318,
+        "record": "docs/observations/waiver-rehearsal/postdelete-failed-408fc4f6f831-20261208T201923Z.json",
+        "record_sha256": "26807ee7d7f6989ce7357b5d417723c7ce358e5d6e0e2edbf023f141893559ab",
+        "classification": "validation-bearing-does-not-hold",
+        "record_head_commit": "408fc4f6f8317791549c630a36b35492d2ce1251",
+        "log_execution_key": {
+          "head": "335be59ba544cb9c45f2e16392dc7420baa22ea0",
+          "python": "Python 3.11.18",
+          "worktree": "clean",
+          "command": "make -k validate",
+          "rc": "2"
+        },
+        "log_sha256": "7b0f7a01f61acd1aaa67a1a63f495c8b1cd2b8f9ebac3d2ca217a7eccf52b352",
+        "derived_from_log": {
+          "targets_failed": [
+            "check-hf-publish",
+            "check-release-metadata",
+            "test"
+          ],
+          "test_files_failed": [
+            "tests/test_boundary_adoption_package.py",
+            "tests/test_boundary_survivor_prototypes.py",
+            "tests/test_check_release_metadata.py",
+            "tests/test_ci_held_owner_packet.py",
+            "tests/test_close_verifier_adversarial_audit.py",
+            "tests/test_fuzz_registered_boundaries.py",
+            "tests/test_hf_publish.py",
+            "tests/test_registered_boundaries.py",
+            "tests/test_snapshot_freshness.py",
+            "tests/test_validation_log_hosted_artifact.py",
+            "tests/test_w20_integration_audit.py",
+            "tests/test_w21_integration_audit.py",
+            "tests/test_w23_verifier_integration_audit.py",
+            "tests/test_w24_verifier_integration_audit.py",
+            "tests/test_w25_verifier_integration_audit.py"
+          ],
+          "pytest": [
+            "35 failed, 4150 passed, 25 skipped"
+          ]
+        },
+        "record_findings": [],
+        "log_findings": [],
+        "d211_holds": false,
+        "record_all_ok": false
+      },
+      {
+        "log": "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.validate.log",
+        "log_bytes": 45602,
+        "record": "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.json",
+        "record_sha256": "54c773d3b78ab07c8899e368216ef6d3b6a38ac57e0889675cb49c1ce8c44be9",
+        "classification": "validation-bearing-does-not-hold",
+        "record_head_commit": "6af3dc85abfbafb5399564a43f117cf9eebb8489",
+        "log_execution_key": {
+          "head": "ec358d5aa9c8132bde6d653946734e4e78615c13",
+          "python": "Python 3.11.18",
+          "worktree": "clean",
+          "command": "make -k validate",
+          "rc": "2"
+        },
+        "log_sha256": "177664aeb79be62796b3ae10751a567fddd87065bae43d76615313cc9657f13a",
+        "derived_from_log": {
+          "targets_failed": [
+            "check-hf-publish",
+            "check-release-metadata",
+            "test",
+            "typecheck"
+          ],
+          "test_files_failed": [
+            "tests/test_check_release_metadata.py",
+            "tests/test_dinov2_reextraction.py",
+            "tests/test_hf_publish.py",
+            "tests/test_snapshot_freshness.py",
+            "tests/test_w20_integration_audit.py"
+          ],
+          "pytest": [
+            "6 failed, 3980 passed, 25 skipped"
+          ]
+        },
+        "record_findings": [],
+        "log_findings": [],
+        "d211_holds": false,
+        "record_all_ok": false
+      },
+      {
+        "log": "docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log",
+        "log_bytes": 75443,
+        "record": "docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.json",
+        "record_sha256": "dfc26cb16188d1f2b2a9a5884c819eb095d1571545a1d1cc75f5139f24b5f5ec",
+        "classification": "validation-bearing-does-not-hold",
+        "record_head_commit": "b4f11d827b61c192adc3b5fddb030d969a6268ed",
+        "log_execution_key": {
+          "head": "287d14b8ec80a4231d7d6f13dd1d0f3bd763b5ef",
+          "python": "Python 3.11.18",
+          "worktree": "clean",
+          "command": "make -k validate",
+          "rc": "2"
+        },
+        "log_sha256": "b2c3f4f43bbf55629424d8a2f0196e04e8bb898b0c0ba4f53e893cb1cb4fc822",
+        "derived_from_log": {
+          "targets_failed": [
+            "check-ci-observations",
+            "check-ci-runs-status",
+            "check-hf-publish",
+            "check-release-metadata",
+            "test"
+          ],
+          "test_files_failed": [
+            "tests/test_check_release_metadata.py",
+            "tests/test_ci_held_owner_packet.py",
+            "tests/test_ci_observations.py",
+            "tests/test_ci_runs_status.py",
+            "tests/test_dinov2_owner_decision.py",
+            "tests/test_dinov2_tolerances.py",
+            "tests/test_hf_publish.py",
+            "tests/test_owner_publication_cascade.py",
+            "tests/test_snapshot_freshness.py",
+            "tests/test_w21_integration_audit.py"
+          ],
+          "pytest": [
+            "26 failed, 4111 passed, 26 skipped"
+          ]
+        },
+        "record_findings": [],
+        "log_findings": [],
+        "d211_holds": false,
+        "record_all_ok": false
+      }
+    ],
+    "by_classification": {
+      "refused": 0,
+      "validation-bearing-does-not-hold": 4,
+      "validation-bearing-and-holds": 0
+    }
+  },
+  "lawful_next_step": [
+    {
+      "step": "admission",
+      "command": "python3 scripts/closeorder_rehearsal_precondition_cascade.py --admit --validation-log <log>",
+      "requires": "a validation-log-v2 of the integration checkout: rc=0, worktree=clean, command one of `make validate`, `make -k validate`, Python 3.11, head equal to HEAD",
+      "note": "a different file from the rehearsal log; it is never accepted in its place, nor the rehearsal log in its"
+    },
+    {
+      "step": "preflight-and-probe",
+      "command": "blocks 1 to 4 of docs/POSTDELETE-EXECUTION-READINESS.md",
+      "requires": "a clean tree, Python 3.11, the lock, the cheap gates, a GO preflight and the narrowed probe",
+      "note": "the probe is a control, never evidence of the full validation shape"
+    },
+    {
+      "step": "the-one-rehearsal",
+      "command": "python3 scripts/history_waiver_followup.py rehearse-removal --validate --keep-log \"$LOGDIR/postdelete-validate.log\"",
+      "requires": "block 5 of the same package, unchanged: no timeout, one process, the log kept outside the work tree",
+      "note": "the `make waiver-followup-rehearse` recipe with the argument that keeps the log; without --keep-log only the digest survives"
+    },
+    {
+      "step": "read-the-kept-log",
+      "command": "python3 scripts/postdelete_validation_log_precondition.py --verify-log \"$LOGDIR/postdelete-validate.log\"",
+      "requires": "exit 0, classification `validation-bearing-and-holds`, before anything is staged",
+      "note": "exit 1 is a completed rehearsal that does not hold (failure branch, block 7); exit 2 is a refusal: the log and record do not belong together, so neither branch is taken until that is understood"
+    },
+    {
+      "step": "success-branch",
+      "command": "block 6 of docs/POSTDELETE-EXECUTION-READINESS.md",
+      "requires": "the previous step exited 0 and the wrapper exited 0",
+      "note": "then `python3 scripts/postdelete_validation_log_precondition.py --write` in its own commit: this packet is held to the record's bytes and is stale once the record is retaken"
+    }
+  ],
+  "execution": {
+    "rehearsal_executed": false,
+    "validation_executed": false,
+    "network_used": false,
+    "tracked_files_written": [
+      "docs/observations/postdelete-validation-log-precondition/packet.json",
+      "docs/observations/postdelete-validation-log-precondition/packet.md"
+    ]
+  },
+  "not_decided": [
+    "owner",
+    "waiver",
+    "held-run",
+    "publication",
+    "deposit",
+    "tag",
+    "pull-request",
+    "arXiv",
+    "close"
+  ],
+  "limits": [
+    "this packet is not a rehearsal, not validation evidence and not an admission",
+    "it does not say whether an admission log exists; that is asked live of the admission gate with the log in hand",
+    "it does not say whether the record is of this checkout's removal edit and decision entries; `--status` asks `make waiver-rehearsal-order`'s own function live",
+    "a preserved log that reads `validation-bearing-does-not-hold` stays failed evidence of the commit it names"
+  ]
+}
