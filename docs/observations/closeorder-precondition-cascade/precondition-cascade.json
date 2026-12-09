@@ -310,15 +310,19 @@
         "hf-plan": [],
         "availability": [],
         "hf-plan-continuity": [],
-        "paper-stamp": []
+        "paper-stamp": [
+          "`make check-paper-stamp` exits 1: Run `make paper-tables` on a clean tree and commit paper/generated/provenance.tex alone, in its own commit (never amend)."
+        ]
       },
       "unusable": [],
       "order": {
         "stale": [
-          "post-delete-rehearsal"
+          "post-delete-rehearsal",
+          "paper-stamp"
         ],
         "order": [
-          "post-delete-rehearsal"
+          "post-delete-rehearsal",
+          "paper-stamp"
         ],
         "blocked": {},
         "recheck": [
@@ -512,8 +516,10 @@
           "slow": false,
           "network": false,
           "clean": true,
-          "current": true,
-          "problems": []
+          "current": false,
+          "problems": [
+            "`make check-paper-stamp` exits 1: Run `make paper-tables` on a clean tree and commit paper/generated/provenance.tex alone, in its own commit (never amend)."
+          ]
         }
       ]
     },
@@ -640,7 +646,15 @@
         ]
       }
     ],
-    "downstream_retakes_not_rehearsal_blockers": []
+    "downstream_retakes_not_rehearsal_blockers": [
+      {
+        "id": "paper-stamp",
+        "command": "make paper-tables",
+        "specific_stale_inputs": [
+          "`make check-paper-stamp` exits 1: Run `make paper-tables` on a clean tree and commit paper/generated/provenance.tex alone, in its own commit (never amend)."
+        ]
+      }
+    ]
   },
   "execution": {
     "postdelete_rehearsal_executed_by_this_lane": false,
