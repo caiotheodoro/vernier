@@ -32,6 +32,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shlex
+import subprocess
 import sys
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -254,6 +256,55 @@ def _sha256(path: Path) -> str | None:
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
 
 
+def _declared_command(root: Path, command: str) -> list[str]:
+    """Run an artifact's documented script command with this interpreter in the tree under repair."""
+    parts = shlex.split(command)
+    if len(parts) < 2 or parts[0] != "python3" or not parts[1].startswith("scripts/"):
+        raise ValueError(f"cascade command is not a repository script invocation: {command}")
+    return [sys.executable, str(root / parts[1]), *parts[2:]]
+
+
+def _run_declared_command(root: Path, command: str) -> subprocess.CompletedProcess[str]:
+    run = subprocess.run(
+        _declared_command(root, command),
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if run.stdout:
+        print(run.stdout, end="")
+    return run
+
+
+def _write_in_fresh_process(root: Path, artifact: CascadedArtifact) -> None:
+    """Regenerate a mutable-module-dependent artifact in a fresh interpreter.
+
+    `history_waiver_cleanup.py apply-removal` edits `scripts/secret_scan.py` in the same Python
+    process that calls this cascade. An in-process writer would still see the pre-removal
+    `HISTORY_WAIVERS` table through `sys.modules`; the subprocess starts after the edit and is
+    the only truthful interpretation of the tree the removal leaves.
+    """
+    run = _run_declared_command(root, artifact.generator)
+    if run.returncode != 0:
+        detail = (run.stderr or run.stdout).strip()[-500:]
+        raise RuntimeError(f"fresh generator exited {run.returncode}: {detail}")
+
+
+def _check_in_fresh_process(root: Path, artifact: CascadedArtifact) -> list[str]:
+    run = subprocess.run(
+        _declared_command(root, artifact.checker),
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if run.returncode == 0:
+        return []
+    lines = [line for line in (run.stderr + "\n" + run.stdout).splitlines() if line.strip()]
+    return lines[-20:] or [f"fresh checker exited {run.returncode} without output"]
+
+
 def _check_artifact(root: Path, key: str) -> list[str]:
     """One artifact's own checker; do not restate its byte comparison here."""
     if key == POSTDELETE_READINESS.key:
@@ -262,22 +313,9 @@ def _check_artifact(root: Path, key: str) -> list[str]:
         return readiness.check(root)
     if key == OWNER_DOSSIER.key:
         return odd.check(root)
-    if key == D347_PACKET.key:
-        import d347_allowlist_owner_packet as d347_packet  # noqa: PLC0415
-
-        return d347_packet.check(root)
-    if key == WAVE27_DIFFCHECK.key:
-        import integration_report_wording as wording  # noqa: PLC0415
-
-        return wording.wave27_diffcheck_artifact_problems(root)
-    if key == POSTDELETE_VALIDATION_LOG.key:
-        import postdelete_validation_log_precondition as validation_log_lane  # noqa: PLC0415
-
-        return validation_log_lane.check_problems(root)
-    if key == CLOSEORDER_PRECONDITIONS.key:
-        import closeorder_rehearsal_precondition_cascade as closeorder_lane  # noqa: PLC0415
-
-        return [] if closeorder_lane.check(root) == 0 else [f"{closeorder_lane.JSON_PATH} is not current"]
+    if key in {D347_PACKET.key, WAVE27_DIFFCHECK.key, POSTDELETE_VALIDATION_LOG.key, CLOSEORDER_PRECONDITIONS.key}:
+        artifact = next(item for item in ARTIFACTS if item.key == key)
+        return _check_in_fresh_process(root, artifact)
     return [f"no check implementation for cascade artifact `{key}`"]
 
 
@@ -302,24 +340,8 @@ def retake(root: Path) -> dict[str, Any]:
                 readiness.write_fixed_point(root)
             elif artifact.key == OWNER_DOSSIER.key:
                 odd.write(root)
-            elif artifact.key == D347_PACKET.key:
-                import d347_allowlist_owner_packet as d347_packet  # noqa: PLC0415
-
-                d347_packet.write(root)
-            elif artifact.key == WAVE27_DIFFCHECK.key:
-                import integration_report_wording as wording  # noqa: PLC0415
-
-                wording.write_wave27_diffcheck_artifact(root)
-            elif artifact.key == POSTDELETE_VALIDATION_LOG.key:
-                import postdelete_validation_log_precondition as validation_log_lane  # noqa: PLC0415
-
-                if validation_log_lane.write(root) != 0:
-                    raise RuntimeError("postdelete validation-log precondition writer failed")
-            elif artifact.key == CLOSEORDER_PRECONDITIONS.key:
-                import closeorder_rehearsal_precondition_cascade as closeorder_lane  # noqa: PLC0415
-
-                if closeorder_lane.write(root) != 0:
-                    raise RuntimeError("closeorder precondition cascade writer failed")
+            elif artifact.key in {D347_PACKET.key, WAVE27_DIFFCHECK.key, POSTDELETE_VALIDATION_LOG.key, CLOSEORDER_PRECONDITIONS.key}:
+                _write_in_fresh_process(root, artifact)
             else:  # pragma: no cover - this keeps a bad future row loud
                 raise RuntimeError(f"no retake implementation for cascade artifact `{artifact.key}`")
         except Exception as exc:  # the retake reports every artifact's failure rather than dying on the first

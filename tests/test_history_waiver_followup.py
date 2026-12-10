@@ -203,8 +203,21 @@ def _removal_ready(root: Path) -> None:
     (root / "Makefile").write_text((root / "Makefile").read_text() + "\nspace-stats:\n\t@true\n")
     (root / ".gitignore").write_text("__pycache__/\n")
     # Stands for the D125 gate: the removal's decision entry makes the two dated snapshots stale.
-    (root / "scripts" / "snapshot_freshness.py").write_text(
-        "import sys\nprint('  docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space) as it was; changed')\nsys.exit(1)\n"
+    # Keep the real implementation beside it under another module name: the widened post-delete
+    # cascade imports snapshot freshness transitively, so a top-level-exit stand-in would kill
+    # the cascade before the rehearsal ever reached the gate this stub exists to model.
+    freshness = root / "scripts" / "snapshot_freshness.py"
+    (root / "scripts" / "snapshot_freshness_real.py").write_text(freshness.read_text())
+    freshness.write_text(
+        "import sys\n"
+        "import snapshot_freshness_real as _real\n\n"
+        "def __getattr__(name):\n"
+        "    return getattr(_real, name)\n\n"
+        "def main():\n"
+        "    print('  docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space) as it was; changed')\n"
+        "    return 1\n\n"
+        "if __name__ == '__main__':\n"
+        "    sys.exit(main())\n"
     )
     waivers = {_blob_id(root): fixture}
     _copy_owner_cascade_fixture(root)
