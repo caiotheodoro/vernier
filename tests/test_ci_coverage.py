@@ -206,7 +206,7 @@ def test_a_deleted_job_is_named() -> None:
         ("permissions:\n  contents: read\n", "", "`permissions` is not exactly"),
         ("  validate:\n    runs-on: ubuntu-24.04\n", "  validate:\n    permissions:\n      contents: write\n    runs-on: ubuntu-24.04\n", "widens the token's permissions"),
         ("          persist-credentials: false\n", "          persist-credentials: true\n", "persists the token"),
-        ("    timeout-minutes: 45\n", "", "job `validate` has no `timeout-minutes`"),
+        ("    timeout-minutes: 90\n", "", "job `validate` has no `timeout-minutes`"),
         ("  history:\n    runs-on: ubuntu-24.04\n", "  history:\n    continue-on-error: true\n    runs-on: ubuntu-24.04\n", "job `history` carries `continue-on-error`"),
         ("        if: ${{ !cancelled() }}\n", "        if: ${{ github.ref == 'refs/heads/main' }}\n", "is conditional"),
         ("actions/checkout@11d5960a326750d5838078e36cf38b85af677262", "actions/checkout@v4", "is not pinned to a commit SHA"),
