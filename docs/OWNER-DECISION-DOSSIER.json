@@ -200,28 +200,28 @@
    "sha256": "70334004f7052079bbebec22314cbf5db4dca39fc929f7a0d4d354cb1f668fd1"
   },
   {
-   "bytes": 18955,
+   "bytes": 18954,
    "file": "docs/HF-PUBLISH-PLAN.json",
    "role": "the committed Hub publish plan",
-   "sha256": "4e26b72055f2df748c5e899da1709beb8a72e0fd4ae762a442ceae8265a7c29d"
+   "sha256": "68c362be117be9387c68ada1ba026b34c09d951a4dbe4aa2b87222b3ba6aa4d2"
   },
   {
-   "bytes": 11060,
+   "bytes": 11059,
    "file": "docs/HF-PUBLISH-PLAN.md",
    "role": "the rendering of the Hub publish plan",
-   "sha256": "6a35e1921e0f1a77a1ee274c51e9b279234c675858491b1c2eeae52ace97264e"
+   "sha256": "aef6b50e647918e113762585ffe6dfadf29c426e0b66d3c29c910d666ac94463"
   },
   {
-   "bytes": 96937,
+   "bytes": 99356,
    "file": "docs/HF-PLAN-CONTINUITY.json",
    "role": "the continuity record over committed publish plans",
-   "sha256": "57f5ad322aedcb1369297a03b038347563f10f44a0d09f3306e9f04471e47539"
+   "sha256": "aec313ac6ad15df22dd413dbf013b751a9b46daa098a711abf80c9034322e9ff"
   },
   {
-   "bytes": 8339,
+   "bytes": 8433,
    "file": "docs/HF-PLAN-CONTINUITY.md",
    "role": "the rendering of Hub publish-plan continuity",
-   "sha256": "a176b7500522b05df10dacf0e5e365d27f8568d446c4aa0cf476eeee1d6a30b7"
+   "sha256": "ee44131444f96c3dfa0cfc95f0db3d943d9ab0675a5a1fe3eb394f6d141f4512"
   },
   {
    "bytes": 10769,
@@ -257,13 +257,13 @@
    "bytes": 18336,
    "file": "docs/AVAILABILITY.json",
    "role": "the dated availability snapshot",
-   "sha256": "bec63f77bb7dd667fbd20b323e51ee32582f474144239fc59544d7f9a73ff8cd"
+   "sha256": "4a4e4c9ddea75fe9f8f9eb5ea95a60c91c21d06fbcb94ca143803f8b3893feb7"
   },
   {
    "bytes": 7891,
    "file": "docs/AVAILABILITY.md",
    "role": "the rendering of the availability snapshot",
-   "sha256": "fb2cd7c193dac91205f83a83b67dbe5764abf033a99072664dc8e0bb5b3219cc"
+   "sha256": "a32acb0d2eb04fc3d0a70601f18e3f53ea470ed2744e4ea1a9bb36f86c9deb77"
   },
   {
    "bytes": 4667,
@@ -434,11 +434,11 @@
     }
    },
    "current_facts": {
-    "built_from_commit": "302f13af0a16a293abd44b1491182af64a216695",
+    "built_from_commit": "0717216aed555e2247b986fa212eaf7e42efbfe9",
     "commits_the_plan_would_send": [
      {
       "add_count": 15,
-      "commit_message": "republish from 302f13af0a16 (docs/HF-PUBLISH-PLAN.md)",
+      "commit_message": "republish from 0717216aed55 (docs/HF-PUBLISH-PLAN.md)",
       "delete_count": 0,
       "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
       "repo_id": "caiotheodoro/vernier",
@@ -447,7 +447,7 @@
      },
      {
       "add_count": 5,
-      "commit_message": "republish from 302f13af0a16 (docs/HF-PUBLISH-PLAN.md)",
+      "commit_message": "republish from 0717216aed55 (docs/HF-PUBLISH-PLAN.md)",
       "delete_count": 3,
       "parent_commit": "22b871346b0e670c2a93c97bdf7e491246e708a0",
       "repo_id": "caiotheodoro/vernier",
@@ -456,8 +456,8 @@
      }
     ],
     "credential_present_when_planned": "no",
-    "observed_at": "2026-12-09T23:15:54Z",
-    "package_digest": "sha256:e2b686ac21f7e5570438ac294b2ec7d23c8c11bd874f6015097f7505cbb0dcd9",
+    "observed_at": "2026-12-10T01:10:55Z",
+    "package_digest": "sha256:f689ca8a236af2c7a1a9fe2228a6ac55c729669574c43f82e304316b2105220a",
     "plans_recording_an_upload": 0,
     "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
     "uploaded": "no"
@@ -719,14 +719,14 @@
     "citation_doi": "10.5281/zenodo.24481860",
     "citation_version": "paper-v2.1",
     "citation_version_is_deposited": "no",
-    "compared_against_commit": "a5c0576ee0a974b76602f18568f54b3e854a3897",
+    "compared_against_commit": "b87f34d55dd6eb6bcca39d1d185d74e485845c9c",
     "concept_doi_resolves_to_version": "paper-v2.0",
     "hub_dataset_card_is_repo_card": "no",
     "hub_space_serves_retracted_manipulation_ece": "yes",
     "hub_space_stats_is_repo_stats": "no",
     "latest_deposited_version": "paper-v2.0",
     "main_contains_version_tag": "no",
-    "observed_at": "2026-12-09T20:24:20Z",
+    "observed_at": "2026-12-10T01:12:10Z",
     "prereg_v2_tag_on_github": "no",
     "version_tag_has_uploaded_assets": "no",
     "version_tag_on_github": "yes"

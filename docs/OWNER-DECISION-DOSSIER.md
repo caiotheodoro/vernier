@@ -279,11 +279,11 @@ State: open: the plan is a dry run and uploaded is no.
 
 Current facts:
 
-- **built_from_commit**: 302f13af0a16a293abd44b1491182af64a216695
-- **commits_the_plan_would_send**: [{"add_count": 15, "commit_message": "republish from 302f13af0a16 (docs/HF-PUBLISH-PLAN.md)", "delete_count": 0, "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400", "repo_id": "caiotheodoro/vernier", "repo_type": "dataset", "target": "dataset"}, {"add_count": 5, "commit_message": "republish from 302f13af0a16 (docs/HF-PUBLISH-PLAN.md)", "delete_count": 3, "parent_commit": "22b871346b0e670c2a93c97bdf7e491246e708a0", "repo_id": "caiotheodoro/vernier", "repo_type": "space", "target": "space"}]
+- **built_from_commit**: 0717216aed555e2247b986fa212eaf7e42efbfe9
+- **commits_the_plan_would_send**: [{"add_count": 15, "commit_message": "republish from 0717216aed55 (docs/HF-PUBLISH-PLAN.md)", "delete_count": 0, "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400", "repo_id": "caiotheodoro/vernier", "repo_type": "dataset", "target": "dataset"}, {"add_count": 5, "commit_message": "republish from 0717216aed55 (docs/HF-PUBLISH-PLAN.md)", "delete_count": 3, "parent_commit": "22b871346b0e670c2a93c97bdf7e491246e708a0", "repo_id": "caiotheodoro/vernier", "repo_type": "space", "target": "space"}]
 - **credential_present_when_planned**: no
-- **observed_at**: 2026-12-09T23:15:54Z
-- **package_digest**: sha256:e2b686ac21f7e5570438ac294b2ec7d23c8c11bd874f6015097f7505cbb0dcd9
+- **observed_at**: 2026-12-10T01:10:55Z
+- **package_digest**: sha256:f689ca8a236af2c7a1a9fe2228a6ac55c729669574c43f82e304316b2105220a
 - **plans_recording_an_upload**: 0
 - **repo_card_digest**: sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b
 - **uploaded**: no
@@ -381,14 +381,14 @@ Current facts:
 - **citation_doi**: 10.5281/zenodo.24481860
 - **citation_version**: paper-v2.1
 - **citation_version_is_deposited**: no
-- **compared_against_commit**: a5c0576ee0a974b76602f18568f54b3e854a3897
+- **compared_against_commit**: b87f34d55dd6eb6bcca39d1d185d74e485845c9c
 - **concept_doi_resolves_to_version**: paper-v2.0
 - **hub_dataset_card_is_repo_card**: no
 - **hub_space_serves_retracted_manipulation_ece**: yes
 - **hub_space_stats_is_repo_stats**: no
 - **latest_deposited_version**: paper-v2.0
 - **main_contains_version_tag**: no
-- **observed_at**: 2026-12-09T20:24:20Z
+- **observed_at**: 2026-12-10T01:12:10Z
 - **prereg_v2_tag_on_github**: no
 - **version_tag_has_uploaded_assets**: no
 - **version_tag_on_github**: yes
@@ -496,17 +496,17 @@ Reversal:
 | `docs/PAPER-PERSON-READ-OWNER-PACKET.md` | `c3ebd8c373f07d2033ca90bc6e06d1755e87c01ae3257d26fe802e2a4976e27a` | 11478 | the rendering of the paper person-read packet |
 | `docs/PRIVACY-COMPARISON-PATH.json` | `3000a6a3fb04cd66e35da5f511153f29b4edad7280b9fafc27ecdacff940403b` | 12439 | the synthetic private-comparison transport rehearsal |
 | `docs/PRIVACY-COMPARISON-PATH.md` | `70334004f7052079bbebec22314cbf5db4dca39fc929f7a0d4d354cb1f668fd1` | 10681 | the rendering of the privacy-comparison path |
-| `docs/HF-PUBLISH-PLAN.json` | `4e26b72055f2df748c5e899da1709beb8a72e0fd4ae762a442ceae8265a7c29d` | 18955 | the committed Hub publish plan |
-| `docs/HF-PUBLISH-PLAN.md` | `6a35e1921e0f1a77a1ee274c51e9b279234c675858491b1c2eeae52ace97264e` | 11060 | the rendering of the Hub publish plan |
-| `docs/HF-PLAN-CONTINUITY.json` | `57f5ad322aedcb1369297a03b038347563f10f44a0d09f3306e9f04471e47539` | 96937 | the continuity record over committed publish plans |
-| `docs/HF-PLAN-CONTINUITY.md` | `a176b7500522b05df10dacf0e5e365d27f8568d446c4aa0cf476eeee1d6a30b7` | 8339 | the rendering of Hub publish-plan continuity |
+| `docs/HF-PUBLISH-PLAN.json` | `68c362be117be9387c68ada1ba026b34c09d951a4dbe4aa2b87222b3ba6aa4d2` | 18954 | the committed Hub publish plan |
+| `docs/HF-PUBLISH-PLAN.md` | `aef6b50e647918e113762585ffe6dfadf29c426e0b66d3c29c910d666ac94463` | 11059 | the rendering of the Hub publish plan |
+| `docs/HF-PLAN-CONTINUITY.json` | `aec313ac6ad15df22dd413dbf013b751a9b46daa098a711abf80c9034322e9ff` | 99356 | the continuity record over committed publish plans |
+| `docs/HF-PLAN-CONTINUITY.md` | `ee44131444f96c3dfa0cfc95f0db3d943d9ab0675a5a1fe3eb394f6d141f4512` | 8433 | the rendering of Hub publish-plan continuity |
 | `docs/HF-PUBLISH-RUNBOOK.md` | `44c69d8f30cc2d977976fffd4f7c9dfd39504a2d778e4244261ec5750d55b877` | 10769 | the owner's Hub upload and rollback runbook |
 | `docs/HISTORY-WAIVER-CLEANUP.json` | `3bc134c47810799754d477817adf6513df835774372bae213c2cbcc8e0fa79f3` | 13258 | the waiver cleanup evidence and deletion rehearsal |
 | `docs/HISTORY-WAIVER-CLEANUP.md` | `9b9d82c750b61c2632372c0882ce2fd0017ccec2865faba8e762480e10766efe` | 11805 | the waiver branch deletion runbook |
 | `docs/HISTORY-WAIVER-OWNER-CHECK.json` | `29c3d702f6c607362e156f9efe1badf9b05265d865aa50a45c53df2a3656bd3e` | 8043 | the scratch runbook rehearsal for the waiver branch deletion |
 | `docs/HISTORY-WAIVER-OWNER-CHECK.md` | `4578631747c42f826314198d76c27c4e8e80df499006011dc48ea901a68b7ac1` | 7648 | the rendering of the waiver owner check |
-| `docs/AVAILABILITY.json` | `bec63f77bb7dd667fbd20b323e51ee32582f474144239fc59544d7f9a73ff8cd` | 18336 | the dated availability snapshot |
-| `docs/AVAILABILITY.md` | `fb2cd7c193dac91205f83a83b67dbe5764abf033a99072664dc8e0bb5b3219cc` | 7891 | the rendering of the availability snapshot |
+| `docs/AVAILABILITY.json` | `4a4e4c9ddea75fe9f8f9eb5ea95a60c91c21d06fbcb94ca143803f8b3893feb7` | 18336 | the dated availability snapshot |
+| `docs/AVAILABILITY.md` | `a32acb0d2eb04fc3d0a70601f18e3f53ea470ed2744e4ea1a9bb36f86c9deb77` | 7891 | the rendering of the availability snapshot |
 | `docs/observations/hf-rollback/rollback-dry-run-a78e464f8bb8.json` | `5c17436895a0376c82cabd984a6102e6566b9e1947e93c6418c35629ca0ed459` | 4667 | a dated Hub rollback snapshot or dry-run observation |
 | `docs/observations/hf-rollback/snapshot-a78e464f8bb8.json` | `1afcbcd8cca897ad03cd1dcd602691a017e4550031f46806fdc18fb9b84def9b` | 10686 | a dated Hub rollback snapshot or dry-run observation |
 
