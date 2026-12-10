@@ -279,11 +279,11 @@ State: open: the plan is a dry run and uploaded is no.
 
 Current facts:
 
-- **built_from_commit**: 84883f29ddbf8ee464bc5276a016ff4f9815c333
-- **commits_the_plan_would_send**: [{"add_count": 15, "commit_message": "republish from 84883f29ddbf (docs/HF-PUBLISH-PLAN.md)", "delete_count": 0, "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400", "repo_id": "caiotheodoro/vernier", "repo_type": "dataset", "target": "dataset"}, {"add_count": 5, "commit_message": "republish from 84883f29ddbf (docs/HF-PUBLISH-PLAN.md)", "delete_count": 3, "parent_commit": "22b871346b0e670c2a93c97bdf7e491246e708a0", "repo_id": "caiotheodoro/vernier", "repo_type": "space", "target": "space"}]
+- **built_from_commit**: 3d136060420561ea0626685c8fde0436c931b792
+- **commits_the_plan_would_send**: [{"add_count": 15, "commit_message": "republish from 3d1360604205 (docs/HF-PUBLISH-PLAN.md)", "delete_count": 0, "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400", "repo_id": "caiotheodoro/vernier", "repo_type": "dataset", "target": "dataset"}, {"add_count": 5, "commit_message": "republish from 3d1360604205 (docs/HF-PUBLISH-PLAN.md)", "delete_count": 3, "parent_commit": "22b871346b0e670c2a93c97bdf7e491246e708a0", "repo_id": "caiotheodoro/vernier", "repo_type": "space", "target": "space"}]
 - **credential_present_when_planned**: no
-- **observed_at**: 2026-12-10T01:25:05Z
-- **package_digest**: sha256:f689ca8a236af2c7a1a9fe2228a6ac55c729669574c43f82e304316b2105220a
+- **observed_at**: 2026-12-10T03:35:39Z
+- **package_digest**: sha256:df4d7e003e5a6082b5adb526a46441de72ff3ae7612f2bd057478f2adc2ad6cf
 - **plans_recording_an_upload**: 0
 - **repo_card_digest**: sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b
 - **uploaded**: no
@@ -485,8 +485,8 @@ Reversal:
 
 | file | SHA-256 | bytes | role |
 |---|---|---:|---|
-| `docs/WAIVER-OWNER-D149-D211.json` | `f846480bee7da9022951cc8d54818d19e09911954a13de6ec423f41f19364735` | 60233 | the waiver-rule owner package |
-| `docs/WAIVER-OWNER-D149-D211.md` | `899e9bfe621541c281dd39194103002b8765d6341a3c1d30641aa6eb28aa39d8` | 25445 | the rendering of the waiver-rule owner package |
+| `docs/WAIVER-OWNER-D149-D211.json` | `211393ae18bd3eb0d7d33782aeb8dc5018e981fae899598631490c52df32995b` | 60926 | the waiver-rule owner package |
+| `docs/WAIVER-OWNER-D149-D211.md` | `a600ab31cabe809b6bca7b0d7e8fdea483988b1461a1a352c46377160e2c1301` | 25877 | the rendering of the waiver-rule owner package |
 | `docs/HISTORY-WAIVER-FOLLOWUP.json` | `88139095bc21d2b369bc10c4cb1e7fbf1feb938516b19155aba261f0e111af23` | 12820 | the committed post-delete waiver rehearsal record |
 | `docs/observations/held-run-owner-packet/packet.json` | `732d4731ac7750b34530982903ae18bbc5e250abc0654efe52ac5e68e2565eec` | 24825 | the held-run owner packet |
 | `docs/observations/held-run-owner-packet/artifact-receipt.json` | `6e8d8fa6d1f5399f4c37bdb976067aa7b2441f63a09709b62ac0d2dc9690e0d1` | 1618 | the dated artifact receipt binding held bytes to GitHub |
@@ -496,8 +496,8 @@ Reversal:
 | `docs/PAPER-PERSON-READ-OWNER-PACKET.md` | `c3ebd8c373f07d2033ca90bc6e06d1755e87c01ae3257d26fe802e2a4976e27a` | 11478 | the rendering of the paper person-read packet |
 | `docs/PRIVACY-COMPARISON-PATH.json` | `3000a6a3fb04cd66e35da5f511153f29b4edad7280b9fafc27ecdacff940403b` | 12439 | the synthetic private-comparison transport rehearsal |
 | `docs/PRIVACY-COMPARISON-PATH.md` | `70334004f7052079bbebec22314cbf5db4dca39fc929f7a0d4d354cb1f668fd1` | 10681 | the rendering of the privacy-comparison path |
-| `docs/HF-PUBLISH-PLAN.json` | `acc675cdb3654dee9dfbaaf4206c0fa96d8be091ad094e9138f13e3943913226` | 18955 | the committed Hub publish plan |
-| `docs/HF-PUBLISH-PLAN.md` | `a13bd292d3da71133b609171dfe44d1943af89d499a153437462f6cf10e130c5` | 11060 | the rendering of the Hub publish plan |
+| `docs/HF-PUBLISH-PLAN.json` | `48ad828f49a154849476201eb0d7fc4d420ff38208c022a8732407d807b5a64f` | 18954 | the committed Hub publish plan |
+| `docs/HF-PUBLISH-PLAN.md` | `2e8a664d2215b203025d4b6a6ac8bc9477bd13e21b5d6b2ce72e5ced76b8e2c4` | 11061 | the rendering of the Hub publish plan |
 | `docs/HF-PLAN-CONTINUITY.json` | `4c3c31d56e79f9bbdbfdd755cd6b2e22b45e94059353da31e8448c7ce5cd7636` | 100925 | the continuity record over committed publish plans |
 | `docs/HF-PLAN-CONTINUITY.md` | `ac82fe915fcd6627b7d479975ab8a8ef6eb21c62761dcc32ca911d2bd44ce944` | 8281 | the rendering of Hub publish-plan continuity |
 | `docs/HF-PUBLISH-RUNBOOK.md` | `44c69d8f30cc2d977976fffd4f7c9dfd39504a2d778e4244261ec5750d55b877` | 10769 | the owner's Hub upload and rollback runbook |
