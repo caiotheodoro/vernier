@@ -1,8 +1,8 @@
 {
  "checkout": {
-  "commit": "a5c0576ee0a974b76602f18568f54b3e854a3897",
-  "commits_ahead_of_github_main": 1320,
-  "commits_ahead_of_version_tag": 1308,
+  "commit": "b87f34d55dd6eb6bcca39d1d185d74e485845c9c",
+  "commits_ahead_of_github_main": 1329,
+  "commits_ahead_of_version_tag": 1317,
   "contains_github_main": false,
   "contains_version_tag": true,
   "github_branches_containing_commit": [
@@ -28,7 +28,7 @@
   "shallow_clone": false,
   "version_tag": "paper-v2.1"
  },
- "compared_against_commit": "a5c0576ee0a974b76602f18568f54b3e854a3897",
+ "compared_against_commit": "b87f34d55dd6eb6bcca39d1d185d74e485845c9c",
  "github": {
   "main": "1451d9ddd7306686983e7080d4dcb5c75003ce99",
   "n_branches": 318,
@@ -219,7 +219,7 @@
      "identical": false,
      "on_hub": true,
      "repo_path": "space/public/data/stats.json",
-     "repo_sha256": "d96a9f7e2135aa7f9f891330e19dee82e16c808821683bc97ed8918ad0945890"
+     "repo_sha256": "778690acce0f64685e3b6cca0fe01afbca168ea80aed93d78f148b2ed4342c7c"
     }
    },
    "gated": false,
@@ -237,12 +237,12 @@
  "links": {
   "https://caio.theodoro.dev/blog/vernier-judge-errors-run-one-way": 200,
   "https://github.com/caiotheodoro/vernier": 200,
-  "https://huggingface.co/collections/caiotheodoro/vernier-same-judge-same-6pp-on-2-hands-both-releases-6a9b1bc9fac182a7a2d9c997": 429
+  "https://huggingface.co/collections/caiotheodoro/vernier-same-judge-same-6pp-on-2-hands-both-releases-6a9b1bc9fac182a7a2d9c997": 200
  },
- "observed_at": "2026-12-09T20:24:20Z",
+ "observed_at": "2026-12-10T01:12:10Z",
  "release": {
-  "checkout_commits_ahead_of_github_main": 1320,
-  "checkout_commits_ahead_of_version_tag": 1308,
+  "checkout_commits_ahead_of_github_main": 1329,
+  "checkout_commits_ahead_of_version_tag": 1317,
   "checkout_is_version_tag": false,
   "checkout_on_a_github_branch": true,
   "citation_doi": "10.5281/zenodo.24481860",
