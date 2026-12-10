@@ -52,6 +52,13 @@ SCRIPT_ENTRYPOINTS = (
     Path("scripts/postdelete_execution_readiness.py"),
     Path("scripts/waiver_rule_decision.py"),
     Path("scripts/heavyweight_environment_contract.py"),
+    # `post_delete_cascade.py` invokes these artifact lanes in fresh Python
+    # subprocesses. They are operator-command dependencies even though a static
+    # import scan no longer reaches them through the cascade module.
+    Path("scripts/d347_allowlist_owner_packet.py"),
+    Path("scripts/integration_report_wording.py"),
+    Path("scripts/postdelete_validation_log_precondition.py"),
+    Path("scripts/closeorder_rehearsal_precondition_cascade.py"),
 )
 NON_SCRIPT_INPUTS = (MAKEFILE, FULL_RUN, W20_INTERRUPTED_RUN, W20_INTERRUPTED_LOG, *W21_INTERRUPTED_INPUTS, *W21_SECOND_INTERRUPTED_INPUTS, *W24_INTERRUPTED_INPUTS)
 
