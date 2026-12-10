@@ -36,13 +36,12 @@ The red validation files mechanically extracted from the report are `tests/test_
 
 - `make waiver-followup-rehearse` at close-chain position 5: input current: **false**.
   - step 'make -k validate on the committed tree the removal leaves' was not as expected
-  - removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D359; run `make waiver-followup-rehearse`
+  - removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D360; run `make waiver-followup-rehearse`
 - `make waiver-runbook-rehearse` at close-chain position 6: input current: **true**.
 - `python3 scripts/ci_held_owner_packet.py --rehearse-in-history` at close-chain position 8: input current: **true**.
 
 Direct pre-rehearsal inputs from the waiver chain:
-- `space-stats` (`make space-stats`): current **false**:
-  - space/public/data/stats.json is not what `make space-stats` writes now (differs in: repo)
+- `space-stats` (`make space-stats`): current **true**.
 - `removal-patch` (`python3 scripts/history_waiver_cleanup.py patch --write`): current **true**.
 - `cleanup-evidence` (`make waiver-cleanup-observe`): current **true**.
 - `followup-clone` (`make waiver-followup-clone`): current **true**.

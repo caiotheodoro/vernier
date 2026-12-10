@@ -203,25 +203,25 @@
    "bytes": 18955,
    "file": "docs/HF-PUBLISH-PLAN.json",
    "role": "the committed Hub publish plan",
-   "sha256": "b833b12bff2d2799d1adb7ca7e2673edf219a115cf247e6adeafe662ad00d2fd"
+   "sha256": "8650ec4ca2685c4db51aa7ea3af215ed6b44e4342d57118860d9f315e42027c0"
   },
   {
    "bytes": 11060,
    "file": "docs/HF-PUBLISH-PLAN.md",
    "role": "the rendering of the Hub publish plan",
-   "sha256": "ca2dbe45ae080563813ab3efc9b9ced16e24ce84b173d08e2546e0911bae7505"
+   "sha256": "98e0199eb225793fbc99eb1a826cd0aa34b94bc2e952b4da8dab1eb5cbc5d460"
   },
   {
-   "bytes": 112223,
+   "bytes": 117063,
    "file": "docs/HF-PLAN-CONTINUITY.json",
    "role": "the continuity record over committed publish plans",
-   "sha256": "e4db442e0fd66824b8d3290479004d2e94e536edea627128115707f3408d6fb4"
+   "sha256": "6fb36ed7010471ea27328155f4173dd49bcefdca5098632902489b047a19b270"
   },
   {
-   "bytes": 8995,
+   "bytes": 9185,
    "file": "docs/HF-PLAN-CONTINUITY.md",
    "role": "the rendering of Hub publish-plan continuity",
-   "sha256": "07b3409082f801eef93bd1e815cbe4b896922b477dd070f64432da39adccef05"
+   "sha256": "18c2ec128fe8148571960c4f89d8de4ee35d7d2bbd95a5e79a9e8127a0235788"
   },
   {
    "bytes": 10769,
@@ -257,13 +257,13 @@
    "bytes": 18336,
    "file": "docs/AVAILABILITY.json",
    "role": "the dated availability snapshot",
-   "sha256": "a53a9a07cf78763d58b326c1750704b4854d48d111570d8cdc22a201c1a9d225"
+   "sha256": "679316ba0bed018851ba1e2c5f47f9b580541cf646b398872bd7f8c0b3c250de"
   },
   {
    "bytes": 7891,
    "file": "docs/AVAILABILITY.md",
    "role": "the rendering of the availability snapshot",
-   "sha256": "94d63f4aae335fddb71afbdd2a2792a61003a188a729527a1a83469b533adfe9"
+   "sha256": "6f31d69c1921abc02930c1dc7d715fec8757950dfbe0b29188be4487e167a65a"
   },
   {
    "bytes": 4667,
@@ -434,11 +434,11 @@
     }
    },
    "current_facts": {
-    "built_from_commit": "b994aa041bc13ea908ef1998fb35bec874a07038",
+    "built_from_commit": "2d21fb1fe51e288913d34bef3bb49dac5a686647",
     "commits_the_plan_would_send": [
      {
       "add_count": 15,
-      "commit_message": "republish from b994aa041bc1 (docs/HF-PUBLISH-PLAN.md)",
+      "commit_message": "republish from 2d21fb1fe51e (docs/HF-PUBLISH-PLAN.md)",
       "delete_count": 0,
       "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
       "repo_id": "caiotheodoro/vernier",
@@ -447,7 +447,7 @@
      },
      {
       "add_count": 5,
-      "commit_message": "republish from b994aa041bc1 (docs/HF-PUBLISH-PLAN.md)",
+      "commit_message": "republish from 2d21fb1fe51e (docs/HF-PUBLISH-PLAN.md)",
       "delete_count": 3,
       "parent_commit": "22b871346b0e670c2a93c97bdf7e491246e708a0",
       "repo_id": "caiotheodoro/vernier",
@@ -456,8 +456,8 @@
      }
     ],
     "credential_present_when_planned": "no",
-    "observed_at": "2026-12-10T10:38:58Z",
-    "package_digest": "sha256:eb3fcd014c882a095a8e31e6ec4784520e358f9c24b01624179455c20335df33",
+    "observed_at": "2026-12-10T16:43:47Z",
+    "package_digest": "sha256:7610f3dedda65054943585d72270f7e72c932d830be08b88e247e8d795db1d0b",
     "plans_recording_an_upload": 0,
     "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
     "uploaded": "no"
@@ -719,14 +719,14 @@
     "citation_doi": "10.5281/zenodo.24481860",
     "citation_version": "paper-v2.1",
     "citation_version_is_deposited": "no",
-    "compared_against_commit": "b994aa041bc13ea908ef1998fb35bec874a07038",
+    "compared_against_commit": "5c3d2fedf7ee868ad52b3c7b22b0df4f41ea3d52",
     "concept_doi_resolves_to_version": "paper-v2.0",
     "hub_dataset_card_is_repo_card": "no",
     "hub_space_serves_retracted_manipulation_ece": "yes",
     "hub_space_stats_is_repo_stats": "no",
     "latest_deposited_version": "paper-v2.0",
     "main_contains_version_tag": "no",
-    "observed_at": "2026-12-10T10:40:16Z",
+    "observed_at": "2026-12-10T16:45:09Z",
     "prereg_v2_tag_on_github": "no",
     "version_tag_has_uploaded_assets": "no",
     "version_tag_on_github": "yes"

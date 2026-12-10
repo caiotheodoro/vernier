@@ -65,6 +65,22 @@
       "sha256": "a9db4fdefc75c6a411857c11e6ac2dcf492ea06104202f3a38042253dc143ad0"
     },
     {
+      "path": "scripts/d347_allowlist_owner_packet.py",
+      "sha256": "871512ba9a48be31191dd4deb46eca3d24a7cc3af6f3031ecfae8c206f64c274"
+    },
+    {
+      "path": "scripts/integration_report_wording.py",
+      "sha256": "8cec66c27d27430754686e422452615855e59690fc051eb11c8ff84927f697ad"
+    },
+    {
+      "path": "scripts/postdelete_validation_log_precondition.py",
+      "sha256": "d4e9620c61c18a74598c59d15658a983e7721970291c18068cc93b297ff0feb0"
+    },
+    {
+      "path": "scripts/closeorder_rehearsal_precondition_cascade.py",
+      "sha256": "829bd6fef5de8ec4c50b9cc349f4f8950789a16647347dd751e243056e80e20d"
+    },
+    {
       "path": "scripts/close_chain.py",
       "sha256": "d0c6d828d682efb5f7c89087f37e7f892f4466ca64fa96790750295cb9e9f1c5"
     },
@@ -74,11 +90,11 @@
     },
     {
       "path": "scripts/post_delete_cascade.py",
-      "sha256": "226e8282badc0015359ce516492c9e4387ea01d8cf1a7507aeeddb02d700cfbb"
+      "sha256": "a9c5136936b6ea5c2c036f320cfde9ee56f4fb204dd989bb1ac609e8f55cd66a"
     },
     {
       "path": "scripts/postdelete_readiness_inputs.py",
-      "sha256": "317df8f33c4cdf543d1ea9dba9029f84024c2c44a8773c39290b2766d035937d"
+      "sha256": "140999ce5e5f71ff41138d8bab2b3c304af662494b2abe2218b981930770dc0a"
     },
     {
       "path": "scripts/secret_scan.py",
@@ -109,8 +125,28 @@
       "sha256": "03fc4562abe30350e50e88bde79be27ba3a761b8c5a32a0fc6cf6a8140d5c062"
     },
     {
+      "path": "scripts/close_endgame.py",
+      "sha256": "6752891c393aa2019a56242299d748e03c2f5542bfb3bceb7bcc01000fa8395a"
+    },
+    {
+      "path": "scripts/focused_pytest_command_manifest.py",
+      "sha256": "ac8e1fcf432908035b007fff6d99dd0ed62472c0490e74a4b3507fe261502844"
+    },
+    {
+      "path": "scripts/history_waiver_owner.py",
+      "sha256": "4f52358e76cf97f099fc64d3623671f0c2bd6694bdcc98c33c1c10907f678476"
+    },
+    {
+      "path": "scripts/validation_log.py",
+      "sha256": "a7f4012ad6095507ae96ba8602b8f27adf8b74ad096f443ef01fa3c9c40e56d4"
+    },
+    {
       "path": "scripts/ci_held_owner_packet.py",
       "sha256": "e5e550ee0140234d4f40b6bdbd64698597f77712909575151c9c7ee584e651a4"
+    },
+    {
+      "path": "scripts/heldrun_rehearsal_execution_readiness.py",
+      "sha256": "39efb83ea3bcba3d35c209da207a843d6b9c6431f00bf840ab2ce186704de1ea"
     },
     {
       "path": "scripts/close_verifier_audit_inputs.py",
@@ -125,26 +161,6 @@
       "sha256": "4bd77a3df1793d156374c4215ecefc9618a16c0fae58199cc8d0980122777962"
     },
     {
-      "path": "scripts/validation_log.py",
-      "sha256": "a7f4012ad6095507ae96ba8602b8f27adf8b74ad096f443ef01fa3c9c40e56d4"
-    },
-    {
-      "path": "scripts/closeorder_rehearsal_precondition_cascade.py",
-      "sha256": "829bd6fef5de8ec4c50b9cc349f4f8950789a16647347dd751e243056e80e20d"
-    },
-    {
-      "path": "scripts/d347_allowlist_owner_packet.py",
-      "sha256": "871512ba9a48be31191dd4deb46eca3d24a7cc3af6f3031ecfae8c206f64c274"
-    },
-    {
-      "path": "scripts/integration_report_wording.py",
-      "sha256": "8cec66c27d27430754686e422452615855e59690fc051eb11c8ff84927f697ad"
-    },
-    {
-      "path": "scripts/postdelete_validation_log_precondition.py",
-      "sha256": "d4e9620c61c18a74598c59d15658a983e7721970291c18068cc93b297ff0feb0"
-    },
-    {
       "path": "scripts/validation_log_zip.py",
       "sha256": "7003b5639a2c5bdb2fed368cdc4d8b219f35315de4537799647f60c416777a34"
     },
@@ -153,8 +169,16 @@
       "sha256": "ba17284fc3d1a5e430c3653eceae810afb9d524e1e9808544865ffbf7b7db5ad"
     },
     {
-      "path": "scripts/history_waiver_owner.py",
-      "sha256": "4f52358e76cf97f099fc64d3623671f0c2bd6694bdcc98c33c1c10907f678476"
+      "path": "scripts/close_automation.py",
+      "sha256": "74674fadb3b122ed1962c193692a22e30a964c2d7ae8af3d33ef20813d709013"
+    },
+    {
+      "path": "scripts/close_restart.py",
+      "sha256": "07e453e1a9977ba510d0a2cc19a6b96c7e41fda3ce4b52af5b70129758e454d7"
+    },
+    {
+      "path": "scripts/close_runs.py",
+      "sha256": "e345ad2799a89711e8ba7d3f27c8076f02e20211c44b191c03935d99d9575a0c"
     },
     {
       "path": "scripts/check_ci_observations.py",
@@ -173,36 +197,8 @@
       "sha256": "e4caf28ebd8e6cca8a2fd528942683f2f7896c028f5bb00bfe5d7c21117752f9"
     },
     {
-      "path": "scripts/heldrun_rehearsal_execution_readiness.py",
-      "sha256": "39efb83ea3bcba3d35c209da207a843d6b9c6431f00bf840ab2ce186704de1ea"
-    },
-    {
-      "path": "scripts/close_endgame.py",
-      "sha256": "6752891c393aa2019a56242299d748e03c2f5542bfb3bceb7bcc01000fa8395a"
-    },
-    {
-      "path": "scripts/focused_pytest_command_manifest.py",
-      "sha256": "ac8e1fcf432908035b007fff6d99dd0ed62472c0490e74a4b3507fe261502844"
-    },
-    {
       "path": "scripts/waiver_owner_decision_package.py",
       "sha256": "742af96361ad99c31eeef99de801e84a51d214f8213a9d674452280a34fb6aa0"
-    },
-    {
-      "path": "scripts/close_automation.py",
-      "sha256": "74674fadb3b122ed1962c193692a22e30a964c2d7ae8af3d33ef20813d709013"
-    },
-    {
-      "path": "scripts/close_restart.py",
-      "sha256": "07e453e1a9977ba510d0a2cc19a6b96c7e41fda3ce4b52af5b70129758e454d7"
-    },
-    {
-      "path": "scripts/close_runs.py",
-      "sha256": "e345ad2799a89711e8ba7d3f27c8076f02e20211c44b191c03935d99d9575a0c"
-    },
-    {
-      "path": "scripts/waiver_equality_rule_analysis.py",
-      "sha256": "ef022b7a9fcc554bb540ac9aaa290379c31316af24d2b81f52b90aa79c3a80b7"
     },
     {
       "path": "scripts/ci_record_close.py",
@@ -215,6 +211,10 @@
     {
       "path": "scripts/ci_runs_status.py",
       "sha256": "9e2a36054fd0da3cb68a04aa42754a6671b9397f593ada8185a8b18058675bb8"
+    },
+    {
+      "path": "scripts/waiver_equality_rule_analysis.py",
+      "sha256": "ef022b7a9fcc554bb540ac9aaa290379c31316af24d2b81f52b90aa79c3a80b7"
     },
     {
       "path": "scripts/check_ci_workflow.py",
@@ -351,7 +351,11 @@
     "script_entrypoints": [
       "scripts/postdelete_execution_readiness.py",
       "scripts/waiver_rule_decision.py",
-      "scripts/heavyweight_environment_contract.py"
+      "scripts/heavyweight_environment_contract.py",
+      "scripts/d347_allowlist_owner_packet.py",
+      "scripts/integration_report_wording.py",
+      "scripts/postdelete_validation_log_precondition.py",
+      "scripts/closeorder_rehearsal_precondition_cascade.py"
     ]
   },
   "durable_log_layout": {
