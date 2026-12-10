@@ -758,11 +758,11 @@
           "static_test_function_count": 19
         },
         {
-          "bytes": 9209,
+          "bytes": 9223,
           "bytes_at_result_head": 9209,
-          "current_bytes_equal_result_head": true,
+          "current_bytes_equal_result_head": false,
           "path": "tests/test_owner_decision_dossier.py",
-          "sha256": "9198984727a19ae1e629aa77644121e68b0e5cac4b76c950aeb49143eee16b47",
+          "sha256": "ba82943689dc7c2e8decac29368d34eb401cdff31ef93d34a085523dbc9a9c89",
           "sha256_at_result_head": "9198984727a19ae1e629aa77644121e68b0e5cac4b76c950aeb49143eee16b47",
           "static_test_function_count": 13
         },

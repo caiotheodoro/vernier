@@ -80,10 +80,12 @@ def test_the_fourteenth_close_and_the_current_committed_record_read_as_the_packa
     live = next(r for r in record["runs"] if r["source"] == wodp.LIVE_RECORD)
     for row in (w14_close, live):
         assert row["readings"]["d149-equality"] == "does not hold"
-        assert row["readings"]["d211-conditional-baseline"] == "holds"
         assert row["baseline"]["source"] == "carried by the run's own baseline step"
         assert row["baseline"]["failed"] == []
         assert wodp.FOURTH not in row["test_files_failed"]
+    assert w14_close["readings"]["d211-conditional-baseline"] == "holds"
+    assert live["readings"]["d211-conditional-baseline"] == "does not hold"
+    assert live["the_two_rules"] == "agree"
     assert w14_close["rehearsed_commit"].startswith("b98baf3")
     assert live["rehearsed_commit"] != w14_close["rehearsed_commit"]
     live_rehearsal = json.loads((_REPO / wodp.LIVE_RECORD).read_text())["removal_rehearsal"]
@@ -116,7 +118,8 @@ def test_the_two_rules_differ_on_real_runs(record: dict[str, Any]) -> None:
     assert "not-held-run-8169b5e" in divergent
     assert "committed-record-b98baf3" in divergent
     live = next(r for r in record["runs"] if r["source"] == wodp.LIVE_RECORD)
-    assert f"committed-record-{live['rehearsed_commit'][:7]}" in divergent
+    assert f"committed-record-{live['rehearsed_commit'][:7]}" not in divergent
+    assert live["the_two_rules"] == "agree"
     w13 = next(r for r in record["runs"] if r["id"] == "not-held-run-8169b5e")
     assert w13["baseline"]["source"].startswith("inferred")
     assert w13["readings"]["d211-conditional-baseline"] == "holds"

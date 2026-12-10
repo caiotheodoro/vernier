@@ -10,8 +10,8 @@ Rule in this checkout: **equality-with-baseline** — the owner's since D157; ch
 
 - Runs on file: 20, of which 19 full rehearsals and 1 narrowed probe (not a rehearsal).
 - Runs carrying their own baseline step: 8; runs whose baseline is inferred from a probe of the commit: 6; runs not decidable under D211 for want of any baseline: 6.
-- Full runs holding under D149's equality: 7; under D211's conditional baseline: 6.
-- Runs the two rules read differently: 4.
+- Full runs holding under D149's equality: 7; under D211's conditional baseline: 5.
+- Runs the two rules read differently: 3.
 - Survivorship: a rehearsal's record is committed as the record only when it holds; the ones that did not hold are kept as observations or are in docs/DECISIONS.md as prose.
 
 ## Every run, under both rules
@@ -36,7 +36,7 @@ Rule in this checkout: **equality-with-baseline** — the owner's since D157; ch
 | `not-held-run-6469fa7` | `6469fa7` | does not hold | no | nothing failed | does not hold | does not hold | agree |
 | `not-held-run-6af3dc8` | `6af3dc8` | does not hold | no | nothing failed | does not hold | does not hold | agree |
 | `not-held-run-172c797` | `172c797` | does not hold | no | nothing failed | does not hold | does not hold | agree |
-| `committed-record-c498f33` | `c498f33` | holds | no | nothing failed | does not hold | holds | differ |
+| `committed-record-302f13a` | `302f13a` | does not hold | no | nothing failed | does not hold | does not hold | agree |
 | `narrowed-probe-25ca148` | `25ca148` | holds | no | nothing failed | does not hold | holds | differ |
 
 - `committed-record-8cb3747`: a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json. Source: docs/observations/waiver-rehearsal/followup-record-history.json (record commit f5004ad).
@@ -57,7 +57,7 @@ Rule in this checkout: **equality-with-baseline** — the owner's since D157; ch
 - `not-held-run-6469fa7`: the first wave-21 integration's completed full rehearsal; it did not hold, so its record was not committed and is kept byte for byte here. Source: docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.json. Not named and failed: tests/test_close_verifier_adversarial_audit.py, tests/test_heldrun_rehearsal_execution_readiness.py, tests/test_owner_publication_cascade.py, tests/test_validation_log_hosted_artifact.py, tests/test_w20_integration_audit.py.
 - `not-held-run-6af3dc8`: the wave-22 post-delete rehearsal retake; it completed and did not hold, with post-delete shape failures before validation as well as validation failures, so its record was not committed and is kept byte for byte here. Source: docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.json. Not named and failed: tests/test_dinov2_reextraction.py, tests/test_w20_integration_audit.py, typecheck. Failed before the validation step: apply-removal after the deletion, post-delete cascade.
 - `not-held-run-172c797`: the wave-23 repaired post-delete rehearsal retake; it completed and did not hold, with the repaired pre-validation shape rows holding and validation failures remaining, so its record was not committed and is kept byte for byte here. Source: docs/observations/waiver-rehearsal/postdelete-failed-172c7976e291-20261207T080746Z.json. Not named and failed: tests/test_ci_held_owner_packet.py, tests/test_close_verifier_adversarial_audit.py, tests/test_heldrun_rehearsal_execution_readiness.py, tests/test_w20_integration_audit.py.
-- `committed-record-c498f33`: the validation evidence carried byte-for-byte by the committed mechanics-only record; not validation of that record's head. Source: docs/HISTORY-WAIVER-FOLLOWUP.json.
+- `committed-record-302f13a`: the rehearsal whose record is the committed one today. Source: docs/HISTORY-WAIVER-FOLLOWUP.json. Not named and failed: tests/test_closeorder_rehearsal_precondition_cascade.py, tests/test_d347_allowlist_owner_packet.py, tests/test_runbook_closeorder_conditional.py, tests/test_w20_integration_audit.py, tests/test_waiver_rehearsal_chain.py.
 - `narrowed-probe-25ca148`: a narrowed run: two gates and four test files only; not a rehearsal and never the record. Source: docs/observations/waiver-rehearsal/w14-narrowed-probe-25ca148.json.
 
 ## The checkout's own check, run on the records
@@ -87,12 +87,12 @@ Not a reimplementation: `rule_problems` and its `removal_made` variant of `scrip
 
 Each computed; a statement that does not stand is printed as not standing.
 
-1. Under D149's typed equality of four the validation evidence carried by the committed record does not hold: three files failed on the tree the removal left, not four.  
-   *Read from* docs/HISTORY-WAIVER-FOLLOWUP.json, read by wrd.equality_reading. *Stands:* yes. *Observed:* `{"files": ["tests/test_check_release_metadata.py", "tests/test_hf_publish.py", "tests/test_snapshot_freshness.py"], "reading": "does not hold", "validation_carried_forward": "yes"}`
-2. Under D211's conditional-baseline rule the validation evidence carried by the committed record holds, from its own carried baseline: nothing of the conditional file failed before the removal, and it did not fail after it.  
-   *Read from* docs/HISTORY-WAIVER-FOLLOWUP.json, read by the rule with the record's own baseline step. *Stands:* yes. *Observed:* `{"baseline": {"failed": [], "source": "carried by the run's own baseline step"}, "files": ["tests/test_check_release_metadata.py", "tests/test_hf_publish.py", "tests/test_snapshot_freshness.py"], "reading": "holds", "validation_carried_forward": "yes"}`
-3. The checkout's own rule-consistency check returns no problem for the committed mechanics-only record; because `validate_ran` is no, this is the absence of a new validation claim to re-read, not validation of the current head.  
-   *Read from* scripts/history_waiver_followup.py rule_problems, run on the committed record. *Stands:* yes. *Observed:* `{"carries_validation_forward": "yes", "problems": [], "validate_ran": "no"}`
+1. Under D149's typed equality of four the committed record does not hold: three files failed on the tree the removal left, not four.  
+   *Read from* docs/HISTORY-WAIVER-FOLLOWUP.json, read by wrd.equality_reading. *Stands:* yes. *Observed:* `{"files": ["tests/test_check_release_metadata.py", "tests/test_closeorder_rehearsal_precondition_cascade.py", "tests/test_d347_allowlist_owner_packet.py", "tests/test_hf_publish.py", "tests/test_runbook_closeorder_conditional.py", "tests/test_snapshot_freshness.py", "tests/test_w20_integration_audit.py", "tests/test_waiver_rehearsal_chain.py"], "reading": "does not hold", "validation_carried_forward": "no"}`
+2. Under D211's conditional-baseline rule the committed record does not hold: its baseline failed in no test file, but the post-removal validation failed files beyond the three required snapshot files and that baseline.  
+   *Read from* docs/HISTORY-WAIVER-FOLLOWUP.json, read by the rule with the record's own baseline step. *Stands:* yes. *Observed:* `{"baseline": {"failed": [], "source": "carried by the run's own baseline step"}, "files": ["tests/test_check_release_metadata.py", "tests/test_closeorder_rehearsal_precondition_cascade.py", "tests/test_d347_allowlist_owner_packet.py", "tests/test_hf_publish.py", "tests/test_runbook_closeorder_conditional.py", "tests/test_snapshot_freshness.py", "tests/test_w20_integration_audit.py", "tests/test_waiver_rehearsal_chain.py"], "reading": "does not hold", "validation_carried_forward": "no"}`
+3. The checkout's own `check` accepts the committed record on this tree: `rule_problems` returns nothing for it.  
+   *Read from* scripts/history_waiver_followup.py rule_problems, run on the committed record. *Stands:* yes. *Observed:* `{"carries_validation_forward": "no", "problems": [], "validate_ran": "yes"}`
 4. Restoring D149 is two reverts of commits this clone holds (D211's code commit and D222's), and the typed equality is not in the tree today.  
    *Read from* git cat-file of the two commits; the source of scripts/history_waiver_followup.py. *Stands:* yes. *Observed:* `{"D211's code commit is in this clone's history and reverts in one step": "yes", "D222's commit is in this clone's history and reverts in one step": "yes", "the typed equality of four is implemented in this checkout": "no"}`
 5. If D149 is restored, the fourteenth close's own record is refused by the restored check — the close of the fourteenth head unwinds, the waiver test files fail again, and no rehearsal can hold until one ends with the fourth file failing.  
@@ -104,7 +104,7 @@ Each computed; a statement that does not stand is printed as not standing.
 8. On the probed commits where none of the fourth file's tests fails before the removal (the thirteenth wave's rehearsals and head), none fails after it either: on such trees no rehearsal can end with the four files D149 names. On the twelfth close's commit the file failed in both states, which is the only shape in which D149 can still hold — for a failure that is not the removal's.  
    *Read from* docs/observations/waiver-rehearsal/fourth-file-probes.json, the same probes. *Stands:* yes. *Observed:* `{"head-0cff556": {"after": [], "before": []}, "w12-rehearsed-6124d48": {"after": ["tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"], "before": ["tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"]}, "w13-rehearsed-34be031": {"after": [], "before": []}, "w13-rehearsed-8169b5e": {"after": [], "before": []}}`
 9. On file there is at least one full run the two rules read differently, so the choice between them is not empty.  
-   *Read from* the readings of every full run on file. *Stands:* yes. *Observed:* `{"divergent": ["not-held-run-8169b5e", "committed-record-b98baf3", "committed-record-c498f33"]}`
+   *Read from* the readings of every full run on file. *Stands:* yes. *Observed:* `{"divergent": ["not-held-run-8169b5e", "committed-record-b98baf3"]}`
 
 ## The options
 
@@ -113,7 +113,7 @@ Each computed; a statement that does not stand is printed as not standing.
 the owner writes a dated entry adopting the conditional-baseline rule D211 implemented: the three required files must fail, the fourth fails if and only if it failed on the commit itself, observed by the rehearsal's baseline step. No code changes: it is the rule the checkout already carries.
 
 **Exact consequences.**
-- the validation evidence carried by the committed record stays readable and the fourteenth close stands; a full validation retake of current content remains separate close-order work
+- the fourteenth close's preserved record stays readable as holding under the adopted rule; the current committed negative rehearsal stays negative and gives no close-order admission, so a full validation retake of current content remains separate close-order work
 - D222's disclosed one-place loosening stands with it: on the tree the removal leaves, a record taken under D149's list is not refused for having no baseline, because it cannot be rehearsed again there
 - a failure of the conditional file that was already there before the removal is counted as expected and cannot be told from the removal's own work at file granularity: the rule reads files, not tests (the by-test variant of docs/WAIVER-EQUALITY-RULE-ANALYSIS.md is not adopted)
 - the baseline is observed by the rehearsal itself, in its own scratch clone, on the same machine: a baseline that did not end as a pytest run ends, or that left the clone changed, gives no expectation and the step does not hold
@@ -132,7 +132,7 @@ the owner writes a dated entry adopting the conditional-baseline rule D211 imple
 the owner writes a dated entry reversing D211, then reverts D211's code commit and D222's commit. `SNAPSHOT_TESTS` is again compared for equality with the typed four; the baseline step, the narrowed probe and the scratch walk go.
 
 **Exact consequences.**
-- the validation evidence the committed record carries — three files failing, no fourth — is refused by the restored equality: tests/test_history_waiver_followup.py and tests/test_history_waiver_owner.py fail again, the close of the fourteenth head unwinds, and the head is red as the thirteenth was
+- the fourteenth close's preserved validation evidence — three files failing, no fourth — is refused by the restored equality: tests/test_history_waiver_followup.py and tests/test_history_waiver_owner.py fail again, the close of the fourteenth head unwinds, and the head is red as the thirteenth was; the current committed negative rehearsal is refused under either rule and supplies no close evidence in both readings
 - no new rehearsal can hold on a tree where the fourth file passes before the removal and after it, which the probes say is every probed commit of this tree since 3f5878d: the close stays blocked until a wave moves a file the publish plan's derived half holds — a property of the wave, not of the removal, which is the impossibility D212 states
 - D222's loosening goes with D222: nothing is loosened, and nothing can hold either
 - the kept runs under docs/observations/waiver-rehearsal/ stay; they are observations

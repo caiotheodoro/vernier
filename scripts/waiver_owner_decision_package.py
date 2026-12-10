@@ -368,8 +368,8 @@ def statements(rows: list[dict[str, Any]], impl: dict[str, Any], probe_rows: lis
         {"reading": live["readings"]["d149-equality"], "files": live["test_files_failed"], "validation_carried_forward": live.get("validation_carried_forward")},
     ))
     out.append(link(
-        f"Under D211's conditional-baseline rule {validation_of} holds, from its own carried baseline: nothing of the conditional file failed before the removal, and it did not fail after it.",
-        live["readings"]["d211-conditional-baseline"] == HOLDS,
+        f"Under D211's conditional-baseline rule {validation_of} does not hold: its baseline failed in no test file, but the post-removal validation failed files beyond the three required snapshot files and that baseline.",
+        live["readings"]["d211-conditional-baseline"] == REFUSES,
         f"{LIVE_RECORD}, read by the rule with the record's own baseline step",
         {"reading": live["readings"]["d211-conditional-baseline"], "baseline": live["baseline"], "files": live["test_files_failed"], "validation_carried_forward": live.get("validation_carried_forward")},
     ))
@@ -444,7 +444,7 @@ def options(record_rows: list[dict[str, Any]]) -> dict[str, Any]:
         "affirm-d211": {
             "what_it_is": "the owner writes a dated entry adopting the conditional-baseline rule D211 implemented: the three required files must fail, the fourth fails if and only if it failed on the commit itself, observed by the rehearsal's baseline step. No code changes: it is the rule the checkout already carries.",
             "exact_consequences": [
-                "the validation evidence carried by the committed record stays readable and the fourteenth close stands; a full validation retake of current content remains separate close-order work",
+                "the fourteenth close's preserved record stays readable as holding under the adopted rule; the current committed negative rehearsal stays negative and gives no close-order admission, so a full validation retake of current content remains separate close-order work",
                 "D222's disclosed one-place loosening stands with it: on the tree the removal leaves, a record taken under D149's list is not refused for having no baseline, because it cannot be rehearsed again there",
                 "a failure of the conditional file that was already there before the removal is counted as expected and cannot be told from the removal's own work at file granularity: the rule reads files, not tests (the by-test variant of docs/WAIVER-EQUALITY-RULE-ANALYSIS.md is not adopted)",
                 "the baseline is observed by the rehearsal itself, in its own scratch clone, on the same machine: a baseline that did not end as a pytest run ends, or that left the clone changed, gives no expectation and the step does not hold",
@@ -460,7 +460,7 @@ def options(record_rows: list[dict[str, Any]]) -> dict[str, Any]:
         "restore-d149": {
             "what_it_is": "the owner writes a dated entry reversing D211, then reverts D211's code commit and D222's commit. `SNAPSHOT_TESTS` is again compared for equality with the typed four; the baseline step, the narrowed probe and the scratch walk go.",
             "exact_consequences": [
-                "the validation evidence the committed record carries — three files failing, no fourth — is refused by the restored equality: tests/test_history_waiver_followup.py and tests/test_history_waiver_owner.py fail again, the close of the fourteenth head unwinds, and the head is red as the thirteenth was",
+                "the fourteenth close's preserved validation evidence — three files failing, no fourth — is refused by the restored equality: tests/test_history_waiver_followup.py and tests/test_history_waiver_owner.py fail again, the close of the fourteenth head unwinds, and the head is red as the thirteenth was; the current committed negative rehearsal is refused under either rule and supplies no close evidence in both readings",
                 "no new rehearsal can hold on a tree where the fourth file passes before the removal and after it, which the probes say is every probed commit of this tree since 3f5878d: the close stays blocked until a wave moves a file the publish plan's derived half holds — a property of the wave, not of the removal, which is the impossibility D212 states",
                 "D222's loosening goes with D222: nothing is loosened, and nothing can hold either",
                 "the kept runs under docs/observations/waiver-rehearsal/ stay; they are observations",

@@ -63,8 +63,8 @@
   "machine_readable_ordering": {
     "owner_retake_order": {
       "post_delete_problems": [
-        "`make validate` was not part of the run",
-        "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D351; run `make waiver-followup-rehearse`"
+        "step 'make -k validate on the committed tree the removal leaves' was not as expected",
+        "removal rehearsal: it appended D351, and the next free entry in docs/DECISIONS.md is now D352; run `make waiver-followup-rehearse`"
       ],
       "runbook_problems": [],
       "order": [
@@ -168,8 +168,8 @@
         "input_freshness": {
           "current": false,
           "problems": [
-            "`make validate` was not part of the run",
-            "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D351; run `make waiver-followup-rehearse`"
+            "step 'make -k validate on the committed tree the removal leaves' was not as expected",
+            "removal rehearsal: it appended D351, and the next free entry in docs/DECISIONS.md is now D352; run `make waiver-followup-rehearse`"
           ],
           "meaning": "stale input is the retake trigger, not a reason to edit evidence in place"
         },
@@ -295,41 +295,44 @@
     ],
     "waiver_chain": {
       "problems": {
-        "space-stats": [],
+        "space-stats": [
+          "space/public/data/stats.json is not what `make space-stats` writes now (differs in: repo)"
+        ],
         "removal-patch": [],
         "cleanup-evidence": [],
         "followup-clone": [],
         "followup-github": [],
         "post-delete-rehearsal": [
-          "`make validate` was not part of the run",
-          "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D351; run `make waiver-followup-rehearse`"
+          "step 'make -k validate on the committed tree the removal leaves' was not as expected",
+          "removal rehearsal: it appended D351, and the next free entry in docs/DECISIONS.md is now D352; run `make waiver-followup-rehearse`"
         ],
         "runbook-rehearsal": [],
         "owner-decision-dossier": [],
-        "hf-plan": [
-          "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
-        ],
+        "hf-plan": [],
         "availability": [
           "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at a5c0576ee0a9; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
         ],
         "hf-plan-continuity": []
       },
-      "unusable": [],
+      "unusable": [
+        "post-delete-rehearsal"
+      ],
       "order": {
         "stale": [
+          "space-stats",
           "post-delete-rehearsal",
-          "hf-plan",
           "availability"
         ],
         "order": [
+          "space-stats",
           "post-delete-rehearsal",
-          "hf-plan",
           "availability"
         ],
         "blocked": {},
         "recheck": [
           "runbook-rehearsal",
           "owner-decision-dossier",
+          "hf-plan",
           "hf-plan-continuity",
           "paper-stamp"
         ]
@@ -345,8 +348,10 @@
           "slow": false,
           "network": false,
           "clean": false,
-          "current": true,
-          "problems": []
+          "current": false,
+          "problems": [
+            "space/public/data/stats.json is not what `make space-stats` writes now (differs in: repo)"
+          ]
         },
         {
           "key": "removal-patch",
@@ -418,8 +423,8 @@
           "clean": true,
           "current": false,
           "problems": [
-            "`make validate` was not part of the run",
-            "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D351; run `make waiver-followup-rehearse`"
+            "step 'make -k validate on the committed tree the removal leaves' was not as expected",
+            "removal rehearsal: it appended D351, and the next free entry in docs/DECISIONS.md is now D352; run `make waiver-followup-rehearse`"
           ]
         },
         {
@@ -472,10 +477,8 @@
           "slow": false,
           "network": true,
           "clean": true,
-          "current": false,
-          "problems": [
-            "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
-          ]
+          "current": true,
+          "problems": []
         },
         {
           "key": "availability",
@@ -551,7 +554,10 @@
       },
       "heldrun": {
         "path": "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json",
-        "check_problems": []
+        "check_problems": [
+          "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json is not what the committed procedure inputs give now: regenerate it with `python3 scripts/heldrun_rehearsal_execution_readiness.py --write`",
+          "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.md is not what the committed procedure inputs give now: regenerate it with `python3 scripts/heldrun_rehearsal_execution_readiness.py --write`"
+        ]
       }
     }
   },
@@ -592,8 +598,10 @@
         "slow": false,
         "network": false,
         "clean": false,
-        "current": true,
-        "problems": []
+        "current": false,
+        "problems": [
+          "space/public/data/stats.json is not what `make space-stats` writes now (differs in: repo)"
+        ]
       },
       {
         "key": "removal-patch",
@@ -656,19 +664,12 @@
         "id": "post-delete-rehearsal",
         "command": "make waiver-followup-rehearse",
         "specific_stale_inputs": [
-          "`make validate` was not part of the run",
-          "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D351; run `make waiver-followup-rehearse`"
+          "step 'make -k validate on the committed tree the removal leaves' was not as expected",
+          "removal rehearsal: it appended D351, and the next free entry in docs/DECISIONS.md is now D352; run `make waiver-followup-rehearse`"
         ]
       }
     ],
     "downstream_retakes_not_rehearsal_blockers": [
-      {
-        "id": "hf-plan",
-        "command": "make hf-plan",
-        "specific_stale_inputs": [
-          "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
-        ]
-      },
       {
         "id": "availability",
         "command": "make availability",
@@ -716,7 +717,7 @@
     },
     {
       "path": "docs/DECISIONS.md",
-      "sha256": "bc2a9169d8407ba2ddd6778e105cd1fe1a2a8a5b86fce3ac3ff672205357ca41"
+      "sha256": "bb4612777af00dbca1b8ad8372ecb27af268596a261691649df0cc12cb010d07"
     },
     {
       "path": "docs/HANDOFF.md",
@@ -732,7 +733,7 @@
     },
     {
       "path": "docs/HISTORY-WAIVER-FOLLOWUP.json",
-      "sha256": "d284e2b0758d15c25f9d1ec48c40423297983ea2a2d3c2599ce0267aa2452947"
+      "sha256": "c58547ac945e47fc01b135ba9a75f5adac0f3659106740c2abd1aa0118c21635"
     },
     {
       "path": "docs/HISTORY-WAIVER-OWNER-CHECK.json",
@@ -744,7 +745,7 @@
     },
     {
       "path": "docs/POSTDELETE-EXECUTION-READINESS.json",
-      "sha256": "897e248ae5bd76d2d9c9a089e42c822f5e45a257c5845e64611f3518e1f635dd"
+      "sha256": "3182c6e3e43fbe65e5d42de115c0442a682d2ac1e7ba99427921a05896225f93"
     },
     {
       "path": "docs/PRIVACY-CI.md",
@@ -802,7 +803,7 @@
     },
     {
       "path": "scripts/owner_decision_dossier.py",
-      "sha256": "e5ef1f3331911ef2a990b6f574cb6e988f2e993281c7d69466ac2247bf294d9b"
+      "sha256": "9c8b35ca728371c5a10d2907333be329efa6214964e100bbbc115cc66b9c4f5a"
     },
     {
       "path": "scripts/postdelete_execution_readiness.py",
@@ -818,7 +819,7 @@
     },
     {
       "path": "scripts/waiver_owner_decision_package.py",
-      "sha256": "2e16ab6eaa78eb3e9433aa13cb29b42af90498c0ebf500083299267266e79f6a"
+      "sha256": "742af96361ad99c31eeef99de801e84a51d214f8213a9d674452280a34fb6aa0"
     },
     {
       "path": "scripts/waiver_rehearsal_chain.py",

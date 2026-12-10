@@ -748,8 +748,8 @@ def consistency_checks(questions: dict[str, Any]) -> list[dict[str, Any]]:
             sorted(questions),
         ),
         (
-            "the committed waiver rehearsal reads differently under D149 and D211",
-            waiver["committed_rehearsal_reading_under_d149"] != waiver["committed_rehearsal_reading_under_d211"],
+            "the committed waiver rehearsal reads the same under D149 and D211",
+            waiver["committed_rehearsal_reading_under_d149"] == waiver["committed_rehearsal_reading_under_d211"],
             WAIVER_PACKET,
             {
                 "d149": waiver["committed_rehearsal_reading_under_d149"],

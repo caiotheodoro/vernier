@@ -118,7 +118,7 @@
     },
     {
       "path": "scripts/owner_decision_dossier.py",
-      "sha256": "e5ef1f3331911ef2a990b6f574cb6e988f2e993281c7d69466ac2247bf294d9b"
+      "sha256": "9c8b35ca728371c5a10d2907333be329efa6214964e100bbbc115cc66b9c4f5a"
     },
     {
       "path": "scripts/history_waiver_cleanup.py",

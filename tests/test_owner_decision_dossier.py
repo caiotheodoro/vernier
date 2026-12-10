@@ -61,12 +61,12 @@ def test_exactly_the_seven_lane_questions_are_present() -> None:
             assert choice["reversal"]
 
 
-def test_the_waiver_rule_link_carries_the_exact_divergence() -> None:
+def test_the_waiver_rule_link_carries_the_exact_negative_reading() -> None:
     facts = _record()["questions"]["waiver-rule"]["current_facts"]
     assert facts["decided"] == "no"
     assert facts["rule_in_checkout"] == "equality-with-baseline"
     assert facts["committed_rehearsal_reading_under_d149"] == "does not hold"
-    assert facts["committed_rehearsal_reading_under_d211"] == "holds"
+    assert facts["committed_rehearsal_reading_under_d211"] == "does not hold"
     assert "changed on the integration's authority" in facts["rule_authority"]
 
 
