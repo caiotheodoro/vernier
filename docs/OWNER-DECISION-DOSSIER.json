@@ -200,28 +200,28 @@
    "sha256": "70334004f7052079bbebec22314cbf5db4dca39fc929f7a0d4d354cb1f668fd1"
   },
   {
-   "bytes": 18954,
+   "bytes": 18955,
    "file": "docs/HF-PUBLISH-PLAN.json",
    "role": "the committed Hub publish plan",
-   "sha256": "68c362be117be9387c68ada1ba026b34c09d951a4dbe4aa2b87222b3ba6aa4d2"
+   "sha256": "acc675cdb3654dee9dfbaaf4206c0fa96d8be091ad094e9138f13e3943913226"
   },
   {
-   "bytes": 11059,
+   "bytes": 11060,
    "file": "docs/HF-PUBLISH-PLAN.md",
    "role": "the rendering of the Hub publish plan",
-   "sha256": "aef6b50e647918e113762585ffe6dfadf29c426e0b66d3c29c910d666ac94463"
+   "sha256": "a13bd292d3da71133b609171dfe44d1943af89d499a153437462f6cf10e130c5"
   },
   {
-   "bytes": 99356,
+   "bytes": 100925,
    "file": "docs/HF-PLAN-CONTINUITY.json",
    "role": "the continuity record over committed publish plans",
-   "sha256": "aec313ac6ad15df22dd413dbf013b751a9b46daa098a711abf80c9034322e9ff"
+   "sha256": "4c3c31d56e79f9bbdbfdd755cd6b2e22b45e94059353da31e8448c7ce5cd7636"
   },
   {
-   "bytes": 8433,
+   "bytes": 8281,
    "file": "docs/HF-PLAN-CONTINUITY.md",
    "role": "the rendering of Hub publish-plan continuity",
-   "sha256": "ee44131444f96c3dfa0cfc95f0db3d943d9ab0675a5a1fe3eb394f6d141f4512"
+   "sha256": "ac82fe915fcd6627b7d479975ab8a8ef6eb21c62761dcc32ca911d2bd44ce944"
   },
   {
    "bytes": 10769,
@@ -434,11 +434,11 @@
     }
    },
    "current_facts": {
-    "built_from_commit": "0717216aed555e2247b986fa212eaf7e42efbfe9",
+    "built_from_commit": "84883f29ddbf8ee464bc5276a016ff4f9815c333",
     "commits_the_plan_would_send": [
      {
       "add_count": 15,
-      "commit_message": "republish from 0717216aed55 (docs/HF-PUBLISH-PLAN.md)",
+      "commit_message": "republish from 84883f29ddbf (docs/HF-PUBLISH-PLAN.md)",
       "delete_count": 0,
       "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
       "repo_id": "caiotheodoro/vernier",
@@ -447,7 +447,7 @@
      },
      {
       "add_count": 5,
-      "commit_message": "republish from 0717216aed55 (docs/HF-PUBLISH-PLAN.md)",
+      "commit_message": "republish from 84883f29ddbf (docs/HF-PUBLISH-PLAN.md)",
       "delete_count": 3,
       "parent_commit": "22b871346b0e670c2a93c97bdf7e491246e708a0",
       "repo_id": "caiotheodoro/vernier",
@@ -456,7 +456,7 @@
      }
     ],
     "credential_present_when_planned": "no",
-    "observed_at": "2026-12-10T01:10:55Z",
+    "observed_at": "2026-12-10T01:25:05Z",
     "package_digest": "sha256:f689ca8a236af2c7a1a9fe2228a6ac55c729669574c43f82e304316b2105220a",
     "plans_recording_an_upload": 0,
     "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
