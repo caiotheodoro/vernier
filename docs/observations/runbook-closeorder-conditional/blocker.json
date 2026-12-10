@@ -161,7 +161,7 @@
     },
     {
       "path": "scripts/history_waiver_cleanup.py",
-      "sha256": "4271cb0636322e8ac0240b8d68600e946d6590ef77414a6b7aa7262e00c2d1d9"
+      "sha256": "4bd77a3df1793d156374c4215ecefc9618a16c0fae58199cc8d0980122777962"
     },
     {
       "path": "scripts/history_waiver_followup.py",

@@ -152,9 +152,9 @@ The procedure pins these files byte for byte. A change in one regenerates this p
 | `Makefile` | `dccbb0a59886b7718fdca5f678bfe6f3db4c9161f05072cb6df03a34c3f40f78` |
 | `scripts/heldrun_rehearsal_execution_readiness.py` | `39efb83ea3bcba3d35c209da207a843d6b9c6431f00bf840ab2ce186704de1ea` |
 | `scripts/ci_held_owner_packet.py` | `e5e550ee0140234d4f40b6bdbd64698597f77712909575151c9c7ee584e651a4` |
-| `scripts/owner_decision_dossier.py` | `e5ef1f3331911ef2a990b6f574cb6e988f2e993281c7d69466ac2247bf294d9b` |
+| `scripts/owner_decision_dossier.py` | `9c8b35ca728371c5a10d2907333be329efa6214964e100bbbc115cc66b9c4f5a` |
 | `scripts/history_waiver_owner.py` | `4f52358e76cf97f099fc64d3623671f0c2bd6694bdcc98c33c1c10907f678476` |
-| `scripts/waiver_owner_decision_package.py` | `2e16ab6eaa78eb3e9433aa13cb29b42af90498c0ebf500083299267266e79f6a` |
+| `scripts/waiver_owner_decision_package.py` | `742af96361ad99c31eeef99de801e84a51d214f8213a9d674452280a34fb6aa0` |
 | `scripts/close_chain.py` | `d0c6d828d682efb5f7c89087f37e7f892f4466ca64fa96790750295cb9e9f1c5` |
 | `scripts/dinov2_owner_decision.py` | `879405d44ee2b0df66794d345de2b2c8fc588987234f768ed9632f94c27c6b72` |
 | `scripts/check_ci_observations.py` | `59597561b8af0289ce51cd0a2375bcfd324e7352cdba77d8048b4c018aa42897` |
