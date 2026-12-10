@@ -1,8 +1,8 @@
 {
  "checkout": {
-  "commit": "c67d6db574a1ef057caec228be3f65957962dd1b",
-  "commits_ahead_of_github_main": 1360,
-  "commits_ahead_of_version_tag": 1348,
+  "commit": "5c3d2fedf7ee868ad52b3c7b22b0df4f41ea3d52",
+  "commits_ahead_of_github_main": 1364,
+  "commits_ahead_of_version_tag": 1352,
   "contains_github_main": false,
   "contains_version_tag": true,
   "github_branches_containing_commit": [
@@ -28,7 +28,7 @@
   "shallow_clone": false,
   "version_tag": "paper-v2.1"
  },
- "compared_against_commit": "c67d6db574a1ef057caec228be3f65957962dd1b",
+ "compared_against_commit": "5c3d2fedf7ee868ad52b3c7b22b0df4f41ea3d52",
  "github": {
   "main": "1451d9ddd7306686983e7080d4dcb5c75003ce99",
   "n_branches": 318,
@@ -219,7 +219,7 @@
      "identical": false,
      "on_hub": true,
      "repo_path": "space/public/data/stats.json",
-     "repo_sha256": "c1f71153a23a6e5cbce0ae806b6ff19e97a4e1bdd69d5411eb5c8d35a03fce3c"
+     "repo_sha256": "0f77e7b8faf778194ddce88a87c762fed6c8d835154095bda8e7d351cebc059d"
     }
    },
    "gated": false,
@@ -239,16 +239,16 @@
   "https://github.com/caiotheodoro/vernier": 200,
   "https://huggingface.co/collections/caiotheodoro/vernier-same-judge-same-6pp-on-2-hands-both-releases-6a9b1bc9fac182a7a2d9c997": 200
  },
- "observed_at": "2026-12-10T12:04:45Z",
+ "observed_at": "2026-12-10T16:45:09Z",
  "release": {
-  "checkout_commits_ahead_of_github_main": 1360,
-  "checkout_commits_ahead_of_version_tag": 1348,
+  "checkout_commits_ahead_of_github_main": 1364,
+  "checkout_commits_ahead_of_version_tag": 1352,
   "checkout_is_version_tag": false,
   "checkout_on_a_github_branch": true,
   "citation_doi": "10.5281/zenodo.24481860",
   "citation_version": "paper-v2.1",
   "citation_version_is_deposited": false,
-  "concept_doi_resolves_to_version": null,
+  "concept_doi_resolves_to_version": "paper-v2.0",
   "deposited_versions": [
    "paper-v1.0",
    "paper-v2.0"
@@ -326,96 +326,39 @@
         "url": "https://zenodo.org/doi/10.5281/zenodo.24453956"
        },
        {
-        "error": {
-         "message": "The read operation timed out",
-         "type": "TimeoutError"
-        },
-        "http_status": null,
+        "http_status": 200,
         "location": null,
         "url": "https://zenodo.org/records/24481860"
        }
       ],
-      "final_url": null,
-      "http_status": null,
-      "network_error": {
-       "message": "The read operation timed out",
-       "type": "TimeoutError"
-      },
+      "final_url": "https://zenodo.org/records/24481860",
+      "http_status": 200,
+      "network_error": null,
       "redirect_count": 2,
       "redirect_error": null,
       "redirect_limit_exceeded": false,
-      "unfetched_url": "https://zenodo.org/records/24481860"
-     },
-     {
-      "attempt": 2,
-      "chain": [
-       {
-        "http_status": 302,
-        "location": "https://zenodo.org/doi/10.5281/zenodo.24453956",
-        "url": "https://doi.org/10.5281/zenodo.24453956"
-       },
-       {
-        "error": {
-         "message": "The read operation timed out",
-         "type": "TimeoutError"
-        },
-        "http_status": null,
-        "location": null,
-        "url": "https://zenodo.org/doi/10.5281/zenodo.24453956"
-       }
-      ],
-      "final_url": null,
-      "http_status": null,
-      "network_error": {
-       "message": "The read operation timed out",
-       "type": "TimeoutError"
-      },
-      "redirect_count": 1,
-      "redirect_error": null,
-      "redirect_limit_exceeded": false,
-      "unfetched_url": "https://zenodo.org/doi/10.5281/zenodo.24453956"
-     },
-     {
-      "attempt": 3,
-      "chain": [
-       {
-        "http_status": 302,
-        "location": "https://zenodo.org/doi/10.5281/zenodo.24453956",
-        "url": "https://doi.org/10.5281/zenodo.24453956"
-       },
-       {
-        "error": {
-         "message": "The read operation timed out",
-         "type": "TimeoutError"
-        },
-        "http_status": null,
-        "location": null,
-        "url": "https://zenodo.org/doi/10.5281/zenodo.24453956"
-       }
-      ],
-      "final_url": null,
-      "http_status": null,
-      "network_error": {
-       "message": "The read operation timed out",
-       "type": "TimeoutError"
-      },
-      "redirect_count": 1,
-      "redirect_error": null,
-      "redirect_limit_exceeded": false,
-      "unfetched_url": "https://zenodo.org/doi/10.5281/zenodo.24453956"
+      "unfetched_url": null
      }
     ],
-    "candidate_record_id": null,
-    "candidate_record_ids": [],
-    "final_url": null,
-    "http_status": null,
-    "n_attempts": 3,
-    "network_error": {
-     "message": "The read operation timed out",
-     "type": "TimeoutError"
-    },
-    "record_id": null,
-    "record_id_evidence": "none",
+    "candidate_record_id": "24481860",
+    "candidate_record_ids": [
+     {
+      "record_id": "24481860",
+      "source": "redirect_location",
+      "url": "https://zenodo.org/records/24481860"
+     },
+     {
+      "record_id": "24481860",
+      "source": "final_url",
+      "url": "https://zenodo.org/records/24481860"
+     }
+    ],
+    "final_url": "https://zenodo.org/records/24481860",
+    "http_status": 200,
+    "n_attempts": 1,
+    "network_error": null,
+    "record_id": "24481860",
+    "record_id_evidence": "terminal_http_200_zenodo_record_url",
     "redirect_chain": [
      {
       "http_status": 302,
@@ -423,19 +366,20 @@
       "url": "https://doi.org/10.5281/zenodo.24453956"
      },
      {
-      "error": {
-       "message": "The read operation timed out",
-       "type": "TimeoutError"
-      },
-      "http_status": null,
-      "location": null,
+      "http_status": 302,
+      "location": "https://zenodo.org/records/24481860",
       "url": "https://zenodo.org/doi/10.5281/zenodo.24453956"
+     },
+     {
+      "http_status": 200,
+      "location": null,
+      "url": "https://zenodo.org/records/24481860"
      }
     ],
     "redirect_error": null,
     "redirect_limit_exceeded": false,
-    "uncertainty": "network error remained after the recorded retries; no HTTP 200 Zenodo record page was fetched, so no resolution is established",
-    "unfetched_url": "https://zenodo.org/doi/10.5281/zenodo.24453956"
+    "uncertainty": null,
+    "unfetched_url": null
    },
    "10.5281/zenodo.24453957": {
     "attempts": [
