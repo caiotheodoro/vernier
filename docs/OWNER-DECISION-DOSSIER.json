@@ -200,28 +200,28 @@
    "sha256": "70334004f7052079bbebec22314cbf5db4dca39fc929f7a0d4d354cb1f668fd1"
   },
   {
-   "bytes": 18954,
+   "bytes": 18955,
    "file": "docs/HF-PUBLISH-PLAN.json",
    "role": "the committed Hub publish plan",
-   "sha256": "48ad828f49a154849476201eb0d7fc4d420ff38208c022a8732407d807b5a64f"
+   "sha256": "1f0ce31ebc9ebf8f19932c0123e72461c732da7c1502ceb0b84ee79e90984b5b"
   },
   {
-   "bytes": 11061,
+   "bytes": 11060,
    "file": "docs/HF-PUBLISH-PLAN.md",
    "role": "the rendering of the Hub publish plan",
-   "sha256": "2e8a664d2215b203025d4b6a6ac8bc9477bd13e21b5d6b2ce72e5ced76b8e2c4"
+   "sha256": "5536d9d290d158f876415e53e8a0fa8dcd7b916a33b118fad394875ba01f3b1f"
   },
   {
-   "bytes": 100925,
+   "bytes": 104963,
    "file": "docs/HF-PLAN-CONTINUITY.json",
    "role": "the continuity record over committed publish plans",
-   "sha256": "4c3c31d56e79f9bbdbfdd755cd6b2e22b45e94059353da31e8448c7ce5cd7636"
+   "sha256": "1df61d687d336f175e7e7fbf57b60d94f25df29bab8c3adbcc4d8cc5989404b2"
   },
   {
-   "bytes": 8281,
+   "bytes": 8476,
    "file": "docs/HF-PLAN-CONTINUITY.md",
    "role": "the rendering of Hub publish-plan continuity",
-   "sha256": "ac82fe915fcd6627b7d479975ab8a8ef6eb21c62761dcc32ca911d2bd44ce944"
+   "sha256": "2f50b4ffe42a2e6f718e1c5accf7a8515a6ed1a5628593f6ba168cc885f8e478"
   },
   {
    "bytes": 10769,
@@ -257,13 +257,13 @@
    "bytes": 18336,
    "file": "docs/AVAILABILITY.json",
    "role": "the dated availability snapshot",
-   "sha256": "4a4e4c9ddea75fe9f8f9eb5ea95a60c91c21d06fbcb94ca143803f8b3893feb7"
+   "sha256": "2aaeadadb47a8de9b7995d89032ed38e4db6aecdfcb11f012eb77d9fa1f53e6f"
   },
   {
    "bytes": 7891,
    "file": "docs/AVAILABILITY.md",
    "role": "the rendering of the availability snapshot",
-   "sha256": "a32acb0d2eb04fc3d0a70601f18e3f53ea470ed2744e4ea1a9bb36f86c9deb77"
+   "sha256": "618608e92839bbf4701057ca8f01f88bfb7e21e34b96713011da54bef20fff71"
   },
   {
    "bytes": 4667,
@@ -434,11 +434,11 @@
     }
    },
    "current_facts": {
-    "built_from_commit": "3d136060420561ea0626685c8fde0436c931b792",
+    "built_from_commit": "bf1f7b724140a3e51818e6b083c83046438e1870",
     "commits_the_plan_would_send": [
      {
       "add_count": 15,
-      "commit_message": "republish from 3d1360604205 (docs/HF-PUBLISH-PLAN.md)",
+      "commit_message": "republish from bf1f7b724140 (docs/HF-PUBLISH-PLAN.md)",
       "delete_count": 0,
       "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
       "repo_id": "caiotheodoro/vernier",
@@ -447,7 +447,7 @@
      },
      {
       "add_count": 5,
-      "commit_message": "republish from 3d1360604205 (docs/HF-PUBLISH-PLAN.md)",
+      "commit_message": "republish from bf1f7b724140 (docs/HF-PUBLISH-PLAN.md)",
       "delete_count": 3,
       "parent_commit": "22b871346b0e670c2a93c97bdf7e491246e708a0",
       "repo_id": "caiotheodoro/vernier",
@@ -456,7 +456,7 @@
      }
     ],
     "credential_present_when_planned": "no",
-    "observed_at": "2026-12-10T03:35:39Z",
+    "observed_at": "2026-12-10T03:39:52Z",
     "package_digest": "sha256:df4d7e003e5a6082b5adb526a46441de72ff3ae7612f2bd057478f2adc2ad6cf",
     "plans_recording_an_upload": 0,
     "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
@@ -719,14 +719,14 @@
     "citation_doi": "10.5281/zenodo.24481860",
     "citation_version": "paper-v2.1",
     "citation_version_is_deposited": "no",
-    "compared_against_commit": "b87f34d55dd6eb6bcca39d1d185d74e485845c9c",
+    "compared_against_commit": "fe641f397e6c5d4a040149bc8f2404fad0d4074b",
     "concept_doi_resolves_to_version": "paper-v2.0",
     "hub_dataset_card_is_repo_card": "no",
     "hub_space_serves_retracted_manipulation_ece": "yes",
     "hub_space_stats_is_repo_stats": "no",
     "latest_deposited_version": "paper-v2.0",
     "main_contains_version_tag": "no",
-    "observed_at": "2026-12-10T01:12:10Z",
+    "observed_at": "2026-12-10T03:40:46Z",
     "prereg_v2_tag_on_github": "no",
     "version_tag_has_uploaded_assets": "no",
     "version_tag_on_github": "yes"
