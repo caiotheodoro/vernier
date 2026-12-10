@@ -15,7 +15,7 @@ When no object exists, the row remains an unresolved or declared-absent historic
 | newest-wave scratch citations neither held nor declared | 0 |
 | explicit citations with archived successors | 92 |
 | explicit machine-local absolute citations | 26 |
-| tracked/archive validation logs | 17 |
+| tracked/archive validation logs | 18 |
 | hosted validation-log artifacts held | 42 |
 | held artifacts whose run observation is not archived yet | 0 |
 | listed validation-log artifacts not yet archived | 0 |

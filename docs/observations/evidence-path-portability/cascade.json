@@ -5375,10 +5375,10 @@
       "no_validation_log_artifact_in_observation": 67
     },
     "validation_logs": {
-      "canonical": 6,
+      "canonical": 7,
       "hosted_artifacts": 42,
       "legacy_exempt": 10,
-      "tracked_or_archive": 17
+      "tracked_or_archive": 18
     }
   },
   "validation_logs": [
@@ -5642,6 +5642,27 @@
       "sha256": "b2c3f4f43bbf55629424d8a2f0196e04e8bb898b0c0ba4f53e893cb1cb4fc822",
       "status": "canonical-validation-log-v2",
       "successor_reference": "docs/observations/waiver-rehearsal/postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log (sha256:b2c3f4f43bbf55629424d8a2f0196e04e8bb898b0c0ba4f53e893cb1cb4fc822)"
+    },
+    {
+      "bytes": 55452,
+      "format_findings": [],
+      "machine_local_provenance": {
+        "cwd": "/tmp/vernier-waiver-removal-0f2h2p3a/work",
+        "python_executable": "/home/ubuntu/repos/w29-manual-integrators/vernier/.venv/bin/python3"
+      },
+      "object": null,
+      "origin": "tracked-evidence-log",
+      "path": "docs/observations/waiver-rehearsal/postdelete-failed-c544865a3179-20261210T082032Z.validate.log",
+      "portable_execution_key": {
+        "command": "make -k validate",
+        "head": "93d37a5350de06a7c3e18364f418c613dafd5755",
+        "python": "Python 3.11.18",
+        "rc": "2",
+        "worktree": "clean"
+      },
+      "sha256": "3f8d65dd51f57c1066cee667e0c21d4d195c6714e0d2340500a9792ceb82a99e",
+      "status": "canonical-validation-log-v2",
+      "successor_reference": "docs/observations/waiver-rehearsal/postdelete-failed-c544865a3179-20261210T082032Z.validate.log (sha256:3f8d65dd51f57c1066cee667e0c21d4d195c6714e0d2340500a9792ceb82a99e)"
     }
   ]
 }
