@@ -134,16 +134,16 @@
  ],
  "evidence": [
   {
-   "bytes": 60926,
+   "bytes": 60206,
    "file": "docs/WAIVER-OWNER-D149-D211.json",
    "role": "the waiver-rule owner package",
-   "sha256": "211393ae18bd3eb0d7d33782aeb8dc5018e981fae899598631490c52df32995b"
+   "sha256": "4674d749b2b6b00efacbc638f7742b6365731a1b6b57c3d750343d1b6f46cf25"
   },
   {
-   "bytes": 25877,
+   "bytes": 25424,
    "file": "docs/WAIVER-OWNER-D149-D211.md",
    "role": "the rendering of the waiver-rule owner package",
-   "sha256": "a600ab31cabe809b6bca7b0d7e8fdea483988b1461a1a352c46377160e2c1301"
+   "sha256": "93ba6a65ab3122d23914d3ed48303c2b34229ee270683d2e34c0cef8c6d87a54"
   },
   {
    "bytes": 12631,
@@ -203,25 +203,25 @@
    "bytes": 18955,
    "file": "docs/HF-PUBLISH-PLAN.json",
    "role": "the committed Hub publish plan",
-   "sha256": "1f0ce31ebc9ebf8f19932c0123e72461c732da7c1502ceb0b84ee79e90984b5b"
+   "sha256": "3786a8b46e061a63bca2385a00db70a91400e647f5f10008287fe3d130061a12"
   },
   {
    "bytes": 11060,
    "file": "docs/HF-PUBLISH-PLAN.md",
    "role": "the rendering of the Hub publish plan",
-   "sha256": "5536d9d290d158f876415e53e8a0fa8dcd7b916a33b118fad394875ba01f3b1f"
+   "sha256": "ab8a42b0d2546fcde8f59d40dab32a89e7e1672ce861c2f055858e954c9705e7"
   },
   {
-   "bytes": 104963,
+   "bytes": 107383,
    "file": "docs/HF-PLAN-CONTINUITY.json",
    "role": "the continuity record over committed publish plans",
-   "sha256": "1df61d687d336f175e7e7fbf57b60d94f25df29bab8c3adbcc4d8cc5989404b2"
+   "sha256": "6393460a3bce11df5edb035e67418cc8ce91e874cfca9757ab4e102689dd67c7"
   },
   {
-   "bytes": 8476,
+   "bytes": 8805,
    "file": "docs/HF-PLAN-CONTINUITY.md",
    "role": "the rendering of Hub publish-plan continuity",
-   "sha256": "2f50b4ffe42a2e6f718e1c5accf7a8515a6ed1a5628593f6ba168cc885f8e478"
+   "sha256": "31acff9366e81578c3d73c2d21e2367f306edb90d8f0a9fb1ae1fb0ae7967231"
   },
   {
    "bytes": 10769,
@@ -257,13 +257,13 @@
    "bytes": 18336,
    "file": "docs/AVAILABILITY.json",
    "role": "the dated availability snapshot",
-   "sha256": "2aaeadadb47a8de9b7995d89032ed38e4db6aecdfcb11f012eb77d9fa1f53e6f"
+   "sha256": "334ebb11adfbea8cc56e471f52512fbd096c2a4d824083de26f8b8b41b4b9f1b"
   },
   {
    "bytes": 7891,
    "file": "docs/AVAILABILITY.md",
    "role": "the rendering of the availability snapshot",
-   "sha256": "618608e92839bbf4701057ca8f01f88bfb7e21e34b96713011da54bef20fff71"
+   "sha256": "af0a624e52b8f7bef5009d4a02e0e18d354d1ff57c74b57c1a026c6dacf19384"
   },
   {
    "bytes": 4667,
@@ -434,11 +434,11 @@
     }
    },
    "current_facts": {
-    "built_from_commit": "bf1f7b724140a3e51818e6b083c83046438e1870",
+    "built_from_commit": "941998b19cf5f8b10891bcc69eb3b6dc536801d5",
     "commits_the_plan_would_send": [
      {
       "add_count": 15,
-      "commit_message": "republish from bf1f7b724140 (docs/HF-PUBLISH-PLAN.md)",
+      "commit_message": "republish from 941998b19cf5 (docs/HF-PUBLISH-PLAN.md)",
       "delete_count": 0,
       "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
       "repo_id": "caiotheodoro/vernier",
@@ -447,7 +447,7 @@
      },
      {
       "add_count": 5,
-      "commit_message": "republish from bf1f7b724140 (docs/HF-PUBLISH-PLAN.md)",
+      "commit_message": "republish from 941998b19cf5 (docs/HF-PUBLISH-PLAN.md)",
       "delete_count": 3,
       "parent_commit": "22b871346b0e670c2a93c97bdf7e491246e708a0",
       "repo_id": "caiotheodoro/vernier",
@@ -456,8 +456,8 @@
      }
     ],
     "credential_present_when_planned": "no",
-    "observed_at": "2026-12-10T03:39:52Z",
-    "package_digest": "sha256:df4d7e003e5a6082b5adb526a46441de72ff3ae7612f2bd057478f2adc2ad6cf",
+    "observed_at": "2026-12-10T06:08:20Z",
+    "package_digest": "sha256:d89279ba9d98a2da4c0be1fe7c5694726f4591319b3f0d0fa3866a28b4767fde",
     "plans_recording_an_upload": 0,
     "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
     "uploaded": "no"
@@ -719,14 +719,14 @@
     "citation_doi": "10.5281/zenodo.24481860",
     "citation_version": "paper-v2.1",
     "citation_version_is_deposited": "no",
-    "compared_against_commit": "fe641f397e6c5d4a040149bc8f2404fad0d4074b",
+    "compared_against_commit": "2d3381beae45e14a289ae902f0d6654d291ce391",
     "concept_doi_resolves_to_version": "paper-v2.0",
     "hub_dataset_card_is_repo_card": "no",
     "hub_space_serves_retracted_manipulation_ece": "yes",
     "hub_space_stats_is_repo_stats": "no",
     "latest_deposited_version": "paper-v2.0",
     "main_contains_version_tag": "no",
-    "observed_at": "2026-12-10T03:40:46Z",
+    "observed_at": "2026-12-10T06:13:52Z",
     "prereg_v2_tag_on_github": "no",
     "version_tag_has_uploaded_assets": "no",
     "version_tag_on_github": "yes"

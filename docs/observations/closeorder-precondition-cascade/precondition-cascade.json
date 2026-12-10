@@ -306,12 +306,8 @@
         ],
         "runbook-rehearsal": [],
         "owner-decision-dossier": [],
-        "hf-plan": [
-          "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
-        ],
-        "availability": [
-          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at fe641f397e6c; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
-        ],
+        "hf-plan": [],
+        "availability": [],
         "hf-plan-continuity": []
       },
       "unusable": [
@@ -319,21 +315,15 @@
       ],
       "order": {
         "stale": [
-          "post-delete-rehearsal",
-          "hf-plan",
-          "availability"
+          "post-delete-rehearsal"
         ],
         "order": [
-          "post-delete-rehearsal",
-          "hf-plan",
-          "availability"
+          "post-delete-rehearsal"
         ],
         "blocked": {},
         "recheck": [
           "runbook-rehearsal",
-          "owner-decision-dossier",
-          "hf-plan-continuity",
-          "paper-stamp"
+          "owner-decision-dossier"
         ]
       },
       "step_contracts": [
@@ -474,10 +464,8 @@
           "slow": false,
           "network": true,
           "clean": true,
-          "current": false,
-          "problems": [
-            "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
-          ]
+          "current": true,
+          "problems": []
         },
         {
           "key": "availability",
@@ -493,10 +481,8 @@
           "slow": false,
           "network": true,
           "clean": true,
-          "current": false,
-          "problems": [
-            "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at fe641f397e6c; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
-          ]
+          "current": true,
+          "problems": []
         },
         {
           "key": "hf-plan-continuity",
@@ -663,22 +649,7 @@
         ]
       }
     ],
-    "downstream_retakes_not_rehearsal_blockers": [
-      {
-        "id": "hf-plan",
-        "command": "make hf-plan",
-        "specific_stale_inputs": [
-          "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
-        ]
-      },
-      {
-        "id": "availability",
-        "command": "make availability",
-        "specific_stale_inputs": [
-          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at fe641f397e6c; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
-        ]
-      }
-    ]
+    "downstream_retakes_not_rehearsal_blockers": []
   },
   "execution": {
     "postdelete_rehearsal_executed_by_this_lane": false,
