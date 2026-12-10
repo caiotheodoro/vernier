@@ -36,11 +36,11 @@
     {
       "byte_pin": {
         "byte_pinned_evidence": false,
-        "bytes": 24772,
+        "bytes": 25445,
         "checks": [],
         "path": "docs/WAIVER-OWNER-D149-D211.md",
         "pinning_mechanism": null,
-        "sha256": "a74d0c3f95c5318dfd2e73b8d57c0c7ef3c9d21e6cff97e40157bae65c7490c0"
+        "sha256": "899e9bfe621541c281dd39194103002b8765d6341a3c1d30641aa6eb28aa39d8"
       },
       "classification": "generator-rendered markdown whitespace",
       "finding_count": 3,

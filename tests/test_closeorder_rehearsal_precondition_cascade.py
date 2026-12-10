@@ -82,10 +82,10 @@ def test_input_freshness_names_exact_stale_inputs_and_readiness_packages_are_cur
     runbook = rehearsals["runbook-rehearsal"]["input_freshness"]
     held = rehearsals["held-run-history-rehearsal"]["input_freshness"]
     assert post["current"] is False
-    assert "`make validate` was not part of the run" in post["problems"]
+    assert "step 'make -k validate on the committed tree the removal leaves' was not as expected" in post["problems"]
     assert post["problems"] == [
-        "`make validate` was not part of the run",
-        "removal rehearsal: it appended D348, and the next free entry in docs/DECISIONS.md is now D351; run `make waiver-followup-rehearse`",
+        "step 'make -k validate on the committed tree the removal leaves' was not as expected",
+        "removal rehearsal: it appended D352, and the next free entry in docs/DECISIONS.md is now D354; run `make waiver-followup-rehearse`",
     ]
     assert runbook["problems"] == []
     assert held["current"] is True
