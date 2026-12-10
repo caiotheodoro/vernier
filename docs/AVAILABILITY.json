@@ -1,8 +1,8 @@
 {
  "checkout": {
-  "commit": "b87f34d55dd6eb6bcca39d1d185d74e485845c9c",
-  "commits_ahead_of_github_main": 1329,
-  "commits_ahead_of_version_tag": 1317,
+  "commit": "fe641f397e6c5d4a040149bc8f2404fad0d4074b",
+  "commits_ahead_of_github_main": 1338,
+  "commits_ahead_of_version_tag": 1326,
   "contains_github_main": false,
   "contains_version_tag": true,
   "github_branches_containing_commit": [
@@ -28,7 +28,7 @@
   "shallow_clone": false,
   "version_tag": "paper-v2.1"
  },
- "compared_against_commit": "b87f34d55dd6eb6bcca39d1d185d74e485845c9c",
+ "compared_against_commit": "fe641f397e6c5d4a040149bc8f2404fad0d4074b",
  "github": {
   "main": "1451d9ddd7306686983e7080d4dcb5c75003ce99",
   "n_branches": 318,
@@ -219,7 +219,7 @@
      "identical": false,
      "on_hub": true,
      "repo_path": "space/public/data/stats.json",
-     "repo_sha256": "778690acce0f64685e3b6cca0fe01afbca168ea80aed93d78f148b2ed4342c7c"
+     "repo_sha256": "6d3ce6aaa649b1bd46a0fd28ff23b74d1d35da4aa61b699126d2405c0d325f9a"
     }
    },
    "gated": false,
@@ -239,10 +239,10 @@
   "https://github.com/caiotheodoro/vernier": 200,
   "https://huggingface.co/collections/caiotheodoro/vernier-same-judge-same-6pp-on-2-hands-both-releases-6a9b1bc9fac182a7a2d9c997": 200
  },
- "observed_at": "2026-12-10T01:12:10Z",
+ "observed_at": "2026-12-10T03:40:46Z",
  "release": {
-  "checkout_commits_ahead_of_github_main": 1329,
-  "checkout_commits_ahead_of_version_tag": 1317,
+  "checkout_commits_ahead_of_github_main": 1338,
+  "checkout_commits_ahead_of_version_tag": 1326,
   "checkout_is_version_tag": false,
   "checkout_on_a_github_branch": true,
   "citation_doi": "10.5281/zenodo.24481860",
