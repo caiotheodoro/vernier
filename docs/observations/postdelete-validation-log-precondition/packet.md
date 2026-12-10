@@ -51,13 +51,12 @@ Not machine-checkable, and not claimed:
 
 ## Current gap
 
-`docs/HISTORY-WAIVER-FOLLOWUP.json` (SHA-256 `88139095bc21d2b369bc10c4cb1e7fbf1feb938516b19155aba261f0e111af23`) was observed at 2026-12-10T01:08:09Z on commit `0717216aed555e2247b986fa212eaf7e42efbfe9` by `scripts/history_waiver_followup.py rehearse-removal --validate`: validate_requested `true`, validate_ran `true`, all_ok `false`.
+`docs/HISTORY-WAIVER-FOLLOWUP.json` (SHA-256 `aa849e54baa8fb915c9ef566094d4242054da7de524b601d304f6484d4343f4a`) was observed at 2026-12-10T06:40:10Z on commit `c544865a31792aee2e1a5adcd7f5bc7e3f711b4e` by `scripts/history_waiver_followup.py rehearse-removal --validate`: validate_requested `true`, validate_ran `true`, all_ok `false`.
 
-Kept files under `docs/observations/waiver-rehearsal/*.validate.log` with that digest: none.
+Kept files under `docs/observations/waiver-rehearsal/*.validate.log` with that digest: `docs/observations/waiver-rehearsal/postdelete-failed-c544865a3179-20261210T082032Z.validate.log`.
 
-A validation-bearing record is committed: **false**.
+A validation-bearing record is committed: **true**.
 
-- `log-bytes-not-kept`: the validation log this record's rows were read from is in the tree only as its SHA-256; no kept file has that digest, so its properties cannot be read again
 
 ## The same rules on the kept logs
 
@@ -69,8 +68,9 @@ Every kept validation log of an earlier completed post-delete rehearsal, read by
 | `postdelete-failed-408fc4f6f831-20261208T201923Z.validate.log` | 89318 | `408fc4f6f831` | `335be59ba544` | 2 | `validation-bearing-does-not-hold` | none |
 | `postdelete-failed-6af3dc85abfb-20261207T023654Z.validate.log` | 45602 | `6af3dc85abfb` | `ec358d5aa9c8` | 2 | `validation-bearing-does-not-hold` | none |
 | `postdelete-failed-b4f11d827b61-20261208T144302Z.validate.log` | 75443 | `b4f11d827b61` | `287d14b8ec80` | 2 | `validation-bearing-does-not-hold` | none |
+| `postdelete-failed-c544865a3179-20261210T082032Z.validate.log` | 55452 | `c544865a3179` | `93d37a5350de` | 2 | `validation-bearing-does-not-hold` | none |
 
-Counts by classification: `refused` 0, `validation-bearing-does-not-hold` 4, `validation-bearing-and-holds` 0.
+Counts by classification: `refused` 0, `validation-bearing-does-not-hold` 5, `validation-bearing-and-holds` 0.
 
 ## Lawful next step
 

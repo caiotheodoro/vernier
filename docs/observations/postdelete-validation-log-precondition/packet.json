@@ -114,35 +114,27 @@
   ],
   "committed_record": {
     "path": "docs/HISTORY-WAIVER-FOLLOWUP.json",
-    "sha256": "88139095bc21d2b369bc10c4cb1e7fbf1feb938516b19155aba261f0e111af23",
+    "sha256": "aa849e54baa8fb915c9ef566094d4242054da7de524b601d304f6484d4343f4a",
     "recorded": true,
-    "head_commit": "0717216aed555e2247b986fa212eaf7e42efbfe9",
-    "observed_at": "2026-12-10T01:08:09Z",
+    "head_commit": "c544865a31792aee2e1a5adcd7f5bc7e3f711b4e",
+    "observed_at": "2026-12-10T06:40:10Z",
     "generated_by": "scripts/history_waiver_followup.py rehearse-removal --validate",
     "validate_requested": true,
     "validate_ran": true,
     "all_ok": false,
-    "validate_log_sha256": "83d76c3d3e4a73696b1cf3f8544ae8269308f95486c8e377d23222efe5f04c50",
+    "validate_log_sha256": "3f8d65dd51f57c1066cee667e0c21d4d195c6714e0d2340500a9792ceb82a99e",
     "log_bytes_kept_in_tree": {
-      "digest": "83d76c3d3e4a73696b1cf3f8544ae8269308f95486c8e377d23222efe5f04c50",
+      "digest": "3f8d65dd51f57c1066cee667e0c21d4d195c6714e0d2340500a9792ceb82a99e",
       "searched": "docs/observations/waiver-rehearsal/*.validate.log",
-      "found": []
+      "found": [
+        "docs/observations/waiver-rehearsal/postdelete-failed-c544865a3179-20261210T082032Z.validate.log"
+      ]
     },
-    "gap": [
-      {
-        "id": "log-bytes-not-kept",
-        "detail": "the validation log this record's rows were read from is in the tree only as its SHA-256; no kept file has that digest, so its properties cannot be read again"
-      }
-    ]
+    "gap": []
   },
   "current_gap": {
-    "validation_bearing_record_committed": false,
-    "findings": [
-      {
-        "id": "log-bytes-not-kept",
-        "detail": "the validation log this record's rows were read from is in the tree only as its SHA-256; no kept file has that digest, so its properties cannot be read again"
-      }
-    ]
+    "validation_bearing_record_committed": true,
+    "findings": []
   },
   "preserved_log_controls": {
     "what": "every kept validation log of an earlier completed post-delete rehearsal, read by the same rules against the record kept beside it",
@@ -314,11 +306,53 @@
         "log_findings": [],
         "d211_holds": false,
         "record_all_ok": false
+      },
+      {
+        "log": "docs/observations/waiver-rehearsal/postdelete-failed-c544865a3179-20261210T082032Z.validate.log",
+        "log_bytes": 55452,
+        "record": "docs/observations/waiver-rehearsal/postdelete-failed-c544865a3179-20261210T082032Z.json",
+        "record_sha256": "aa849e54baa8fb915c9ef566094d4242054da7de524b601d304f6484d4343f4a",
+        "classification": "validation-bearing-does-not-hold",
+        "record_head_commit": "c544865a31792aee2e1a5adcd7f5bc7e3f711b4e",
+        "log_execution_key": {
+          "head": "93d37a5350de06a7c3e18364f418c613dafd5755",
+          "python": "Python 3.11.18",
+          "worktree": "clean",
+          "command": "make -k validate",
+          "rc": "2"
+        },
+        "log_sha256": "3f8d65dd51f57c1066cee667e0c21d4d195c6714e0d2340500a9792ceb82a99e",
+        "derived_from_log": {
+          "targets_failed": [
+            "check-hf-publish",
+            "check-release-metadata",
+            "test"
+          ],
+          "test_files_failed": [
+            "tests/test_check_release_metadata.py",
+            "tests/test_closeorder_rehearsal_precondition_cascade.py",
+            "tests/test_d347_allowlist_owner_packet.py",
+            "tests/test_hf_publish.py",
+            "tests/test_history_waiver_followup.py",
+            "tests/test_integration_report_wording.py",
+            "tests/test_postdelete_validation_log_precondition.py",
+            "tests/test_snapshot_freshness.py",
+            "tests/test_w20_integration_audit.py",
+            "tests/test_waiver_rehearsal_chain.py"
+          ],
+          "pytest": [
+            "13 failed, 4314 passed, 28 skipped"
+          ]
+        },
+        "record_findings": [],
+        "log_findings": [],
+        "d211_holds": false,
+        "record_all_ok": false
       }
     ],
     "by_classification": {
       "refused": 0,
-      "validation-bearing-does-not-hold": 4,
+      "validation-bearing-does-not-hold": 5,
       "validation-bearing-and-holds": 0
     }
   },

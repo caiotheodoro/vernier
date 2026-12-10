@@ -22,8 +22,8 @@
   "evidence": [
     {
       "file": "docs/HISTORY-WAIVER-FOLLOWUP.json",
-      "origin": "the committed record of the waiver rehearsal: observed at 2026-12-10T03:44:06Z on 8bc2f79 and read live",
-      "sha256": "fc82a0264f664fc947b4818402771c8865aa5b42ef48e38b3fac30e94a149c54"
+      "origin": "the committed record of the waiver rehearsal: observed at 2026-12-10T06:40:10Z on c544865 and read live",
+      "sha256": "aa849e54baa8fb915c9ef566094d4242054da7de524b601d304f6484d4343f4a"
     },
     {
       "file": "docs/observations/waiver-rehearsal/w14-committed-record-b98baf3.json",
@@ -1173,23 +1173,25 @@
       ],
       "failed_steps_before_validate": [],
       "fourth_failed": "no",
-      "id": "committed-record-8bc2f79",
+      "id": "committed-record-c544865",
       "narrowed": "no",
       "not_named_and_failed": [
         "tests/test_closeorder_rehearsal_precondition_cascade.py",
         "tests/test_d347_allowlist_owner_packet.py",
         "tests/test_history_waiver_followup.py",
+        "tests/test_integration_report_wording.py",
+        "tests/test_postdelete_validation_log_precondition.py",
         "tests/test_w20_integration_audit.py",
         "tests/test_waiver_rehearsal_chain.py"
       ],
       "pytest": [
-        "10 failed, 4317 passed, 28 skipped"
+        "13 failed, 4314 passed, 28 skipped"
       ],
       "readings": {
         "d149-equality": "does not hold",
         "d211-conditional-baseline": "does not hold"
       },
-      "rehearsed_commit": "8bc2f79b2cfaa4b3cf1606a4560e3caf3d99bac8",
+      "rehearsed_commit": "c544865a31792aee2e1a5adcd7f5bc7e3f711b4e",
       "said_then": "does not hold",
       "source": "docs/HISTORY-WAIVER-FOLLOWUP.json",
       "statements": {
@@ -1215,6 +1217,8 @@
         "tests/test_d347_allowlist_owner_packet.py",
         "tests/test_hf_publish.py",
         "tests/test_history_waiver_followup.py",
+        "tests/test_integration_report_wording.py",
+        "tests/test_postdelete_validation_log_precondition.py",
         "tests/test_snapshot_freshness.py",
         "tests/test_w20_integration_audit.py",
         "tests/test_waiver_rehearsal_chain.py"
@@ -1282,6 +1286,8 @@
           "tests/test_d347_allowlist_owner_packet.py",
           "tests/test_hf_publish.py",
           "tests/test_history_waiver_followup.py",
+          "tests/test_integration_report_wording.py",
+          "tests/test_postdelete_validation_log_precondition.py",
           "tests/test_snapshot_freshness.py",
           "tests/test_w20_integration_audit.py",
           "tests/test_waiver_rehearsal_chain.py"
@@ -1305,6 +1311,8 @@
           "tests/test_d347_allowlist_owner_packet.py",
           "tests/test_hf_publish.py",
           "tests/test_history_waiver_followup.py",
+          "tests/test_integration_report_wording.py",
+          "tests/test_postdelete_validation_log_precondition.py",
           "tests/test_snapshot_freshness.py",
           "tests/test_w20_integration_audit.py",
           "tests/test_waiver_rehearsal_chain.py"

@@ -64,7 +64,7 @@
     "owner_retake_order": {
       "post_delete_problems": [
         "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-        "removal rehearsal: it appended D354, and the next free entry in docs/DECISIONS.md is now D355; run `make waiver-followup-rehearse`"
+        "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D356; run `make waiver-followup-rehearse`"
       ],
       "runbook_problems": [],
       "order": [
@@ -169,7 +169,7 @@
           "current": false,
           "problems": [
             "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-            "removal rehearsal: it appended D354, and the next free entry in docs/DECISIONS.md is now D355; run `make waiver-followup-rehearse`"
+            "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D356; run `make waiver-followup-rehearse`"
           ],
           "meaning": "stale input is the retake trigger, not a reason to edit evidence in place"
         },
@@ -302,12 +302,16 @@
         "followup-github": [],
         "post-delete-rehearsal": [
           "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-          "removal rehearsal: it appended D354, and the next free entry in docs/DECISIONS.md is now D355; run `make waiver-followup-rehearse`"
+          "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D356; run `make waiver-followup-rehearse`"
         ],
         "runbook-rehearsal": [],
         "owner-decision-dossier": [],
-        "hf-plan": [],
-        "availability": [],
+        "hf-plan": [
+          "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
+        ],
+        "availability": [
+          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 2d3381beae45; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
+        ],
         "hf-plan-continuity": []
       },
       "unusable": [
@@ -315,15 +319,21 @@
       ],
       "order": {
         "stale": [
-          "post-delete-rehearsal"
+          "post-delete-rehearsal",
+          "hf-plan",
+          "availability"
         ],
         "order": [
-          "post-delete-rehearsal"
+          "post-delete-rehearsal",
+          "hf-plan",
+          "availability"
         ],
         "blocked": {},
         "recheck": [
           "runbook-rehearsal",
-          "owner-decision-dossier"
+          "owner-decision-dossier",
+          "hf-plan-continuity",
+          "paper-stamp"
         ]
       },
       "step_contracts": [
@@ -411,7 +421,7 @@
           "current": false,
           "problems": [
             "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-            "removal rehearsal: it appended D354, and the next free entry in docs/DECISIONS.md is now D355; run `make waiver-followup-rehearse`"
+            "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D356; run `make waiver-followup-rehearse`"
           ]
         },
         {
@@ -464,8 +474,10 @@
           "slow": false,
           "network": true,
           "clean": true,
-          "current": true,
-          "problems": []
+          "current": false,
+          "problems": [
+            "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
+          ]
         },
         {
           "key": "availability",
@@ -481,8 +493,10 @@
           "slow": false,
           "network": true,
           "clean": true,
-          "current": true,
-          "problems": []
+          "current": false,
+          "problems": [
+            "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 2d3381beae45; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
+          ]
         },
         {
           "key": "hf-plan-continuity",
@@ -645,11 +659,26 @@
         "command": "make waiver-followup-rehearse",
         "specific_stale_inputs": [
           "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-          "removal rehearsal: it appended D354, and the next free entry in docs/DECISIONS.md is now D355; run `make waiver-followup-rehearse`"
+          "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D356; run `make waiver-followup-rehearse`"
         ]
       }
     ],
-    "downstream_retakes_not_rehearsal_blockers": []
+    "downstream_retakes_not_rehearsal_blockers": [
+      {
+        "id": "hf-plan",
+        "command": "make hf-plan",
+        "specific_stale_inputs": [
+          "`python3 scripts/hf_publish.py --check` exits 1: hf-publish check: FAIL"
+        ]
+      },
+      {
+        "id": "availability",
+        "command": "make availability",
+        "specific_stale_inputs": [
+          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 2d3381beae45; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
+        ]
+      }
+    ]
   },
   "execution": {
     "postdelete_rehearsal_executed_by_this_lane": false,
@@ -689,7 +718,7 @@
     },
     {
       "path": "docs/DECISIONS.md",
-      "sha256": "9c1762ebb23deab20021ad1ece8edb98bbb84df23aea4a2907ad1c778e3bb779"
+      "sha256": "18e3544c08fd8afabf36fa88d4c596a3dbd02f066a63fde1102f9c59d95289cb"
     },
     {
       "path": "docs/HANDOFF.md",
@@ -705,7 +734,7 @@
     },
     {
       "path": "docs/HISTORY-WAIVER-FOLLOWUP.json",
-      "sha256": "fc82a0264f664fc947b4818402771c8865aa5b42ef48e38b3fac30e94a149c54"
+      "sha256": "aa849e54baa8fb915c9ef566094d4242054da7de524b601d304f6484d4343f4a"
     },
     {
       "path": "docs/HISTORY-WAIVER-OWNER-CHECK.json",
@@ -717,7 +746,7 @@
     },
     {
       "path": "docs/POSTDELETE-EXECUTION-READINESS.json",
-      "sha256": "3182c6e3e43fbe65e5d42de115c0442a682d2ac1e7ba99427921a05896225f93"
+      "sha256": "0f1a90515a64afeb322858b532a76be17364e1089f209e5d30e4a64f8992db42"
     },
     {
       "path": "docs/PRIVACY-CI.md",
@@ -783,7 +812,7 @@
     },
     {
       "path": "scripts/snapshot_claims.py",
-      "sha256": "481a4608ed1c4d089004d96d8760910f256371e26766a4e99e17e62a69904486"
+      "sha256": "ba17284fc3d1a5e430c3653eceae810afb9d524e1e9808544865ffbf7b7db5ad"
     },
     {
       "path": "scripts/validation_log.py",

@@ -134,22 +134,22 @@
  ],
  "evidence": [
   {
-   "bytes": 60206,
+   "bytes": 60678,
    "file": "docs/WAIVER-OWNER-D149-D211.json",
    "role": "the waiver-rule owner package",
-   "sha256": "4674d749b2b6b00efacbc638f7742b6365731a1b6b57c3d750343d1b6f46cf25"
+   "sha256": "f8680991f4757946e5bf11cc71bd8af32f524896c531a86bc73eace161f9ba0f"
   },
   {
-   "bytes": 25424,
+   "bytes": 25720,
    "file": "docs/WAIVER-OWNER-D149-D211.md",
    "role": "the rendering of the waiver-rule owner package",
-   "sha256": "93ba6a65ab3122d23914d3ed48303c2b34229ee270683d2e34c0cef8c6d87a54"
+   "sha256": "948249ee515ac022e8a883c6923365772652378530422426480a868ff42b001f"
   },
   {
-   "bytes": 12631,
+   "bytes": 12755,
    "file": "docs/HISTORY-WAIVER-FOLLOWUP.json",
    "role": "the committed post-delete waiver rehearsal record",
-   "sha256": "fc82a0264f664fc947b4818402771c8865aa5b42ef48e38b3fac30e94a149c54"
+   "sha256": "aa849e54baa8fb915c9ef566094d4242054da7de524b601d304f6484d4343f4a"
   },
   {
    "bytes": 24825,
