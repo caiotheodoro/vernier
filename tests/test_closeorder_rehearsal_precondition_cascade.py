@@ -85,7 +85,7 @@ def test_input_freshness_names_exact_stale_inputs_and_readiness_packages_are_cur
     assert "step 'make -k validate on the committed tree the removal leaves' was not as expected" in post["problems"]
     assert post["problems"] == [
         "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-        "removal rehearsal: it appended D352, and the next free entry in docs/DECISIONS.md is now D354; run `make waiver-followup-rehearse`",
+        "removal rehearsal: it appended D354, and the next free entry in docs/DECISIONS.md is now D355; run `make waiver-followup-rehearse`",
     ]
     assert runbook["problems"] == []
     assert held["current"] is True

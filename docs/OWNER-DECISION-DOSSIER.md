@@ -487,7 +487,7 @@ Reversal:
 |---|---|---:|---|
 | `docs/WAIVER-OWNER-D149-D211.json` | `211393ae18bd3eb0d7d33782aeb8dc5018e981fae899598631490c52df32995b` | 60926 | the waiver-rule owner package |
 | `docs/WAIVER-OWNER-D149-D211.md` | `a600ab31cabe809b6bca7b0d7e8fdea483988b1461a1a352c46377160e2c1301` | 25877 | the rendering of the waiver-rule owner package |
-| `docs/HISTORY-WAIVER-FOLLOWUP.json` | `88139095bc21d2b369bc10c4cb1e7fbf1feb938516b19155aba261f0e111af23` | 12820 | the committed post-delete waiver rehearsal record |
+| `docs/HISTORY-WAIVER-FOLLOWUP.json` | `fc82a0264f664fc947b4818402771c8865aa5b42ef48e38b3fac30e94a149c54` | 12631 | the committed post-delete waiver rehearsal record |
 | `docs/observations/held-run-owner-packet/packet.json` | `732d4731ac7750b34530982903ae18bbc5e250abc0654efe52ac5e68e2565eec` | 24825 | the held-run owner packet |
 | `docs/observations/held-run-owner-packet/artifact-receipt.json` | `6e8d8fa6d1f5399f4c37bdb976067aa7b2441f63a09709b62ac0d2dc9690e0d1` | 1618 | the dated artifact receipt binding held bytes to GitHub |
 | `docs/observations/held-run-owner-packet/history-rehearsal.json` | `a3162e76dd58528ace643c94baff7cd9a4215672a188d1c3044774e43e699cf4` | 14721 | the in-history rehearsal of the held-run dispositions |

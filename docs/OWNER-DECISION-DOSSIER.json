@@ -146,10 +146,10 @@
    "sha256": "a600ab31cabe809b6bca7b0d7e8fdea483988b1461a1a352c46377160e2c1301"
   },
   {
-   "bytes": 12820,
+   "bytes": 12631,
    "file": "docs/HISTORY-WAIVER-FOLLOWUP.json",
    "role": "the committed post-delete waiver rehearsal record",
-   "sha256": "88139095bc21d2b369bc10c4cb1e7fbf1feb938516b19155aba261f0e111af23"
+   "sha256": "fc82a0264f664fc947b4818402771c8865aa5b42ef48e38b3fac30e94a149c54"
   },
   {
    "bytes": 24825,
