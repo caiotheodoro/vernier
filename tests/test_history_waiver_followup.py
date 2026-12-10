@@ -217,7 +217,7 @@ def _removal_ready(root: Path) -> None:
     evidence["clone"] = hwc.clone_evidence(root, waivers, with_rehearsal=False)
     (root / hwc.REPORT_JSON).write_text(json.dumps(evidence))
     (root / hwc.REPORT_MD).write_text(hwc.render(evidence))
-    (root / hwc.PATCH_PATH).parent.mkdir()
+    (root / hwc.PATCH_PATH).parent.mkdir(exist_ok=True)
     (root / hwc.PATCH_PATH).write_text(hwc.build_patch(root, waivers))
     # A real clone starts with cascade outputs generated from its own pre-removal inputs, not
     # with the parent repository's bytes. Retaking them here isolates what the removal itself

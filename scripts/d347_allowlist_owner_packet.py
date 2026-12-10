@@ -382,6 +382,13 @@ def _outputs(root: Path) -> dict[str, str]:
     return {PACKET_JSON: json.dumps(record, indent=2, sort_keys=True) + "\n", PACKET_MD: _render(record)}
 
 
+def write(root: Path = _REPO_ROOT) -> None:
+    for rel, content in _outputs(root).items():
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).write_text(content)
+        print(f"d347-allowlist-owner-packet: wrote {rel}")
+
+
 def check(root: Path = _REPO_ROOT) -> list[str]:
     return [
         f"{rel} is not what `python3 scripts/d347_allowlist_owner_packet.py --write` writes"
@@ -397,10 +404,7 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     if args.write:
-        for rel, content in _outputs(_REPO_ROOT).items():
-            (_REPO_ROOT / rel).parent.mkdir(parents=True, exist_ok=True)
-            (_REPO_ROOT / rel).write_text(content)
-            print(f"d347-allowlist-owner-packet: wrote {rel}")
+        write(_REPO_ROOT)
     else:
         findings = check(_REPO_ROOT)
         for finding in findings:

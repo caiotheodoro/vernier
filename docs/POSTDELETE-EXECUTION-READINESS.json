@@ -74,7 +74,7 @@
     },
     {
       "path": "scripts/post_delete_cascade.py",
-      "sha256": "85fefe57157045fcf683db08e66de687208b4be2fbbdefc6ef9ecaa6974bfdbc"
+      "sha256": "226e8282badc0015359ce516492c9e4387ea01d8cf1a7507aeeddb02d700cfbb"
     },
     {
       "path": "scripts/postdelete_readiness_inputs.py",
@@ -129,6 +129,22 @@
       "sha256": "a7f4012ad6095507ae96ba8602b8f27adf8b74ad096f443ef01fa3c9c40e56d4"
     },
     {
+      "path": "scripts/closeorder_rehearsal_precondition_cascade.py",
+      "sha256": "829bd6fef5de8ec4c50b9cc349f4f8950789a16647347dd751e243056e80e20d"
+    },
+    {
+      "path": "scripts/d347_allowlist_owner_packet.py",
+      "sha256": "871512ba9a48be31191dd4deb46eca3d24a7cc3af6f3031ecfae8c206f64c274"
+    },
+    {
+      "path": "scripts/integration_report_wording.py",
+      "sha256": "8cec66c27d27430754686e422452615855e59690fc051eb11c8ff84927f697ad"
+    },
+    {
+      "path": "scripts/postdelete_validation_log_precondition.py",
+      "sha256": "d4e9620c61c18a74598c59d15658a983e7721970291c18068cc93b297ff0feb0"
+    },
+    {
       "path": "scripts/validation_log_zip.py",
       "sha256": "7003b5639a2c5bdb2fed368cdc4d8b219f35315de4537799647f60c416777a34"
     },
@@ -155,6 +171,70 @@
     {
       "path": "scripts/evidence_archive.py",
       "sha256": "e4caf28ebd8e6cca8a2fd528942683f2f7896c028f5bb00bfe5d7c21117752f9"
+    },
+    {
+      "path": "scripts/heldrun_rehearsal_execution_readiness.py",
+      "sha256": "39efb83ea3bcba3d35c209da207a843d6b9c6431f00bf840ab2ce186704de1ea"
+    },
+    {
+      "path": "scripts/close_endgame.py",
+      "sha256": "6752891c393aa2019a56242299d748e03c2f5542bfb3bceb7bcc01000fa8395a"
+    },
+    {
+      "path": "scripts/focused_pytest_command_manifest.py",
+      "sha256": "ac8e1fcf432908035b007fff6d99dd0ed62472c0490e74a4b3507fe261502844"
+    },
+    {
+      "path": "scripts/waiver_owner_decision_package.py",
+      "sha256": "742af96361ad99c31eeef99de801e84a51d214f8213a9d674452280a34fb6aa0"
+    },
+    {
+      "path": "scripts/close_automation.py",
+      "sha256": "74674fadb3b122ed1962c193692a22e30a964c2d7ae8af3d33ef20813d709013"
+    },
+    {
+      "path": "scripts/close_restart.py",
+      "sha256": "07e453e1a9977ba510d0a2cc19a6b96c7e41fda3ce4b52af5b70129758e454d7"
+    },
+    {
+      "path": "scripts/close_runs.py",
+      "sha256": "e345ad2799a89711e8ba7d3f27c8076f02e20211c44b191c03935d99d9575a0c"
+    },
+    {
+      "path": "scripts/waiver_equality_rule_analysis.py",
+      "sha256": "ef022b7a9fcc554bb540ac9aaa290379c31316af24d2b81f52b90aa79c3a80b7"
+    },
+    {
+      "path": "scripts/ci_record_close.py",
+      "sha256": "bf6a96dc498629aae43317e91028b2b3ff0bd68cedf73d228aaa8ac50f72f5e0"
+    },
+    {
+      "path": "scripts/snapshot_fixed_point.py",
+      "sha256": "cd554cf9236a0228074ca4dfb1205dfce7d328c73a717df21423d98bb16b4bff"
+    },
+    {
+      "path": "scripts/ci_runs_status.py",
+      "sha256": "9e2a36054fd0da3cb68a04aa42754a6671b9397f593ada8185a8b18058675bb8"
+    },
+    {
+      "path": "scripts/check_ci_workflow.py",
+      "sha256": "e87d5cbd586412548c533e9fd49765be85f09a7b1b4f59bf941b445bbdca56e5"
+    },
+    {
+      "path": "scripts/ci_red_history.py",
+      "sha256": "ae1ae54885ed8911453897fa573bcfc5b71e3a10c1c5679b8cedfba974189f3a"
+    },
+    {
+      "path": "scripts/export_paper_tables.py",
+      "sha256": "fba42255f2f4d3bb1f29a84756da400fa9d11002679465ccdbf57f4098102675"
+    },
+    {
+      "path": "scripts/observe_ci_runs.py",
+      "sha256": "fbd728de110fb3d893262a38c3a9e7082a901af67fa9845980646465e56d661f"
+    },
+    {
+      "path": "scripts/check_space_build.py",
+      "sha256": "e4af5a1dfa12a32c20e3b4502cfb7a2fc44e1309fc3aeac13fa531bcea34935b"
     }
   ],
   "close_order_excerpt": [
@@ -248,7 +328,7 @@
   "dependency_contract": {
     "discovery": "the script inputs are the transitive closure of repository sibling imports reachable from the entry points; Makefile and the committed full-run evidence are explicit non-script inputs",
     "fixed_point": "`--write` regenerates twice, refuses if an authority input moves during either write, and admits the package only when the second write moves no output byte and the check is clean",
-    "input_count": 39,
+    "input_count": 59,
     "non_script_inputs": [
       "Makefile",
       "docs/observations/waiver-rehearsal/d178-full-run.json",
@@ -539,6 +619,97 @@
             "generator": "python3 scripts/owner_decision_dossier.py --write",
             "key": "owner-decision-dossier",
             "why": "the dossier hashes the cleanup report and quotes the waiver-deletion state the post-delete observation changes"
+          },
+          {
+            "checker": "python3 scripts/d347_allowlist_owner_packet.py --check",
+            "direct_inputs": [
+              "scripts/secret_scan.py",
+              "scripts/d347_allowlist_owner_packet.py",
+              "scripts/privacy_comparison_path.py",
+              "scripts/pre-commit",
+              "tests/test_w20_integration_audit.py",
+              "docs/DECISIONS.md",
+              "docs/observations/w20-integration-audit/audit.json",
+              "docs/archive/MANIFEST.json",
+              "docs/archive/objects/2db1be1e8116149afab182f95854b2f27f13776ea4434adc05455d9bce639953.zip"
+            ],
+            "files": [
+              "docs/observations/d347-secret-allowlist-owner-packet/packet.json",
+              "docs/observations/d347-secret-allowlist-owner-packet/packet.md"
+            ],
+            "generator": "python3 scripts/d347_allowlist_owner_packet.py --write",
+            "key": "d347-secret-allowlist-owner-packet",
+            "why": "the packet records the number of history-waiver entries beside the work-tree allowlist evidence; emptying HISTORY_WAIVERS moves it"
+          },
+          {
+            "checker": "python3 scripts/integration_report_wording.py --check-wave27-diff-check-artifact",
+            "direct_inputs": [
+              "scripts/integration_report_wording.py",
+              "docs/observations/waiver-rehearsal",
+              "docs/observations/integration-report-wording"
+            ],
+            "files": [
+              "docs/observations/integration-report-wording/wave27-diffcheck.json",
+              "docs/observations/integration-report-wording/wave27-diffcheck.md"
+            ],
+            "generator": "python3 scripts/integration_report_wording.py --write-wave27-diff-check-artifact",
+            "key": "wave27-diffcheck-artifact",
+            "why": "the artifact independently classifies the current bytes of evidence and generator-rendered files; the removal cascade can move those bytes"
+          },
+          {
+            "checker": "python3 scripts/postdelete_validation_log_precondition.py --check",
+            "direct_inputs": [
+              "docs/HISTORY-WAIVER-FOLLOWUP.json",
+              "docs/observations/waiver-rehearsal",
+              "scripts/postdelete_validation_log_precondition.py"
+            ],
+            "files": [
+              "docs/observations/postdelete-validation-log-precondition/packet.json",
+              "docs/observations/postdelete-validation-log-precondition/packet.md"
+            ],
+            "generator": "python3 scripts/postdelete_validation_log_precondition.py --write",
+            "key": "postdelete-validation-log-precondition",
+            "why": "the packet byte-pins the committed rehearsal record whose post-delete observation the removal rewrites"
+          },
+          {
+            "checker": "python3 scripts/closeorder_rehearsal_precondition_cascade.py --check",
+            "direct_inputs": [
+              "scripts/closeorder_rehearsal_precondition_cascade.py",
+              "scripts/ci_held_owner_packet.py",
+              "scripts/check_ci_observations.py",
+              "scripts/close_chain.py",
+              "scripts/dinov2_observations.py",
+              "scripts/evidence_archive.py",
+              "scripts/heldrun_rehearsal_execution_readiness.py",
+              "scripts/history_waiver_cleanup.py",
+              "scripts/history_waiver_followup.py",
+              "scripts/history_waiver_owner.py",
+              "scripts/owner_decision_dossier.py",
+              "scripts/postdelete_execution_readiness.py",
+              "scripts/snapshot_claims.py",
+              "scripts/validation_log.py",
+              "scripts/waiver_owner_decision_package.py",
+              "scripts/waiver_rehearsal_chain.py",
+              "docs/observations/w27-verifier-integration-audit/reports/vernier-verifier.md",
+              "docs/DECISIONS.md",
+              "docs/HANDOFF.md",
+              "docs/HISTORY-WAIVER-CLEANUP.json",
+              "docs/HISTORY-WAIVER-CLEANUP.md",
+              "docs/HISTORY-WAIVER-FOLLOWUP.json",
+              "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+              "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json",
+              "docs/POSTDELETE-EXECUTION-READINESS.json",
+              "docs/PRIVACY-CI.md",
+              "scripts/secret_scan.py",
+              "docs/observations/held-run-owner-packet/history-rehearsal.json"
+            ],
+            "files": [
+              "docs/observations/closeorder-precondition-cascade/precondition-cascade.json",
+              "docs/observations/closeorder-precondition-cascade/precondition-cascade.md"
+            ],
+            "generator": "python3 scripts/closeorder_rehearsal_precondition_cascade.py --write",
+            "key": "closeorder-precondition-cascade",
+            "why": "the packet evaluates the waiver followup record, post-delete readiness and decision-log state the removal changes"
           }
         ],
         "not_a_rule_change": "the D211 reading of the post-removal validation failures is unchanged",

@@ -29,7 +29,7 @@ Reason as committed: archived hosted validation log of run 47625766055 (one-memb
 | archive manifest row | hosted-validation-log-artifact: run 47625766055 (failure) on `hillclimb/w18-integrated-vernier` at `c932987be92983fd6e97a6c478de4420a66d5bed`, artifact 15979016549, retrieved 2026-12-09T03:30:33Z |
 | GitHub's artifact digest is the object's SHA-256 / manifest member digest agrees | yes / yes |
 
-Tracked files that name the object: `docs/DECISIONS.md`, `docs/archive/MANIFEST.json`, `docs/archive/README.md`, `docs/archive/objects/1b910daaaea66255f63947bcfa9910cb0ea8595df4542d0ec7579a1c75e0a208.json`, `docs/observations/evidence-path-portability/cascade.json`, `docs/observations/evidence-path-portability/cascade.md`, `scripts/secret_scan.py`, `tests/test_validation_log_hosted_artifact.py`.
+Tracked files that name the object: `docs/DECISIONS.md`, `docs/POSTDELETE-EXECUTION-READINESS.json`, `docs/POSTDELETE-EXECUTION-READINESS.md`, `docs/archive/MANIFEST.json`, `docs/archive/README.md`, `docs/archive/objects/1b910daaaea66255f63947bcfa9910cb0ea8595df4542d0ec7579a1c75e0a208.json`, `docs/observations/evidence-path-portability/cascade.json`, `docs/observations/evidence-path-portability/cascade.md`, `scripts/post_delete_cascade.py`, `scripts/secret_scan.py`, `tests/test_validation_log_hosted_artifact.py`.
 
 ## Evidence
 

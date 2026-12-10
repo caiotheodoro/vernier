@@ -8,14 +8,16 @@ longer what their generators write. This module is the small explicit model of t
     python3 scripts/post_delete_cascade.py --check  # every cascaded artifact is current
     python3 scripts/post_delete_cascade.py --write  # retake them in dependency order
 
-It deletes no branch and changes no waiver rule. The cascade has two artifacts: the
-post-delete execution-readiness package, whose dependency-closed pin table includes the scan
-and cleanup machinery the removal edits, and the owner-decision dossier, which byte-hashes the
-cleanup report. Keeping those dependencies implicit is what let the post-removal tree fail
-its currency tests even though the removal itself had done exactly what it said. The model is
-deliberately separate from the close chain: this is the local repair needed for the tree the
-removal leaves to be internally consistent; the close chain decides when the same artifacts
-are retaken across pushes.
+It deletes no branch and changes no waiver rule. The cascade starts with the post-delete
+execution-readiness package, whose dependency-closed pin table includes the scan and cleanup
+machinery the removal edits, and the owner-decision dossier, which byte-hashes the cleanup
+report. The completed c544 rehearsal showed that those two rows were necessary but not
+sufficient: the D347 owner packet, the wave-27 diff-check artifact, the post-delete validation
+log precondition packet and the close-order precondition cascade also byte-read state the
+removal moves, and each went stale inside the post-removal validation. They are declared here
+rather than rediscovered as validation failures. The model is deliberately separate from the
+close chain: this is the local repair needed for the tree the removal leaves to be internally
+consistent; the close chain decides when the same artifacts are retaken across pushes.
 
 The cascade's output shape is not "every declared path must be dirty". Every declared artifact
 is regenerated and checked; a regenerated file whose semantic rendering does not move is
@@ -80,7 +82,97 @@ OWNER_DOSSIER = CascadedArtifact(
     "the dossier hashes the cleanup report and quotes the waiver-deletion state the post-delete observation changes",
 )
 
-ARTIFACTS: tuple[CascadedArtifact, ...] = (POSTDELETE_READINESS, OWNER_DOSSIER)
+D347_PACKET = CascadedArtifact(
+    "d347-secret-allowlist-owner-packet",
+    ("docs/observations/d347-secret-allowlist-owner-packet/packet.json", "docs/observations/d347-secret-allowlist-owner-packet/packet.md"),
+    "python3 scripts/d347_allowlist_owner_packet.py --write",
+    "python3 scripts/d347_allowlist_owner_packet.py --check",
+    (
+        "scripts/secret_scan.py",
+        "scripts/d347_allowlist_owner_packet.py",
+        "scripts/privacy_comparison_path.py",
+        "scripts/pre-commit",
+        "tests/test_w20_integration_audit.py",
+        "docs/DECISIONS.md",
+        "docs/observations/w20-integration-audit/audit.json",
+        "docs/archive/MANIFEST.json",
+        "docs/archive/objects/2db1be1e8116149afab182f95854b2f27f13776ea4434adc05455d9bce639953.zip",
+    ),
+    "the packet records the number of history-waiver entries beside the work-tree allowlist evidence; emptying HISTORY_WAIVERS moves it",
+)
+
+WAVE27_DIFFCHECK = CascadedArtifact(
+    "wave27-diffcheck-artifact",
+    ("docs/observations/integration-report-wording/wave27-diffcheck.json", "docs/observations/integration-report-wording/wave27-diffcheck.md"),
+    "python3 scripts/integration_report_wording.py --write-wave27-diff-check-artifact",
+    "python3 scripts/integration_report_wording.py --check-wave27-diff-check-artifact",
+    (
+        "scripts/integration_report_wording.py",
+        "docs/observations/waiver-rehearsal",
+        "docs/observations/integration-report-wording",
+    ),
+    "the artifact independently classifies the current bytes of evidence and generator-rendered files; the removal cascade can move those bytes",
+)
+
+POSTDELETE_VALIDATION_LOG = CascadedArtifact(
+    "postdelete-validation-log-precondition",
+    ("docs/observations/postdelete-validation-log-precondition/packet.json", "docs/observations/postdelete-validation-log-precondition/packet.md"),
+    "python3 scripts/postdelete_validation_log_precondition.py --write",
+    "python3 scripts/postdelete_validation_log_precondition.py --check",
+    (
+        "docs/HISTORY-WAIVER-FOLLOWUP.json",
+        "docs/observations/waiver-rehearsal",
+        "scripts/postdelete_validation_log_precondition.py",
+    ),
+    "the packet byte-pins the committed rehearsal record whose post-delete observation the removal rewrites",
+)
+
+CLOSEORDER_PRECONDITIONS = CascadedArtifact(
+    "closeorder-precondition-cascade",
+    ("docs/observations/closeorder-precondition-cascade/precondition-cascade.json", "docs/observations/closeorder-precondition-cascade/precondition-cascade.md"),
+    "python3 scripts/closeorder_rehearsal_precondition_cascade.py --write",
+    "python3 scripts/closeorder_rehearsal_precondition_cascade.py --check",
+    (
+        "scripts/closeorder_rehearsal_precondition_cascade.py",
+        "scripts/ci_held_owner_packet.py",
+        "scripts/check_ci_observations.py",
+        "scripts/close_chain.py",
+        "scripts/dinov2_observations.py",
+        "scripts/evidence_archive.py",
+        "scripts/heldrun_rehearsal_execution_readiness.py",
+        "scripts/history_waiver_cleanup.py",
+        "scripts/history_waiver_followup.py",
+        "scripts/history_waiver_owner.py",
+        "scripts/owner_decision_dossier.py",
+        "scripts/postdelete_execution_readiness.py",
+        "scripts/snapshot_claims.py",
+        "scripts/validation_log.py",
+        "scripts/waiver_owner_decision_package.py",
+        "scripts/waiver_rehearsal_chain.py",
+        "docs/observations/w27-verifier-integration-audit/reports/vernier-verifier.md",
+        "docs/DECISIONS.md",
+        "docs/HANDOFF.md",
+        "docs/HISTORY-WAIVER-CLEANUP.json",
+        "docs/HISTORY-WAIVER-CLEANUP.md",
+        "docs/HISTORY-WAIVER-FOLLOWUP.json",
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+        "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json",
+        "docs/POSTDELETE-EXECUTION-READINESS.json",
+        "docs/PRIVACY-CI.md",
+        "scripts/secret_scan.py",
+        "docs/observations/held-run-owner-packet/history-rehearsal.json",
+    ),
+    "the packet evaluates the waiver followup record, post-delete readiness and decision-log state the removal changes",
+)
+
+ARTIFACTS: tuple[CascadedArtifact, ...] = (
+    POSTDELETE_READINESS,
+    OWNER_DOSSIER,
+    D347_PACKET,
+    WAVE27_DIFFCHECK,
+    POSTDELETE_VALIDATION_LOG,
+    CLOSEORDER_PRECONDITIONS,
+)
 WRITES = tuple(path for artifact in ARTIFACTS for path in artifact.files)
 
 
@@ -170,6 +262,22 @@ def _check_artifact(root: Path, key: str) -> list[str]:
         return readiness.check(root)
     if key == OWNER_DOSSIER.key:
         return odd.check(root)
+    if key == D347_PACKET.key:
+        import d347_allowlist_owner_packet as d347_packet  # noqa: PLC0415
+
+        return d347_packet.check(root)
+    if key == WAVE27_DIFFCHECK.key:
+        import integration_report_wording as wording  # noqa: PLC0415
+
+        return wording.wave27_diffcheck_artifact_problems(root)
+    if key == POSTDELETE_VALIDATION_LOG.key:
+        import postdelete_validation_log_precondition as validation_log_lane  # noqa: PLC0415
+
+        return validation_log_lane.check_problems(root)
+    if key == CLOSEORDER_PRECONDITIONS.key:
+        import closeorder_rehearsal_precondition_cascade as closeorder_lane  # noqa: PLC0415
+
+        return [] if closeorder_lane.check(root) == 0 else [f"{closeorder_lane.JSON_PATH} is not current"]
     return [f"no check implementation for cascade artifact `{key}`"]
 
 
@@ -194,6 +302,24 @@ def retake(root: Path) -> dict[str, Any]:
                 readiness.write_fixed_point(root)
             elif artifact.key == OWNER_DOSSIER.key:
                 odd.write(root)
+            elif artifact.key == D347_PACKET.key:
+                import d347_allowlist_owner_packet as d347_packet  # noqa: PLC0415
+
+                d347_packet.write(root)
+            elif artifact.key == WAVE27_DIFFCHECK.key:
+                import integration_report_wording as wording  # noqa: PLC0415
+
+                wording.write_wave27_diffcheck_artifact(root)
+            elif artifact.key == POSTDELETE_VALIDATION_LOG.key:
+                import postdelete_validation_log_precondition as validation_log_lane  # noqa: PLC0415
+
+                if validation_log_lane.write(root) != 0:
+                    raise RuntimeError("postdelete validation-log precondition writer failed")
+            elif artifact.key == CLOSEORDER_PRECONDITIONS.key:
+                import closeorder_rehearsal_precondition_cascade as closeorder_lane  # noqa: PLC0415
+
+                if closeorder_lane.write(root) != 0:
+                    raise RuntimeError("closeorder precondition cascade writer failed")
             else:  # pragma: no cover - this keeps a bad future row loud
                 raise RuntimeError(f"no retake implementation for cascade artifact `{artifact.key}`")
         except Exception as exc:  # the retake reports every artifact's failure rather than dying on the first

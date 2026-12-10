@@ -30,6 +30,7 @@ sys.path.insert(0, str(_REPO / "scripts"))
 
 import history_waiver_cleanup as hwc  # noqa: E402
 import owner_decision_dossier as odd  # noqa: E402
+import post_delete_cascade as pdc  # noqa: E402
 import postdelete_readiness_inputs as readiness_inputs  # noqa: E402
 import secret_scan  # noqa: E402
 
@@ -120,6 +121,32 @@ def test_with_docs_copies_the_readiness_contracts_non_script_evidence(repo: Path
     for rel in readiness_inputs.NON_SCRIPT_INPUTS:
         if rel != readiness_inputs.MAKEFILE:
             assert (repo / rel).is_file(), rel
+
+
+def copy_declared_cascade_inputs(root: Path) -> None:
+    """Copy the file, directory and glob inputs the cascade declares beyond Python imports.
+
+    Files already present stay untouched: fixture-specific waiver pins and minimal decision logs
+    are deliberate test state. This follows the production cascade declaration rather than a
+    second hand-maintained list, so a newly cascaded artifact cannot be executable in the real
+    clone but impossible in the scratch rehearsal fixture.
+    """
+    for artifact in pdc.ARTIFACTS:
+        for rel in artifact.direct_inputs:
+            sources = sorted(_REPO.glob(rel)) if "*" in rel else [_REPO / rel]
+            for source in sources:
+                if source.is_dir():
+                    for child in source.rglob("*"):
+                        if child.is_file():
+                            destination = root / child.relative_to(_REPO)
+                            if not destination.exists():
+                                destination.parent.mkdir(parents=True, exist_ok=True)
+                                shutil.copy(child, destination)
+                elif source.is_file():
+                    destination = root / source.relative_to(_REPO)
+                    if not destination.exists():
+                        destination.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy(source, destination)
 
 
 def copy_readiness_authority_inputs(root: Path) -> None:
@@ -272,6 +299,17 @@ def _copy_readiness_evidence(root: Path) -> None:
 def _with_docs(repo: Path) -> None:
     """Give the scratch repository the doc files, waiver table and owner-dossier evidence the removal edits."""
     (repo / "docs").mkdir(exist_ok=True)
+    # A real clone carries the whole committed docs and script trees. Copying only the handful
+    # of files the first cascade rows used made the scratch rehearsal impossible for later
+    # cascaded artifacts whose generators read archive objects, verifier reports, rendered
+    # evidence companions and operator scripts outside the import-only fixture. Copy tracked
+    # files rather than the directories so local __pycache__ does not enter the scratch clone.
+    for tree in ("docs", "scripts"):
+        tracked = subprocess.check_output(["git", "-C", str(_REPO), "ls-files", tree], text=True).splitlines()
+        for rel in tracked:
+            destination = repo / rel
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(_REPO / rel, destination)
     for path in (hwc.PRIVACY_DOC, hwc.HANDOFF_DOC):
         shutil.copy(_REPO / path, repo / path)
     for rel in (*odd.EVIDENCE_PATHS, odd.PRIVACY_ABSENCE):
@@ -285,21 +323,22 @@ def _with_docs(repo: Path) -> None:
         shutil.copy(source, repo / rollback_rel)
     copy_scripts(repo, "owner_decision_dossier.py", "post_delete_cascade.py")
     copy_readiness_authority_inputs(repo)
+    copy_declared_cascade_inputs(repo)
     _commit(repo, "docs")
 
 
 def test_the_cascade_fixture_copies_the_readiness_dependency_contract_not_only_imports(repo: Path) -> None:
     """B2 regression: the cascade's scratch tree is not merely the AST import fan-out.
 
-    `waiver_rule_decision.py` is deliberately a second operator entry point of the readiness
-    package. It is not imported by `post_delete_cascade.py`, so an import-only copy omits it;
-    the authority surface also carries the non-script full-run/interruption evidence.
+    `heavyweight_environment_contract.py` is deliberately an operator entry point of the
+    readiness package. It is not imported by `post_delete_cascade.py`, so an import-only copy
+    omits it; the authority surface also carries the non-script full-run/interruption evidence.
     """
     _with_docs(repo)
     missing = [str(rel) for rel in readiness_inputs.authority_input_paths(_REPO) if not (repo / rel).is_file()]
     assert missing == []
     assert readiness_inputs.script_dependency_closure(repo)
-    entrypoint = Path("scripts/waiver_rule_decision.py")
+    entrypoint = Path("scripts/heavyweight_environment_contract.py")
     import_only = readiness_inputs.script_dependency_closure(_REPO, (Path("scripts/post_delete_cascade.py"),))
     assert entrypoint not in import_only
     assert entrypoint in readiness_inputs.SCRIPT_ENTRYPOINTS
@@ -372,7 +411,7 @@ def test_apply_removal_refuses_before_the_deletion_and_edits_after_it(
     evidence = {"schema": 1, "generated_by": "test", "head_commit": "0" * 40, "remote_observation": None, "post_delete": None}
     evidence["clone"] = hwc.clone_evidence(repo, waivers, with_rehearsal=False)
     (repo / hwc.REPORT_JSON).write_text(json.dumps(evidence))
-    (repo / hwc.PATCH_PATH).parent.mkdir()
+    (repo / hwc.PATCH_PATH).parent.mkdir(exist_ok=True)
     (repo / hwc.PATCH_PATH).write_text(hwc.build_patch(repo, waivers))
     _commit(repo, "report")
     bare = tmp_path / "remote.git"

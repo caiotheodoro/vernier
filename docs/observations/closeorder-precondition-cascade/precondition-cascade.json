@@ -64,7 +64,7 @@
     "owner_retake_order": {
       "post_delete_problems": [
         "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-        "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D358; run `make waiver-followup-rehearse`"
+        "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D359; run `make waiver-followup-rehearse`"
       ],
       "runbook_problems": [],
       "order": [
@@ -169,7 +169,7 @@
           "current": false,
           "problems": [
             "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-            "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D358; run `make waiver-followup-rehearse`"
+            "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D359; run `make waiver-followup-rehearse`"
           ],
           "meaning": "stale input is the retake trigger, not a reason to edit evidence in place"
         },
@@ -295,14 +295,16 @@
     ],
     "waiver_chain": {
       "problems": {
-        "space-stats": [],
+        "space-stats": [
+          "space/public/data/stats.json is not what `make space-stats` writes now (differs in: repo)"
+        ],
         "removal-patch": [],
         "cleanup-evidence": [],
         "followup-clone": [],
         "followup-github": [],
         "post-delete-rehearsal": [
           "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-          "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D358; run `make waiver-followup-rehearse`"
+          "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D359; run `make waiver-followup-rehearse`"
         ],
         "runbook-rehearsal": [],
         "owner-decision-dossier": [],
@@ -315,15 +317,21 @@
       ],
       "order": {
         "stale": [
+          "space-stats",
           "post-delete-rehearsal"
         ],
         "order": [
+          "space-stats",
           "post-delete-rehearsal"
         ],
         "blocked": {},
         "recheck": [
           "runbook-rehearsal",
-          "owner-decision-dossier"
+          "owner-decision-dossier",
+          "hf-plan",
+          "availability",
+          "hf-plan-continuity",
+          "paper-stamp"
         ]
       },
       "step_contracts": [
@@ -337,8 +345,10 @@
           "slow": false,
           "network": false,
           "clean": false,
-          "current": true,
-          "problems": []
+          "current": false,
+          "problems": [
+            "space/public/data/stats.json is not what `make space-stats` writes now (differs in: repo)"
+          ]
         },
         {
           "key": "removal-patch",
@@ -411,7 +421,7 @@
           "current": false,
           "problems": [
             "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-            "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D358; run `make waiver-followup-rehearse`"
+            "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D359; run `make waiver-followup-rehearse`"
           ]
         },
         {
@@ -580,8 +590,10 @@
         "slow": false,
         "network": false,
         "clean": false,
-        "current": true,
-        "problems": []
+        "current": false,
+        "problems": [
+          "space/public/data/stats.json is not what `make space-stats` writes now (differs in: repo)"
+        ]
       },
       {
         "key": "removal-patch",
@@ -645,7 +657,7 @@
         "command": "make waiver-followup-rehearse",
         "specific_stale_inputs": [
           "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-          "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D358; run `make waiver-followup-rehearse`"
+          "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D359; run `make waiver-followup-rehearse`"
         ]
       }
     ],
@@ -689,7 +701,7 @@
     },
     {
       "path": "docs/DECISIONS.md",
-      "sha256": "dafe3bd828986f34841dd6c4e594e9a50942a358f7b6b158a8fca3da35408a25"
+      "sha256": "652936ab96f9ad3ebeb4d30d50ab667952589f7a3553e30076eeaf1deb7faecb"
     },
     {
       "path": "docs/HANDOFF.md",
@@ -717,7 +729,7 @@
     },
     {
       "path": "docs/POSTDELETE-EXECUTION-READINESS.json",
-      "sha256": "0f1a90515a64afeb322858b532a76be17364e1089f209e5d30e4a64f8992db42"
+      "sha256": "6e5551fe37e0cbd464b87d57571cc13f3d31a965d44358001b343f8ee5df9625"
     },
     {
       "path": "docs/PRIVACY-CI.md",

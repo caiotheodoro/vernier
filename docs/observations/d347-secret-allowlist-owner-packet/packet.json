@@ -51,11 +51,14 @@
   },
   "object_cited_by": [
     "docs/DECISIONS.md",
+    "docs/POSTDELETE-EXECUTION-READINESS.json",
+    "docs/POSTDELETE-EXECUTION-READINESS.md",
     "docs/archive/MANIFEST.json",
     "docs/archive/README.md",
     "docs/archive/objects/1b910daaaea66255f63947bcfa9910cb0ea8595df4542d0ec7579a1c75e0a208.json",
     "docs/observations/evidence-path-portability/cascade.json",
     "docs/observations/evidence-path-portability/cascade.md",
+    "scripts/post_delete_cascade.py",
     "scripts/secret_scan.py",
     "tests/test_validation_log_hosted_artifact.py"
   ],
