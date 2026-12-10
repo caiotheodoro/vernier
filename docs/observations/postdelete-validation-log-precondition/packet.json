@@ -114,54 +114,21 @@
   ],
   "committed_record": {
     "path": "docs/HISTORY-WAIVER-FOLLOWUP.json",
-    "sha256": "d284e2b0758d15c25f9d1ec48c40423297983ea2a2d3c2599ce0267aa2452947",
+    "sha256": "88139095bc21d2b369bc10c4cb1e7fbf1feb938516b19155aba261f0e111af23",
     "recorded": true,
-    "head_commit": "25f8e6519f7cc8f7f26306629bb53dc2812d1ce3",
-    "observed_at": "2026-12-09T07:42:57Z",
-    "generated_by": "scripts/history_waiver_followup.py rehearse-removal",
-    "validate_requested": false,
-    "validate_ran": false,
-    "all_ok": true,
-    "carried_validation": {
-      "source_head_commit": "c498f335552b943fe97b364b6dc02b2142a90cbd",
-      "source_observed_at": "2026-12-06T08:59:03Z",
-      "source_validate_ran": true,
-      "not_validation_of_head_commit": "25f8e6519f7cc8f7f26306629bb53dc2812d1ce3",
-      "source_validate_exit": 2,
-      "source_targets_failed": [
-        "check-hf-publish",
-        "check-release-metadata",
-        "test"
-      ],
-      "source_test_files_failed": [
-        "tests/test_check_release_metadata.py",
-        "tests/test_hf_publish.py",
-        "tests/test_snapshot_freshness.py"
-      ],
-      "source_log_sha256": "684da2e15e7d2925c8c8cbc60381764d77ac220b71fd600123981596180de1f2"
-    },
+    "head_commit": "0717216aed555e2247b986fa212eaf7e42efbfe9",
+    "observed_at": "2026-12-10T01:08:09Z",
+    "generated_by": "scripts/history_waiver_followup.py rehearse-removal --validate",
+    "validate_requested": true,
+    "validate_ran": true,
+    "all_ok": false,
+    "validate_log_sha256": "83d76c3d3e4a73696b1cf3f8544ae8269308f95486c8e377d23222efe5f04c50",
     "log_bytes_kept_in_tree": {
-      "digest": "684da2e15e7d2925c8c8cbc60381764d77ac220b71fd600123981596180de1f2",
+      "digest": "83d76c3d3e4a73696b1cf3f8544ae8269308f95486c8e377d23222efe5f04c50",
       "searched": "docs/observations/waiver-rehearsal/*.validate.log",
       "found": []
     },
     "gap": [
-      {
-        "id": "record-validation-bearing",
-        "detail": "`make validate` was not part of the run (validate_ran is not true)"
-      },
-      {
-        "id": "record-validation-bearing",
-        "detail": "validate_requested is not true"
-      },
-      {
-        "id": "record-validation-bearing",
-        "detail": "generated_by is not `scripts/history_waiver_followup.py rehearse-removal --validate`"
-      },
-      {
-        "id": "record-validation-bearing",
-        "detail": "the validation rows are carried from another record; they are not validation of this record's head_commit"
-      },
       {
         "id": "log-bytes-not-kept",
         "detail": "the validation log this record's rows were read from is in the tree only as its SHA-256; no kept file has that digest, so its properties cannot be read again"
@@ -171,22 +138,6 @@
   "current_gap": {
     "validation_bearing_record_committed": false,
     "findings": [
-      {
-        "id": "record-validation-bearing",
-        "detail": "`make validate` was not part of the run (validate_ran is not true)"
-      },
-      {
-        "id": "record-validation-bearing",
-        "detail": "validate_requested is not true"
-      },
-      {
-        "id": "record-validation-bearing",
-        "detail": "generated_by is not `scripts/history_waiver_followup.py rehearse-removal --validate`"
-      },
-      {
-        "id": "record-validation-bearing",
-        "detail": "the validation rows are carried from another record; they are not validation of this record's head_commit"
-      },
       {
         "id": "log-bytes-not-kept",
         "detail": "the validation log this record's rows were read from is in the tree only as its SHA-256; no kept file has that digest, so its properties cannot be read again"

@@ -64,7 +64,7 @@
     "owner_retake_order": {
       "post_delete_problems": [
         "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-        "removal rehearsal: it appended D351, and the next free entry in docs/DECISIONS.md is now D352; run `make waiver-followup-rehearse`"
+        "removal rehearsal: it appended D352, and the next free entry in docs/DECISIONS.md is now D353; run `make waiver-followup-rehearse`"
       ],
       "runbook_problems": [],
       "order": [
@@ -169,7 +169,7 @@
           "current": false,
           "problems": [
             "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-            "removal rehearsal: it appended D351, and the next free entry in docs/DECISIONS.md is now D352; run `make waiver-followup-rehearse`"
+            "removal rehearsal: it appended D352, and the next free entry in docs/DECISIONS.md is now D353; run `make waiver-followup-rehearse`"
           ],
           "meaning": "stale input is the retake trigger, not a reason to edit evidence in place"
         },
@@ -304,14 +304,12 @@
         "followup-github": [],
         "post-delete-rehearsal": [
           "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-          "removal rehearsal: it appended D351, and the next free entry in docs/DECISIONS.md is now D352; run `make waiver-followup-rehearse`"
+          "removal rehearsal: it appended D352, and the next free entry in docs/DECISIONS.md is now D353; run `make waiver-followup-rehearse`"
         ],
         "runbook-rehearsal": [],
         "owner-decision-dossier": [],
         "hf-plan": [],
-        "availability": [
-          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at a5c0576ee0a9; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
-        ],
+        "availability": [],
         "hf-plan-continuity": []
       },
       "unusable": [
@@ -320,19 +318,18 @@
       "order": {
         "stale": [
           "space-stats",
-          "post-delete-rehearsal",
-          "availability"
+          "post-delete-rehearsal"
         ],
         "order": [
           "space-stats",
-          "post-delete-rehearsal",
-          "availability"
+          "post-delete-rehearsal"
         ],
         "blocked": {},
         "recheck": [
           "runbook-rehearsal",
           "owner-decision-dossier",
           "hf-plan",
+          "availability",
           "hf-plan-continuity",
           "paper-stamp"
         ]
@@ -424,7 +421,7 @@
           "current": false,
           "problems": [
             "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-            "removal rehearsal: it appended D351, and the next free entry in docs/DECISIONS.md is now D352; run `make waiver-followup-rehearse`"
+            "removal rehearsal: it appended D352, and the next free entry in docs/DECISIONS.md is now D353; run `make waiver-followup-rehearse`"
           ]
         },
         {
@@ -494,10 +491,8 @@
           "slow": false,
           "network": true,
           "clean": true,
-          "current": false,
-          "problems": [
-            "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at a5c0576ee0a9; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
-          ]
+          "current": true,
+          "problems": []
         },
         {
           "key": "hf-plan-continuity",
@@ -554,10 +549,7 @@
       },
       "heldrun": {
         "path": "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json",
-        "check_problems": [
-          "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json is not what the committed procedure inputs give now: regenerate it with `python3 scripts/heldrun_rehearsal_execution_readiness.py --write`",
-          "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.md is not what the committed procedure inputs give now: regenerate it with `python3 scripts/heldrun_rehearsal_execution_readiness.py --write`"
-        ]
+        "check_problems": []
       }
     }
   },
@@ -665,19 +657,11 @@
         "command": "make waiver-followup-rehearse",
         "specific_stale_inputs": [
           "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-          "removal rehearsal: it appended D351, and the next free entry in docs/DECISIONS.md is now D352; run `make waiver-followup-rehearse`"
+          "removal rehearsal: it appended D352, and the next free entry in docs/DECISIONS.md is now D353; run `make waiver-followup-rehearse`"
         ]
       }
     ],
-    "downstream_retakes_not_rehearsal_blockers": [
-      {
-        "id": "availability",
-        "command": "make availability",
-        "specific_stale_inputs": [
-          "`python3 scripts/check_release_metadata.py` exits 1: docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at a5c0576ee0a9; the file has changed since: run `make availability` on the committed tree and commit the snapshot"
-        ]
-      }
-    ]
+    "downstream_retakes_not_rehearsal_blockers": []
   },
   "execution": {
     "postdelete_rehearsal_executed_by_this_lane": false,
@@ -717,7 +701,7 @@
     },
     {
       "path": "docs/DECISIONS.md",
-      "sha256": "bb4612777af00dbca1b8ad8372ecb27af268596a261691649df0cc12cb010d07"
+      "sha256": "9a42fc7632662571f71196a5ffb13bec675ae3c6c2efa9e77ed430511fe08501"
     },
     {
       "path": "docs/HANDOFF.md",
@@ -733,7 +717,7 @@
     },
     {
       "path": "docs/HISTORY-WAIVER-FOLLOWUP.json",
-      "sha256": "c58547ac945e47fc01b135ba9a75f5adac0f3659106740c2abd1aa0118c21635"
+      "sha256": "88139095bc21d2b369bc10c4cb1e7fbf1feb938516b19155aba261f0e111af23"
     },
     {
       "path": "docs/HISTORY-WAIVER-OWNER-CHECK.json",
@@ -741,7 +725,7 @@
     },
     {
       "path": "docs/HELD-RUN-REHEARSAL-EXECUTION-READINESS.json",
-      "sha256": "791bb3e8871e48126ada07b0ebf40bcf1161f9b754c5306d5b5486c53ef281a0"
+      "sha256": "707eeed769f60eff65d193e1e8a789d3c01d82b1d3738b53c84688ee3e7ea5a2"
     },
     {
       "path": "docs/POSTDELETE-EXECUTION-READINESS.json",

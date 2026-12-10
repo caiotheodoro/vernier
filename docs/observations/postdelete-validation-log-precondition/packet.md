@@ -51,18 +51,12 @@ Not machine-checkable, and not claimed:
 
 ## Current gap
 
-`docs/HISTORY-WAIVER-FOLLOWUP.json` (SHA-256 `d284e2b0758d15c25f9d1ec48c40423297983ea2a2d3c2599ce0267aa2452947`) was observed at 2026-12-09T07:42:57Z on commit `25f8e6519f7cc8f7f26306629bb53dc2812d1ce3` by `scripts/history_waiver_followup.py rehearse-removal`: validate_requested `false`, validate_ran `false`, all_ok `true`.
-
-Its validation rows are carried from the rehearsal of `c498f335552b943fe97b364b6dc02b2142a90cbd` observed at 2026-12-06T08:59:03Z (exit 2; failing targets `check-hf-publish`, `check-release-metadata`, `test`; log SHA-256 `684da2e15e7d2925c8c8cbc60381764d77ac220b71fd600123981596180de1f2`). The record itself says they are not validation of `25f8e6519f7cc8f7f26306629bb53dc2812d1ce3`.
+`docs/HISTORY-WAIVER-FOLLOWUP.json` (SHA-256 `88139095bc21d2b369bc10c4cb1e7fbf1feb938516b19155aba261f0e111af23`) was observed at 2026-12-10T01:08:09Z on commit `0717216aed555e2247b986fa212eaf7e42efbfe9` by `scripts/history_waiver_followup.py rehearse-removal --validate`: validate_requested `true`, validate_ran `true`, all_ok `false`.
 
 Kept files under `docs/observations/waiver-rehearsal/*.validate.log` with that digest: none.
 
 A validation-bearing record is committed: **false**.
 
-- `record-validation-bearing`: `make validate` was not part of the run (validate_ran is not true)
-- `record-validation-bearing`: validate_requested is not true
-- `record-validation-bearing`: generated_by is not `scripts/history_waiver_followup.py rehearse-removal --validate`
-- `record-validation-bearing`: the validation rows are carried from another record; they are not validation of this record's head_commit
 - `log-bytes-not-kept`: the validation log this record's rows were read from is in the tree only as its SHA-256; no kept file has that digest, so its properties cannot be read again
 
 ## The same rules on the kept logs
