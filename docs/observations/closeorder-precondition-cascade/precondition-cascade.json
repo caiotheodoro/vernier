@@ -64,7 +64,7 @@
     "owner_retake_order": {
       "post_delete_problems": [
         "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-        "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D357; run `make waiver-followup-rehearse`"
+        "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D358; run `make waiver-followup-rehearse`"
       ],
       "runbook_problems": [],
       "order": [
@@ -169,7 +169,7 @@
           "current": false,
           "problems": [
             "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-            "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D357; run `make waiver-followup-rehearse`"
+            "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D358; run `make waiver-followup-rehearse`"
           ],
           "meaning": "stale input is the retake trigger, not a reason to edit evidence in place"
         },
@@ -302,7 +302,7 @@
         "followup-github": [],
         "post-delete-rehearsal": [
           "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-          "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D357; run `make waiver-followup-rehearse`"
+          "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D358; run `make waiver-followup-rehearse`"
         ],
         "runbook-rehearsal": [],
         "owner-decision-dossier": [],
@@ -411,7 +411,7 @@
           "current": false,
           "problems": [
             "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-            "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D357; run `make waiver-followup-rehearse`"
+            "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D358; run `make waiver-followup-rehearse`"
           ]
         },
         {
@@ -645,7 +645,7 @@
         "command": "make waiver-followup-rehearse",
         "specific_stale_inputs": [
           "step 'make -k validate on the committed tree the removal leaves' was not as expected",
-          "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D357; run `make waiver-followup-rehearse`"
+          "removal rehearsal: it appended D355, and the next free entry in docs/DECISIONS.md is now D358; run `make waiver-followup-rehearse`"
         ]
       }
     ],
@@ -689,7 +689,7 @@
     },
     {
       "path": "docs/DECISIONS.md",
-      "sha256": "75991164e22e64e13e8dbb5c00abbb05e45e22bbeb4c95e164648de61537bc98"
+      "sha256": "dafe3bd828986f34841dd6c4e594e9a50942a358f7b6b158a8fca3da35408a25"
     },
     {
       "path": "docs/HANDOFF.md",
